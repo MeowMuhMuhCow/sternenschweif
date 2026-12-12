@@ -10,6 +10,13 @@ Verwendung:
     python3 Port/bauen_port.py alle_stufen      # baut alle 3 Stufen (ORIG, WICHTIG, ALLES + SCHWEIF_PORT.EXE)
     python3 Port/bauen_port.py alles -DFIX_0042=0 -DFIX_PROBENLOG=1 -DPORT_SKIP_COPYPROT=0
 
+Linux (32 Bit, K117):
+    python3 bauen_port.py alle_stufen --linux
+    -> build/SCHWEIF_PORT_ORIG, _WICHTIG, _ALLES und SCHWEIF_PORT (= ALLES); Lader /lib/ld-linux.so.2, RPATH nur
+       $ORIGIN/lib (wird nach dem Linken geprueft). Objekte in build/objs_linux* werden nur nach Dateizeit neu
+       uebersetzt: fuer ein Paket in einem frischen Klon bzw. mit leerem build/ bauen. Nach release/ wird nur mit
+       --release-kopieren kopiert. Paket: tools/paket_linux.py (BAUEN_LINUX.md).
+
 Ablauf:
 1. Fuehrt Port/tools/prepare_sources.py aus (kopiert Quelle/ nach Port/src/
    und wendet die nativen Port-Anpassungen an; Quelle/ bleibt 100 % unangetastet).
@@ -128,6 +135,85 @@ def patch_pe_rdata_writable(exe_path: Path) -> None:
         data[idx + 36 : idx + 40] = flags.to_bytes(4, "little")
         exe_path.write_bytes(data)
         time.sleep(0.3)
+
+
+LINUX_LADER = {"-m32": "/lib/ld-linux.so.2", "-m64": "/lib64/ld-linux-x86-64.so.2"}
+RELEASE_KOPIEREN = False  # --release-kopieren: Linux-Programme zusaetzlich nach release/
+
+
+def toolchain_ordner() -> Path | None:
+    """Wurzel einer ausgepackten Ubuntu-Toolchain oder None. SCHICK_TOOLCHAIN=ORDNER legt sie fest; sonst gilt der
+    Ordner, in dem der Compiler (ggf. ein Wrapper in ~/.local/bin) die 32-Bit-libSDL2.so findet
+    (<Wurzel>/usr/lib/i386-linux-gnu/libSDL2.so)."""
+    if os.environ.get("SCHICK_TOOLCHAIN"):
+        return Path(os.environ["SCHICK_TOOLCHAIN"])
+    try:
+        aus = subprocess.run(["g++", "-m32", "-print-file-name=libSDL2.so"], text=True, stdout=subprocess.PIPE,
+                             stderr=subprocess.DEVNULL, timeout=60).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+    p = Path(os.path.normpath(aus)) if aus and os.path.isabs(aus) else None
+    if p is None or not p.exists() or len(p.parents) < 4 or p.parents[3] == Path("/"):
+        return None
+    return p.parents[3]
+
+
+def linux_rpath_link() -> list[str]:
+    """Bibliotheksordner einer ausgepackten Toolchain (toolchain_ordner) fuer -rpath-link (nur fuer den Linker)."""
+    tc = toolchain_ordner()
+    if tc is None:
+        return []
+    return [str(tc / d) for d in ("usr/lib32", "usr/lib/i386-linux-gnu", "usr/lib/i386-linux-gnu/pulseaudio",
+                                  "lib/i386-linux-gnu") if (tc / d).is_dir()]
+
+
+def elf_lader_und_suchpfade(pfad: Path) -> tuple[str, list[str]]:
+    """Programm-Interpreter (Lader) und alle RPATH/RUNPATH-Eintraege einer ELF-Datei (32 oder 64 Bit)."""
+    import struct
+    d = pfad.read_bytes()
+    if d[:4] != b"\x7fELF":
+        raise RuntimeError(f"{pfad.name} ist keine ELF-Datei.")
+    b64 = d[4] == 2
+    if b64:
+        e_phoff = struct.unpack_from("<Q", d, 32)[0]
+        e_phentsize, e_phnum = struct.unpack_from("<HH", d, 54)
+    else:
+        e_phoff = struct.unpack_from("<I", d, 28)[0]
+        e_phentsize, e_phnum = struct.unpack_from("<HH", d, 42)
+    lader, loads, dyn = "", [], None
+    for i in range(e_phnum):
+        o = e_phoff + i * e_phentsize
+        if b64:
+            p_type, _, p_offset, p_vaddr, _, p_filesz = struct.unpack_from("<IIQQQQ", d, o)
+        else:
+            p_type, p_offset, p_vaddr, _, p_filesz = struct.unpack_from("<IIIII", d, o)
+        if p_type == 3:
+            lader = d[p_offset:p_offset + p_filesz].split(b"\0")[0].decode("latin-1")
+        elif p_type == 1:
+            loads.append((p_vaddr, p_offset, p_filesz))
+        elif p_type == 2:
+            dyn = (p_offset, p_filesz)
+    pfade: list[str] = []
+    if dyn:
+        fmt, gr = ("<qQ", 16) if b64 else ("<iI", 8)
+        eintraege = [struct.unpack_from(fmt, d, dyn[0] + k) for k in range(0, dyn[1], gr)]
+        strtab_va = next(v for t, v in eintraege if t == 5)
+        strtab = next(off + strtab_va - va for va, off, sz in loads if va <= strtab_va < va + sz)
+        for t, v in eintraege:
+            if t in (15, 29):
+                pfade += d[strtab + v:d.index(b"\0", strtab + v)].decode("latin-1").split(":")
+    return lader, pfade
+
+
+def pruefe_elf_pfade(pfad: Path, arch_flag: str) -> None:
+    """Abbruch, wenn das Programm einen anderen Lader als den Standardort oder einen Suchpfad ausser $ORIGIN enthaelt
+    (z. B. /tmp/... einer ausgepackten Toolchain - so ein Programm startet auf keinem anderen Rechner)."""
+    lader, pfade = elf_lader_und_suchpfade(pfad)
+    soll = LINUX_LADER.get(arch_flag, LINUX_LADER["-m32"])
+    fremd = [p for p in pfade if not p.startswith("$ORIGIN")]
+    if lader != soll or fremd or not pfade:
+        raise RuntimeError(f"{pfad.name}: Lader '{lader}' (Soll {soll}), Suchpfade {pfade} - nicht verteilbar.")
+    print(f"      Pruefung: Lader {lader}, RPATH {':'.join(pfade)}")
 
 
 def build_stufe(
@@ -335,8 +421,15 @@ def build_stufe(
     out_exe = build_dir / exe_name
     objs = sorted(p.relative_to(ROOT_DIR).as_posix() for p in obj_dir.glob("*.o"))
     if is_linux:
-        link_cmd = (
-            [cxx, arch_flag, "-no-pie", "-O2", "-Wl,--allow-multiple-definition"]
+        # K117: Lader fest am Standardort, Suchpfad (RPATH, gilt auch fuer die Abhaengigkeiten von libSDL2) nur lib/
+        # neben dem Programm; Toolchain-Ordner nur in -rpath-link. Alle Schalter stehen in einer Antwortdatei: ein
+        # Compiler-Wrapper, der bei "-m32" eigene Lader-/RPATH-Schalter anhaengt (ausgepackte Toolchain), sieht sie so nicht.
+        rl = linux_rpath_link()
+        link_args = (
+            [arch_flag, "-no-pie", "-O2", "-Wl,--allow-multiple-definition",
+             f"-Wl,--dynamic-linker={LINUX_LADER.get(arch_flag, LINUX_LADER['-m32'])}",
+             "-Wl,--disable-new-dtags", "-Wl,-rpath,$ORIGIN/lib"]
+            + ([f"-Wl,-rpath-link,{':'.join(rl)}"] if rl else [])
             + WRAP_FLAGS
             + objs
             + [
@@ -349,6 +442,9 @@ def build_stufe(
                 out_exe.relative_to(ROOT_DIR).as_posix(),
             ]
         )
+        rsp = build_dir / f"link_linux_{exe_name}.rsp"
+        rsp.write_text("\n".join(link_args) + "\n", encoding="utf-8")
+        link_cmd = [cxx, "@" + rsp.relative_to(ROOT_DIR).as_posix()]
     else:
         link_cmd = (
             [cxx, "-m32", "-mwindows", "-O2", "-Wl,-S", "-Wl,--allow-multiple-definition"]
@@ -370,13 +466,15 @@ def build_stufe(
         print(f"LINKER-FEHLER:\n{out}", file=sys.stderr)
         sys.exit(1)
 
+    if is_linux:
+        pruefe_elf_pfade(out_exe, arch_flag)
     if not is_linux:
         patch_pe_rdata_writable(out_exe)
         release_dirs = [PORT_DIR / "release"] + list(ROOT_DIR.parent.glob("*Schicksalsklinge*/Starter/release"))
         for rdir in release_dirs:
             if rdir.exists():
                 shutil.copy2(out_exe, rdir / exe_name)
-    else:
+    elif RELEASE_KOPIEREN:
         rdir = PORT_DIR / "release"
         if rdir.exists():
             shutil.copy2(out_exe, rdir / exe_name)
@@ -390,7 +488,7 @@ def build_stufe(
             for rdir in release_dirs:
                 if rdir.exists():
                     shutil.copy2(default_exe, rdir / default_name)
-        else:
+        elif RELEASE_KOPIEREN:
             rdir = PORT_DIR / "release"
             if rdir.exists():
                 shutil.copy2(default_exe, rdir / default_name)
@@ -403,9 +501,12 @@ def main() -> int:
     extra_defines: list[str] = []
     is_linux = False
     arch_flag = "-m32"
+    global RELEASE_KOPIEREN
     for a in args:
         if a == "--linux":
             is_linux = True
+        elif a == "--release-kopieren":
+            RELEASE_KOPIEREN = True
         elif a.startswith("--arch="):
             arch_flag = a.split("=", 1)[1]
         elif a.startswith("-D"):

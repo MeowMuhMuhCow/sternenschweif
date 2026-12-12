@@ -3658,6 +3658,16 @@ int main(int argc, char **argv) {
     ssize_t len = readlink("/proc/self/exe", exe_path, sizeof(exe_path) - 1);
     if (len > 0) {
         exe_path[len] = '\0';
+        /* K117: Startet das Startskript das Spiel ueber den mitgelieferten Lader (lib/glibc/ld-linux.so.2
+         * --library-path ... SCHWEIF_PORT_...), zeigt /proc/self/exe auf den Lader; dann gilt argv[0]. */
+        const char *lname = strrchr(exe_path, '/');
+        lname = lname ? lname + 1 : exe_path;
+        if (strncmp(lname, "ld-linux", 8) == 0 && argv[0] && argv[0][0]) {
+            char echt[4096]; /* PATH_MAX unter Linux */
+            if (realpath(argv[0], echt) && strlen(echt) < sizeof(exe_path)) {
+                strcpy(exe_path, echt);
+            }
+        }
         char *slash = strrchr(exe_path, '/');
         if (slash) {
             *slash = '\0';

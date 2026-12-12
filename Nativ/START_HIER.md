@@ -2,6 +2,8 @@
 
 Nativer 32-Bit-Windows-Port der deutschen CD-Version C1.02 von **DSA 2: Sternenschweif** – läuft direkt unter Windows 10/11 (und unter Linux mit Wine) ohne DOSBox. Die Original-Spieldaten bleiben in deiner vorhandenen Installation (z. B. GOG *Realms of Arkania 2*).
 
+Für Linux gibt es einen nativen 32-Bit-Linux-Port (Paket `DSA2_Sternenschweif_Linux_x86.tar.gz` im Nordlandtrilogie-Release, alle Bibliotheken dabei, nichts zu installieren); selbst bauen und schnüren: [`BAUEN_LINUX.md`](BAUEN_LINUX.md).
+
 ## Schnellstart (Windows)
 
 Je nach gewünschter Bugfix-Stufe eine der Startdateien doppelklicken:

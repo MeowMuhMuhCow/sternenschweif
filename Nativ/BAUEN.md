@@ -32,7 +32,9 @@ Wichtige Übersetzerflags: `-m32 -mabi=sysv -O2 -fno-toplevel-reorder -fno-zero-
 
 ## Linux
 
-Ein Linux-Cross-Compiler lag auf diesem Rechner nicht. Der Bau läuft über den Windows-Compiler oben, auch wenn das Skript aus WSL kommt. Liegt ein 32-Bit-`g++.exe` woanders, muss der Pfad in `bauen_port.py` (`MINGW_BIN_WSL`) auf ihn zeigen.
+Der Windows-Bau oben läuft über den Windows-Compiler, auch wenn das Skript aus WSL kommt. Liegt ein 32-Bit-`g++.exe` woanders, muss der Pfad in `bauen_port.py` (`MINGW_BIN_WSL`) auf ihn zeigen.
+
+Den nativen Linux-Port (32-Bit-ELF) baut `python3 Nativ/bauen_port.py alle_stufen --linux` mit dem Linux-GCC; Anleitung, Paket und Prüfung: `BAUEN_LINUX.md`.
 
 ## Startabfrage
 
