@@ -38,6 +38,7 @@
 #include <stdlib.h>
 #include <mem.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
 
 void money_to_string(char far *buf, unsigned long money)
 {
@@ -224,8 +225,21 @@ void hero_get_ill(struct hero far *h, signed short ill)
 
 void hero_disease_test(struct hero far *h, signed short ill, signed short chance)
 {
+#if FIX_PROBENLOG
+	/* Probenlog: Krankheitsprobe, Zeile Art 9 Typ 9 (Krankheit, W100, Schwelle, angesteckt); derselbe W100 */
+	signed short w[5];
+
+	w[0] = 9; w[1] = ill; w[3] = chance;
+	w[2] = random_schweif(100);
+	w[4] = h->illness[ill].state;
+	if (w[2] <= chance && h->illness[ill].state != ILL_STATE_SICK)
+		hero_get_ill(h, ill);
+	w[4] = (w[4] != ILL_STATE_SICK && h->illness[ill].state == ILL_STATE_SICK);
+	probenlog(9, h->name, 5, w);
+#else
 	if (random_schweif(100) <= chance && h->illness[ill].state != ILL_STATE_SICK)
 		hero_get_ill(h, ill);
+#endif
 }
 
 /* betrunken: MU/GE.. +-1 je Eigenschaft (g_quiet), Klang 0x5e */
@@ -284,14 +298,23 @@ void hero_sleep(struct hero far *h, signed short mod)
 	signed short tmp;
 	register signed short le;
 	register signed short ae;
+#if FIX_PROBENLOG
+	signed short pw[8];	/* Probenlog Art 9 Typ 14: Lager, W6 LE, W6 AE, Rastbonus, W10 Ruhe Koerper, LE, AE */
+#endif
 
 	if (!(signed char)h->dead && h->staffspell_timer == 0 && !h->recipe_timer) {
 		if (g_on_boat && random_schweif(100) < 10)
 			return;
 		if (!hero_is_diseased(h) && !hero_is_poisoned(h)) {
 			if (!(signed char)h->brewing) {
+#if FIX_PROBENLOG
+				pw[0] = 14; pw[1] = mod; pw[5] = 0;
+				le = (pw[2] = random_schweif(6)) + mod;
+				ae = (pw[3] = random_schweif(6)) + mod;
+#else
 				le = random_schweif(6) + mod;
 				ae = random_schweif(6) + mod;
+#endif
 				if (le < 0)
 					le = 0;
 				if (ae < 0)
@@ -302,9 +325,16 @@ void hero_sleep(struct hero far *h, signed short mod)
 					le = tmp;
 				}
 				if (h->ruhe_koerper > 0) {
+#if FIX_PROBENLOG
+					le += (pw[5] = random_schweif(10));
+#else
 					le += random_schweif(10);
+#endif
 					ae += ae;
 				}
+#if FIX_PROBENLOG
+				pw[4] = h->rest_bonus;
+#endif
 				le += h->rest_bonus;
 				ae += h->rest_bonus;
 				h->rest_bonus = 0;
@@ -320,6 +350,11 @@ void hero_sleep(struct hero far *h, signed short mod)
 				}
 				if (h->ruhe_koerper > 0)
 					h->ruhe_koerper--;
+#if FIX_PROBENLOG
+				/* Probenlog: Regeneration im Schlaf (vor der Kappung auf die fehlenden Punkte) */
+				pw[6] = le; pw[7] = ae;
+				probenlog(9, h->name, 8, pw);
+#endif
 				diff = h->le_max - h->le;
 				*g_text_output_buf = 0;
 				if (le < 0 && check_hero3(h)) {

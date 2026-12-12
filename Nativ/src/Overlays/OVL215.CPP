@@ -32,6 +32,7 @@
  *   missbraucht. enc_lvl (Begegnungsstufe) ist bei way == 999 uninitialisiert (dann laeuft die Schleife aber nicht).
  */
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
 
 #define DLG		((Dlg far *)g_dialog)
 
@@ -69,6 +70,31 @@ signed short travel_resume(Travel far *p, register signed short pos, register si
 	g_travel_state = 0;
 	return pos;
 }
+
+#if FIX_PROBENLOG
+/* Probenlog: Wurf auf eine Zufallsbegegnung an einem Wegpunkt (W200, Begegnung bei 1). Derselbe Wurf wie im
+ * Original; eine Zeile Art 9 Typ 4 nur bei einem Treffer (W200, 200, Begegnung ja/nein, Weg, Gelaende, Stufe),
+ * sonst wuerde jeder zweite Wegpunkt eine Zeile schreiben. Vor travel_route definiert (kein Overlay-Einsprung). */
+static signed short plog_wegwurf(Travel far *p, signed short way, signed short enc_lvl)
+{
+	signed short w[7];
+
+#if FIX_TESTCHANCEN
+	w[1] = random_schweif(10);	/* TEST-Fassung (Nr. 8, Reisebegegnungen): 1:10 statt 1:200 je Wegpunkt */
+	if (w[1] == 1) {
+		w[0] = 4; w[2] = 10;
+#else
+	w[1] = random_schweif(200);
+	if (w[1] == 1) {
+		w[0] = 4; w[2] = 200;
+#endif
+		w[3] = (g_routes[way].event == 0 && (p->terrain == 0 || p->terrain == 1 || p->terrain == 2 || p->terrain == 5));
+		w[4] = way; w[5] = p->terrain; w[6] = enc_lvl;
+		probenlog(9, (char far *)0, 7, w);
+	}
+	return w[1];
+}
+#endif
 
 signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far *b)
 {
@@ -235,7 +261,11 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 			pos += 2;
 			if (meet_wait > 0)
 				meet_wait -= 1;
+#if FIX_PROBENLOG
+			if (plog_wegwurf(p, way, enc_lvl) == 1) {
+#else
 			if (random_schweif(200) == 1) {
+#endif
 				if (g_routes[way].event == 0) {
 					travel_anim_off(p, 1);
 					switch (p->terrain) {

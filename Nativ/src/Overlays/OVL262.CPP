@@ -41,6 +41,20 @@
 #include <string.h>
 
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
+ * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
+static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
+{
+	signed short w[7];
+
+	w[0] = 23; w[1] = gott; w[2] = anlass;
+	w[3] = (signed short)(alt >> 16); w[4] = (signed short)alt;
+	w[5] = (signed short)(neu >> 16); w[6] = (signed short)neu;
+	probenlog(9, (char far *)0, 7, w);
+}
+#endif
 
 /* automap_cell_write mit short als letztem Parameter (wie im Original deklariert) */
 #define AUTOMAP_CELL_WRITE_W \
@@ -104,7 +118,16 @@ void dng06_brazoragh(struct area_events far *ev)
 				g_dng06_noise += 3;
 				blut_noise_check(ev, &g_dng06_noise);
 				for (i = 1; i <= 14; i++)
+#if FIX_PROBENLOG
+					{
+						signed long plog_alt = g_god_favor[i];
+
+						g_god_favor[i] += 20;
+						plog_gunst(i, plog_alt, g_god_favor[i], 37);
+					}
+#else
 					g_god_favor[i] += 20;
+#endif
 				/* BLUT1.LTX[26]: "Mit wenigen wuchtigen Hieben zerschlagt Ihr das Goetzenbild." */
 				dlg_message(g_dialog, ev->txt[26]);
 			}
@@ -116,10 +139,28 @@ void dng06_brazoragh(struct area_events far *ev)
 				g_dng06_statue_ducats += r;
 				group_sub_money(g_group, (signed long)r * 100);
 				for (i = 1; i <= 14; i++)
+#if FIX_PROBENLOG
+					{
+						signed long plog_alt = g_god_favor[i];
+
+						g_god_favor[i] -= 50;
+						plog_gunst(i, plog_alt, g_god_favor[i], 38);
+					}
+#else
 					g_god_favor[i] -= 50;
+#endif
 			}
 		} else if (!g_dng06_statue_ignored) {
+#if FIX_PROBENLOG
+			{
+				signed long plog_alt = g_god_favor[1];
+
+				g_god_favor[1] -= 10;
+				plog_gunst(1, plog_alt, g_god_favor[1], 39);
+			}
+#else
 			g_god_favor[1] -= 10;
+#endif
 			g_dng06_statue_ignored = 1;
 		}
 		timewarp_minutes(g_date, 5L);

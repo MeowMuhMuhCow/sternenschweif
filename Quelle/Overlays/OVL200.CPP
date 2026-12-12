@@ -37,6 +37,35 @@
 #include <string.h>
 #include <io.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: W100 auf Ansteckung bzw. Erkrankung eines Helden der Gruppe, Zeile Art 9 Typ 9 (Krankheit, W100,
+ * Schwelle, angesteckt); wuerfelt denselben W100 wie das Original und gibt ihn zurueck */
+static signed short plog_krank(struct hero far *h, signed short ill, signed short chance)
+{
+	signed short w[5];
+
+	w[0] = 9; w[1] = ill; w[3] = chance;
+	w[2] = random_schweif(100);
+	w[4] = h->illness[ill].state;
+	if (w[2] <= chance)
+		hero_get_ill(h, ill);
+	w[4] = (w[4] != ILL_STATE_SICK && h->illness[ill].state == ILL_STATE_SICK);
+	probenlog(9, h->name, 5, w);
+	return w[2];
+}
+
+/* Probenlog: Schaden an einem Helden durch ein Ereignis (Falle, Sturz, Steinschlag ...), Zeile Art 9 Typ 24
+ * (Art 1 Bereich von..bis / 2 Wuerfel W(a)+b, a, b, Wurf, RS-Abzug, Schaden) */
+static void plog_gruppenschaden(struct hero far *h, signed short art, signed short a, signed short b, signed short wurf,
+	signed short rs, signed short dmg)
+{
+	signed short w[7];
+
+	w[0] = 24; w[1] = art; w[2] = a; w[3] = b; w[4] = wurf; w[5] = rs; w[6] = dmg;
+	probenlog(9, h->name, 7, w);
+}
+#endif
 
 group::group()
 {
@@ -169,8 +198,13 @@ void group::get_ill(signed short ill, signed short chance)
 	signed short i;
 
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#if FIX_PROBENLOG
+		if (h != 0)
+			plog_krank(h, ill, chance);
+#else
 		if (h != 0 && random_schweif(100) <= chance)
 			hero_get_ill(h, ill);
+#endif
 	}
 }
 
@@ -180,8 +214,13 @@ void group::infect(signed short ill, signed short chance, struct hero far *excep
 	signed short i;
 
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#if FIX_PROBENLOG
+		if (h != 0 && h != except)
+			plog_krank(h, ill, chance);
+#else
 		if (h != 0 && h != except && random_schweif(100) <= chance)
 			hero_get_ill(h, ill);
+#endif
 	}
 }
 
@@ -235,8 +274,17 @@ void group::sub_le_range(signed short lo, signed short hi)
 	signed short i;
 
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#if FIX_PROBENLOG
+		if (h != 0) {
+			signed short r = random_schweif(hi - lo + 1);
+
+			plog_gruppenschaden(h, 1, lo, hi, r, 0, lo + r - 1);
+			sub_hero_le(h, lo + r - 1);
+		}
+#else
 		if (h != 0)
 			sub_hero_le(h, lo + random_schweif(hi - lo + 1) - 1);
+#endif
 	}
 }
 
@@ -247,10 +295,18 @@ void group::sub_le_dice(signed char dice, signed char add, signed short ignore_r
 
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
 		if (h != 0) {
+#if FIX_PROBENLOG
+			signed short r = random_schweif(dice);
+			signed short rs = (ignore_rs == 0) ? h->rs_bonus : 0;
+
+			plog_gruppenschaden(h, 2, dice, add, r, rs, r + add - rs);
+			sub_hero_le(h, r + add - rs);
+#else
 			if (ignore_rs == 0)
 				sub_hero_le(h, random_schweif(dice) + add - h->rs_bonus);
 			else
 				sub_hero_le(h, random_schweif(dice) + add);
+#endif
 		}
 	}
 }

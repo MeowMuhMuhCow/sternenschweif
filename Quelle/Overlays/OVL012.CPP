@@ -214,7 +214,10 @@ signed short Store::check_fee()
 				ok = 0;
 			} else {
 #if FIX_0352
-				/* Fix #352: Gebuehr wirklich abbuchen und den Zeitstempel neu setzen (Store::run speichert am Ende) */
+				/* Fix #352: Gebuehr wirklich abbuchen und den Zeitstempel neu setzen (Store::run speichert am Ende).
+				 * Bekannte Grenze (1.5): stored ist zugleich das Lageralter fuer Hoechstdauer und Verderb (O100,
+				 * Fix #78); ohne Neusetzen wuerde dieselbe Gebuehr bei jedem Besuch erneut faellig, ein eigenes Feld
+				 * gibt es im Spielstand nicht. Darum verderben mit Fix keine Waren mehr nach einem Jahr. */
 				money_to_string(g_text_buf2, fee);
 				sprintf(g_text_output_buf, txt[37], g_text_buf2);
 				dlg_message(g_dialog, g_text_output_buf);

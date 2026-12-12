@@ -29,6 +29,12 @@
  * Auffaelligkeit: Arax senkt beim Gegner bp_max um 2 und begrenzt dann nach oben (> 10 -> 10) statt nach unten.
  */
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+#define PLOG_SET(v, e)	((v) = (e))	/* Probenlog: Wert einer Probe im Ausdruck merken */
+#else
+#define PLOG_SET(v, e)	(e)
+#endif
 
 #define DMG_VS_ENEMY	0		/* hero_attack_damage: Ziel Gegner (RS zieht ab) */
 #define DMG_VS_HERO	1		/* Ziel Held */
@@ -94,9 +100,21 @@ signed short hero_attack_damage(struct hero far *hero, void far *target, signed 
 	signed char slot = INV_SLOT_RIGHT_HAND;
 	signed short flag;
 	signed short poison = 0;
+#if FIX_PROBENLOG
+	/* Probenlog Art 9 Typ 17: Schaden eines Helden-Treffers (Waffe, Art 0 Nahkampf / 1 Fernkampf / 2 ohne Waffe,
+	 * Anzahl W6, Konstante, Wurf, KK- bzw. Entfernungszuschlag, Fernkampfprobe (-1 = keine), Zuschlag gegen die
+	 * Gegnerart, Saft Kraft, Gift, Ecliptifactus, RS, Sonderfall (1 versteinert, 2 nur magisch verwundbar, 3 auf LE+1
+	 * begrenzt, 4 Kukris), Zielart 1 Held / 2 Gegner, Ziel (-1 bzw. Gegnerart), Schaden, W10 des kritischen Treffers).
+	 * Alle Werte werden nur abgelesen (Differenzen), kein zusaetzlicher Wurf. */
+	signed short pw[18];
+	signed short pw_v;
+#endif
 
 	if (g_quick_fight)
 		game_idle();
+#if FIX_PROBENLOG
+	pw[0] = 17; pw[7] = -1; pw[13] = pw[17] = 0;
+#endif
 	if (kind == DMG_VS_ENEMY || kind == DMG_VS_ENEMY2)
 		enemy_p = (struct enemy far *)target;
 	else
@@ -107,6 +125,9 @@ signed short hero_attack_damage(struct hero far *hero, void far *target, signed 
 	if (weapon_type != -1) {
 		p_wpn = &g_weapons_table[g_items[right_hand].table_index];
 		damage = dice_roll(p_wpn->dmg_d6, 6, p_wpn->dmg_add);
+#if FIX_PROBENLOG
+		pw[2] = (p_wpn->ranged != -1); pw[3] = p_wpn->dmg_d6; pw[4] = p_wpn->dmg_add; pw[5] = damage;
+#endif
 		if (p_wpn->ranged != -1) {
 			hero_idx = get_hero_index(hero);
 			fight_find_cell(hero_idx + 1, &x_hero, &y_hero);
@@ -135,8 +156,8 @@ signed short hero_attack_damage(struct hero far *hero, void far *target, signed 
 			} else {
 				target_size = enemy_p->size;
 			}
-			if (test_skill(hero, g_items[right_hand].subtype == TA_WURFWAFFEN ? TA_WURFWAFFEN : TA_SCHUSSWAFFEN,
-					p_rng->handicap + 2 * distance - 2 * target_size) > 0)
+			if (PLOG_SET(pw[7], test_skill(hero, g_items[right_hand].subtype == TA_WURFWAFFEN ? TA_WURFWAFFEN : TA_SCHUSSWAFFEN,
+					p_rng->handicap + 2 * distance - 2 * target_size)) > 0)
 				damage_mod = g_ranged_weapons_table[p_wpn->ranged].dmg_mod[distance];
 			else
 				damage_mod = -damage;
@@ -151,6 +172,16 @@ signed short hero_attack_damage(struct hero far *hero, void far *target, signed 
 	} else {
 		damage = random_schweif(6);
 	}
+#if FIX_PROBENLOG
+	if (weapon_type == -1) {
+		pw[2] = 2; pw[3] = 1; pw[4] = 0; pw[5] = damage; pw[6] = 0;
+	} else if (pw[2] == 1) {
+		pw[6] = damage_mod; pw[7] = (pw[7] > 0);
+	} else
+		pw[6] = (damage_mod > 0) ? damage_mod : 0;
+	pw[1] = right_hand;
+	pw_v = damage;
+#endif
 
 	if (g_quick_fight)
 		game_idle();
@@ -175,7 +206,17 @@ signed short hero_attack_damage(struct hero far *hero, void far *target, signed 
 			damage += 10;
 		}
 	}
+#if FIX_PROBENLOG
+	pw[8] = damage - pw_v;
+	if ((kind == DMG_VS_ENEMY || kind == DMG_VS_ENEMY2) &&
+	    (right_hand == ITEM_KUKRIS_DAGGER || right_hand == ITEM_KUKRIS_MENGBILAR))
+		pw[13] = 4;
+	pw[9] = hero->saftkraft;
+#endif
 	damage += hero->saftkraft;
+#if FIX_PROBENLOG
+	pw_v = damage;
+#endif
 
 	if (g_quick_fight)
 		game_idle();
@@ -271,27 +312,63 @@ signed short hero_attack_damage(struct hero far *hero, void far *target, signed 
 		}
 	}
 
+#if FIX_PROBENLOG
+	pw[10] = damage - pw_v;
+	pw[11] = (hero->ecliptifactus != 0);
+#endif
 	if (hero->ecliptifactus)
 		damage *= 2;
+#if FIX_PROBENLOG
+	pw_v = damage;
+#endif
 
 	if (kind == DMG_VS_ENEMY || kind == DMG_VS_ENEMY2) {
 		if (kind == DMG_VS_ENEMY)
 			damage -= enemy_p->rs;
 		else
 			damage += random_schweif(10);
+#if FIX_PROBENLOG
+		pw[12] = (kind == DMG_VS_ENEMY) ? pw_v - damage : 0;
+		pw[17] = (kind == DMG_VS_ENEMY2) ? damage - pw_v : 0;
+		pw_v = damage;
+#endif
 		if ((unsigned char)enemy_p->petrified)
 			damage = 0;
 		if (enemy_p->magic != 0 && !hero->inv[INV_SLOT_RIGHT_HAND].magic)
 			damage = 0;
 		if (enemy_p->le < damage)
 			damage = enemy_p->le + 1;
+#if FIX_PROBENLOG
+		if ((unsigned char)enemy_p->petrified)
+			pw[13] = 1;
+		else if (enemy_p->magic != 0 && !hero->inv[INV_SLOT_RIGHT_HAND].magic)
+			pw[13] = 2;
+		else if (damage != pw_v)
+			pw[13] = 3;
+		pw[14] = 2; pw[15] = enemy_p->mon_id;
+#endif
 	} else {
 		damage -= (signed char)(hero_t->rs_bonus + hero_t->rs_bonus2);
+#if FIX_PROBENLOG
+		pw[12] = pw_v - damage;
+		pw_v = damage;
+#endif
 		if ((unsigned char)hero_t->petrified)
 			damage = 0;
 		if (hero_t->le < damage)
 			damage = hero_t->le + 1;
+#if FIX_PROBENLOG
+		if ((unsigned char)hero_t->petrified)
+			pw[13] = 1;
+		else if (damage != pw_v)
+			pw[13] = 3;
+		pw[14] = 1; pw[15] = -1;
+#endif
 	}
+#if FIX_PROBENLOG
+	pw[16] = damage;
+	probenlog(9, hero->name, 18, pw);
+#endif
 
 	if (g_quick_fight)
 		game_idle();

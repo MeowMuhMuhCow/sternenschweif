@@ -157,6 +157,30 @@ void dsa1_swap_hero(char far *h, signed long len)
 	}
 }
 
+#if FIX_0165
+/* Fix #165: Beim Import bekommt ein Magier (Hexe) einen neuen Stab (Besen). Ist der Rucksack voll, loeschte das Original
+ * Rucksackplatz 1 (Platz 15), um Platz zu schaffen - der Gegenstand dort ging verloren (auch mit dem frueheren Fix, der
+ * nur die Schleife weiterzaehlte). Jetzt wird Platz 15 nur voruebergehend geraeumt: der neue Gegenstand kommt dorthin, geht
+ * per move_item in die rechte Hand (der alte Stab bzw. Besen ist schon entfernt) und der alte Inhalt kommt zurueck.
+ * Geht das nicht (Hand belegt), bleibt es beim Original. Rueckgabe wie get_item_pos. Keine Wuerfe. */
+static signed short fix165_in_die_hand(struct hero far *hero, signed short item)
+{
+	struct inv_slot keep;
+
+	if (get_item_pos(hero, item) == -1 && hero->inv[INV_SLOT_RIGHT_HAND].item_id == 0) {
+		keep = hero->inv[INV_SLOT_KNAPSACK];
+		hero_clear_slot(hero, INV_SLOT_KNAPSACK);
+		give_hero_new_item(hero, item, 2, 1);
+		move_item(hero, INV_SLOT_RIGHT_HAND, INV_SLOT_KNAPSACK);
+		if (hero->inv[INV_SLOT_KNAPSACK].item_id == 0) {
+			hero->inv[INV_SLOT_KNAPSACK] = keep;
+			hero->nr_items++;
+		}
+	}
+	return get_item_pos(hero, item);
+}
+#endif
+
 signed short Save::import_heroes(signed short fd, signed short amiga)
 {
 	signed short ret = 1;
@@ -237,18 +261,14 @@ signed short Save::import_heroes(signed short fd, signed short amiga)
 					give_hero_new_item(hero, ITEM_MAGE_STAFF, 2, 1);
 					k1 = get_item_pos(hero, ITEM_MAGE_STAFF);
 					j = INV_SLOT_KNAPSACK;
-					while (k1 == -1) {
 #if FIX_0165
-						/* Fix #165: naechsten Platz frei machen (j++ wie beim Hexenbesen) */
-						hero_clear_slot(hero, j);
-						give_hero_new_item(hero, ITEM_MAGE_STAFF, 2, 1);
-						k1 = get_item_pos(hero, ITEM_MAGE_STAFF);
-						j++;
-#else
-						hero_clear_slot(hero, j);
-						give_hero_new_item(hero, ITEM_MAGE_STAFF, 2, 1);
-						k1 = get_item_pos(hero, ITEM_MAGE_STAFF);
+					/* Fix #165: Rucksack voll -> Stab ueber Platz 15 in die rechte Hand, Inhalt von Platz 15 bleibt */
+					k1 = fix165_in_die_hand(hero, ITEM_MAGE_STAFF);
 #endif
+					while (k1 == -1) {
+						hero_clear_slot(hero, j);
+						give_hero_new_item(hero, ITEM_MAGE_STAFF, 2, 1);
+						k1 = get_item_pos(hero, ITEM_MAGE_STAFF);
 					}
 					move_item(hero, INV_SLOT_RIGHT_HAND, k1);
 				}
@@ -256,6 +276,10 @@ signed short Save::import_heroes(signed short fd, signed short amiga)
 					give_hero_new_item(hero, ITEM_WITCHES_BROOM, 2, 1);
 					k2 = get_item_pos(hero, ITEM_WITCHES_BROOM);
 					j = INV_SLOT_KNAPSACK;
+#if FIX_0165
+					/* Fix #165: Rucksack voll -> Besen ueber Platz 15 in die rechte Hand, Inhalt von Platz 15 bleibt */
+					k2 = fix165_in_die_hand(hero, ITEM_WITCHES_BROOM);
+#endif
 					while (k2 == -1) {
 						hero_clear_slot(hero, j);
 						give_hero_new_item(hero, ITEM_WITCHES_BROOM, 2, 1);
@@ -382,18 +406,14 @@ signed short Save::import_heroes_v1(signed short fd, signed short amiga)
 					give_hero_new_item(hero, ITEM_MAGE_STAFF, 2, 1);
 					k1 = get_item_pos(hero, ITEM_MAGE_STAFF);
 					j = INV_SLOT_KNAPSACK;
-					while (k1 == -1) {
 #if FIX_0165
-						/* Fix #165: naechsten Platz frei machen (j++ wie beim Hexenbesen) */
-						hero_clear_slot(hero, j);
-						give_hero_new_item(hero, ITEM_MAGE_STAFF, 2, 1);
-						k1 = get_item_pos(hero, ITEM_MAGE_STAFF);
-						j++;
-#else
-						hero_clear_slot(hero, j);
-						give_hero_new_item(hero, ITEM_MAGE_STAFF, 2, 1);
-						k1 = get_item_pos(hero, ITEM_MAGE_STAFF);
+					/* Fix #165: Rucksack voll -> Stab ueber Platz 15 in die rechte Hand, Inhalt von Platz 15 bleibt */
+					k1 = fix165_in_die_hand(hero, ITEM_MAGE_STAFF);
 #endif
+					while (k1 == -1) {
+						hero_clear_slot(hero, j);
+						give_hero_new_item(hero, ITEM_MAGE_STAFF, 2, 1);
+						k1 = get_item_pos(hero, ITEM_MAGE_STAFF);
 					}
 					move_item(hero, INV_SLOT_RIGHT_HAND, k1);
 				}
@@ -401,6 +421,10 @@ signed short Save::import_heroes_v1(signed short fd, signed short amiga)
 					give_hero_new_item(hero, ITEM_WITCHES_BROOM, 2, 1);
 					k2 = get_item_pos(hero, ITEM_WITCHES_BROOM);
 					j = INV_SLOT_KNAPSACK;
+#if FIX_0165
+					/* Fix #165: Rucksack voll -> Besen ueber Platz 15 in die rechte Hand, Inhalt von Platz 15 bleibt */
+					k2 = fix165_in_die_hand(hero, ITEM_WITCHES_BROOM);
+#endif
 					while (k2 == -1) {
 						hero_clear_slot(hero, j);
 						give_hero_new_item(hero, ITEM_WITCHES_BROOM, 2, 1);

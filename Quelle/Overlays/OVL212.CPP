@@ -21,6 +21,7 @@
  */
 #include <stdlib.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
 
 /* Phase B: eigene Daten des Moduls (ds:70b6..7140, dsana) - initialisierte Daten in Adressreihenfolge */
 unsigned char g_scene_places[52] = {
@@ -333,6 +334,17 @@ void travel_encounter(Travel far *p, signed char type, signed char lvl)
 		g_fight_max_enemies = 20;
 		break;
 	}
+#if FIX_PROBENLOG
+	/* Probenlog: Art der Zufallsbegegnung auf der Reise, Zeile Art 9 Typ 12 (Gelaende, W60, Tabelleneintrag
+	 * (99 = keine Begegnung), Stufe, Gegnerzahl, Kampf ja/nein); kein zusaetzlicher Wurf */
+	{
+		signed short w[7];
+
+		w[0] = 12; w[1] = type; w[2] = r; w[3] = e; w[4] = lvl; w[5] = g_fight_max_enemies;
+		w[6] = (e != 99 && g_fight_max_enemies > 0);
+		probenlog(9, (char far *)0, 7, w);
+	}
+#endif
 	if (e != 99 && g_fight_max_enemies > 0) {
 		p->reenter = 1;
 		travel_leave(p);

@@ -45,6 +45,20 @@
 #include <string.h>
 
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
+ * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
+static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
+{
+	signed short w[7];
+
+	w[0] = 23; w[1] = gott; w[2] = anlass;
+	w[3] = (signed short)(alt >> 16); w[4] = (signed short)alt;
+	w[5] = (signed short)(neu >> 16); w[6] = (signed short)neu;
+	probenlog(9, (char far *)0, 7, w);
+}
+#endif
 
 void unused_tevent_o118(void)
 {
@@ -263,7 +277,16 @@ void tevent_094(Travel far *o)
 	delete a;
 	switch (ans) {
 	case 2:
+#if FIX_PROBENLOG
+		{
+			signed long plog_alt = g_god_favor_tsa;
+
+			g_god_favor_tsa += 50;
+			plog_gunst(8, plog_alt, g_god_favor_tsa, 32);
+		}
+#else
 		g_god_favor_tsa += 50;
+#endif
 		timewarp_minutes(g_date, 15L);
 		break;
 	case 3:

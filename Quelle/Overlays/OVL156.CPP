@@ -373,26 +373,37 @@ signed short ki_spell_useful(Fight far *f, struct hero far *h, signed short sp)
 #endif
 	} else if (sp == SP_PLUMBUMBARUM) {
 #if FIX_0120
-		/* Fix #120: Gegnerzauber nur mit Gegner als Ziel */
-		if (kind != 1 || (unsigned char)e->scared || (unsigned char)e->petrified || enemy_attack_value(e) <= 6)
-			ok = 0;
+		/* Fix #120: Ziel Held (abtruenniger Zauberer, Zielart 3) -> dessen Werte pruefen statt des
+		 * uninitialisierten Gegnerzeigers e (Angriffswert hero_at wie enemy_attack_value) */
+		if (kind == 1) {
+			if ((unsigned char)e->scared || (unsigned char)e->petrified || enemy_attack_value(e) <= 6)
+				ok = 0;
+		} else {
+			if ((unsigned char)th->scared || (unsigned char)th->petrified || hero_at(th) <= 6)
+				ok = 0;
+		}
 #else
 		if ((unsigned char)e->scared || (unsigned char)e->petrified || enemy_attack_value(e) <= 6)
 			ok = 0;
 #endif
 	} else if (sp == SP_FULMINICTUS) {
 #if FIX_0120
-		/* Fix #120: Gegnerzauber nur mit Gegner als Ziel */
-		if (kind != 1 || (unsigned char)e->scared || e->le < e->le_max / 5)
-			ok = 0;
+		/* Fix #120: Ziel Held (abtruenniger Zauberer) -> dessen Werte pruefen statt e */
+		if (kind == 1) {
+			if ((unsigned char)e->scared || e->le < e->le_max / 5)
+				ok = 0;
+		} else {
+			if ((unsigned char)th->scared || th->le < th->le_max / 5)
+				ok = 0;
+		}
 #else
 		if ((unsigned char)e->scared || e->le < e->le_max / 5)
 			ok = 0;
 #endif
 #if FIX_0120
-	/* Fix #120: Gegnerzauber nur mit Gegner als Ziel */
+	/* Fix #120: Ziel Held (abtruenniger Zauberer) -> dessen Werte pruefen statt e */
 	} else if (sp == SP_IGNIFAXIUS) {
-		if (kind != 1 || (unsigned char)e->scared)
+		if (kind == 1 ? (unsigned char)e->scared : (unsigned char)th->scared)
 			ok = 0;
 #else
 	} else if (sp == SP_IGNIFAXIUS) {

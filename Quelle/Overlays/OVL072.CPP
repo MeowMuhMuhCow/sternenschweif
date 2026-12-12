@@ -51,6 +51,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
 
 /* Phase B: eigene Daten des Moduls (ds:5882..5974, dsana) - initialisierte Daten in Adressreihenfolge */
 signed short g_camp_ambush_watch = 0;
@@ -502,6 +503,32 @@ signed short camp_rest(Camp far *p)
 		if (hours > 0) {
 			per = hours / 3;
 			w = 0;
+#if FIX_PROBENLOG
+			/* Probenlog: Ueberfallwurf beim Lagern, Zeile Art 9 Typ 2 (W100 (0 = nicht gewuerfelt), Schwelle,
+			 * Travias Segen, Wache des Ueberfalls (-1 = keiner), Lagerart, Stunden, Ueberfall vorgegeben);
+			 * dieselben Wuerfe wie im Original */
+			{
+				signed short pw[8];
+
+				pw[0] = 2; pw[1] = pw[2] = pw[7] = 0; pw[3] = 1;
+				if (g_ingame_timers[INGAME_TIMER_TRAVIA_SAFE_REST] == 0) {
+					pw[3] = 0;
+					if (g_camp_ambush_watch == 0) {
+						pw[2] = (g_camp_watch_names[0][0] == 0 ? 0x19 : 0x0f);
+						pw[1] = random_schweif(100);
+						if (pw[1] <= pw[2])
+							sel = random_schweif(3) - 1;
+					} else {
+						pw[7] = 1;
+						sel = g_camp_ambush_watch - 1;
+					}
+					if (sel != -1 && hours < 3)
+						sel = 0;
+				}
+				pw[4] = sel; pw[5] = p->mode; pw[6] = hours;
+				probenlog(9, (char far *)0, 8, pw);
+			}
+#else
 			if (g_ingame_timers[INGAME_TIMER_TRAVIA_SAFE_REST] == 0) {
 				if (g_camp_ambush_watch == 0) {
 					if (random_schweif(100) <= (g_camp_watch_names[0][0] == 0 ? 0x19 : 0x0f))
@@ -511,6 +538,7 @@ signed short camp_rest(Camp far *p)
 				if (sel != -1 && hours < 3)
 					sel = 0;
 			}
+#endif
 			do {
 				if (p->job || p->watch_set)
 					hw = get_hero_by_file_name(g_group, g_camp_watch_names[w]);

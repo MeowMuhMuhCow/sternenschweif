@@ -54,6 +54,20 @@ extern void far *g_dng16_pal_save;
 #include <bios.h>
 
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
+ * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
+static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
+{
+	signed short w[7];
+
+	w[0] = 23; w[1] = gott; w[2] = anlass;
+	w[3] = (signed short)(alt >> 16); w[4] = (signed short)alt;
+	w[5] = (signed short)(neu >> 16); w[6] = (signed short)neu;
+	probenlog(9, (char far *)0, 7, w);
+}
+#endif
 
 /* Phase B: eigene Daten des Moduls (ds:0094..00bc, dsana) - initialisierte Daten in Adressreihenfolge, danach der Literalpool */
 signed short g_dng16_seq_pics[7] = { 0 };
@@ -237,7 +251,16 @@ void dng16_water_basin(struct area_events far *ev)
 			g_dng16_grid_moved = g_dng16_hero_wet = 0;
 			timewarp_minutes(g_date, 5L);
 		} else
+#if FIX_PROBENLOG
+			{
+				signed long plog_alt = g_god_favor_ingerimm;
+
+				g_god_favor_ingerimm -= 10;
+				plog_gunst(11, plog_alt, g_god_favor_ingerimm, 19);
+			}
+#else
 			g_god_favor_ingerimm -= 10;
+#endif
 	}
 	dlg_set16(g_dialog, old);
 }

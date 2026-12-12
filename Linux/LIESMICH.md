@@ -20,6 +20,7 @@ bash Linux/starten.sh wichtig    # kritische + mittlere Fehler behoben
 bash Linux/starten.sh alles      # alle behebbaren Fehler
 bash Linux/starten.sh wichtig log  # dazu das Probenlog: jede Probe erscheint live im Terminal (siehe Probenlog/LIESMICH.md)
 bash Linux/starten.sh original     # das Original ohne jede Fehlerbehebung, nur mit Probenlog (würfelgleich mit dem Original)
+bash Linux/starten.sh test         # ab 1.5: Testfassung, wie alles, seltene Ereignisse häufiger (nur zum Prüfen)
 ```
 
 Beim ersten Mal sucht `patchen.sh` den Spielordner (unter `~/GOG Games`, `~/Games`, `~/Spiele`, Wine und Steam) oder
@@ -66,4 +67,4 @@ Was beim Aufruf angegeben wird, hat Vorrang vor der Datei.
 Bytegleich aus dem Quelltext braucht Borland C++ 3.1 in DOSBox, siehe `Bauen/BAUEN.md`. Die gebaute EXE startet
 `bash Linux/starten.sh quelltext`.
 
-Alle Behebungen sind im Spiel noch ungetestet. Rückmeldungen sind willkommen.
+Teststand (was ein Mensch im Spiel getestet hat, was offen und was nicht gezielt prüfbar ist) und „So prüfst du es“ je Nummer: `BUGFIXES.md`. Rückmeldungen sind willkommen.

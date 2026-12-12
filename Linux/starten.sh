@@ -6,6 +6,8 @@
 #   bash Linux/starten.sh wichtig log dazu das Probenlog: jede Probe erscheint live in diesem Terminal
 #   bash Linux/starten.sh original    das Original ohne jede Fehlerbehebung, nur mit Probenlog (immer an;
 #                                     wuerfelgleich mit dem Original, ungepatchte Spieldaten; nach patchen.sh)
+#   bash Linux/starten.sh test        Sternenschweif ab 1.5: TESTFASSUNG (wie alles, seltene Ereignisse haeufiger;
+#                                     Probenlog immer an; nur zum Pruefen)
 #
 # Der Spielordner wird nicht angefasst. Spielstaende und Probenlog liegen im Ablageordner der Fassung:
 # Build/Linux_C_<Fassung>, oder mit ABLAGE=... in <ABLAGE>/<Fassung> (z. B. ausserhalb des Clones).
@@ -29,11 +31,13 @@ case "${1:-}" in
 	alles)     QUELLE="$BUILD/${EXE}_FIX_ALLES.EXE";   FASSUNG="Fix_Alles";   MITDATEN=1 ;;
 	quelltext) QUELLE="$BUILD/${EXE}.EXE";             FASSUNG="Quelltext";   MITDATEN=0 ;;
 	original)  QUELLE="$BUILD/${EXE}_ORIGINAL_PROBENLOG.EXE"; FASSUNG="Original_Probenlog"; MITDATEN=0 ;;
-	*) echo "Aufruf: bash Linux/starten.sh wichtig | alles | quelltext  [log]   oder   original"; exit 1 ;;
+	test)      QUELLE="$BUILD/${EXE}_TEST_CHANCEN.EXE"; FASSUNG="Test_Chancen"; MITDATEN=1 ;;
+	*) echo "Aufruf: bash Linux/starten.sh wichtig | alles | quelltext  [log]   oder   original | test"; exit 1 ;;
 esac
 LOG=0
 [ "${2:-}" = "log" ] && LOG=1
 [ "${1:-}" = "original" ] && LOG=1
+[ "${1:-}" = "test" ] && LOG=1
 if [ "$LOG" = 1 ] && [ -z "$PROBENLOG" ]; then echo "Das Probenlog gibt es fuer $SPIELNAME noch nicht."; LOG=0; fi
 if [ ! -f "$QUELLE" ]; then
 	echo "$QUELLE fehlt."
@@ -89,6 +93,17 @@ if [ "$MITDATEN" = 1 ] && [ -n "$DATEN" ] && [ -f "$BUILD/$DATEN" ]; then
 		ZIEL="$C/$(basename "${ORIGNAME:-$DATEN}")"
 	fi
 	cp -f "$BUILD/$DATEN" "$ZIEL"
+fi
+
+# Testfassung: die Spielstaende der ALLES-Fassung mitnehmen (nur fehlende Dateien, zurueck geht nichts)
+if [ "$FASSUNG" = "Test_Chancen" ]; then
+	A="$(dirname "$C")/$([ -n "${ABLAGE:-}" ] && echo Fix_Alles || echo Linux_C_Fix_Alles)"
+	for g in GAMES games; do
+		if [ -d "$A/$g" ]; then
+			mkdir -p "$C/$g"
+			for f in "$A/$g"/*; do [ -f "$f" ] && [ ! -e "$C/$g/$(basename "$f")" ] && cp "$f" "$C/$g/"; done
+		fi
+	done
 fi
 
 # Probenlog: das Spiel schreibt nur, wenn PROBEN.CSV da ist. Ein altes Log wandert ins Archiv.

@@ -170,7 +170,11 @@ void dng14_dive(struct area_events far *ev)
 	if (g_group->x == 1 || g_group->x == 7 || g_group->y == 1 || g_group->y == 0x12)
 		roll = 100;
 	else
+#if FIX_TESTCHANCEN
+		roll = random_schweif(10);	/* TEST-Fassung (Nr. 361): Fund beim Tauchen fast immer */
+#else
 		roll = random_schweif(100);
+#endif
 
 	if (roll <= 10) {
 		old = dlg_set16(g_dialog, 5);

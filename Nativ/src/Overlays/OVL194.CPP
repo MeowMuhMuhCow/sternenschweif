@@ -29,6 +29,22 @@
 #include <stdio.h>
 #include <string.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Schaden durch einen Gegnerzauber (Fulminictus, Ignifaxius), Zeile Art 9 Typ 16 (Zauber, 1 = Gegner
+ * zaubert, Gegnerart des Zaubernden, Zielart 1 Held / 2 Gegner, Ziel (-1 bzw. Gegnerart), gewuerfelter Schaden,
+ * Abzug durch Feuerbann bzw. Schutzgegenstand, abgefangen durch Gardianum, Schaden am Ziel); Name = getroffener Held.
+ * Vor der AE-Grenze steht der gewuerfelte Wert; kein zusaetzlicher Wurf */
+static void plog_mschaden(struct hero far *h, signed short sp, signed short caster, signed short ziel, signed short roh,
+	signed short abzug, signed short vor_g, signed short nach_g)
+{
+	signed short w[10];
+
+	w[0] = 16; w[1] = sp; w[2] = 1; w[3] = caster; w[4] = (h != 0) ? 1 : 2; w[5] = (h != 0) ? -1 : ziel;
+	w[6] = roh; w[7] = abzug; w[8] = vor_g - nach_g; w[9] = nach_g;
+	probenlog(9, h != 0 ? h->name : (char far *)0, 10, w);
+}
+#endif
 
 /* Aufrufe mit Wort-Parametern (das Original uebergibt diese Werte als short) */
 #define add_effect_w ((void (*)(struct hero far *, signed short, signed long, signed short, signed short, signed short))add_effect)
@@ -287,21 +303,45 @@ static signed short fix_gardianum(struct hero far *h, signed short dmg)
 void Spell::mon_spell_fulminictus()
 {
 	signed short dmg;
+#if FIX_PROBENLOG
+	signed short plog_roh;
+	signed short plog_abzug;
+#endif
 
 	dmg = dice_roll(3, 6, 0);
 	dmg += caster->level;
+#if FIX_PROBENLOG
+	plog_roh = dmg;
+#endif
 	if (ENEMY_TARGET_TYPE(caster) == TARGET_HERO) {
 		/* Gegenstaende 0x11e/0xdc halbieren den Schaden */
 		if (get_item_pos(hero, 0x11e) != -1 || get_item_pos(hero, 0xdc) != -1)
 			dmg /= 2;
 	}
+#if FIX_PROBENLOG
+	plog_abzug = plog_roh - dmg;
+#endif
 	if (caster->ae < dmg)
 		dmg = caster->ae;
 #if !FIX_0378
+#if FIX_PROBENLOG
+	plog_mschaden(ENEMY_TARGET_TYPE(caster) == TARGET_HERO ? hero : 0, MSP_FULMINICTUS, caster->mon_id,
+		ENEMY_TARGET_TYPE(caster) == TARGET_HERO ? -1 : target->mon_id, plog_roh, plog_abzug, dmg, dmg);
+#endif
 	damage(dmg);
 #else
 	/* Fix 378: der Gardianum-Schild des Helden faengt den Schaden ab, bis er verbraucht ist (Loesungsbuch DSA1) */
+#if FIX_PROBENLOG
+	{
+		signed short g = fix_gardianum(ENEMY_TARGET_TYPE(caster) == TARGET_HERO ? hero : 0, dmg);
+
+		plog_mschaden(ENEMY_TARGET_TYPE(caster) == TARGET_HERO ? hero : 0, MSP_FULMINICTUS, caster->mon_id,
+			ENEMY_TARGET_TYPE(caster) == TARGET_HERO ? -1 : target->mon_id, plog_roh, plog_abzug, dmg, g);
+		damage(g);
+	}
+#else
 	damage(fix_gardianum(ENEMY_TARGET_TYPE(caster) == TARGET_HERO ? hero : 0, dmg));
+#endif
 #endif
 	result = dmg;
 }
@@ -312,23 +352,41 @@ void Spell::mon_spell_ignifaxius()
 	signed short lvl;
 	signed short rs_lost;
 	signed short pos;
+#if FIX_PROBENLOG
+	signed short plog_roh;
+	signed short plog_abzug;
+#endif
 
 	lvl = caster->level;
 	dmg = dice_roll(lvl, 6, 0);
+#if FIX_PROBENLOG
+	plog_roh = dmg;
+#endif
 	if (ENEMY_TARGET_TYPE(caster) == TARGET_HERO) {
 		if (get_item_pos(hero, 0x11e) != -1 || get_item_pos(hero, 0xdc) != -1)
 			dmg /= 2;
 		if (hero->fireban != 0)
 			dmg /= 2;
 	}
+#if FIX_PROBENLOG
+	plog_abzug = plog_roh - dmg;
+#endif
 	if (caster->ae < dmg)
 		dmg = caster->ae;
 #if !FIX_0378
+#if FIX_PROBENLOG
+	plog_mschaden(ENEMY_TARGET_TYPE(caster) == TARGET_HERO ? hero : 0, MSP_IGNIFAXIUS, caster->mon_id,
+		ENEMY_TARGET_TYPE(caster) == TARGET_HERO ? -1 : target->mon_id, plog_roh, plog_abzug, dmg, dmg);
+#endif
 	damage(dmg);
 	rs_lost = dmg / 10;
 #else
 	/* Fix 378: Gardianum faengt ab; ganz abgewehrt -> keine Nebenwirkungen, die AE zahlt der Gegner trotzdem */
 	rs_lost = fix_gardianum(ENEMY_TARGET_TYPE(caster) == TARGET_HERO ? hero : 0, dmg);
+#if FIX_PROBENLOG
+	plog_mschaden(ENEMY_TARGET_TYPE(caster) == TARGET_HERO ? hero : 0, MSP_IGNIFAXIUS, caster->mon_id,
+		ENEMY_TARGET_TYPE(caster) == TARGET_HERO ? -1 : target->mon_id, plog_roh, plog_abzug, dmg, rs_lost);
+#endif
 	if (rs_lost == 0 && dmg > 0) {
 		*g_text_output_buf = 0;
 		result = dmg;

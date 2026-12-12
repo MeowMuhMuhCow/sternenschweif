@@ -26,6 +26,7 @@
  */
 #include <stdio.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
 
 /* Phase B: eigene Daten des Moduls (ds:6230..6288, dsana) - initialisierte Daten in Adressreihenfolge */
 struct lock_type g_lock_types[16] = {	/* je Schlossart: Aufbrechen (KK x 2), Zuschlag Schloesser, Zuschlag Foramen */
@@ -230,6 +231,17 @@ signed short Lock::force_open()
 {
 	tries++;
 	snd_play(g_snd_fx, 0xa2);
+#if FIX_PROBENLOG
+	/* Probenlog: Tuer bzw. Schloss mit Gewalt oeffnen, Zeile Art 9 Typ 19 (KK des ersten Helden, noetig, gelungen,
+	 * Versuch); kein Wurf - es zaehlt nur die KK des ersten handlungsfaehigen Helden */
+	{
+		signed short w[5];
+
+		w[0] = 19; w[1] = (signed char)(hero->attrib[ATTRIB_KK].cur + hero->attrib[ATTRIB_KK].mod);
+		w[2] = force; w[3] = (w[1] >= force); w[4] = tries;
+		probenlog(9, hero->name, 5, w);
+	}
+#endif
 	if ((signed char)(hero->attrib[ATTRIB_KK].cur + hero->attrib[ATTRIB_KK].mod) >= force) {
 		state = LOCK_BROKEN;
 		return 1;

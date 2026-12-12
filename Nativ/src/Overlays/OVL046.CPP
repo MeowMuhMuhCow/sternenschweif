@@ -193,7 +193,11 @@ void town_main(void)
 				if (r <= 50 && typ != 3)
 					town_mugging();
 			}
+#if FIX_TESTCHANCEN
+			if (random_schweif(100) <= 50) {	/* TEST-Fassung (Nr. 206 u. a.): Stadtereignis zu 50 % statt 2 % je Schritt */
+#else
 			if (random_schweif(100) <= 2) {
+#endif
 				if (get_cell_a(ev->x, ev->y) != 3)
 					town_random_event(random_schweif(22));
 			} else

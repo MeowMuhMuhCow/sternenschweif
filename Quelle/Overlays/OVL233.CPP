@@ -33,6 +33,7 @@
 #include <string.h>
 #include <mem.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
 
 /* Phase B: eigene Daten des Moduls (ds:747a..7486, dsana) - initialisierte Daten in Adressreihenfolge, danach der Literalpool */
 struct heal_ani_frames g_heal_ani_frames = { { 0, 1, 2, 1, 0 } };
@@ -139,12 +140,24 @@ void Cast::heal_ani()
 
 signed short Cast::damage(signed short le)
 {
+#if FIX_PROBENLOG
+	/* Probenlog: Schaden durch einen Heldenzauber (Fulminictus, Ignifaxius, Kraehenruf), Zeile Art 9 Typ 16
+	 * (Zauber, 0 = Held zaubert, 0, Zielart 1 Held / 2 Gegner, Ziel (-1 Held bzw. Gegnerart), Schaden, Feuerbann 0,
+	 * Gardianum 0, Schaden am Ziel); kein Wurf */
+	signed short w[10];
+
+	w[0] = 16; w[1] = caster->spell_id; w[2] = w[3] = w[7] = w[8] = 0; w[6] = le;
+#endif
 	if (le <= 0)
 		return 0;
 	if (target_type(caster) == TARGET_HERO) {
 		target = hero_mr_target(caster);
 		if (target->le < le)
 			le = target->le;
+#if FIX_PROBENLOG
+		w[4] = 1; w[5] = -1; w[9] = le;
+		probenlog(9, caster->name, 10, w);
+#endif
 		sub_hero_le(target, le);
 		lst_add_w(g_fight_list, 8, le, 2, caster, 2, target);
 		if ((unsigned char)target->dead)
@@ -153,6 +166,10 @@ signed short Cast::damage(signed short le)
 		enemy = enemy_mr_target(caster);
 		if (enemy->le < le)
 			le = enemy->le;
+#if FIX_PROBENLOG
+		w[4] = 2; w[5] = enemy->mon_id; w[9] = le;
+		probenlog(9, caster->name, 10, w);
+#endif
 		enemy_sub_le(enemy, le, 0);
 		lst_add_w(g_fight_list, 0x0b, le, 2, caster, 1, enemy);
 		if ((unsigned char)enemy->dead)
@@ -354,6 +371,15 @@ void Cast::spell_gardianum()
 				strcpy(g_text_output_buf, txt[7]);
 				points = ae + caster->level;
 				caster->gardianum += points;
+#if FIX_PROBENLOG
+				/* Probenlog: Gardianum-Schild, Zeile Art 9 Typ 10 (eingesetzte AE, Zuwachs, Schild gesamt); kein Wurf */
+				{
+					signed short w[4];
+
+					w[0] = 10; w[1] = ae; w[2] = points; w[3] = caster->gardianum;
+					probenlog(9, caster->name, 4, w);
+				}
+#endif
 			}
 		} else {
 			fail_cost = ae / 2;

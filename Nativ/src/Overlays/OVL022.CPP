@@ -33,6 +33,7 @@
  */
 #include <mem.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
 
 /* Phase B: eigene Daten des Moduls (ds:11aa..1222, dsana) - initialisierte Daten in Adressreihenfolge */
 signed short g_sfight_pics[29] = { 0 };
@@ -60,6 +61,22 @@ void fight_setup(Fight far *p)
 		fight_read_scenario(p);
 	} else
 		fight_setup_env(p);
+#if FIX_PROBENLOG
+	/* Probenlog: Kampf mit gewuerfelter Gegnerzahl, Zeile Art 9 Typ 1 (Kampf, Obergrenze, Gegner in der Kampfliste,
+	 * davon im Kampf); kein Wurf, nur gezaehlt */
+	if (g_fight_max_enemies > 0) {
+		signed short w[5];
+
+		w[0] = 1; w[1] = p->id; w[2] = g_fight_max_enemies; w[3] = w[4] = 0;
+		for (i = 0; i < 20; i++)
+			if (p->monsters[i].mon_id != 0) {
+				w[3]++;
+				if (i < g_fight_max_enemies)
+					w[4]++;
+			}
+		probenlog(9, (char far *)0, 5, w);
+	}
+#endif
 	if (g_fight_max_enemies > 0) {
 		memset(&p->monsters[g_fight_max_enemies], 0, (20 - g_fight_max_enemies) * 5);
 		g_fight_max_enemies = 0;

@@ -29,6 +29,20 @@
 #include <stdio.h>
 #include <string.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
+ * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
+static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
+{
+	signed short w[7];
+
+	w[0] = 23; w[1] = gott; w[2] = anlass;
+	w[3] = (signed short)(alt >> 16); w[4] = (signed short)alt;
+	w[5] = (signed short)(neu >> 16); w[6] = (signed short)neu;
+	probenlog(9, (char far *)0, 7, w);
+}
+#endif
 
 /* Phase B: eigene Daten des Moduls (ds:3c5e..3c8c, dsana) - initialisierte Daten in Adressreihenfolge */
 signed char g_temple_miracle_bonus[15] = { 0, 2, 15, 10, 20, 5, 10, 1, 15, 3, 15, 5, 10, 0, 1 };
@@ -51,10 +65,35 @@ void temple_miracle(Temple far *t)
 
 	bonus = g_temple_miracle_bonus[t->god] * (signed short)(g_god_favor[t->god] / 100) - l3;
 	if (g_god_favor[t->god] >= 10)
-		g_god_favor[t->god] -= 10;
+#if FIX_PROBENLOG
+		{
+			signed long plog_alt = g_god_favor[t->god];
 
+			g_god_favor[t->god] -= 10;
+			plog_gunst(t->god, plog_alt, g_god_favor[t->god], 3);
+		}
+#else
+		g_god_favor[t->god] -= 10;
+#endif
+
+#if FIX_PROBENLOG
+	/* Probenlog: Wunderwurf im Tempel, Zeile Art 9 Typ 25 (Gott, W100, Schwelle, Wunderwurf (0 = kein Wunder),
+	 * Wuerfelseiten des Wunderwurfs); dieselben Wuerfe wie im Original */
+	{
+		signed short pw[6];
+
+		pw[0] = 25; pw[1] = t->god; pw[2] = random_schweif(100); pw[3] = g_temple_miracle_dice[t->god] + bonus;
+		pw[4] = 0; pw[5] = g_temple_miracle_dice[t->god];
+		if (pw[2] <= pw[3])
+			pw[4] = r = random_schweif(g_temple_miracle_dice[t->god]);
+		probenlog(9, (char far *)0, 6, pw);
+		l3 = (pw[2] <= pw[3]);
+	}
+	if (l3) {
+#else
 	if (random_schweif(100) <= g_temple_miracle_dice[t->god] + bonus) {
 		r = random_schweif(g_temple_miracle_dice[t->god]);
+#endif
 		if (g_temple_miracle_dice[t->god] == r) {
 			miracle_resurrect(t, txt[35]);
 		} else {

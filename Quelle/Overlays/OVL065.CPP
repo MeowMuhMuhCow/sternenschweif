@@ -46,6 +46,20 @@
 #include <stdio.h>
 
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
+ * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
+static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
+{
+	signed short w[7];
+
+	w[0] = 23; w[1] = gott; w[2] = anlass;
+	w[3] = (signed short)(alt >> 16); w[4] = (signed short)alt;
+	w[5] = (signed short)(neu >> 16); w[6] = (signed short)neu;
+	probenlog(9, (char far *)0, 7, w);
+}
+#endif
 
 /* Phase B: eigene Daten des Moduls (ds:57a8..57b4, dsana) - initialisierte Daten in Adressreihenfolge, danach der Literalpool */
 
@@ -248,7 +262,16 @@ void dng13_lava_shaft(struct area_events far *ev)
 			if (slot != -1) {
 				item = h->inv[slot].item_id;
 				if (drop_item(h, slot, 1) == 1) {
+#if FIX_PROBENLOG
+					{
+						signed long plog_alt = g_god_favor_ingerimm;
+
+						g_god_favor_ingerimm += 10;
+						plog_gunst(11, plog_alt, g_god_favor_ingerimm, 28);
+					}
+#else
 					g_god_favor_ingerimm += 10;
+#endif
 					if (item == ITEM_FIRE_POWDER) {
 						/* BINGE5.LTX[5]: "Ihr hoert brodelnde zischende Geraeusche aus dem Loch, dann wird es heiss im Raum. Im
 						 * Schacht steigt gluehende Lava auf." */

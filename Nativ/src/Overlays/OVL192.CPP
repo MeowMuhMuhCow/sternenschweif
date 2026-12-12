@@ -40,6 +40,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
 
 #define ITEM_FIRE_PROTECT	0x11e	/* halbiert den Schaden von Feuerwesen */
 #define ITEM_UNDEAD_AMULET	0xb6	/* schuetzt vor Untoten 0x19/0x3f/0x1f */
@@ -274,11 +275,21 @@ signed short Enemy::attack_damage(void far *target, signed short vs_enemy)
 	struct hero far *h;
 	register signed short dmg;
 	register signed short code;
+#if FIX_PROBENLOG
+	/* Probenlog Art 9 Typ 18: Schaden eines Gegner-Treffers im Nahkampf (Gegnerart, Art 0, Wuerfelcode, Wurf, RS,
+	 * Saft Kraft, Merker (1 Feuerwesen, 2 Amulett gegen Untote, 4 versteinert, 8 nur magisch verwundbar, 16 Boron
+	 * halbiert, 32 Waffe zerbrochen, 64 Schutz gegen Untote -3), Zielart 1 Held / 2 Gegner, Ziel, Schaden);
+	 * nur abgelesen, kein zusaetzlicher Wurf */
+	signed short pw[11];
+#endif
 
 	code = dam1;
 	if (dam2 && random_schweif(100) < 50)
 		code = dam2;
 	dmg = dice_code_roll(code);
+#if FIX_PROBENLOG
+	pw[3] = code; pw[4] = dmg; pw[7] = 0;
+#endif
 	if (!vs_enemy) {
 		h = (struct hero far *)target;
 		if (!is_fire()) {
@@ -294,6 +305,9 @@ signed short Enemy::attack_damage(void far *target, signed short vs_enemy)
 			dmg -= 3;
 		if ((pos = get_item_pos(h, ITEM_UNDEAD_AMULET)) != -1 && (is_gfx_1f() || is_gfx_19_3f())) {
 			dmg = 0;
+#if FIX_PROBENLOG
+			pw[7] |= 2;
+#endif
 			if (random_schweif(100) < 5) {
 				drop_item(h, pos, 1);
 				dlg_message(g_dialog, g_ttx[TTX_AMULET_BROKEN]);
@@ -314,6 +328,33 @@ signed short Enemy::attack_damage(void far *target, signed short vs_enemy)
 	}
 	if (broken)
 		dmg /= 2;
+#if FIX_PROBENLOG
+	pw[0] = 18; pw[1] = mon_id; pw[2] = 0; pw[6] = saftkraft;
+	if (!vs_enemy) {
+		h = (struct hero far *)target;
+		pw[5] = is_fire() ? 0 : (signed char)(h->rs_bonus + h->rs_bonus2);
+		if (is_fire())
+			pw[7] |= 1;
+		if (h->inv[INV_SLOT_10].item_id == ITEM_WEAPON_C5 && (is_gfx_1f() || is_gfx_19_3f()))
+			pw[7] |= 64;
+		if ((unsigned char)h->petrified)
+			pw[7] |= 4;
+		if (g_ingame_timers[INGAME_TIMER_BORON_UNDEAD] && is_undead())
+			pw[7] |= 16;
+		pw[8] = 1; pw[9] = -1;
+	} else {
+		pw[5] = ((Enemy far *)target)->rs;
+		if ((unsigned char)((Enemy far *)target)->petrified)
+			pw[7] |= 4;
+		if (((Enemy far *)target)->magic && !magic)
+			pw[7] |= 8;
+		pw[8] = 2; pw[9] = ((Enemy far *)target)->mon_id;
+	}
+	if (broken)
+		pw[7] |= 32;
+	pw[10] = dmg;
+	probenlog(9, !vs_enemy ? ((struct hero far *)target)->name : (char far *)0, 11, pw);
+#endif
 	return dmg;
 }
 
@@ -331,6 +372,42 @@ signed short Enemy::range_damage(struct hero far *h)
 		kind = 5;
 		set_throws(throws - 1);
 	}
+#if FIX_PROBENLOG
+	/* Probenlog Art 9 Typ 18: Fernangriff eines Gegners auf einen Helden (Gegnerart, Art 1 Schuss / 2 Wurf,
+	 * Wuerfelcode, Wurf, RS, 0, Merker (4 versteinert), 1, -1, Schaden, Treffer-W20, AT, Ausweich-W20 (0 = nicht
+	 * gewuerfelt), Ausweichwert (MU+IN+GE)/4); dieselben Wuerfe in derselben Reihenfolge wie im Original */
+	{
+		signed short pw[15];
+
+		pw[0] = 18; pw[1] = mon_id; pw[2] = (kind == 4) ? 1 : 2; pw[3] = (kind == 4) ? shot_dam : throw_dam;
+		pw[4] = pw[5] = pw[6] = pw[7] = pw[13] = pw[14] = 0; pw[8] = 1; pw[9] = -1;
+		pw[11] = random_schweif(20);
+		pw[12] = at_value();
+		if (pw[11] <= pw[12]) {
+			dodge = ((signed char)(h->attrib[ATTRIB_MU].cur + h->attrib[ATTRIB_MU].mod) +
+				(signed char)(h->attrib[ATTRIB_IN].cur + h->attrib[ATTRIB_IN].mod) +
+				(signed char)(h->attrib[ATTRIB_GE].cur + h->attrib[ATTRIB_GE].mod)) / 4;
+			pw[14] = dodge;
+			pw[13] = random_schweif(20);
+			if (pw[13] > dodge) {
+				dmg = dice_code_roll(kind == 4 ? shot_dam : throw_dam);
+				pw[4] = dmg;
+				pw[5] = (signed char)(h->rs_bonus + h->rs_bonus2);
+				dmg -= (signed char)(h->rs_bonus + h->rs_bonus2);
+				if ((unsigned char)h->petrified) {
+					dmg = 0;
+					pw[7] = 4;
+				}
+			} else {
+				dmg = 0;
+			}
+		} else {
+			dmg = 0;
+		}
+		pw[10] = dmg;
+		probenlog(9, h->name, 15, pw);
+	}
+#else
 	if (random_schweif(20) <= at_value()) {
 		dodge = ((signed char)(h->attrib[ATTRIB_MU].cur + h->attrib[ATTRIB_MU].mod) +
 			(signed char)(h->attrib[ATTRIB_IN].cur + h->attrib[ATTRIB_IN].mod) +
@@ -346,6 +423,7 @@ signed short Enemy::range_damage(struct hero far *h)
 	} else {
 		dmg = 0;
 	}
+#endif
 	return dmg;
 }
 
@@ -371,6 +449,16 @@ signed short Enemy::test_spell(register signed short n, signed char mod)
 	r = 0;
 	if (g_ingame_timers[INGAME_TIMER_RONDRA_NO_SPELLS]) {
 		r = -1;
+#if FIX_PROBENLOG
+		/* Probenlog: Gegnerzauber ohne Probe (Rondra sperrt die Magie), Zeile Art 10 mit Zielart -1 */
+		{
+			signed short w[15];
+
+			memset(w, 0, sizeof(w));
+			w[0] = mon_id; w[1] = n; w[2] = -1; w[3] = -1; w[14] = -1;
+			probenlog(10, (char far *)0, 15, w);
+		}
+#endif
 	} else {
 		sp = &g_mon_spell_descriptions[n];
 		if (sp->vs_mr) {
@@ -383,8 +471,37 @@ signed short Enemy::test_spell(register signed short n, signed char mod)
 				mod += (signed char)(th->mr + th->mr_mod);
 			}
 		}
+#if FIX_PROBENLOG
+		/* Probenlog: Probe des Gegnerzaubers, Zeile Art 10 (Gegnerart, Zauber, Zielart 0 selbst / 1 Held / 2 Gegner,
+		 * Zielgegner, 3 Eigenschaften, 3 Werte, Zuschlag mit MR, 3 W20, Ergebnis). Gleiche Rechnung wie
+		 * test_attrib3/dice_roll(3, 20, mod): drei W20 in derselben Reihenfolge, Summe mindestens 0 */
+		if (n >= 1 && n <= 14) {
+			signed short w[15];
+
+			th = 0;
+			w[0] = mon_id; w[1] = n; w[3] = -1;
+			w[2] = (unsigned char)enemy_id < TARGET_ID_ENEMY ? ((unsigned char)enemy_id == 0 ? 0 : 1) : 2;
+			if (w[2] == 2)
+				w[3] = target_enemy()->mon_id;
+			else if (w[2] == 1)
+				th = target_hero();
+			w[4] = sp->attrib1; w[5] = sp->attrib2; w[6] = sp->attrib3;
+			w[7] = attrib[sp->attrib1].cur; w[8] = attrib[sp->attrib2].cur; w[9] = attrib[sp->attrib3].cur;
+			w[10] = mod;
+			w[11] = random_schweif(20);
+			w[12] = random_schweif(20);
+			w[13] = random_schweif(20);
+			r = w[11] + w[12] + w[13] + mod;
+			if (r < 0)
+				r = 0;
+			r = w[7] + w[8] + w[9] - r + 1;
+			w[14] = r;
+			probenlog(10, th != 0 ? th->name : (char far *)0, 15, w);
+		}
+#else
 		if (n >= 1 && n <= 14)
 			r = test_attrib3(sp->attrib1, sp->attrib2, sp->attrib3, mod);
+#endif
 	}
 	return r;
 }

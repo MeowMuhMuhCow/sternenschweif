@@ -34,6 +34,20 @@
 #include <stdio.h>
 
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
+ * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
+static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
+{
+	signed short w[7];
+
+	w[0] = 23; w[1] = gott; w[2] = anlass;
+	w[3] = (signed short)(alt >> 16); w[4] = (signed short)alt;
+	w[5] = (signed short)(neu >> 16); w[6] = (signed short)neu;
+	probenlog(9, (char far *)0, 7, w);
+}
+#endif
 
 /* Phase B: eigene Daten des Moduls (ds:579e..57a8, dsana) - initialisierte Daten in Adressreihenfolge, danach der Literalpool */
 
@@ -284,10 +298,28 @@ void dng12_dwarf_grave(struct area_events far *ev, signed short y, signed short 
 #if FIX_0151
 				/* Fix #151: Gunst und Frevel erst, wenn die Axt wirklich genommen wurde */
 				if (group_give_item(g_group, ITEM_WAR_AXE, 1)) {
+#if FIX_PROBENLOG
+					{
+						signed long plog_alt = g_god_favor_ingerimm;
+
+						g_god_favor_ingerimm -= 100;
+						plog_gunst(11, plog_alt, g_god_favor_ingerimm, 25);
+					}
+#else
 					g_god_favor_ingerimm -= 100;
+#endif
 					g_sacrilege = 1;
 #else
+#if FIX_PROBENLOG
+				{
+					signed long plog_alt = g_god_favor_ingerimm;
+
+					g_god_favor_ingerimm -= 100;
+					plog_gunst(11, plog_alt, g_god_favor_ingerimm, 26);
+				}
+#else
 				g_god_favor_ingerimm -= 100;
+#endif
 				g_sacrilege = 1;
 				if (group_give_item(g_group, ITEM_WAR_AXE, 1)) {
 #endif
@@ -332,7 +364,16 @@ void dng12_dwarf_grave(struct area_events far *ev, signed short y, signed short 
 		if (f == 0) {
 			/* BINGE4.LTX[52]: "Wollt Ihr den Steinhaufen durchsuchen?" */
 			if (dlg_yes_no(g_dialog, ev->txt[0x34]) == 1) {
+#if FIX_PROBENLOG
+				{
+					signed long plog_alt = g_god_favor_ingerimm;
+
+					g_god_favor_ingerimm -= 300;
+					plog_gunst(11, plog_alt, g_god_favor_ingerimm, 27);
+				}
+#else
 				g_god_favor_ingerimm -= 300;
+#endif
 				g_sacrilege = 1;
 				event_set_cell(ev, x, y, 0, 0, 3);
 				/* BINGE4.LTX[54]: "Ihr findet die Gebeine eines Zwergen. Waehrend Ihr im Grab herumwuehlt, bebt die Erde fuer

@@ -38,6 +38,20 @@
  */
 #include <stdio.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
+ * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
+static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
+{
+	signed short w[7];
+
+	w[0] = 23; w[1] = gott; w[2] = anlass;
+	w[3] = (signed short)(alt >> 16); w[4] = (signed short)alt;
+	w[5] = (signed short)(neu >> 16); w[6] = (signed short)neu;
+	probenlog(9, (char far *)0, 7, w);
+}
+#endif
 
 /* Phase B: eigene Daten des Moduls (ds:75c8..75d2, dsana) - initialisierte Daten in Adressreihenfolge, danach der Literalpool */
 signed short g_trnd_old_width = 0;
@@ -519,7 +533,16 @@ void town_rnd_donation(signed short v)
 		r = dlg_box_bmp(g_dialog, g_trnd_pic, title, g_trnd_txt[65], 2, g_ttx[446], g_ttx[447]);
 	if (r != 1) {
 		for (i = 1; i <= 14; i++)
+#if FIX_PROBENLOG
+			{
+				signed long plog_alt = g_god_favor[i];
+
+				g_god_favor[i] -= 3;
+				plog_gunst(i, plog_alt, g_god_favor[i], 34);
+			}
+#else
 			g_god_favor[i] -= 3;
+#endif
 		sprintf(g_text_output_buf, g_trnd_txt[k + 19], what);
 		dlg_box_bmp(g_dialog, g_trnd_pic, title, g_text_output_buf, 0);
 	} else {
@@ -528,13 +551,31 @@ void town_rnd_donation(signed short v)
 		/* Fix #206: Spende nur abziehen, wenn das Geld reicht */
 		if (money >= 100) {
 			for (i = 1; i <= 14; i++)
+#if FIX_PROBENLOG
+				{
+					signed long plog_alt = g_god_favor[i];
+
+					g_god_favor[i]++;
+					plog_gunst(i, plog_alt, g_god_favor[i], 35);
+				}
+#else
 				g_god_favor[i]++;
+#endif
 			group_sub_money(g_group, 100L);
 		}
 #else
 		if (money >= 100)
 			for (i = 1; i <= 14; i++)
+#if FIX_PROBENLOG
+				{
+					signed long plog_alt = g_god_favor[i];
+
+					g_god_favor[i]++;
+					plog_gunst(i, plog_alt, g_god_favor[i], 35);
+				}
+#else
 				g_god_favor[i]++;
+#endif
 		group_sub_money(g_group, 100L);
 #endif
 		dlg_box_bmp(g_dialog, g_trnd_pic, title, g_trnd_txt[k + 16], 0);
@@ -552,14 +593,32 @@ void town_rnd_donation_amount(void)
 	r = dlg_box_bmp(g_dialog, g_trnd_pic, g_trnd_txt[58], g_trnd_txt[26], 2, g_ttx[446], g_ttx[447]);
 	if (r == 2 || r == -1) {
 		for (i = 1; i <= 14; i++)
+#if FIX_PROBENLOG
+			{
+				signed long plog_alt = g_god_favor[i];
+
+				g_god_favor[i] -= 3;
+				plog_gunst(i, plog_alt, g_god_favor[i], 34);
+			}
+#else
 			g_god_favor[i] -= 3;
+#endif
 		dlg_box_bmp(g_dialog, g_trnd_pic, g_trnd_txt[58], g_trnd_txt[27], 0);
 	} else {
 		n = dlg_input(g_dialog, 2, g_trnd_txt[28], 0, 99, g_group->money < 100 ? g_group->money / 10 : 10);
 		n *= 10;
 		if (n != 0)
 			for (i = 1; i <= 14; i++)
+#if FIX_PROBENLOG
+				{
+					signed long plog_alt = g_god_favor[i];
+
+					g_god_favor[i]++;
+					plog_gunst(i, plog_alt, g_god_favor[i], 35);
+				}
+#else
 				g_god_favor[i]++;
+#endif
 		group_sub_money(g_group, n);
 		if (n < 100)
 			sprintf(g_text_output_buf, "%s%s", g_trnd_txt[29], g_trnd_txt[30]);

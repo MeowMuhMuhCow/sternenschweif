@@ -33,6 +33,20 @@
 #include <stdio.h>
 #include <string.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
+ * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
+static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
+{
+	signed short w[7];
+
+	w[0] = 23; w[1] = gott; w[2] = anlass;
+	w[3] = (signed short)(alt >> 16); w[4] = (signed short)alt;
+	w[5] = (signed short)(neu >> 16); w[6] = (signed short)neu;
+	probenlog(9, (char far *)0, 7, w);
+}
+#endif
 
 /* Phase B: eigene Daten des Moduls (ds:6c6c..6c74, dsana) - initialisierte Daten in Adressreihenfolge, danach der Literalpool */
 
@@ -102,10 +116,28 @@ signed char shrine_donation(void)
 						if (amt10 > 0) {
 							if (amt10 >= money) {
 								dlg_message(g_dialog, g_tev_txt[135]);
+#if FIX_PROBENLOG
+								{
+									signed long plog_alt = g_god_favor[god];
+
+									g_god_favor[god] += money / 10 * 2;
+									plog_gunst(god, plog_alt, g_god_favor[god], 33);
+								}
+#else
 								g_god_favor[god] += money / 10 * 2;
+#endif
 								money = g_group->money;
 							} else {
+#if FIX_PROBENLOG
+								{
+									signed long plog_alt = g_god_favor[god];
+
+									g_god_favor[god] += amt;
+									plog_gunst(god, plog_alt, g_god_favor[god], 33);
+								}
+#else
 								g_god_favor[god] += amt;
+#endif
 								money = amt10;
 							}
 							group_sub_money(g_group, money);
@@ -153,16 +185,52 @@ signed char shrine_donation(void)
 #if FIX_0146
 								/* Fix #146: Text 135 bei Zahlung des ganzen Geldes (wie im ersten Zustand) */
 								dlg_message(g_dialog, g_tev_txt[135]);
-								g_god_favor[god] += money / 10 * 2;
-								money = g_group->money;
-							} else {
-								g_god_favor[god] += amt;
+#if FIX_PROBENLOG
+								{
+									signed long plog_alt = g_god_favor[god];
+
+									g_god_favor[god] += money / 10 * 2;
+									plog_gunst(god, plog_alt, g_god_favor[god], 33);
+								}
 #else
 								g_god_favor[god] += money / 10 * 2;
+#endif
+								money = g_group->money;
+							} else {
+#if FIX_PROBENLOG
+								{
+									signed long plog_alt = g_god_favor[god];
+
+									g_god_favor[god] += amt;
+									plog_gunst(god, plog_alt, g_god_favor[god], 33);
+								}
+#else
+								g_god_favor[god] += amt;
+#endif
+#else
+#if FIX_PROBENLOG
+								{
+									signed long plog_alt = g_god_favor[god];
+
+									g_god_favor[god] += money / 10 * 2;
+									plog_gunst(god, plog_alt, g_god_favor[god], 33);
+								}
+#else
+								g_god_favor[god] += money / 10 * 2;
+#endif
 								money = g_group->money;
 							} else {
 								dlg_message(g_dialog, g_tev_txt[135]);
+#if FIX_PROBENLOG
+								{
+									signed long plog_alt = g_god_favor[god];
+
+									g_god_favor[god] += amt;
+									plog_gunst(god, plog_alt, g_god_favor[god], 33);
+								}
+#else
 								g_god_favor[god] += amt;
+#endif
 #endif
 								money = amt10;
 							}

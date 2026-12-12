@@ -901,11 +901,12 @@ def transform_source(rel_path, txt):
         )
 
     if base == "OVL081.CPP":
+        # (ab 1.5: Anker ist der Funktionskopf selbst - davor stehen seit dem Probenlog weitere Zeilen)
         txt = txt.replace(
-            "#include \"schweif.h\"\n\nvoid disease_effect(struct hero far *h)",
-            "#include \"schweif.h\"\n\nextern \"C\" void dsa_effect_probe(void)\n{\n\tstruct hero far *h;\n\n"
+            "\nvoid disease_effect(struct hero far *h)\n{",
+            "\nextern \"C\" void dsa_effect_probe(void)\n{\n\tstruct hero far *h;\n\n"
             "\th = get_first_hero(g_group);\n\tif (!h)\n\t\treturn;\n\tdisease_effect(h);\n\tpoison_effect(h);\n}\n\n"
-            "void disease_effect(struct hero far *h)"
+            "void disease_effect(struct hero far *h)\n{", 1
         )
 
     if base == "OVL222.C":

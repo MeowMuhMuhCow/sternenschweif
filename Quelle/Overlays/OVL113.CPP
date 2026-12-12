@@ -46,6 +46,20 @@
 #include <stdio.h>
 
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
+ * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
+static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
+{
+	signed short w[7];
+
+	w[0] = 23; w[1] = gott; w[2] = anlass;
+	w[3] = (signed short)(alt >> 16); w[4] = (signed short)alt;
+	w[5] = (signed short)(neu >> 16); w[6] = (signed short)neu;
+	probenlog(9, (char far *)0, 7, w);
+}
+#endif
 
 void tevent_000(Travel far *o)
 {
@@ -224,12 +238,39 @@ void tevent_001(Travel far *o)
 				/* SECTION.LTX[53]: "Ihr vergrabt den Alten und macht Euch guten Gewissens wieder auf den Weg." */
 				dlg_message(g_dialog, g_tev_loc_txt[0x35]);
 				timewarp_hours(g_date, 2L);
+#if FIX_PROBENLOG
+				{
+					signed long plog_alt = g_god_favor_boron;
+
+					g_god_favor_boron += 40;
+					plog_gunst(5, plog_alt, g_god_favor_boron, 29);
+				}
+#else
 				g_god_favor_boron += 40;
+#endif
 			} else {
 				/* SECTION.LTX[54]: "Ihr lasst den Alten liegen; die Woelfe werden schon den Rest erledigen." */
 				dlg_message(g_dialog, g_tev_loc_txt[0x36]);
+#if FIX_PROBENLOG
+				{
+					signed long plog_alt = g_god_favor_boron;
+
+					g_god_favor_boron -= 100;
+					plog_gunst(5, plog_alt, g_god_favor_boron, 30);
+				}
+#else
 				g_god_favor_boron -= 100;
+#endif
+#if FIX_PROBENLOG
+				{
+					signed long plog_alt = g_god_favor_rondra;
+
+					g_god_favor_rondra -= 40;
+					plog_gunst(2, plog_alt, g_god_favor_rondra, 31);
+				}
+#else
 				g_god_favor_rondra -= 40;
+#endif
 			}
 		}
 	}
@@ -297,12 +338,39 @@ void tevent_002(Travel far *o)
 				/* SECTION.LTX[53]: "Ihr vergrabt den Alten und macht Euch guten Gewissens wieder auf den Weg." */
 				dlg_message(g_dialog, g_tev_loc_txt[0x35]);
 				timewarp_hours(g_date, 2L);
+#if FIX_PROBENLOG
+				{
+					signed long plog_alt = g_god_favor_boron;
+
+					g_god_favor_boron += 40;
+					plog_gunst(5, plog_alt, g_god_favor_boron, 29);
+				}
+#else
 				g_god_favor_boron += 40;
+#endif
 			} else {
 				/* SECTION.LTX[54]: "Ihr lasst den Alten liegen; die Woelfe werden schon den Rest erledigen." */
 				dlg_message(g_dialog, g_tev_loc_txt[0x36]);
+#if FIX_PROBENLOG
+				{
+					signed long plog_alt = g_god_favor_boron;
+
+					g_god_favor_boron -= 100;
+					plog_gunst(5, plog_alt, g_god_favor_boron, 30);
+				}
+#else
 				g_god_favor_boron -= 100;
+#endif
+#if FIX_PROBENLOG
+				{
+					signed long plog_alt = g_god_favor_rondra;
+
+					g_god_favor_rondra -= 40;
+					plog_gunst(2, plog_alt, g_god_favor_rondra, 31);
+				}
+#else
 				g_god_favor_rondra -= 40;
+#endif
 			}
 		}
 	}

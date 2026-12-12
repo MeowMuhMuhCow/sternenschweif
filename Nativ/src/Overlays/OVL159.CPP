@@ -257,13 +257,37 @@ void fig_hero_attack_enemy(Fight far *f, struct hero far *h, struct enemy far *e
 		dmg = 0;
 		Lst_add2(g_fight_list, 1, 0, MSG_HERO, h);
 		crit = random_interval(2, 12);
+#if FIX_PROBENLOG
+		/* Probenlog: Patzerfolge, Zeile Art 9 Typ 27 (Wurf 2..12, 1 Attacke- / 2 Paradepatzer, 0 Held / 1 Gegner
+		 * patzt, Gegnerart des Patzenden bzw. -1); nur abgelesen */
+		{
+			signed short pw[5];
+
+			pw[0] = 27; pw[1] = crit; pw[2] = 1; pw[3] = 0; pw[4] = -1;
+			probenlog(9, h->name, 5, pw);
+		}
+#endif
 		if (crit == 2 && wtype != -1) {
 			if (set_item_broken(h, INV_SLOT_RIGHT_HAND, 1))
 				Lst_add0(g_fight_list, 6, 0);
 		} else if (crit >= 3 && crit <= 8 && !turned_away) {
 			f->def_strikes = 1;
+#if FIX_PROBENLOG
+			/* Probenlog: freier Gegenschlag des Gegners nach dem Patzer des Helden, Zeile Art 6 Richtung 4
+			 * (AT des Gegners, W20, Gegnerart, 4); derselbe W20 wie im Original */
+			{
+				signed short w[4];
+
+				w[1] = random_schweif(20);
+				w[0] = enemy_attack_value(e); w[2] = e->mon_id; w[3] = 4;
+				probenlog(6, h->name, 4, w);
+				if (w[1] <= w[0])
+					dmg = enemy_attack_damage(e, h, 0);
+			}
+#else
 			if (random_schweif(20) <= enemy_attack_value(e))
 				dmg = enemy_attack_damage(e, h, 0);
+#endif
 #if FIX_0147
 			/* Fix #147: Folge nur nach Schaden (wie O158) */
 			if (dmg > 0) {
@@ -312,6 +336,16 @@ void fig_hero_attack_enemy(Fight far *f, struct hero far *h, struct enemy far *e
 				dmg = 0;
 				Lst_add2(g_fight_list, 4, 0, MSG_ENEMY, (struct hero far *)e);
 				crit = random_interval(2, 12);
+#if FIX_PROBENLOG
+				/* Probenlog: Patzerfolge, Zeile Art 9 Typ 27 (Wurf 2..12, 1 Attacke- / 2 Paradepatzer, 0 Held / 1 Gegner
+				 * patzt, Gegnerart des Patzenden bzw. -1); nur abgelesen */
+				{
+					signed short pw[5];
+
+					pw[0] = 27; pw[1] = crit; pw[2] = 2; pw[3] = 1; pw[4] = e->mon_id;
+					probenlog(9, (char far *)0, 5, pw);
+				}
+#endif
 				if (crit >= 3 && crit <= 8) {
 					f->atk_twice = 1;
 					if (random_schweif(20) <= at) {

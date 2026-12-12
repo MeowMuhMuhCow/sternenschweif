@@ -280,9 +280,33 @@ void fig_enemy_attack_hero(Fight far *f, struct enemy far *e, struct hero far *h
 		if (check_hero(h)) {
 			Lst_add2(g_fight_list, 3, 0, MSG_ENEMY, HERO(e));
 			k = random_interval(2, 12);
+#if FIX_PROBENLOG
+			/* Probenlog: Patzerfolge, Zeile Art 9 Typ 27 (Wurf 2..12, 1 Attacke- / 2 Paradepatzer, 0 Held / 1 Gegner
+			 * patzt, Gegnerart des Patzenden bzw. -1); nur abgelesen */
+			{
+				signed short pw[5];
+
+				pw[0] = 27; pw[1] = k; pw[2] = 1; pw[3] = 1; pw[4] = e->mon_id;
+				probenlog(9, h->name, 5, pw);
+			}
+#endif
 			if (k >= 3 && k <= 8) {
 				f->def_strikes = 1;
+#if FIX_PROBENLOG
+				/* Probenlog: freier Gegenschlag des Helden nach dem Patzer des Gegners, Zeile Art 6 Richtung 3
+				 * (AT, W20, Gegnerart, 3); derselbe W20 wie im Original */
+				{
+					signed short w[4];
+
+					w[1] = random_schweif(20);
+					w[0] = at; w[2] = e->mon_id; w[3] = 3;
+					probenlog(6, h->name, 4, w);
+					k = w[1];
+				}
+				if (k <= at) {
+#else
 				if (random_schweif(20) <= at) {
+#endif
 					dmg = hero_attack_damage(h, e, 0);
 					if (dmg > 0) {
 						Lst_add(g_fight_list, 0x0b, dmg, MSG_HERO, h, MSG_ENEMY, HERO(e));
@@ -321,6 +345,16 @@ void fig_enemy_attack_hero(Fight far *f, struct enemy far *e, struct hero far *h
 				hit = 1;
 				Lst_add2(g_fight_list, 2, 0, MSG_HERO, h);
 				k = random_interval(2, 12);
+#if FIX_PROBENLOG
+				/* Probenlog: Patzerfolge, Zeile Art 9 Typ 27 (Wurf 2..12, 1 Attacke- / 2 Paradepatzer, 0 Held / 1 Gegner
+				 * patzt, Gegnerart des Patzenden bzw. -1); nur abgelesen */
+				{
+					signed short pw[5];
+
+					pw[0] = 27; pw[1] = k; pw[2] = 2; pw[3] = 0; pw[4] = -1;
+					probenlog(9, h->name, 5, pw);
+				}
+#endif
 				if (k >= 3 && k <= 8) {
 					f->atk_twice = 1;
 					if (random_schweif(20) <= e_at) {
@@ -331,7 +365,11 @@ void fig_enemy_attack_hero(Fight far *f, struct enemy far *e, struct hero far *h
 							if ((unsigned char)h->dead)
 								g_fig_target_killed = 1;
 							else if (e->is_animal)
+#if FIX_TESTCHANCEN
+								hero_disease_test(h, ILLNESS_TOLLWUT, 100);	/* TEST-Fassung (Nr. 215): Tollwut sicher */
+#else
 								hero_disease_test(h, ILLNESS_TOLLWUT, 1);
+#endif
 						}
 					}
 				} else if (k >= 9 && k <= 11) {
@@ -369,7 +407,11 @@ void fig_enemy_attack_hero(Fight far *f, struct enemy far *e, struct hero far *h
 				if ((unsigned char)h->dead)
 					g_fig_target_killed = 1;
 				else if (e->is_animal)
+#if FIX_TESTCHANCEN
+					hero_disease_test(h, ILLNESS_TOLLWUT, 100);	/* TEST-Fassung (Nr. 215): Tollwut sicher */
+#else
 					hero_disease_test(h, ILLNESS_TOLLWUT, 1);
+#endif
 			} else
 				Lst_add2(g_fight_list, 0x16, 0, MSG_HERO, h);
 		}

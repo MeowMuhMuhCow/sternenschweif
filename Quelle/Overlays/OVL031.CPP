@@ -37,6 +37,20 @@
 #include <mem.h>
 
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
+ * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
+static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
+{
+	signed short w[7];
+
+	w[0] = 23; w[1] = gott; w[2] = anlass;
+	w[3] = (signed short)(alt >> 16); w[4] = (signed short)alt;
+	w[5] = (signed short)(neu >> 16); w[6] = (signed short)neu;
+	probenlog(9, (char far *)0, 7, w);
+}
+#endif
 
 Ev::Ev()
 {
@@ -627,15 +641,42 @@ void Ev::offering_bowl()
 					break;
 				case 3:
 					group_sub_money(g_group, n);
+#if FIX_PROBENLOG
+					{
+						signed long plog_alt = g_god_favor_tsa;
+
+						g_god_favor_tsa += n * 10;
+						plog_gunst(8, plog_alt, g_god_favor_tsa, 22);
+					}
+#else
 					g_god_favor_tsa += n * 10;
+#endif
 				default:
 					break;
 				}
 			} else
+#if FIX_PROBENLOG
+				{
+					signed long plog_alt = g_god_favor_tsa;
+
+					g_god_favor_tsa -= 10;
+					plog_gunst(8, plog_alt, g_god_favor_tsa, 23);
+				}
+#else
 				g_god_favor_tsa -= 10;
+#endif
 		}
 	} else
+#if FIX_PROBENLOG
+		{
+			signed long plog_alt = g_god_favor_tsa;
+
+			g_god_favor_tsa -= 10;
+			plog_gunst(8, plog_alt, g_god_favor_tsa, 24);
+		}
+#else
 		g_god_favor_tsa -= 10;
+#endif
 }
 
 void Ev::bridge_toll()

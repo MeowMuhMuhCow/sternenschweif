@@ -466,6 +466,11 @@ signed short savegame_check(SaveMenu far *b, char far *name, char far *msg)
 	signed short n;
 	signed short ret = 0;
 	Save far *p;
+#if FIX_0379
+	/* Fix #379: beim Import (DSA-1-Spielstand) liest Save::load zuerst den Grundzustand GAMES\EMPTY, dessen PLAY-Block den
+	 * Spielmodus 0 (Anfaenger) traegt; der gewaehlte Modus ging dabei verloren (erster Start mit "Fortgeschritten") */
+	signed short fix_modus = g_game_mode;
+#endif
 
 	sprintf(g_text_output_buf, g_path_fmts[1], name);
 	g_save_fd = b->fd = _open(g_text_output_buf, O_BINARY | O_RDWR);
@@ -480,6 +485,9 @@ signed short savegame_check(SaveMenu far *b, char far *name, char far *msg)
 		} else
 			ret = 0;
 		close(fd);
+#if FIX_0379
+		g_game_mode = fix_modus;	/* vor savegame_write: der umgesetzte Stand bekommt den gewaehlten Modus */
+#endif
 		if (ret == 0)
 			sprintf(msg, b->txt[17], name);
 		else if (ret == -1) {
@@ -492,6 +500,9 @@ signed short savegame_check(SaveMenu far *b, char far *name, char far *msg)
 			ret = 2;
 		}
 		savegame_read(b, file_getname(g_file_main, 0x80));
+#if FIX_0379
+		g_game_mode = fix_modus;
+#endif
 	} else {
 		ret = 1;
 		*msg = 0;

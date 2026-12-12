@@ -263,8 +263,9 @@ signed short savegame_menu(SaveMenu far *b, signed short mode)
 					ret = 1;
 					if (!g_group->loctype && old)
 #if FIX_0197
-						/* Fix #197: alten Ortstyp uebernehmen (der neue ist hier immer 0) */
-						g_exit_dir = old;
+						/* Fix #197: Blickrichtung des geladenen Spielstands merken - O030 setzt sie bei der Rueckkehr aus
+						 * dem Ort (f_0bda) aus g_exit_dir; das Original schreibt hier loctype (= 0, also Norden) */
+						g_exit_dir = g_group->dir;
 #else
 						g_exit_dir = g_group->loctype;
 #endif
@@ -310,8 +311,8 @@ signed short savegame_menu(SaveMenu far *b, signed short mode)
 						ret = 1;
 						if (!g_group->loctype && old)
 #if FIX_0197
-							/* Fix #197: alten Ortstyp uebernehmen (der neue ist hier immer 0) */
-							g_exit_dir = old;
+							/* Fix #197: Blickrichtung des geladenen Spielstands merken (s. o.) */
+							g_exit_dir = g_group->dir;
 #else
 							g_exit_dir = g_group->loctype;
 #endif

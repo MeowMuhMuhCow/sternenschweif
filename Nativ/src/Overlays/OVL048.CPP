@@ -266,11 +266,12 @@ signed short ItemUse::on_keyring(register signed short item)
 	pos = get_item_pos(user, ITEM_KEYRING);
 	if (pos != -1) {
 #if FIX_0015
-		/* Fix #15: alle 27 Faecher durchsuchen, nicht gefundenes Kraut nicht pruefen */
-		for (i = 0; i <= 26; i++) {
+		/* Fix #15: die Tabelle hat 26 Schluessel (Index 26 ist schon g_weapons_no_poison[0] = Kurzbogen);
+		 * einen nicht gefundenen Gegenstand nicht als Fach 26 pruefen */
+		for (i = 0; i < 26; i++) {
 			if (g_keyring_keys[i] == item) break;
 		}
-		if (i <= 26 && box_has(user, pos, i)) {
+		if (i < 26 && box_has(user, pos, i)) {
 #else
 		for (i = 0; i < 26; i++) {
 			if (g_keyring_keys[i] == item) break;

@@ -40,6 +40,20 @@
  */
 #include <stdio.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
+ * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
+static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
+{
+	signed short w[7];
+
+	w[0] = 23; w[1] = gott; w[2] = anlass;
+	w[3] = (signed short)(alt >> 16); w[4] = (signed short)alt;
+	w[5] = (signed short)(neu >> 16); w[6] = (signed short)neu;
+	probenlog(9, (char far *)0, 7, w);
+}
+#endif
 
 struct lock_buf {			/* Platz fuer ein Lock-Objekt (O108, 0x29 Bytes; C-Sicht mit Lock_ctor/Lock_dtor) */
 	char raw[0x2a];
@@ -597,7 +611,16 @@ void dng16_treasure_chest(struct area_events far *ev)
 				/* BINGE7.LTX[22]: "Wieviele Silbertaler wollt Ihr in die Truhe legen?" */
 				m = dlg_input(g_dialog, 4, ev->txt[22], 0, n, n < 100 ? n : 100);
 				if (m > 0) {
+#if FIX_PROBENLOG
+					{
+						signed long plog_alt = g_god_favor_ingerimm;
+
+						g_god_favor_ingerimm += m;
+						plog_gunst(11, plog_alt, g_god_favor_ingerimm, 17);
+					}
+#else
 					g_god_favor_ingerimm += m;
+#endif
 					m *= 10;
 					g_dng16_chest_coins += m;
 					group_sub_money(g_group, m);
@@ -605,7 +628,16 @@ void dng16_treasure_chest(struct area_events far *ev)
 				}
 			}
 		} else
+#if FIX_PROBENLOG
+			{
+				signed long plog_alt = g_god_favor_ingerimm;
+
+				g_god_favor_ingerimm -= 100;
+				plog_gunst(11, plog_alt, g_god_favor_ingerimm, 18);
+			}
+#else
 			g_god_favor_ingerimm -= 100;
+#endif
 		dlg_set16(g_dialog, old);
 		return;
 	}

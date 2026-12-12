@@ -34,6 +34,20 @@
 #include <mem.h>
 #include <bios.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
+ * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
+static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
+{
+	signed short w[7];
+
+	w[0] = 23; w[1] = gott; w[2] = anlass;
+	w[3] = (signed short)(alt >> 16); w[4] = (signed short)alt;
+	w[5] = (signed short)(neu >> 16); w[6] = (signed short)neu;
+	probenlog(9, (char far *)0, 7, w);
+}
+#endif
 
 /* Phase B: eigene Daten des Moduls (ds:011a..0172, dsana) - initialisierte Daten in Adressreihenfolge, danach der Literalpool */
 signed short g_cl_blackmage[3] = { 0 };
@@ -326,8 +340,26 @@ void phex_finale(void)
 		if (r == 2) {
 			scene_line(txt[11], 0, 200);
 			for (i = 1; i <= 14; i++)
+#if FIX_PROBENLOG
+				{
+					signed long plog_alt = g_god_favor[i];
+
+					g_god_favor[i] -= 20;
+					plog_gunst(i, plog_alt, g_god_favor[i], 20);
+				}
+#else
 				g_god_favor[i] -= 20;
+#endif
+#if FIX_PROBENLOG
+			{
+				signed long plog_alt = g_god_favor[9];
+
+				g_god_favor[9] -= 15;
+				plog_gunst(9, plog_alt, g_god_favor[9], 21);
+			}
+#else
 			g_god_favor[9] -= 15;
+#endif
 		}
 		scene_line(txt[12], 0x405, 0x271);
 		scene_line(txt[13], 0x406, 0x113);

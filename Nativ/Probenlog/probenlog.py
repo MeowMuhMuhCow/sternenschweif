@@ -13,6 +13,28 @@ GEGNER = ["", "Oger", "Ork", "Goblin", "Heshthot", "Säbelzahntiger", "Skelett",
 MONAT = ["", "Praios", "Rondra", "Efferd", "Travia", "Boron", "Hesinde", "Firun", "Tsa", "Phex", "Peraine",
          "Ingerimm", "Rahja", "Namenlose Tage"]
 
+WAFFE = {1: "Schwert", 2: "Knüppel", 3: "Säbel", 4: "Messer", 5: "Speer", 6: "Kurzschwert", 8: "Kriegsbeil (alte Axt)", 9: "Kurzbogen", 10: "Pfeil", 11: "Streitaxt", 12: "Armbrust", 13: "Bolzen", 14: "Dolch", 16: "Wurfbeil", 17: "Wurfstern", 18: "Zweihänder", 19: "Langbogen", 20: "Morgenstern", 21: "Vulkanglasdolch", 33: "Wurfaxt", 44: "Pike", 66: "Streitkolben", 67: "Degen", 68: "Florett", 69: "Kampfstab", 71: "Peitsche", 98: "Wurfmesser", 99: "Sichel", 100: "Sense", 101: "Kriegshammer", 102: "Dreizack", 103: "Hellebarde", 104: "Dreschflegel", 105: "Zweililien", 106: "Ochsenherde", 107: "Basiliskenzunge", 108: "Ogerfänger", 109: "Mengbilar", 110: "Dolch (schwer)", 111: "Rondrakamm", 112: "Entermesser", 113: "Bastardschwert", 114: "Tuzakmesser", 115: "Rabenschnabel", 116: "Brabakbengel", 117: "Rapier", 118: "Khunchomer", 119: "Doppelkhunchomer", 133: "Zauberstab", 134: "Skraja", 135: "Kriegsbeil (Zwergengrab)", 136: "Orknase", 137: "Schneidzahn", 138: "Robbentöter", 139: "Wolfmesser", 140: "Hexenbesen", 158: "Bastardschwert (magisch)", 159: "Orknase (magisch)", 160: "Kurzschwert (magisch)", 161: "Sichel (magisch)", 172: "Säbel (magisch)", 178: "Zweihänder (magisch)", 179: "Asthenilmesser", 193: "Kukrisdolch", 199: "Schwert (magisch)", 200: "Kukrismengbilar", 214: "Silberstreitkolben", 216: "Speer (magisch)", 218: "Wurfdolch", 224: "Asthenil Dolch", 235: "Asthenilschwert", 255: "Schwert des Artherion", 256: "Bogen des Artherion", 257: "Schwere Armbrust", 258: "Wurfaxt (golden)", 274: "Orksäbel", 276: "Orkbeil", 277: "Gruufhai", 284: "Borndorn", 298: "Streitkolben (magisch)", 317: "Orkbogen", 340: "Schwert (reich verzierter Griff)", 348: "Drachentöter", 349: "Zweihänder (2. Fassung)"}
+KAMPF = {0: "FST004", 1: "FST004_2", 2: "FST004_3", 3: "FST043", 4: "FST072", 5: "RFIGHT01", 6: "RFIGHT02", 7: "RFIGHT03", 8: "RFIGHT11", 9: "FST110", 10: "RFIGHT51", 11: "RFIGHT52", 12: "RFIGHT53", 13: "RFIGHT61", 14: "RFIGHT04", 15: "RFIGHT54", 16: "RFIGHT06", 17: "RFIGHT56", 18: "RFIGHT05", 19: "RFIGHT55", 20: "RFIGHT07", 21: "RFIGHT57", 22: "RFIGHT08", 23: "RFIGHT58", 24: "RFIGHT59", 25: "RFIGHT10", 26: "RFIGHT60", 27: "FST008_1", 28: "RFIGHT12", 29: "RFIGHT62", 30: "FST008_2", 31: "FST008_3", 32: "FST037", 33: "RFIGHT14", 34: "RFIGHT64", 35: "RFIGHT15", 36: "RFIGHT65", 37: "RFIGHT13", 38: "RFIGHT63", 39: "RFIGHT09", 40: "FST089", 41: "FST024", 42: "FST097", 43: "FST008_4", 44: "FST006_3", 45: "FST006_4", 46: "FST007_4", 47: "FST022_3", 48: "FST022_4", 49: "FST048_2", 50: "FST048_1", 51: "FST089_2", 52: "FST089_3", 53: "FST099_3", 54: "FST099_4", 55: "FST100_1", 56: "FST100_2", 57: "FST100_3", 58: "FST100_4", 59: "FST119_1", 60: "FST119_2", 61: "FST126_1", 62: "FST126_2", 63: "FST128_1", 64: "FST128_2", 65: "FST128_3", 66: "FST128_4", 67: "FST144_3", 68: "FST144_4", 69: "FST152_3", 70: "FST152_4", 71: "FST166_3", 72: "FST166_4", 73: "FST186_3", 74: "FST186_4", 75: "FST187_3", 76: "FST187_4", 77: "FST193", 78: "FST163_2", 79: "FST163_1", 80: "FST020_1", 81: "FST020_2", 82: "FST020_3", 83: "FST020_4", 84: "FST200_4", 85: "FST200_3", 86: "FST217_3", 87: "FST217_4", 88: "FST250_4", 89: "FST250_3", 90: "FST225_3", 91: "FST225_6", 92: "FST225_4", 93: "FST225_8", 94: "FRP197_1", 95: "FST225_7", 96: "FST225_1", 97: "FST225_2", 98: "FST225_5", 99: "RF09_1", 100: "RF59_2", 101: "RF59_1", 102: "RF11_1", 103: "RF11_2", 104: "RF11_3", 105: "RF11_4", 106: "RF51_2", 107: "RF51_1", 108: "RF53_1", 109: "RF53_2", 110: "RF53_3", 111: "RF53_4", 112: "RF54_2", 113: "RF54_1", 114: "RF56_1", 115: "RF56_2", 116: "RF56_3", 117: "RF56_4", 118: "RF55_2", 119: "RF55_1", 120: "RF57_2", 121: "RF57_1", 122: "RF57_4", 123: "RF57_3", 124: "RF58_1", 125: "RF58_2", 126: "RF60_1", 127: "RF60_2", 128: "FRP83_2A", 129: "FRP83_2B", 130: "FST004_1", 131: "FST000", 132: "FST179_1", 133: "FST179_2", 134: "RF61_1", 135: "RF61_2", 136: "RF62_1", 137: "RF62_2", 138: "RF67", 139: "RF63_1", 140: "RF63_2", 141: "RF65_1", 142: "RF65_2", 143: "RF64_1", 144: "RF64_2", 145: "RF66_1", 146: "RF66_2", 147: "RF52_1", 148: "RF52_2", 149: "NORDTOR", 150: "SUEDTOR", 151: "GEB60_V", 152: "GEB60_U", 153: "FST149", 154: "GEB56", 155: "SUMPF12", 156: "SUMPF10", 157: "HOLDUP", 158: "PATROL", 159: "FST048_B", 160: "MARKTHALLE", 161: "GEB52UNV", 162: "GEB52VER", 163: "GEB59UNV", 164: "GEB59VOR", 165: "ALTAR", 166: "FALLE22_3", 167: "CITYLOTH", 168: "TRAP1", 169: "HEXE_FIGHT", 170: "TROLL_FIGHT"}
+GZAUBER = ["-", "Verwandlung beenden", "Bannbaladin", "Böser Blick", "Horriphobus", "Axxeleratus", "Balsam", "Blitz",
+           "Eisenrost", "Fulminictus", "Ignifaxius", "Plumbumbarum", "Saft, Kraft, Monstermacht", "Armatrutz", "Paralü"]
+KRANKHEIT = ["keine", "Wundfieber", "Dumpfschädel", "Blaue Keuche", "Paralyse", "Schlachtfeldfieber", "Frostschäden", "Tollwut"]
+GOTT = ["ungenutzter Eintrag 0", "Praios", "Rondra", "Efferd", "Travia", "Boron", "Hesinde", "Firun", "Tsa", "Phex",
+        "Peraine", "Ingerimm", "Rahja", "Swafnir", "Ifirn"]
+GUNST_ANLASS = {2: "Spende im Tempel", 3: "Wunder erbeten (−10 je Bitte)",
+    14: "Zwergenbinge: Spende am Ingerimm-Altar", 15: "Zwergenbinge: Grollen im Berg (Frevel)",
+    16: "Zwergenbinge: Feuer am Ingerimm-Altar entzündet", 17: "Dungeon 16: Schatztruhe, Opfer",
+    18: "Dungeon 16: Schatztruhe, Frevel", 19: "Dungeon 16: Wasserbecken", 20: "Phex-Finale: alle Götter",
+    21: "Phex-Finale: Phex", 22: "Tsa-Opferschale: Spende", 23: "Tsa-Opferschale: nichts gegeben",
+    24: "Tsa-Opferschale: nichts gegeben", 25: "Zwergengrab: Kriegsbeil genommen",
+    26: "Zwergengrab: Kriegsbeil genommen", 27: "Zwergengrab: Frevel", 28: "Dungeon 13: Lavaschacht",
+    29: "Leiche begraben", 30: "Leiche liegen gelassen (Boron)", 31: "Leiche liegen gelassen (Rondra)",
+    32: "Reiseereignis 94", 33: "Spende an einem Schrein", 34: "Spende verweigert (alle Götter −3)",
+    35: "Spende gegeben (alle Götter +1)", 36: "Orkfestung, Ebene 1", 37: "Statue des Brazoragh zerstört",
+    38: "Brazoragh geopfert", 39: "Statue des Brazoragh nicht beachtet", 40: "Orkfestung, Ebene 3",
+    41: "Orkfestung, Ebene 3 (Frevel)"}
+LAGER = ["Wildnis", "Stadt", "Dungeon"]
+
+
 
 def nm(liste, i):
     return liste[i] if 0 <= i < len(liste) else f'Nr. {i}'
@@ -52,6 +74,188 @@ def stufe(name, w):
     if typ == 6:
         return f'{name}: Stufenanstieg, 10 Zaubersteigerungen gegen AE getauscht: Wurf {w[3]} (3–8) → AE {alt} → {alt + w[4]}'
     return f'{name}: Stufenanstieg (Typ {typ})'
+
+
+def wuerfelcode(c):
+    """Schadenscode der Gegner: Anzahl, Seitencode, Zusatz (wie dice_code_roll)"""
+    n, s, z = (c >> 12) & 15, (c >> 8) & 15, c & 0xFF
+    z = z - 256 if z >= 128 else z
+    seiten = {1: 6, 2: 20, 3: 3, 4: 4}.get(s, 100)
+    return f'{n}W{seiten}' + (f'{z:+d}' if z else '')
+
+
+def zahl32(hi, lo):
+    v = ((hi & 0xFFFF) << 16) | (lo & 0xFFFF)
+    return v - (1 << 32) if v >= (1 << 31) else v
+
+
+def kampfname(i):
+    return KAMPF.get(i, f'Nr. {i}')
+
+
+def waffe(i):
+    return WAFFE.get(i, f'Gegenstand {i}')
+
+
+def ereignis(name, w):
+    """Art 9 (Sternenschweif): Klartext je Typ (erster Wert); gleiche Texte in probenlog_fenster.ps1 und den HTML-Seiten"""
+    typ = w[0]
+    wer = f'{name}: ' if name else ''
+    if typ == 1 and len(w) >= 5:
+        return f'Kampf {kampfname(w[1])}: höchstens {w[2]} Gegner gewürfelt → {w[4]} von {w[3]} Gegnern der Kampfliste kämpfen mit'
+    if typ == 2 and len(w) >= 8:
+        t = f'Lager ({nm(LAGER, w[5])}, {w[6]} Std.)'
+        if w[3]:
+            return t + ': Travias Segen → kein Überfallwurf, kein Überfall'
+        if w[7]:
+            return t + f': Überfall vorgegeben → Überfall in der {w[4] + 1}. Wache'
+        return (t + f': Überfallwurf W100 = {w[1]}, Überfall bei höchstens {w[2]} ({"ohne" if w[2] == 25 else "mit"} Wache) → '
+                + (f'Überfall in der {w[4] + 1}. Wache' if w[4] >= 0 else 'kein Überfall'))
+    if typ == 4 and len(w) >= 7:
+        return (f'Reise, Weg {w[4]} (Gelände {w[5]}, Stufe {w[6]}): W200 = {w[1]} → Zufallsbegegnung'
+                + ('' if w[3] else ' entfällt (Wegereignis bzw. Gelände ohne Begegnungen)'))
+    if typ == 9 and len(w) >= 5:
+        return f'{wer}Krankheitsprobe {nm(KRANKHEIT, w[1])}: W100 = {w[2]}, bei höchstens {w[3]} → {"ANGESTECKT" if w[4] else "nicht angesteckt"}'
+    if typ == 10 and len(w) >= 4:
+        return f'{wer}Gardianum-Schild mit {w[1]} AE: +{w[2]} → Schild jetzt {w[3]}'
+    if typ == 12 and len(w) >= 7:
+        t = f'Reise, Art der Begegnung (Gelände {w[1]}, Stufe {w[4]}): W60 = {w[2]} → '
+        if w[3] == 99:
+            return t + 'keine Begegnung'
+        return t + f'Begegnung Nr. {w[3]}, {w[5]} Gegner' + (' → KAMPF' if w[6] else ' → kein Kampf')
+    if typ == 14 and len(w) >= 8:
+        t = f'{wer}Regeneration im Schlaf (Lager {w[1]:+d}): W6 LE = {w[2]}, W6 AE = {w[3]}'
+        if w[5]: t += f', Ruhe Körper +W10 = {w[5]}'
+        if w[4]: t += f', Rastbonus {w[4]:+d}'
+        return t + f' → LE {w[6]:+d}, AE {w[7]:+d}'
+    if typ == 15 and len(w) >= 4:
+        vorher = {-1: 'krank', 0: 'gesund', 1: 'Genesung'}.get(w[2], str(w[2]))
+        return f'{wer}Wundfieber nach misslungener Wundheilung (vorher {vorher}): W20 = {w[1]}, bei höchstens 7 → {"neu begonnen" if w[3] else "kein neues Wundfieber"}'
+    if typ == 16 and len(w) >= 10:
+        if w[2] == 0:
+            ziel = 'einen Helden' if w[4] == 1 else gegner(w[5])
+            return f'{wer}{nm(ZAUBER, w[1])} auf {ziel}: {w[6]} SP → {w[9]} SP am Ziel'
+        ziel = (name or 'einen Helden') if w[4] == 1 else gegner(w[5])
+        t = f'{gegner(w[3])} zaubert {nm(GZAUBER, w[1])} auf {ziel}: {w[6]} SP gewürfelt'
+        if w[7]: t += f', Feuerbann/Schutzgegenstand −{w[7]}'
+        if w[8]: t += f', Gardianum fängt {w[8]} ab'
+        return t + f' → {w[9]} SP am Ziel'
+    if typ == 17 and len(w) >= 18:
+        return treffer_held(name, w)
+    if typ == 18 and len(w) >= 11:
+        return treffer_gegner(name, w)
+    if typ == 19 and len(w) >= 5:
+        return f'{wer}Tür/Schloss mit Gewalt öffnen ({w[4]}. Versuch): KK {w[1]} gegen nötig {w[2]} (kein Wurf) → {"aufgebrochen" if w[3] else "misslungen"}'
+    if typ == 22 and len(w) >= 6:
+        return krankheit(name, w)
+    if typ == 23 and len(w) >= 7:
+        alt, neu = zahl32(w[3], w[4]), zahl32(w[5], w[6])
+        return f'Göttergunst {nm(GOTT, w[1])}: {alt} → {neu} ({neu - alt:+d}), Anlass: {GUNST_ANLASS.get(w[2], "Nr. " + str(w[2]))}'
+    if typ == 24 and len(w) >= 7:
+        t = f'{wer}Schaden durch ein Ereignis (Falle, Sturz, Steinschlag …): '
+        t += f'{w[2]} bis {w[3]}, Wurf {w[4]}' if w[1] == 1 else f'W{w[2]}{w[3]:+d}, Wurf {w[4]}'
+        if w[5]: t += f', RS −{w[5]}'
+        return t + f' → {w[6]} LE'
+    if typ == 25 and len(w) >= 6:
+        return (f'Tempel ({nm(GOTT, w[1])}): Wunderwurf W100 = {w[2]}, Wunder bei höchstens {w[3]} → '
+                + (f'Wunder, W{w[5]} = {w[4]}' if w[4] else 'kein Wunder'))
+    if typ == 26 and len(w) >= 4:
+        return f'Herberge: nächtlicher Dieb? W100 = {w[1]}, bei höchstens {w[2]} → {"DER DIEB KOMMT" if w[3] else "ruhige Nacht"}'
+    if typ == 27 and len(w) >= 5:
+        wer_t = name if w[3] == 0 else gegner(w[4]) + (f' (gegen {name})' if name else '')
+        folge = 'Waffe kann zerbrechen' if w[1] == 2 else ('freier Schlag für den Gegner' if w[1] <= 8 else ('Selbstverletzung (W6)' if w[1] <= 11 else 'keine Folge'))
+        return f'{wer_t}: {"Attackepatzer" if w[2] == 1 else "Paradepatzer"}, Patzerfolge 2–12 = {w[1]} → {folge}'
+    return f'Ereignis (Typ {typ})'
+
+
+def krankheit(name, w):
+    """Art 9, Typ 22: Krankheitsverlauf am Tag (O081)"""
+    kr, ev, a, b, c = nm(KRANKHEIT, w[1]), w[2], w[3], w[4], w[5]
+    wer = f'{name}: ' if name else ''
+    if ev == 1:
+        return f'{wer}{kr}, Tag {b}: Schaden → {a} LE'
+    if ev == 2:
+        return f'{wer}{kr}: Verschlimmerung zu Blauer Keuche W100 = {a}, bei höchstens {b} → {"JA, jetzt Blaue Keuche" if c else "nein"}'
+    if ev == 3:
+        return f'{wer}{kr}, Tag {a}: Krankheitsdauer {b} Tage → {"Genesung beginnt" if c else "noch krank"}'
+    if ev == 4:
+        return f'{wer}{kr}: Wurf auf das Ende W100 = {a}, bei höchstens {b} → {"die Krankheit endet" if c else "noch krank"}'
+    if ev == 5:
+        return f'{wer}{kr}: Todeswurf W100 = {a}, bei höchstens {b} → {"STIRBT" if c else "überlebt"}'
+    if ev == 6:
+        return f'{wer}{kr}: Wurf auf dauerhaften Schaden W100 = {a}, bei höchstens {b} → {"GE −1 dauerhaft" if c else "nein"}'
+    if ev == 7:
+        return f'{wer}{kr}: ganz überstanden'
+    if ev == 8:
+        return f'{wer}{kr} endet: KK −{c} und LE-Maximum −{a} dauerhaft → LE −{b}'
+    if ev == 9:
+        return f'{wer}{kr}: Verlust → GE −{a}, KK −{b}'
+    return f'{wer}{kr}: Ereignis {ev}'
+
+
+def treffer_held(name, w):
+    """Art 9, Typ 17: Schaden eines Helden-Treffers (O079)"""
+    wf, art, n, c, wurf, z1, probe, gegen, saft, gift, ecl, rs, sonder, zart, ziel, sp, w10 = w[1:18]
+    ziel_t = 'einen Helden' if zart == 1 else gegner(ziel)
+    if art == 2:
+        t = f'{name} mit bloßer Hand 1W6: Wurf {wurf}'
+    else:
+        t = f'{name} mit {waffe(wf)} {n}W6' + (f'{c:+d}' if c else '') + f': Wurf {wurf}'
+    if art == 0 and z1:
+        t += f' +{z1} KK'
+    if art == 1:
+        t += (', Fernkampfprobe gelungen' + (f' ({z1:+d} Entfernung)' if z1 else '')) if probe > 0 else ', Fernkampfprobe misslungen'
+    if sonder == 4:
+        t += f', Kukris ({gegen:+d})'
+    elif gegen:
+        t += f' +{gegen} gegen diese Gegnerart'
+    if saft: t += f' +{saft} Saft, Kraft, Monstermacht'
+    if gift: t += f' +{gift} Gift auf der Waffe'
+    if ecl: t += ' ×2 Ecliptifactus'
+    if w10: t += f' +W10 = {w10} (kritischer Treffer, ohne RS)'
+    if rs: t += f', RS −{rs}'
+    t += f' → {sp} SP auf {ziel_t}' if sp > 0 else f' → kein Schaden an {ziel_t}'
+    return t + {1: ' (Ziel versteinert)', 2: ' (nur mit magischer Waffe verwundbar)', 3: ' (auf LE + 1 begrenzt: tödlicher Treffer)'}.get(sonder, '')
+
+
+def treffer_gegner(name, w):
+    """Art 9, Typ 18: Schaden eines Gegner-Treffers (O192)"""
+    mon, art, code, wurf, rs, saft, mk, zart, ziel, sp = w[1:11]
+    ziel_t = (name or 'einen Helden') if zart == 1 else gegner(ziel)
+    if art == 0:
+        t = f'{gegner(mon)} trifft {ziel_t}: {wuerfelcode(code)} = {wurf}'
+        if saft: t += f' +{saft} Saft, Kraft, Monstermacht'
+        if mk & 1: t += ', Feuer (RS zählt nicht, Schutz/Feuerbann halbieren)'
+        elif rs: t += f', RS −{rs}'
+        notiz = [x for b, x in ((64, 'Schutz gegen Untote −3'), (2, 'Amulett gegen Untote: kein Schaden'), (4, 'Ziel versteinert'),
+                                (8, 'nur mit magischer Waffe verwundbar'), (16, 'Boron: Untote halbiert'), (32, 'Waffe zerbrochen: halbiert')) if mk & b]
+        if notiz: t += ' (' + ', '.join(notiz) + ')'
+        return t + f' → {sp} SP'
+    if len(w) < 15:
+        return f'{gegner(mon)}: Fernangriff'
+    tw, at, aw, awert = w[11:15]
+    t = f'{gegner(mon)} {"schießt" if art == 1 else "wirft"} auf {ziel_t}: W20 = {tw} gegen AT {at}'
+    if tw > at:
+        return t + ' → daneben'
+    t += f', Ausweichen W20 = {aw} gegen {awert}'
+    if aw <= awert:
+        return t + ' → ausgewichen'
+    t += f' → {wuerfelcode(code)} = {wurf}'
+    if rs: t += f', RS −{rs}'
+    if mk & 4: t += ' (Ziel versteinert)'
+    return t + f' → {sp} SP'
+
+
+def gegnerzauber(name, w):
+    """Art 10: Gegnerzauber (O192): Gegner, Zauber, Zielart, Zielgegner, 3 Eig, 3 Werte, Zuschlag, 3 W20, Ergebnis"""
+    mon, sp, ztyp, zid = w[0], w[1], w[2], w[3]
+    if ztyp < 0:
+        return f'{gegner(mon)} zaubert {nm(GZAUBER, sp)} → ohne Probe: Magie durch Rondra gesperrt'
+    a, wv, z, d, r = w[4:7], w[7:10], w[10], w[11:14], w[14]
+    ziel = 'auf sich selbst' if ztyp == 0 else (f'auf {name or "einen Helden"}' if ztyp == 1 else f'auf {gegner(zid)}')
+    eig = '/'.join(nm(EIG, x) for x in a) + ' (' + '/'.join(str(x) for x in wv) + ')'
+    wuerfe = ', '.join(str(x) for x in d)
+    return f'{gegner(mon)} zaubert {nm(GZAUBER, sp)} {ziel} → Probe auf {eig}, gesamt{zuschlag(z) or " ohne Zuschlag"}: {wuerfe} → {ergebnis3(r)}'
 
 
 class Leser:
@@ -113,6 +317,8 @@ class Leser:
             if art == 6:
                 if rtg == 0: wer = f'{name} attackiert {"einen Helden" if mon < 0 else gegner(mon)}'
                 elif rtg == 1: wer = f'{gegner(mon)} attackiert {name}'
+                elif rtg == 3: wer = f'{name} schlägt nach dem Patzer des Angreifers zurück (Gegenschlag)'
+                elif rtg == 4: wer = f'{gegner(mon)} schlägt nach dem Patzer von {name} zurück (Gegenschlag)'
                 else: wer = f'{gegner(mon)} attackiert einen anderen Gegner'
             else:
                 if rtg == 0: wer = f'{name} pariert' if mon < 0 else f'{gegner(mon)} pariert gegen {name}'
@@ -122,6 +328,12 @@ class Leser:
         if art == 8 and len(w) >= 5:
             self.vorspann = None
             return stufe(name, w)
+        if art == 9 and len(w) >= 1:
+            self.vorspann = None
+            return ereignis(name, w)
+        if art == 10 and len(w) >= 15:
+            self.vorspann = None
+            return gegnerzauber(name, w)
         return f'{name}: unbekannte Zeile (Art {art})'
 
 

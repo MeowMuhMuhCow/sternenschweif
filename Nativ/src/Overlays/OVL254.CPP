@@ -303,15 +303,10 @@ void ItemUse::potion_effect()
 		break;
 	case ITEM_LOTUS_POISON:
 		hero_get_poison(user, POISON_LOTUSGIFT);
-#if FIX_0131
-		/* Fix #131: leere Flasche zurueck wie bei den anderen Giften */
-		dmg = random_interval(10, 0x28);
-		give_hero_new_item(target, ITEM_FLASK_GLASS, 2, 1);
-		sprintf(g_text_output_buf, txt[77], user->name);
-#else
+		/* Keine leere Flasche: Lotosgift ist wie Bannstaub ein Pulver im Beutel (Bild 196, Kampftext "Sporen"). Der
+		 * Flaschen-Teil von Fix #131 war falsch und ist seit 1.5 zurueckgenommen (Rueckmeldung Andrean). */
 		dmg = random_interval(10, 0x28);
 		sprintf(g_text_output_buf, txt[77], user->name);
-#endif
 		break;
 	case ITEM_BANNSTAUB:
 		if (user->is_mage() && user->ae > 0) {

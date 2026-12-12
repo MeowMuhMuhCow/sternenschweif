@@ -274,7 +274,12 @@ signed short dng03_handler(struct area_events far *ev, struct map_event far *mev
 		} else
 			ret = dng03_fights(ev, pos);
 		if (g_dng03_last_pos != pos && ret == 0) {
+#if FIX_TESTCHANCEN
+			/* TEST-Fassung (Nr. 102): Geheimtuer-Vermutung zu 50 % statt 2 % je neuem Feld */
+			if (random_schweif(100) <= 50) {
+#else
 			if (random_schweif(100) <= 2) {
+#endif
 				/* FINAL.LTX[22]: "%s hat eine Geheimtuer entdeckt, aber Ihr koennt den Oeffnungsmechanismus nicht
 				 * finden!@Wollt Ihr weiter danach suchen?" */
 				sprintf(g_text_output_buf, ev->txt[22], h->name);

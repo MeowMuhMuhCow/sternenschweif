@@ -40,6 +40,20 @@
  */
 #include <stdio.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
+ * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
+static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
+{
+	signed short w[7];
+
+	w[0] = 23; w[1] = gott; w[2] = anlass;
+	w[3] = (signed short)(alt >> 16); w[4] = (signed short)alt;
+	w[5] = (signed short)(neu >> 16); w[6] = (signed short)neu;
+	probenlog(9, (char far *)0, 7, w);
+}
+#endif
 
 void dng10_altar_vision(struct area_events far *ev, struct hero far *h);
 signed short dng10_vision_choice(struct area_events far *ev, struct hero far *h, signed short round);
@@ -287,7 +301,16 @@ void dng10_altar_offer(struct area_events far *ev)
 	/* BINGE2.LTX[4]: "Wieviele Silberstuecke wollt Ihr opfern?" */
 	m = dlg_input(g_dialog, 4, ev->txt[4], 0, n, n < 100 ? n : 100);
 	if (m > 0) {
+#if FIX_PROBENLOG
+		{
+			signed long plog_alt = g_god_favor_ingerimm;
+
+			g_god_favor_ingerimm += m;
+			plog_gunst(11, plog_alt, g_god_favor_ingerimm, 14);
+		}
+#else
 		g_god_favor_ingerimm += m;
+#endif
 		m *= 10;
 		g_dng10_altar_coins += m;
 		group_sub_money(g_group, m);
@@ -300,7 +323,16 @@ void dng10_altar_rumble(struct area_events far *ev)
 	/* BINGE2.LTX[1]: "Ein dumpfes Grollen geht durch den Berg. Einen Moment lang bebt die Erde, dann ist es wieder
 	 * still." */
 	dlg_message(g_dialog, ev->txt[1]);
+#if FIX_PROBENLOG
+	{
+		signed long plog_alt = g_god_favor_ingerimm;
+
+		g_god_favor_ingerimm -= 1000;
+		plog_gunst(11, plog_alt, g_god_favor_ingerimm, 15);
+	}
+#else
 	g_god_favor_ingerimm -= 1000;
+#endif
 	g_sacrilege = 1;
 }
 
@@ -382,7 +414,16 @@ void dng10_relief(struct area_events far *ev)
 					 * vernehmen." */
 					dlg_message(g_dialog, ev->txt[81]);
 					g_binge_torches_lit = 1;
+#if FIX_PROBENLOG
+					{
+						signed long plog_alt = g_god_favor_ingerimm;
+
+						g_god_favor_ingerimm += 100;
+						plog_gunst(11, plog_alt, g_god_favor_ingerimm, 16);
+					}
+#else
 					g_god_favor_ingerimm += 100;
+#endif
 				}
 			} else {
 				/* BINGE2.LTX[82]: "Die Fackeln brennen bereits." */

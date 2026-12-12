@@ -1,0 +1,2622 @@
+[
+ {
+  "nr": 0,
+  "name": "Waffenlos",
+  "konstante": "TA_WAFFENLOS",
+  "gruppe": "Kampf",
+  "probe": "keine",
+  "steigerungen_je_stufe": 1,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Keine Talentprobe: test_skill() gibt für Nahkampftalente sofort 0 zurück. Beim Steigern geht jeder gelungene Punkt auf die Attacke dieser Waffenart (siehe Steigern), die Parade steigt dabei nie. Wird im Quelltext nirgends abgefragt.",
+  "codestellen": [
+   "Quelle/Overlays/OVL076.CPP:test_skill"
+  ],
+  "deutung": "Nahkampftalent: zählt nur über den Attackepunkt beim Steigern.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 1,
+  "name": "Hiebwaffen",
+  "konstante": "TA_HIEBWAFFEN",
+  "gruppe": "Kampf",
+  "probe": "keine",
+  "steigerungen_je_stufe": 1,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Keine Talentprobe: test_skill() gibt für Nahkampftalente sofort 0 zurück. Beim Steigern geht jeder gelungene Punkt auf die Attacke dieser Waffenart (siehe Steigern), die Parade steigt dabei nie. Wird im Quelltext nirgends abgefragt.",
+  "codestellen": [
+   "Quelle/Overlays/OVL076.CPP:test_skill"
+  ],
+  "deutung": "Nahkampftalent: zählt nur über den Attackepunkt beim Steigern.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 2,
+  "name": "Stichwaffen",
+  "konstante": "TA_STICHWAFFEN",
+  "gruppe": "Kampf",
+  "probe": "keine",
+  "steigerungen_je_stufe": 1,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Keine Talentprobe: test_skill() gibt für Nahkampftalente sofort 0 zurück. Beim Steigern geht jeder gelungene Punkt auf die Attacke dieser Waffenart (siehe Steigern), die Parade steigt dabei nie. Wird im Quelltext nirgends abgefragt.",
+  "codestellen": [
+   "Quelle/Overlays/OVL076.CPP:test_skill"
+  ],
+  "deutung": "Nahkampftalent: zählt nur über den Attackepunkt beim Steigern.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 3,
+  "name": "Schwerter",
+  "konstante": "TA_SCHWERTER",
+  "gruppe": "Kampf",
+  "probe": "keine",
+  "steigerungen_je_stufe": 1,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Keine Talentprobe: test_skill() gibt für Nahkampftalente sofort 0 zurück. Beim Steigern geht jeder gelungene Punkt auf die Attacke dieser Waffenart (siehe Steigern), die Parade steigt dabei nie. Wird im Quelltext nirgends abgefragt. Rondra-Wunder: +1 Schwerter und +1 Schwert-Attacke für 3 Tage.",
+  "codestellen": [
+   "Quelle/Overlays/OVL076.CPP:test_skill"
+  ],
+  "deutung": "Wie alle Nahkampftalente: zählt nur über den Attackepunkt beim Steigern.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 4,
+  "name": "Äxte",
+  "konstante": "TA_AEXTE",
+  "gruppe": "Kampf",
+  "probe": "keine",
+  "steigerungen_je_stufe": 1,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Keine Talentprobe: test_skill() gibt für Nahkampftalente sofort 0 zurück. Beim Steigern geht jeder gelungene Punkt auf die Attacke dieser Waffenart (siehe Steigern), die Parade steigt dabei nie. Wird im Quelltext nirgends abgefragt.",
+  "codestellen": [
+   "Quelle/Overlays/OVL076.CPP:test_skill"
+  ],
+  "deutung": "Nahkampftalent: zählt nur über den Attackepunkt beim Steigern.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 5,
+  "name": "Speere",
+  "konstante": "TA_SPEERE",
+  "gruppe": "Kampf",
+  "probe": "keine",
+  "steigerungen_je_stufe": 1,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Keine Talentprobe: test_skill() gibt für Nahkampftalente sofort 0 zurück. Beim Steigern geht jeder gelungene Punkt auf die Attacke dieser Waffenart (siehe Steigern), die Parade steigt dabei nie. Wird im Quelltext nirgends abgefragt.",
+  "codestellen": [
+   "Quelle/Overlays/OVL076.CPP:test_skill"
+  ],
+  "deutung": "Nahkampftalent: zählt nur über den Attackepunkt beim Steigern.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 6,
+  "name": "Zweihänder",
+  "konstante": "TA_ZWEIHAENDER",
+  "gruppe": "Kampf",
+  "probe": "keine",
+  "steigerungen_je_stufe": 1,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Keine Talentprobe: test_skill() gibt für Nahkampftalente sofort 0 zurück. Beim Steigern geht jeder gelungene Punkt auf die Attacke dieser Waffenart (siehe Steigern), die Parade steigt dabei nie. Wird im Quelltext nirgends abgefragt.",
+  "codestellen": [
+   "Quelle/Overlays/OVL076.CPP:test_skill"
+  ],
+  "deutung": "Nahkampftalent: zählt nur über den Attackepunkt beim Steigern.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 7,
+  "name": "Schusswaffen",
+  "konstante": "TA_SCHUSSWAFFEN",
+  "gruppe": "Kampf",
+  "probe": "Fernkampf",
+  "steigerungen_je_stufe": 1,
+  "proben": 2,
+  "stellen": [
+   {
+    "zuschlag": "Waffenzuschlag + 2 × Entfernungsstufe − 2 × Zielgröße",
+    "wer": "der Schütze",
+    "codestelle": "Quelle/Overlays/OVL079.CPP:hero_attack_damage",
+    "bereich": "Kampf",
+    "ort": "Fernkampfangriff eines Helden (Schuss- bzw. Wurfwaffe nach Waffenart)",
+    "wirkung": "Gelingen: Schaden + Entfernungsbonus der Waffe; Misslingen: kein Schaden",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+10",
+    "wer": "vom Spieler gewählter Jäger (Vorauswahl nach Schleichen + Schusswaffen)",
+    "codestelle": "Quelle/Overlays/OVL163.CPP:deer_hunt",
+    "bereich": "Reiseereignis",
+    "ort": "Rehjagd (deer_hunt) auf den Wegen 64, 87 und 141, nach gelungenem Schleichen; mit Bogen oder Armbrust",
+    "wirkung": "Pfeil bzw. Bolzen geht verloren; Gelingen: Reh erlegt, 2 Stunden, Proviant",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL118.CPP:tevent_083",
+    "bereich": "Reiseereignis",
+    "ort": "Steppenrinder, Wege 83 und 136 (Ereignis 2): aus sicherer Entfernung schießen",
+    "wirkung": "keine Probe: der Held mit der höchsten Summe aus Eigenschaften und TaW wird im Text genannt; Erfolg hängt nur an Bogen/Armbrust und Munition",
+    "probe": false,
+    "gelingt_ab": ""
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL120.CPP:tevent_136",
+    "bereich": "Reiseereignis",
+    "ort": "Steppenrinder, Weg 136",
+    "wirkung": "wie Weg 83",
+    "probe": false,
+    "gelingt_ab": ""
+   }
+  ],
+  "im_code": "Fernkampfprobe (siehe Abschnitt 1). Im Kampf ist das Talent der Waffe maßgeblich (Untertyp der Waffe: Wurfwaffe oder Schusswaffe). Zauber Scharfes Auge: +5 für 45 Zeittakte.",
+  "codestellen": [
+   "Quelle/Overlays/OVL079.CPP:hero_attack_damage",
+   "Quelle/Overlays/OVL163.CPP:deer_hunt",
+   "Quelle/Overlays/OVL118.CPP:tevent_083",
+   "Quelle/Overlays/OVL120.CPP:tevent_136",
+   "Quelle/Overlays/OVL076.CPP:test_skill"
+  ],
+  "deutung": "Wichtig für jeden Fernkämpfer, im Kampf bei jedem Schuss gewürfelt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 8,
+  "name": "Wurfwaffen",
+  "konstante": "TA_WURFWAFFEN",
+  "gruppe": "Kampf",
+  "probe": "Fernkampf",
+  "steigerungen_je_stufe": 1,
+  "proben": 2,
+  "stellen": [
+   {
+    "zuschlag": "Waffenzuschlag + 2 × Entfernungsstufe − 2 × Zielgröße",
+    "wer": "der Schütze",
+    "codestelle": "Quelle/Overlays/OVL079.CPP:hero_attack_damage",
+    "bereich": "Kampf",
+    "ort": "Fernkampfangriff eines Helden (Schuss- bzw. Wurfwaffe nach Waffenart)",
+    "wirkung": "Gelingen: Schaden + Entfernungsbonus der Waffe; Misslingen: kein Schaden",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+10",
+    "wer": "vom Spieler gewählter Jäger",
+    "codestelle": "Quelle/Overlays/OVL163.CPP:deer_hunt",
+    "bereich": "Reiseereignis",
+    "ort": "Rehjagd (deer_hunt) auf den Wegen 64, 87 und 141, nach gelungenem Schleichen; mit Speer",
+    "wirkung": "Gelingen: Reh erlegt, 2 Stunden, Proviant",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   }
+  ],
+  "im_code": "Fernkampfprobe wie Schusswaffen. Zauber Scharfes Auge: +5 für 45 Zeittakte.",
+  "codestellen": [
+   "Quelle/Overlays/OVL079.CPP:hero_attack_damage",
+   "Quelle/Overlays/OVL163.CPP:deer_hunt",
+   "Quelle/Overlays/OVL076.CPP:test_skill"
+  ],
+  "deutung": "Wichtig für jeden Werfer, im Kampf bei jedem Wurf gewürfelt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 9,
+  "name": "Akrobatik",
+  "konstante": "TA_AKROBATIK",
+  "gruppe": "Körper",
+  "probe": "MU / GE / KK",
+  "steigerungen_je_stufe": 2,
+  "proben": 1,
+  "stellen": [
+   {
+    "zuschlag": "±0",
+    "wer": "vom Spieler gewählter Held",
+    "codestelle": "Quelle/Overlays/OVL006.CPP:skill_acrobatics",
+    "bereich": "Talent anwenden",
+    "ort": "Schenke (nur bei Andrang) oder Marktstand",
+    "wirkung": "Gelingen: 10–200 Heller; Misslingen: nichts; danach 8 Stunden gesperrt",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "schlechtester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL114.CPP:tevent_031",
+    "bereich": "Reiseereignis",
+    "ort": "Weg 31: Warzennashorn angreifen",
+    "wirkung": "keine Probe: der ungeschickteste Held nimmt 3W6 + 2 − RS Schaden, mindestens 5 (Fix 119 W: ein Wurf statt zwei)",
+    "probe": false,
+    "gelingt_ab": ""
+   }
+  ],
+  "im_code": "Atmonblüte: +2 für 5 Stunden.",
+  "codestellen": [
+   "Quelle/Overlays/OVL006.CPP:skill_acrobatics",
+   "Quelle/Overlays/OVL114.CPP:tevent_031"
+  ],
+  "deutung": "Nur als Geldquelle in der Schenke von Nutzen.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 10,
+  "name": "Klettern",
+  "konstante": "TA_KLETTERN",
+  "gruppe": "Körper",
+  "probe": "MU / GE / KK",
+  "steigerungen_je_stufe": 2,
+  "proben": 3,
+  "stellen": [
+   {
+    "zuschlag": "W20 − 5 × Absturzzähler",
+    "wer": "schlechtester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL124.CPP:tevent_257",
+    "bereich": "Reiseereignis",
+    "ort": "Weg 257: Steilwand im Gebirge",
+    "wirkung": "Misslingen: Absturz. Angeseilt: Held überlebt, verliert linke Hand, zu 40 % rechte Hand, Wasserschlauch und zwei Rucksackplätze; nicht angeseilt: Held tot und aus der Gruppe. Jeder Absturz erhöht den Zähler (bis 40), die Probe wird danach leichter",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+8",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Schacht in der Decke (24,30), hinaufklettern",
+    "wirkung": "Alle gelingen: Ausbruch nach Dungeon 8 (Gruppe für einige Zeit geschwächt)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+2",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Schacht in der Decke, zweite Probe nach Misslingen der ersten",
+    "wirkung": "Gelingt sie allen: alle stürzen (1–3 LE); misslingt sie einem: erster Held rutscht ab (2 LE), dann alle 1–3 LE. Beide Ausgänge sind Fehlschläge (Logik wirkt vertauscht, unklar)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   }
+  ],
+  "im_code": "Atmonblüte: +2 für 5 Stunden.",
+  "codestellen": [
+   "Quelle/Overlays/OVL124.CPP:tevent_257",
+   "Quelle/Overlays/OVL264.CPP:dng07_handler"
+  ],
+  "deutung": "Selten, aber an Weg 257 lebensgefährlich (ohne Seil tödlich). Anseilen lohnt sich.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 11,
+  "name": "Körperbeherrschung",
+  "konstante": "TA_KOERPERBEHERRSCHUNG",
+  "gruppe": "Körper",
+  "probe": "MU / IN / GE",
+  "steigerungen_je_stufe": 2,
+  "proben": 2,
+  "stellen": [
+   {
+    "zuschlag": "±0",
+    "wer": "Held, der den Ring entdeckt hat, bei weiteren Versuchen vom Spieler gewählt (Vorauswahl: gewandtester Held)",
+    "codestelle": "Quelle/Overlays/OVL060.CPP:dng10_grab_ring",
+    "bereich": "Dungeon 10: Zwergenbinge",
+    "ort": "Ring aus der glühenden Kohle greifen (Kohlebecken)",
+    "wirkung": "Misslingen: 2–3 LE; danach MU-Probe +4 und GE-Probe +4 (Erfolg: Asthenilring; Fix 361 W bei vollem Gepäck)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+10",
+    "wer": "vom Spieler gewählter Held (Vorauswahl: bester)",
+    "codestelle": "Quelle/Overlays/OVL132.CPP:dng01_thorn_tree",
+    "bereich": "Dungeon 1: Gewölbe unter Tjolmar",
+    "ort": "Schlüssel aus dem Dornenbaum nehmen",
+    "wirkung": "Misslingen: Gift (Arax) und 3 LE; den Flammenschlüssel gibt es in beiden Fällen",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "schlechtester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL119.CPP:tevent_110",
+    "bereich": "Reiseereignis",
+    "ort": "Weg 110: alter Stollen",
+    "wirkung": "keine Probe: der ungeschickteste Held löst den Einsturz aus (1 bzw. 3 Stunden Graben)",
+    "probe": false,
+    "gelingt_ab": ""
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "schlechtester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL123.CPP:tevent_198",
+    "bereich": "Reiseereignis",
+    "ort": "Weg 198: Bär",
+    "wirkung": "keine Probe: bei Flucht stolpert der ungeschickteste Held (4 LE), im Kampf trifft ihn der Bär",
+    "probe": false,
+    "gelingt_ab": ""
+   }
+  ],
+  "im_code": "Atmonblüte: +2 für 5 Stunden. Die Vorauswahl „gewandtester Held“ (preselect_agile_hero) rechnet mit Körperbeherrschung, MU und GE.",
+  "codestellen": [
+   "Quelle/Overlays/OVL060.CPP:dng10_grab_ring",
+   "Quelle/Overlays/OVL132.CPP:dng01_thorn_tree",
+   "Quelle/Overlays/OVL119.CPP:tevent_110",
+   "Quelle/Overlays/OVL123.CPP:tevent_198"
+  ],
+  "deutung": "Selten gebraucht.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 12,
+  "name": "Reiten",
+  "konstante": "TA_REITEN",
+  "gruppe": "Körper",
+  "probe": "CH / GE / KK",
+  "steigerungen_je_stufe": 2,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Wird nirgends geprüft. Nur die Atmonblüte verändert den Wert (+2 für 5 Stunden).",
+  "codestellen": [],
+  "deutung": "Steigerungen sind verschenkt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 13,
+  "name": "Schleichen",
+  "konstante": "TA_SCHLEICHEN",
+  "gruppe": "Körper",
+  "probe": "MU / IN / GE",
+  "steigerungen_je_stufe": 2,
+  "proben": 42,
+  "stellen": [
+   {
+    "zuschlag": "+8",
+    "wer": "vom Spieler gewählter Jäger",
+    "codestelle": "Quelle/Overlays/OVL163.CPP:deer_hunt",
+    "bereich": "Reiseereignis",
+    "ort": "Rehjagd (deer_hunt) auf den Wegen 64, 87 und 141",
+    "wirkung": "Misslingen: Reh flieht; Gelingen: Schuss bzw. Wurf mit +10",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "RS × 2 + 5",
+    "wer": "vom Spieler gewählter Held (Vorauswahl: bester)",
+    "codestelle": "Quelle/Overlays/OVL123.CPP:tevent_193",
+    "bereich": "Reiseereignis",
+    "ort": "Weg 193: Lager der Bewaffneten belauschen",
+    "wirkung": "Gelingen (ab 0): Gespräch belauscht; Misslingen: entdeckt",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "schlechtester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL124.CPP:tevent_246",
+    "bereich": "Reiseereignis",
+    "ort": "Weg 246: großes Orklager leise passieren",
+    "wirkung": "keine Probe: der schlechteste Schleicher wird im Text genannt, die Gruppe kommt immer vorbei",
+    "probe": false,
+    "gelingt_ab": ""
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "jeder handlungsfähige Held",
+    "codestelle": "Quelle/Overlays/OVL184.CPP:Ev::count_sneak_fails",
+    "bereich": "Stadt: Lowangen",
+    "ort": "Einbruch ins Schauhaus, Halle (nachts)",
+    "wirkung": "Ergebnis 0: +1 Lärmpunkt, Ergebnis −1: sofort 99 Lärmpunkte (ertappt); andere Misserfolge zählen nicht (siehe Besonderheiten); ab 5 Lärmpunkten ertappt",
+    "probe": true,
+    "gelingt_ab": "siehe Wirkung"
+   },
+   {
+    "zuschlag": "+4",
+    "wer": "jeder handlungsfähige Held",
+    "codestelle": "Quelle/Overlays/OVL184.CPP:Ev::count_sneak_fails",
+    "bereich": "Stadt: Lowangen",
+    "ort": "Einbruch ins Schauhaus, Holztreppe",
+    "wirkung": "wie in der Halle",
+    "probe": true,
+    "gelingt_ab": "siehe Wirkung"
+   },
+   {
+    "zuschlag": "+2",
+    "wer": "jeder handlungsfähige Held",
+    "codestelle": "Quelle/Overlays/OVL185.CPP:Ev::gavron_chase",
+    "bereich": "Stadt: Lowangen",
+    "ort": "Verfolgung des Gavron, letzte Etappe",
+    "wirkung": "Misslingen bei allen oder mehr als zwei Helden: Gavron bemerkt Euch, Verfolgung vorbei",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "schlechtester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL131.CPP:dng03_handler",
+    "bereich": "Dungeon 3: Gewölbe des Namenlosen-Kults",
+    "ort": "Schreibtisch schon durchsucht",
+    "wirkung": "keine Probe: Nörgel-Text des schlechtesten Schleichers",
+    "probe": false,
+    "gelingt_ab": ""
+   },
+   {
+    "zuschlag": "+2",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Lärmfeld (4,27), (4,28), (5,27), (5,28)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×1; einmalig Kampf gegen Orks, wenn einer misslingt)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Lärmfeld (5,21)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×1)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+1",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Lärmfeld (4,4)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×1)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Lärmfeld (5,11)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+1",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Lärmfeld (5,15)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+2",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Lärmfeld (9,18)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×3)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+2",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Lärmfeld (23,19)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×3)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+2",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Lärmfeld (25,22)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×1)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Lärmfeld (27,20)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+1",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Lärmfeld (26,24), (27,24), (25,25), (26,25)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×1)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Lärmfeld (20,11)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×5)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+2",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Lärmfeld (17,14)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (+3; einmalig Kampf gegen Orks, wenn einer misslingt)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "−5",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL262.CPP:blut_rockfall",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Steinschlag (7,3), (9,7), (12,3) (nur bei mehr als 3 Helden)",
+    "wirkung": "misslingt einem: Steinschlag, 1–3 LE für alle (nach misslungener GE-Probe 5–10), einmalig",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "−1",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL262.CPP:blut_rockfall",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Steinschlag (10,3), (12,6) (nur bei mehr als 1 Held)",
+    "wirkung": "misslingt einem: Steinschlag, 2–5 LE für alle (nach misslungener GE-Probe 8–12), einmalig",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Lärmfeld (13,16), (13,18), (13,20), (7,3), (23,3)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×1)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "−2",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Lärmfeld (27,7)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+2",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Lärmfeld (15,11), (15,9)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×3)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+4",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Lärmfeld (15,10)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×10; das Feld (15,9) steht auch hier, wird aber schon im Zweig davor behandelt)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "−4",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL262.CPP:blut_rockfall",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Steinschlag (22,22) (nur bei mehr als 3 Helden)",
+    "wirkung": "misslingt einem: Steinschlag, 1–3 LE für alle (nach misslungener GE-Probe 5–10), einmalig",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "−2",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL262.CPP:blut_rockfall",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Steinschlag (26,26), (29,28) (nur bei mehr als 3 Helden)",
+    "wirkung": "misslingt einem: Steinschlag, 2–4 LE für alle (nach misslungener GE-Probe 6–12), einmalig",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "−4",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL262.CPP:blut_rockfall",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Steinschlag (34,14) (nur bei mehr als 3 Helden)",
+    "wirkung": "misslingt einem: Steinschlag, 1–4 LE für alle (nach misslungener GE-Probe 5–8), einmalig",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "−4",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL262.CPP:blut_rockfall",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Steinschlag (39,10), (39,11) (nur bei mehr als 3 Helden)",
+    "wirkung": "misslingt einem: Steinschlag, 8 LE für alle (nach misslungener GE-Probe 8–15), einmalig",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Lärmfeld (17,28), (24,21), (27,16)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "−2",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Lärmfeld (10,7), (10,9), (24,7)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Lärmfeld (8,19), (17,2)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×4)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+2",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Lärmfeld (8,19)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×3; unerreichbar, (8,19) wird schon im Zweig davor behandelt)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+2",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Lärmfeld (3,24)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+2",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Lärmfeld (15,2)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×6)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+3",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Lärmfeld (14,15)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×1)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Lärmfeld (15,15), (16,15), (19,15)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×1)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+3",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Lärmfeld (5,25)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×3)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+1",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Lärmfeld (25,16)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+6",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Lärmfeld (21,10), (21,6), (13,10), (13,6)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×4)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+3",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Lärmfeld (22,6), (22,7), (22,9), (22,10), (12,6), (12,7), (12,9), (12,10)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×5)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Lärmfeld (22,8), (12,8)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Blick in die große Halle (21,12)",
+    "wirkung": "misslingt einem: Lärm ×10, die Orks werden aufmerksam (100 Minuten, zu 5 % Alarm mit Kampf)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Blick in die große Halle (21,4)",
+    "wirkung": "wie (21,12)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   }
+  ],
+  "im_code": "Atmonblüte +2 (5 Stunden), Zauber Silentium +10 für die ganze Gruppe (450 Zeittakte = 5 Minuten). Trägt ein Held den Gegenstand 340 (Schwert mit reich verziertem Griff), zählt sein Schleichen bei jeder Abfrage 1 Punkt weniger (get_skill_value). Die Lärmfelder der Orkfestung siehe Abschnitt 1.",
+  "codestellen": [
+   "Quelle/Overlays/OVL163.CPP:deer_hunt",
+   "Quelle/Overlays/OVL123.CPP:tevent_193",
+   "Quelle/Overlays/OVL124.CPP:tevent_246",
+   "Quelle/Overlays/OVL184.CPP:Ev::count_sneak_fails",
+   "Quelle/Overlays/OVL185.CPP:Ev::gavron_chase",
+   "Quelle/Overlays/OVL131.CPP:dng03_handler",
+   "Quelle/Overlays/OVL261.CPP:dng06_handler",
+   "Quelle/Overlays/OVL262.CPP:blut_rockfall",
+   "Quelle/Overlays/OVL264.CPP:dng07_handler",
+   "Quelle/Overlays/OVL267.CPP:dng08_handler",
+   "Quelle/Overlays/OVL076.CPP:test_skill"
+  ],
+  "deutung": "Das meistgeprüfte Talent der Orkfestung; dort wirken die Lärmpunkte aber laut Code nicht (siehe Abschnitt 1).",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 14,
+  "name": "Schwimmen",
+  "konstante": "TA_SCHWIMMEN",
+  "gruppe": "Körper",
+  "probe": "MU / GE / KK",
+  "steigerungen_je_stufe": 2,
+  "proben": 3,
+  "stellen": [
+   {
+    "zuschlag": "±0",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL066.C:dng14_swim",
+    "bereich": "Dungeon 14: Binge mit Wasserbecken",
+    "ort": "Durch das Becken schwimmen",
+    "wirkung": "Zwerge weigern sich immer; wer misslingt, bleibt am Beckenrand zurück (eigene Gruppe)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL183.CPP:Town::swim_check",
+    "bereich": "Stadt",
+    "ort": "Wasserfeld einer Stadt (Feldart 3, Hafenstadt und Stadt mit Sonderorten)",
+    "wirkung": "misslingt einem: der schlechteste Schwimmer (ohne In See und Fluss) nimmt W20 Schaden, auch tödlich",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL195.CPP:dng04_deep_water",
+    "bereich": "Dungeon 4: Altsvellt-Sumpf",
+    "ort": "Tiefes Wasser",
+    "wirkung": "misslingt einem: der schlechteste Schwimmer (ohne In See und Fluss) nimmt W20 Schaden, auch tödlich",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   }
+  ],
+  "im_code": "Atmonblüte +2 (5 Stunden), Efferd-Wunder +2 (4 Tage). Der Zauber In See und Fluss schützt bei den Wasserfeldern vor dem Schaden.",
+  "codestellen": [
+   "Quelle/Overlays/OVL066.C:dng14_swim",
+   "Quelle/Overlays/OVL183.CPP:Town::swim_check",
+   "Quelle/Overlays/OVL195.CPP:dng04_deep_water"
+  ],
+  "deutung": "Gefährlich an Wasserfeldern: der schlechteste Schwimmer kann sterben.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 15,
+  "name": "Selbstbeherrschung",
+  "konstante": "TA_SELBSTBEHERRSCHUNG",
+  "gruppe": "Körper",
+  "probe": "MU / KK / KK",
+  "steigerungen_je_stufe": 2,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Wird nirgends geprüft. Nur die Atmonblüte verändert den Wert (+2 für 5 Stunden).",
+  "codestellen": [],
+  "deutung": "Steigerungen sind verschenkt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 16,
+  "name": "Tanzen",
+  "konstante": "TA_TANZEN",
+  "gruppe": "Körper",
+  "probe": "MU / IN / GE",
+  "steigerungen_je_stufe": 2,
+  "proben": 1,
+  "stellen": [
+   {
+    "zuschlag": "±0",
+    "wer": "vom Spieler gewählter Held",
+    "codestelle": "Quelle/Overlays/OVL006.CPP:skill_dance",
+    "bereich": "Talent anwenden",
+    "ort": "Schenke bei Andrang: Tanzen für Geld (mit Fix 214 WX)",
+    "wirkung": "Gelingen: 100–300 Heller; danach 8 Stunden gesperrt. Im Original wird hier Musizieren geprüft (siehe dort)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   }
+  ],
+  "im_code": "Atmonblüte +2 (5 Stunden), Rahja-Wunder +2 (7 Tage) oder +1 dauerhaft. Geprüft wird es nur mit Fix 214.",
+  "codestellen": [
+   "Quelle/Overlays/OVL006.CPP:skill_dance"
+  ],
+  "deutung": "Im Original verschenkt, mit Fix 214 eine Geldquelle in der Schenke.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 17,
+  "name": "Verstecken",
+  "konstante": "TA_VERSTECKEN",
+  "gruppe": "Körper",
+  "probe": "CH / GE / GE",
+  "steigerungen_je_stufe": 2,
+  "proben": 0,
+  "stellen": [
+   {
+    "zuschlag": "keine Probe",
+    "wer": "schlechtester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL017.CPP:place_event_083",
+    "bereich": "Ortsereignis der Reisekarte",
+    "ort": "Ort 83: Pfeilhagel aus dem Hinterhalt (Fall 5)",
+    "wirkung": "keine Probe: der schlechteste Versteckspieler wird Ziel eines Pfeils, 2W6 LE",
+    "probe": false,
+    "gelingt_ab": ""
+   }
+  ],
+  "im_code": "Atmonblüte +2 (5 Stunden). Keine Probe; nur einmal zur Wahl des Opfers verwendet.",
+  "codestellen": [
+   "Quelle/Overlays/OVL017.CPP:place_event_083"
+  ],
+  "deutung": "Steigerungen sind praktisch verschenkt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 18,
+  "name": "Zechen",
+  "konstante": "TA_ZECHEN",
+  "gruppe": "Körper",
+  "probe": "KL / IN / KK",
+  "steigerungen_je_stufe": 2,
+  "proben": 1,
+  "stellen": [
+   {
+    "zuschlag": "Runden × 5 − 20",
+    "wer": "jeder noch nüchterne Held",
+    "codestelle": "Quelle/Overlays/OVL240.CPP:Tavern::drink_test",
+    "bereich": "Schenke",
+    "ort": "Nach jeder Runde Getränke",
+    "wirkung": "Misslingen: betrunken",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "schlechtester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL125.CPP:place_event_189",
+    "bereich": "Ortsereignis der Reisekarte",
+    "ort": "Ort 189: verödete Landschaft",
+    "wirkung": "keine Probe: dem schwächsten Zecher wird übel, 2 LE",
+    "probe": false,
+    "gelingt_ab": ""
+   }
+  ],
+  "im_code": "Atmonblüte +2 (5 Stunden).",
+  "codestellen": [
+   "Quelle/Overlays/OVL240.CPP:Tavern::drink_test",
+   "Quelle/Overlays/OVL125.CPP:place_event_189"
+  ],
+  "deutung": "Nützlich gegen Rausch in der Schenke.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 19,
+  "name": "Bekehren",
+  "konstante": "TA_BEKEHREN",
+  "gruppe": "Gesellschaft",
+  "probe": "KL / IN / CH",
+  "steigerungen_je_stufe": 2,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Wird nirgends geprüft und von nichts verändert.",
+  "codestellen": [],
+  "deutung": "Steigerungen sind verschenkt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 20,
+  "name": "Betören",
+  "konstante": "TA_BETOEREN",
+  "gruppe": "Gesellschaft",
+  "probe": "IN / CH / CH",
+  "steigerungen_je_stufe": 2,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Wird nirgends geprüft. Rahja-Wunder: +2 für 7 Tage oder +1 dauerhaft.",
+  "codestellen": [],
+  "deutung": "Steigerungen sind verschenkt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 21,
+  "name": "Feilschen",
+  "konstante": "TA_FEILSCHEN",
+  "gruppe": "Gesellschaft",
+  "probe": "MU / KL / CH",
+  "steigerungen_je_stufe": 2,
+  "proben": 3,
+  "stellen": [
+   {
+    "zuschlag": "nach Anzahl und Preis, +1 (siehe Feilschen)",
+    "wer": "vom Spieler gewählter Held (Vorauswahl: bester)",
+    "codestelle": "Quelle/Overlays/OVL226.CPP:Shop::trade",
+    "bereich": "Handel",
+    "ort": "Laden: Einkauf",
+    "wirkung": "Ergebnis = Rabatt in Prozent (0 bis 30); Patzer: Hausverbot",
+    "probe": true,
+    "gelingt_ab": "Ergebnis"
+   },
+   {
+    "zuschlag": "nach Anzahl und Preis, +1 (siehe Feilschen)",
+    "wer": "vom Spieler gewählter Held (Vorauswahl: bester)",
+    "codestelle": "Quelle/Overlays/OVL069.CPP:Peddler::trade",
+    "bereich": "Handel",
+    "ort": "Fahrender Händler: Einkauf",
+    "wirkung": "Ergebnis = Rabatt in Prozent (0 bis 30); Patzer: Hausverbot",
+    "probe": true,
+    "gelingt_ab": "Ergebnis"
+   },
+   {
+    "zuschlag": "nach Anzahl und Preis, +1 (siehe Feilschen)",
+    "wer": "vom Spieler gewählter Held (Vorauswahl: bester)",
+    "codestelle": "Quelle/Overlays/OVL231.CPP:smith_repair",
+    "bereich": "Handel",
+    "ort": "Schmied: Reparatur",
+    "wirkung": "Ergebnis = Rabatt in Prozent (0 bis 30); Patzer: Hausverbot",
+    "probe": true,
+    "gelingt_ab": "Ergebnis"
+   }
+  ],
+  "im_code": "Phex-Wunder: +1 für 3 Tage. Zuschlag und Rabatt siehe Abschnitt 1 (Feilschen).",
+  "codestellen": [
+   "Quelle/Overlays/OVL226.CPP:Shop::trade",
+   "Quelle/Overlays/OVL069.CPP:Peddler::trade",
+   "Quelle/Overlays/OVL231.CPP:smith_repair"
+  ],
+  "deutung": "Lohnend: jeder Punkt über der Probe ist ein Prozent Rabatt, bis 30 %.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 22,
+  "name": "Gassenwissen",
+  "konstante": "TA_GASSENWISSEN",
+  "gruppe": "Gesellschaft",
+  "probe": "KL / IN / CH",
+  "steigerungen_je_stufe": 2,
+  "proben": 2,
+  "stellen": [
+   {
+    "zuschlag": "+12",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL101.CPP:talk_format",
+    "bereich": "Stadt: Lowangen",
+    "ort": "Gespräch auf der Straße (L_STREET), Zahl der Schläger",
+    "wirkung": "Misslingen: Zahl der Gegner halbiert sich + 1 (unklar, ob vertauscht)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+5",
+    "wer": "letzter handlungsfähiger Held der Gruppe",
+    "codestelle": "Quelle/Overlays/OVL185.CPP:Ev::gavron_chase",
+    "bereich": "Stadt: Lowangen",
+    "ort": "Verfolgung des Gavron",
+    "wirkung": "Misslingen: dieser Held (bei mehr als zwei Helden mit dem NSC) verliert den Anschluss",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   }
+  ],
+  "im_code": "",
+  "codestellen": [
+   "Quelle/Overlays/OVL101.CPP:talk_format",
+   "Quelle/Overlays/OVL185.CPP:Ev::gavron_chase"
+  ],
+  "deutung": "Nur in Lowangen gebraucht.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 23,
+  "name": "Lügen",
+  "konstante": "TA_LUEGEN",
+  "gruppe": "Gesellschaft",
+  "probe": "MU / IN / CH",
+  "steigerungen_je_stufe": 2,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Wird nirgends geprüft und von nichts verändert.",
+  "codestellen": [],
+  "deutung": "Steigerungen sind verschenkt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 24,
+  "name": "Menschenkenntnis",
+  "konstante": "TA_MENSCHENKENNTNIS",
+  "gruppe": "Gesellschaft",
+  "probe": "KL / IN / CH",
+  "steigerungen_je_stufe": 2,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Wird nirgends geprüft. Nur die Heldenerschaffung gibt einem Heldentyp +1.",
+  "codestellen": [],
+  "deutung": "Steigerungen sind verschenkt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 25,
+  "name": "Schätzen",
+  "konstante": "TA_SCHAETZEN",
+  "gruppe": "Gesellschaft",
+  "probe": "KL / IN / IN",
+  "steigerungen_je_stufe": 2,
+  "proben": 1,
+  "stellen": [
+   {
+    "zuschlag": "±0",
+    "wer": "der Held des Heldenbogens",
+    "codestelle": "Quelle/Overlays/OVL090.CPP:skill_appraise",
+    "bereich": "Talent anwenden",
+    "ort": "Heldenbogen: Gegenstand schätzen",
+    "wirkung": "Gelingen (ab 0): halber Grundpreis ± (10 − Ergebnis) × 2 %, mindestens ± 2 %; Misslingen: ± bis 80 %; Patzer: keine Angabe (Fix 152 A: Mindestpreis 1)",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   }
+  ],
+  "im_code": "Nur über „Talent anwenden“ im Heldenbogen.",
+  "codestellen": [
+   "Quelle/Overlays/OVL090.CPP:skill_appraise",
+   "Quelle/Overlays/OVL076.CPP:test_skill"
+  ],
+  "deutung": "Reine Information, ohne Spielwirkung.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 26,
+  "name": "Fährtensuchen",
+  "konstante": "TA_FAEHRTENSUCHEN",
+  "gruppe": "Natur",
+  "probe": "KL / IN / GE",
+  "steigerungen_je_stufe": 2,
+  "proben": 1,
+  "stellen": [
+   {
+    "zuschlag": "Platz +5, Jahreszeit, Wetter",
+    "wer": "gewählter bzw. eingeteilter Held",
+    "codestelle": "Quelle/Overlays/OVL071.CPP:Camp::find_food",
+    "bereich": "Wildlager",
+    "ort": "Nahrung suchen (Jagd)",
+    "wirkung": "Gelingen oder Firun-Wunder: kein Hunger, 1–4 Proviantpakete",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   }
+  ],
+  "im_code": "Lagerzuschläge siehe Abschnitt 1.",
+  "codestellen": [
+   "Quelle/Overlays/OVL071.CPP:Camp::find_food"
+  ],
+  "deutung": "Wichtig für die Versorgung im Lager.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 27,
+  "name": "Fesseln",
+  "konstante": "TA_FESSELN",
+  "gruppe": "Natur",
+  "probe": "FF / GE / KK",
+  "steigerungen_je_stufe": 2,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Wird nirgends geprüft und von nichts verändert.",
+  "codestellen": [],
+  "deutung": "Steigerungen sind verschenkt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 28,
+  "name": "Orientierung",
+  "konstante": "TA_ORIENTIERUNG",
+  "gruppe": "Natur",
+  "probe": "KL / IN / FF",
+  "steigerungen_je_stufe": 2,
+  "proben": 1,
+  "stellen": [
+   {
+    "zuschlag": "+6",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL118.CPP:tevent_082",
+    "bereich": "Reiseereignis",
+    "ort": "Weg 82: Dickicht",
+    "wirkung": "Misslingen: 12 Stunden im Kreis gelaufen, Reise neu; Gelingen (ab 0): weiter",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   }
+  ],
+  "im_code": "",
+  "codestellen": [
+   "Quelle/Overlays/OVL118.CPP:tevent_082"
+  ],
+  "deutung": "Nur an einer Stelle gebraucht.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 29,
+  "name": "Pflanzenkunde",
+  "konstante": "TA_PFLANZENKUNDE",
+  "gruppe": "Natur",
+  "probe": "KL / IN / IN",
+  "steigerungen_je_stufe": 2,
+  "proben": 14,
+  "stellen": [
+   {
+    "zuschlag": "Krautzuschlag − (Stunden − 1), Jahreszeit, Wetter",
+    "wer": "gewählter bzw. eingeteilter Held",
+    "codestelle": "Quelle/Overlays/OVL071.CPP:Camp::gather_herbs",
+    "bereich": "Wildlager",
+    "ort": "Kräuter suchen (je Kraut nach gelungenem Fundwurf)",
+    "wirkung": "Gelingen: 1 bis Höchstzahl des Krauts",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "Zähler von Weg 3 × 3 + 5",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL113.CPP:tevent_003",
+    "bereich": "Reiseereignis",
+    "ort": "Kräuterstelle an Weg 3",
+    "wirkung": "Gelingen: W6 Wirselkraut. Zähler von Weg 3 steigt bei jedem Vorbeikommen ()",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "Zähler von Weg 16 × 3 + 5",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL114.CPP:tevent_016",
+    "bereich": "Reiseereignis",
+    "ort": "Kräuterstelle an Weg 16",
+    "wirkung": "Gelingen: W3 Wirselkraut, W2 weitere. Zähler von Weg 16 steigt bei jedem Vorbeikommen (Zähler bis 40 nur mit Fix 119 W)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "Zähler von Weg 36 × 3 + 5",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL114.CPP:tevent_036",
+    "bereich": "Reiseereignis",
+    "ort": "Kräuterstelle an Weg 36",
+    "wirkung": "Gelingen: W3 Wirselkraut. Zähler von Weg 36 steigt bei jedem Vorbeikommen (Fix 119 W: Zähler bis 40)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "Zähler von Weg 41 × 3 + 5",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL115.CPP:tevent_041",
+    "bereich": "Reiseereignis",
+    "ort": "Kräuterstelle an Weg 41",
+    "wirkung": "Gelingen: 1 Wirselkraut. Zähler von Weg 41 steigt bei jedem Vorbeikommen (Fix 101 A: Zähler begrenzt)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "Zähler von Weg 3 × 3 + 5",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL116.CPP:tevent_063",
+    "bereich": "Reiseereignis",
+    "ort": "Kräuterstelle an Weg 63",
+    "wirkung": "Gelingen: 1 Wirselkraut. Zähler von Weg 63 steigt bei jedem Vorbeikommen (liest den Zähler von Weg 3, kein Fix)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "Zähler von Weg 3 × 3 + 5",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL118.CPP:tevent_084",
+    "bereich": "Reiseereignis",
+    "ort": "Kräuterstelle an Weg 84",
+    "wirkung": "Gelingen: 3 Wirselkraut. Zähler von Weg 84 steigt bei jedem Vorbeikommen (liest den Zähler von Weg 3, kein Fix)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "Zähler von Weg 3 × 3 + 5",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL120.CPP:tevent_127",
+    "bereich": "Reiseereignis",
+    "ort": "Kräuterstelle an Weg 127",
+    "wirkung": "Gelingen: 3 Wirselkraut. Zähler von Weg 127 steigt bei jedem Vorbeikommen (liest den Zähler von Weg 3, kein Fix)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "Zähler von Weg 3 × 3 + 5",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL121.CPP:tevent_140",
+    "bereich": "Reiseereignis",
+    "ort": "Kräuterstelle an Weg 140",
+    "wirkung": "Gelingen: 2 Einbeeren. Zähler von Weg 140 steigt bei jedem Vorbeikommen (liest den Zähler von Weg 3, kein Fix)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "Zähler von Weg 153 × 3 + 5",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL121.CPP:tevent_153",
+    "bereich": "Reiseereignis",
+    "ort": "Kräuterstelle an Weg 153",
+    "wirkung": "Gelingen: 3 Tarnelen. Zähler von Weg 153 steigt bei jedem Vorbeikommen (Zähler bis 41: Byte-Überlauf, kein Fix)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "Zähler von Weg 153 × 3 + 5",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL122.CPP:tevent_165",
+    "bereich": "Reiseereignis",
+    "ort": "Kräuterstelle an Weg 165",
+    "wirkung": "Gelingen: 2 Wirselkraut, 3 Einbeeren, 1 Alraune. Zähler von Weg 165 steigt bei jedem Vorbeikommen (liest den Zähler von Weg 153; Fix 45 WX)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "Zähler von Weg 185 × 3 + 5",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL122.CPP:tevent_185",
+    "bereich": "Reiseereignis",
+    "ort": "Kräuterstelle an Weg 185",
+    "wirkung": "Gelingen: 2 Wirselkraut. Zähler von Weg 185 steigt bei jedem Vorbeikommen (Zähler bis 41: Byte-Überlauf, kein Fix)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "Zähler von Weg 3 × 3 + 5",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL123.CPP:tevent_201",
+    "bereich": "Reiseereignis",
+    "ort": "Kräuterstelle an Weg 201",
+    "wirkung": "Gelingen: 1 Wirselkraut. Zähler von Weg 201 steigt bei jedem Vorbeikommen (liest den Zähler von Weg 3; Fix 63 WX)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+5",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL195.CPP:dng04_handler",
+    "bereich": "Dungeon 4: Altsvellt-Sumpf",
+    "ort": "Belmart (9,20)",
+    "wirkung": "Gelingen (ab 0): 1 Belmart, einmalig",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL195.CPP:dng04_handler",
+    "bereich": "Dungeon 4: Altsvellt-Sumpf",
+    "ort": "Einbeeren (29,45)",
+    "wirkung": "keine Probe: 5 Einbeeren, einmalig",
+    "probe": false,
+    "gelingt_ab": ""
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "Träger",
+    "codestelle": "Quelle/Overlays/OVL085.CPP:give_hero_new_item",
+    "bereich": "Gegenstand",
+    "ort": "Sichel im Gepäck",
+    "wirkung": "+3 Pflanzenkunde, solange getragen (je Sichel)",
+    "probe": false,
+    "gelingt_ab": ""
+   }
+  ],
+  "im_code": "Sichel im Gepäck +3. Lager und Kräuterstellen siehe Abschnitt 1.",
+  "codestellen": [
+   "Quelle/Overlays/OVL071.CPP:Camp::gather_herbs",
+   "Quelle/Overlays/OVL113.CPP:tevent_003",
+   "Quelle/Overlays/OVL114.CPP:tevent_016",
+   "Quelle/Overlays/OVL114.CPP:tevent_036",
+   "Quelle/Overlays/OVL115.CPP:tevent_041",
+   "Quelle/Overlays/OVL116.CPP:tevent_063",
+   "Quelle/Overlays/OVL118.CPP:tevent_084",
+   "Quelle/Overlays/OVL120.CPP:tevent_127",
+   "Quelle/Overlays/OVL121.CPP:tevent_140",
+   "Quelle/Overlays/OVL121.CPP:tevent_153",
+   "Quelle/Overlays/OVL122.CPP:tevent_165",
+   "Quelle/Overlays/OVL122.CPP:tevent_185",
+   "Quelle/Overlays/OVL123.CPP:tevent_201",
+   "Quelle/Overlays/OVL195.CPP:dng04_handler",
+   "Quelle/Overlays/OVL085.CPP:give_hero_new_item",
+   "Quelle/Overlays/OVL076.CPP:test_skill"
+  ],
+  "deutung": "Wichtig für Kräuter im Lager und an den Kräuterstellen der Wege.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 30,
+  "name": "Tierkunde",
+  "konstante": "TA_TIERKUNDE",
+  "gruppe": "Natur",
+  "probe": "MU / KL / IN",
+  "steigerungen_je_stufe": 2,
+  "proben": 1,
+  "stellen": [
+   {
+    "zuschlag": "+6",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Spinnengeruch (24,17)",
+    "wirkung": "Original: Warnung vor Höhlenspinnen, sobald einer misslingt; mit Fix 366 A, sobald einer es schafft",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "schlechtester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL117.CPP:tevent_066",
+    "bereich": "Reiseereignis",
+    "ort": "Weg 66: Bärenjunges einfangen",
+    "wirkung": "keine Probe: Biss 2 LE, Tollwut 5 %, Wundfieber 45 %, danach +2 Tierkunde dauerhaft",
+    "probe": false,
+    "gelingt_ab": ""
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "schlechtester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL121.CPP:tevent_143",
+    "bereich": "Reiseereignis",
+    "ort": "Weg 143: Luchse",
+    "wirkung": "keine Probe: schwere Verletzung, CH −3 für 2 Tage, 10 AP und +1 Tierkunde dauerhaft",
+    "probe": false,
+    "gelingt_ab": ""
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL129.CPP:dragon_claw",
+    "bereich": "Dungeon (Ereignisobjekt)",
+    "ort": "Drachenklaue",
+    "wirkung": "keine Probe: Nennung im Text",
+    "probe": false,
+    "gelingt_ab": ""
+   }
+  ],
+  "im_code": "Zwei Reiseereignisse erhöhen das Talent dauerhaft (Weg 66: +2, Weg 143: +1).",
+  "codestellen": [
+   "Quelle/Overlays/OVL264.CPP:dng07_handler",
+   "Quelle/Overlays/OVL117.CPP:tevent_066",
+   "Quelle/Overlays/OVL121.CPP:tevent_143",
+   "Quelle/Overlays/OVL129.CPP:dragon_claw"
+  ],
+  "deutung": "Fast nur im Orkgefängnis gebraucht.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 31,
+  "name": "Wildnisleben",
+  "konstante": "TA_WILDNISLEBEN",
+  "gruppe": "Natur",
+  "probe": "IN / FF / GE",
+  "steigerungen_je_stufe": 2,
+  "proben": 2,
+  "stellen": [
+   {
+    "zuschlag": "Platz +5, Jahreszeit, Wetter",
+    "wer": "gewählter bzw. eingeteilter Held",
+    "codestelle": "Quelle/Overlays/OVL071.CPP:Camp::find_food",
+    "bereich": "Wildlager",
+    "ort": "Wasser suchen",
+    "wirkung": "Gelingen, Efferd-Wunder oder Regen: Wasser für alle (bei Regen 8 % Dumpfschädel)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL164.CPP:spring_event",
+    "bereich": "Reiseereignis",
+    "ort": "Quelle mit Fischen (spring_event), Wege 67 und 132; nur mit Angelhaken oder Netz",
+    "wirkung": "Gelingen: 2–10 Fische, bei 11/12 ein besonderer Fisch",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   }
+  ],
+  "im_code": "Lagerzuschläge siehe Abschnitt 1.",
+  "codestellen": [
+   "Quelle/Overlays/OVL071.CPP:Camp::find_food",
+   "Quelle/Overlays/OVL164.CPP:spring_event"
+  ],
+  "deutung": "Wichtig für Wasser im Lager.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 32,
+  "name": "Alchimie",
+  "konstante": "TA_ALCHIMIE",
+  "gruppe": "Wissen",
+  "probe": "MU / KL / FF",
+  "steigerungen_je_stufe": 3,
+  "proben": 1,
+  "stellen": [
+   {
+    "zuschlag": "je Rezept (siehe Tabelle)",
+    "wer": "vom Spieler gewählter Held",
+    "codestelle": "Quelle/Overlays/OVL074.CPP:do_alchemy",
+    "bereich": "Talent anwenden",
+    "ort": "Brauen nach Rezept (Lager, Herberge)",
+    "wirkung": "Gelingen: Trank; Misslingen: erste Zutat zurück, Rest und AE verbraucht",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   }
+  ],
+  "im_code": "Rezepte und Zuschläge siehe Abschnitt 1.",
+  "codestellen": [
+   "Quelle/Overlays/OVL074.CPP:do_alchemy"
+  ],
+  "deutung": "Lohnend für Tränke.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 33,
+  "name": "Alte Sprachen",
+  "konstante": "TA_ALTE_SPRACHEN",
+  "gruppe": "Wissen",
+  "probe": "KL / KL / IN",
+  "steigerungen_je_stufe": 3,
+  "proben": 1,
+  "stellen": [
+   {
+    "zuschlag": "4 − Zahl der Zwerge",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL064.CPP:dng12_altar_inscription",
+    "bereich": "Dungeon 12: Binge-Stollen",
+    "ort": "Altarinschrift",
+    "wirkung": "Gelingen: Inschrift entziffert",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL000.CPP:dng10_relief",
+    "bereich": "Dungeon 10: Zwergenbinge",
+    "ort": "Runeninschrift ohne Runendokument",
+    "wirkung": "keine Probe: kann sie nicht lesen",
+    "probe": false,
+    "gelingt_ab": ""
+   }
+  ],
+  "im_code": "",
+  "codestellen": [
+   "Quelle/Overlays/OVL064.CPP:dng12_altar_inscription",
+   "Quelle/Overlays/OVL000.CPP:dng10_relief"
+  ],
+  "deutung": "Nur an einer Stelle gebraucht; Zwerge in der Gruppe erleichtern.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 34,
+  "name": "Geographie",
+  "konstante": "TA_GEOGRAPHIE",
+  "gruppe": "Wissen",
+  "probe": "KL / KL / IN",
+  "steigerungen_je_stufe": 3,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Wird nirgends geprüft und von nichts verändert.",
+  "codestellen": [],
+  "deutung": "Steigerungen sind verschenkt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 35,
+  "name": "Geschichte",
+  "konstante": "TA_GESCHICHTE",
+  "gruppe": "Wissen",
+  "probe": "KL / KL / IN",
+  "steigerungen_je_stufe": 3,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Wird nirgends geprüft und von nichts verändert.",
+  "codestellen": [],
+  "deutung": "Steigerungen sind verschenkt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 36,
+  "name": "Götter/Kulte",
+  "konstante": "TA_GOETTER_KULTE",
+  "gruppe": "Wissen",
+  "probe": "KL / IN / CH",
+  "steigerungen_je_stufe": 3,
+  "proben": 2,
+  "stellen": [
+   {
+    "zuschlag": "+3",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL166.CPP:Sites::inn_vision",
+    "bereich": "Stadt",
+    "ort": "Vision in der Herberge (Sonderort)",
+    "wirkung": "Gelingen: Vision gedeutet (Merker g_sites_vision_ok), sonst g_sites_vision_failed",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+4",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Gravesh-Schrein",
+    "wirkung": "Gelingen: Hinweis, dass hier Ingerimm verehrt wird (den Streitkolben nehmen verärgert Ingerimm)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   }
+  ],
+  "im_code": "",
+  "codestellen": [
+   "Quelle/Overlays/OVL166.CPP:Sites::inn_vision",
+   "Quelle/Overlays/OVL267.CPP:dng08_handler"
+  ],
+  "deutung": "Zwei Stellen mit reiner Informationswirkung.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 37,
+  "name": "Kriegskunst",
+  "konstante": "TA_KRIEGSKUNST",
+  "gruppe": "Wissen",
+  "probe": "MU / KL / CH",
+  "steigerungen_je_stufe": 3,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Wird nirgends geprüft (in Sternenschweif auch nicht auf Reisen). Nur die Heldenerschaffung gibt einem Heldentyp +1.",
+  "codestellen": [],
+  "deutung": "Steigerungen sind verschenkt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 38,
+  "name": "Lesen",
+  "konstante": "TA_LESEN",
+  "gruppe": "Wissen",
+  "probe": "KL / KL / FF",
+  "steigerungen_je_stufe": 3,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Wird nirgends geprüft und von nichts verändert. Die automatische Steigerung (BSKILLS.DAT) hebt es bei allen Heldentypen bis 5.",
+  "codestellen": [],
+  "deutung": "Steigerungen sind verschenkt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 39,
+  "name": "Magiekunde",
+  "konstante": "TA_MAGIEKUNDE",
+  "gruppe": "Wissen",
+  "probe": "KL / KL / FF",
+  "steigerungen_je_stufe": 3,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Wird nirgends geprüft und von nichts verändert.",
+  "codestellen": [],
+  "deutung": "Steigerungen sind verschenkt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 40,
+  "name": "Sprachen",
+  "konstante": "TA_SPRACHEN",
+  "gruppe": "Wissen",
+  "probe": "KL / IN / CH",
+  "steigerungen_je_stufe": 3,
+  "proben": 2,
+  "stellen": [
+   {
+    "zuschlag": "+2",
+    "wer": "der lesende Held",
+    "codestelle": "Quelle/Overlays/OVL047.CPP:ItemUse::read_special",
+    "bereich": "Gegenstand",
+    "ort": "Runendokument lesen",
+    "wirkung": "Gelingen: Text übersetzt (30 Minuten)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+4",
+    "wer": "jeder Held einzeln",
+    "codestelle": "Quelle/Overlays/OVL084.CPP:print_item_description",
+    "bereich": "Gegenstand",
+    "ort": "Beschreibung des Gegenstands 341 (0x155)",
+    "wirkung": "misslingt einem: andere Beschreibung",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   }
+  ],
+  "im_code": "",
+  "codestellen": [
+   "Quelle/Overlays/OVL047.CPP:ItemUse::read_special",
+   "Quelle/Overlays/OVL084.CPP:print_item_description"
+  ],
+  "deutung": "Zwei Stellen, beide nur Text.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 41,
+  "name": "Abrichten",
+  "konstante": "TA_ABRICHTEN",
+  "gruppe": "Handwerk",
+  "probe": "MU / IN / CH",
+  "steigerungen_je_stufe": 2,
+  "proben": 0,
+  "stellen": [],
+  "im_code": "Wird nirgends geprüft und von nichts verändert.",
+  "codestellen": [],
+  "deutung": "Steigerungen sind verschenkt.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 42,
+  "name": "Fahrzeuge",
+  "konstante": "TA_FAHRZEUGE",
+  "gruppe": "Handwerk",
+  "probe": "IN / CH / FF",
+  "steigerungen_je_stufe": 2,
+  "proben": 2,
+  "stellen": [
+   {
+    "zuschlag": "±0",
+    "wer": "bester Held und ein zufälliger zweiter",
+    "codestelle": "Quelle/Overlays/OVL114.CPP:tevent_010",
+    "bereich": "Reiseereignis",
+    "ort": "Weg 10: Floß/Boot, erste Probe",
+    "wirkung": "beide gelingen: gut durch",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+3",
+    "wer": "dieselben beiden",
+    "codestelle": "Quelle/Overlays/OVL114.CPP:tevent_010",
+    "bereich": "Reiseereignis",
+    "ort": "Weg 10: zweite Probe nach Misslingen",
+    "wirkung": "vorher: der zweite verliert alle Proviantpakete und je ein Gepäckstück",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   }
+  ],
+  "im_code": "",
+  "codestellen": [
+   "Quelle/Overlays/OVL114.CPP:tevent_010"
+  ],
+  "deutung": "Nur an einer Stelle gebraucht.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 43,
+  "name": "Falschspiel",
+  "konstante": "TA_FALSCHSPIEL",
+  "gruppe": "Handwerk",
+  "probe": "MU / CH / FF",
+  "steigerungen_je_stufe": 2,
+  "proben": 1,
+  "stellen": [
+   {
+    "zuschlag": "±0",
+    "wer": "vom Spieler gewählter Held",
+    "codestelle": "Quelle/Overlays/OVL006.CPP:skill_cheat",
+    "bereich": "Talent anwenden",
+    "ort": "Schenke bei Andrang",
+    "wirkung": "Gelingen: 500–1000 Heller; Misslingen: Hausverbot in dieser Schenke",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   }
+  ],
+  "im_code": "Nur über „Talent anwenden“ in der Schenke, wenn sie voll ist (Andrang). Misslingen: Hausverbot in dieser Schenke.",
+  "codestellen": [
+   "Quelle/Overlays/OVL006.CPP:skill_cheat"
+  ],
+  "deutung": "Gute Geldquelle mit Risiko (Hausverbot).",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 44,
+  "name": "Heilen Gift",
+  "konstante": "TA_HEILEN_GIFT",
+  "gruppe": "Handwerk",
+  "probe": "MU / KL / IN",
+  "steigerungen_je_stufe": 2,
+  "proben": 3,
+  "stellen": [
+   {
+    "zuschlag": "±0",
+    "wer": "vom Spieler gewählter Held",
+    "codestelle": "Quelle/Overlays/OVL090.CPP:skill_cure_poison",
+    "bereich": "Talent anwenden",
+    "ort": "Gift erkennen",
+    "wirkung": "entfällt, wenn schon erkannt; Misslingen: Gift nicht erkannt",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "Giftzuschlag − 5",
+    "wer": "vom Spieler gewählter Held",
+    "codestelle": "Quelle/Overlays/OVL090.CPP:skill_cure_poison",
+    "bereich": "Talent anwenden",
+    "ort": "Gift heilen",
+    "wirkung": "Gelingen: Gift entfernt",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "gewünschte LE − 5",
+    "wer": "vom Spieler gewählter Held",
+    "codestelle": "Quelle/Overlays/OVL090.CPP:skill_cure_poison",
+    "bereich": "Talent anwenden",
+    "ort": "danach LE heilen",
+    "wirkung": "Gelingen: so viele LE; Misslingen: 3 LE Schaden (nie tödlich)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   }
+  ],
+  "im_code": "Giftzuschläge siehe Abschnitt 1. Sperre: 6 Stunden je Patient.",
+  "codestellen": [
+   "Quelle/Overlays/OVL090.CPP:skill_cure_poison"
+  ],
+  "deutung": "Wichtig, wenn kein Heiler erreichbar ist.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 45,
+  "name": "Heilen Krankheiten",
+  "konstante": "TA_HEILEN_KRANKHEITEN",
+  "gruppe": "Handwerk",
+  "probe": "MU / KL / CH",
+  "steigerungen_je_stufe": 2,
+  "proben": 3,
+  "stellen": [
+   {
+    "zuschlag": "−5",
+    "wer": "vom Spieler gewählter Held",
+    "codestelle": "Quelle/Overlays/OVL090.CPP:skill_cure_disease",
+    "bereich": "Talent anwenden",
+    "ort": "Krankheit erkennen",
+    "wirkung": "entfällt, wenn schon erkannt",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "Krankheitszuschlag − 5",
+    "wer": "vom Spieler gewählter Held",
+    "codestelle": "Quelle/Overlays/OVL090.CPP:skill_cure_disease",
+    "bereich": "Talent anwenden",
+    "ort": "Krankheit heilen (nur mit passendem Kraut)",
+    "wirkung": "Gelingen: geheilt, Ergebnis = geheilte LE, Kraut verbraucht; Misslingen: 3 LE Schaden. Wundfieber und Blaue Keuche lassen sich so nicht heilen",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+10 − 5 (ohne Erkennen)",
+    "wer": "vom Spieler gewählter Heiler",
+    "codestelle": "Quelle/Overlays/OVL082.CPP:rabies_effect",
+    "bereich": "Krankheit",
+    "ort": "Tollwutanfall eines Helden",
+    "wirkung": "wie oben",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   }
+  ],
+  "im_code": "Krankheitszuschläge siehe Abschnitt 1. Benötigt das passende Heilkraut. Sperre: 6 Stunden je Patient.",
+  "codestellen": [
+   "Quelle/Overlays/OVL090.CPP:skill_cure_disease",
+   "Quelle/Overlays/OVL082.CPP:rabies_effect"
+  ],
+  "deutung": "Wichtig, wenn kein Heiler erreichbar ist.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 46,
+  "name": "Heilen Wunden",
+  "konstante": "TA_HEILEN_WUNDEN",
+  "gruppe": "Handwerk",
+  "probe": "KL / CH / FF",
+  "steigerungen_je_stufe": 2,
+  "proben": 2,
+  "stellen": [
+   {
+    "zuschlag": "−5",
+    "wer": "vom Spieler gewählter Held",
+    "codestelle": "Quelle/Overlays/OVL006.CPP:skill_heal_wounds",
+    "bereich": "Talent anwenden",
+    "ort": "Wunden heilen, erste Probe",
+    "wirkung": "Misslingen: zu 35 % Wundfieber; Sperre 36 Stunden je Patient",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "−5",
+    "wer": "vom Spieler gewählter Held",
+    "codestelle": "Quelle/Overlays/OVL006.CPP:skill_heal_wounds",
+    "bereich": "Talent anwenden",
+    "ort": "Wunden heilen, zweite Probe",
+    "wirkung": "Gelingen: TaW an LE; Misslingen: 3 LE Schaden. Die doppelte Probe ist als Fehler gemeldet (Nr. 117), im Patch nicht geändert",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   }
+  ],
+  "im_code": "Zwei Proben hintereinander (beide −5). Der Fehler „Probe doppelt gewürfelt“ ist bekannt (Nr. 117), im Patch aber nicht umgesetzt.",
+  "codestellen": [
+   "Quelle/Overlays/OVL006.CPP:skill_heal_wounds"
+  ],
+  "deutung": "Nützlich, aber wegen der zwei Proben riskanter als nötig.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 47,
+  "name": "Musizieren",
+  "konstante": "TA_MUSIZIEREN",
+  "gruppe": "Handwerk",
+  "probe": "KL / IN / FF",
+  "steigerungen_je_stufe": 2,
+  "proben": 2,
+  "stellen": [
+   {
+    "zuschlag": "±0",
+    "wer": "vom Spieler gewählter Held",
+    "codestelle": "Quelle/Overlays/OVL006.CPP:skill_music",
+    "bereich": "Talent anwenden",
+    "ort": "Schenke bei Andrang (Harfe, Laute oder Flöte nötig)",
+    "wirkung": "Gelingen: 100–300 Heller; danach 8 Stunden gesperrt",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "vom Spieler gewählter Held",
+    "codestelle": "Quelle/Overlays/OVL006.CPP:skill_dance",
+    "bereich": "Talent anwenden",
+    "ort": "Tanzen für Geld (Original, ohne Fix 214)",
+    "wirkung": "Original würfelt hier Musizieren statt Tanzen (Fix 214 WX)",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL063.CPP:dng12_forge",
+    "bereich": "Dungeon 12: Binge-Stollen",
+    "ort": "Schmiede: Zange am Amboss",
+    "wirkung": "keine Probe: Nennung im Text",
+    "probe": false,
+    "gelingt_ab": ""
+   }
+  ],
+  "im_code": "Braucht Harfe, Laute oder Flöte (zuerst beim Helden, sonst in der Gruppe).",
+  "codestellen": [
+   "Quelle/Overlays/OVL006.CPP:skill_music",
+   "Quelle/Overlays/OVL006.CPP:skill_dance",
+   "Quelle/Overlays/OVL063.CPP:dng12_forge"
+  ],
+  "deutung": "Geldquelle in der Schenke.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 48,
+  "name": "Schlösser",
+  "konstante": "TA_SCHLOESSER",
+  "gruppe": "Handwerk",
+  "probe": "IN / FF / FF",
+  "steigerungen_je_stufe": 2,
+  "proben": 9,
+  "stellen": [
+   {
+    "zuschlag": "Schlossart 0 bis +30 (gesperrt 99); versiegelt doppelt",
+    "wer": "Held, der die Dietriche trägt (handlungsunfähig: zufälliger Held)",
+    "codestelle": "Quelle/Overlays/OVL108.CPP:Lock::pick",
+    "bereich": "Türen",
+    "ort": "Schloss mit Dietrichen öffnen",
+    "wirkung": "Gelingen (ab 0): offen; Misslingen: Fallenfolge bzw. Meldung",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "Truhenart 0 bis +30 (gesperrt 99, Art 16: +157)",
+    "wer": "Held, der die Dietriche trägt",
+    "codestelle": "Quelle/Overlays/OVL078.CPP:Chest::pick",
+    "bereich": "Truhen",
+    "ort": "Truhe mit Dietrichen öffnen",
+    "wirkung": "Gelingen (ab 0): offen",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+10",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL031.CPP:Ev::showhouse",
+    "bereich": "Stadt: Lowangen",
+    "ort": "Einbruch ins Schauhaus: Fensterläden (nachts)",
+    "wirkung": "Gelingen: leise offen; Misslingen: +1 Lärmpunkt",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+20",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL130.CPP:dng02_handler",
+    "bereich": "Dungeon 2: Keller des Namenlosen-Dieners",
+    "ort": "Geheimer Schalter (2,5)",
+    "wirkung": "Gelingen (ab 0): Geheimtür offen",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+10",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL130.CPP:dng02_handler",
+    "bereich": "Dungeon 2: Keller des Namenlosen-Dieners",
+    "ort": "Schlüsselloch (17,18)",
+    "wirkung": "Gelingen (ab 0) und Bronzeschlüssel: Wand öffnet sich",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+15",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL131.CPP:dng03_handler",
+    "bereich": "Dungeon 3: Gewölbe des Namenlosen-Kults",
+    "ort": "Schreibtisch (5,1), Geheimfach",
+    "wirkung": "Misslingen: Giftnadel",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+12",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL131.CPP:dng03_handler",
+    "bereich": "Dungeon 3: Gewölbe des Namenlosen-Kults",
+    "ort": "Geheimtür (14,17)",
+    "wirkung": "Gelingen (ab 0): Tür geöffnet",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+12",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL131.CPP:dng03_handler",
+    "bereich": "Dungeon 3: Gewölbe des Namenlosen-Kults",
+    "ort": "Geheimtür (11,12)",
+    "wirkung": "Gelingen (ab 0): Tür geöffnet",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+3 bzw. +5",
+    "wer": "vom Spieler gewählter Held (Vorauswahl: bester)",
+    "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_bolt_trap",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Bolzenfalle entschärfen (0,21) bzw. (19,2)",
+    "wirkung": "Gelingen (ab 0): entschärft; Misslingen: 8–15 LE, Lärm",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL061.CPP:dng11_winch",
+    "bereich": "Dungeon 11: Binge",
+    "ort": "Kurbel der Fallblock-Mechanik",
+    "wirkung": "keine Probe: Nennung im Text",
+    "probe": false,
+    "gelingt_ab": ""
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL066.C:dng14_floor_plate",
+    "bereich": "Dungeon 14: Binge mit Wasserbecken",
+    "ort": "Bodenplatte ohne Werkzeug",
+    "wirkung": "keine Probe: Nennung im Text",
+    "probe": false,
+    "gelingt_ab": ""
+   }
+  ],
+  "im_code": "Phex-Wunder: +1 für 3 Tage. Schloss- und Truhenarten siehe Abschnitt 1.",
+  "codestellen": [
+   "Quelle/Overlays/OVL108.CPP:Lock::pick",
+   "Quelle/Overlays/OVL078.CPP:Chest::pick",
+   "Quelle/Overlays/OVL031.CPP:Ev::showhouse",
+   "Quelle/Overlays/OVL130.CPP:dng02_handler",
+   "Quelle/Overlays/OVL131.CPP:dng03_handler",
+   "Quelle/Overlays/OVL267.CPP:dng08_bolt_trap",
+   "Quelle/Overlays/OVL061.CPP:dng11_winch",
+   "Quelle/Overlays/OVL066.C:dng14_floor_plate"
+  ],
+  "deutung": "Wichtig für Türen, Truhen und Fallen; der Held mit den Dietrichen würfelt, nicht der beste.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 49,
+  "name": "Taschendiebstahl",
+  "konstante": "TA_TASCHENDIEBSTAHL",
+  "gruppe": "Handwerk",
+  "probe": "MU / IN / FF",
+  "steigerungen_je_stufe": 2,
+  "proben": 1,
+  "stellen": [
+   {
+    "zuschlag": "±0",
+    "wer": "vom Spieler gewählter Held",
+    "codestelle": "Quelle/Overlays/OVL006.CPP:skill_pickpocket",
+    "bereich": "Talent anwenden",
+    "ort": "Schenke bei Andrang oder Laden",
+    "wirkung": "Gelingen: 500–1000 Heller; Misslingen: die Gruppe verliert ALLES Geld, Hausverbot und hinaus",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   }
+  ],
+  "im_code": "Phex-Wunder: +1 für 3 Tage.",
+  "codestellen": [
+   "Quelle/Overlays/OVL006.CPP:skill_pickpocket"
+  ],
+  "deutung": "Hohe Strafe: Misslingen kostet das ganze Geld der Gruppe.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 50,
+  "name": "Gefahrensinn",
+  "konstante": "TA_GEFAHRENSINN",
+  "gruppe": "Intuition",
+  "probe": "KL / IN / IN",
+  "steigerungen_je_stufe": 1,
+  "proben": 1,
+  "stellen": [
+   {
+    "zuschlag": "+2",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL119.CPP:tevent_111",
+    "bereich": "Reiseereignis",
+    "ort": "Weg 111: Steinschlag in der Schlucht",
+    "wirkung": "Misslingen: Held verschüttet, LE bis auf 1; Weg versperrt",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "schlechtester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL121.CPP:tevent_142",
+    "bereich": "Reiseereignis",
+    "ort": "Weg 142: lockerer Stein",
+    "wirkung": "keine Probe: Sturz, angeseilt 2W6 LE (nicht unter 3), sonst schwerer",
+    "probe": false,
+    "gelingt_ab": ""
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "Träger",
+    "codestelle": "Quelle/Overlays/OVL085.CPP:give_hero_new_item",
+    "bereich": "Gegenstand",
+    "ort": "Kristallkugel im Gepäck",
+    "wirkung": "+2 Gefahrensinn, solange getragen (je Kugel)",
+    "probe": false,
+    "gelingt_ab": ""
+   }
+  ],
+  "im_code": "Kristallkugel im Gepäck +2.",
+  "codestellen": [
+   "Quelle/Overlays/OVL119.CPP:tevent_111",
+   "Quelle/Overlays/OVL121.CPP:tevent_142",
+   "Quelle/Overlays/OVL085.CPP:give_hero_new_item",
+   "Quelle/Overlays/OVL076.CPP:test_skill"
+  ],
+  "deutung": "Nur an einer Stelle geprüft.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ },
+ {
+  "nr": 51,
+  "name": "Sinnesschärfe",
+  "konstante": "TA_SINNESSCHAERFE",
+  "gruppe": "Intuition",
+  "probe": "KL / IN / IN",
+  "steigerungen_je_stufe": 1,
+  "proben": 35,
+  "stellen": [
+   {
+    "zuschlag": "+5",
+    "wer": "jeder handlungsfähige Held der Reihe nach, bis einer sie findet",
+    "codestelle": "Quelle/Overlays/OVL001.C:dng16_stone_plate",
+    "bereich": "Dungeon 16: Ingerimms Schmiede",
+    "ort": "Steinplatte entdecken",
+    "wirkung": "Gelingen: Platte gefunden",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "±0",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL060.CPP:dng10_coal_basin",
+    "bereich": "Dungeon 10: Zwergenbinge",
+    "ort": "Kohlebecken durchsuchen",
+    "wirkung": "Gelingen: Ring entdeckt, dann Körperbeherrschung",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "8 − 3/2/2 je schon gefundener Falle",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL061.CPP:dng11_bolt_trap",
+    "bereich": "Dungeon 11: Binge",
+    "ort": "Bolzenfallen 1–3 entdecken",
+    "wirkung": "Gelingen: Falle entdeckt",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+6",
+    "wer": "jeder handlungsfähige Held der Reihe nach",
+    "codestelle": "Quelle/Overlays/OVL064.CPP:dng12_rotten_beams",
+    "bereich": "Dungeon 12: Binge-Stollen",
+    "ort": "morsche Deckenbalken",
+    "wirkung": "Gelingen: Warnung, 10 AP",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+5",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL130.CPP:dng02_handler",
+    "bereich": "Dungeon 2: Keller des Namenlosen-Dieners",
+    "ort": "Regal mit Gartengeräten (zweiter Besuch)",
+    "wirkung": "Gelingen (ab 0): Bronzeschlüssel im Stiefel",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+5",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL130.CPP:dng02_handler",
+    "bereich": "Dungeon 2: Keller des Namenlosen-Dieners",
+    "ort": "Krüge (7,9) (zweiter Besuch)",
+    "wirkung": "Gelingen (ab 0): Trockenwirselkraut",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+5",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL130.CPP:dng02_handler",
+    "bereich": "Dungeon 2: Keller des Namenlosen-Dieners",
+    "ort": "Papiere (27,5)",
+    "wirkung": "Gelingen (ab 0): Rezept für Schlaftrunk",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+5",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL131.CPP:dng03_handler",
+    "bereich": "Dungeon 3: Gewölbe des Namenlosen-Kults",
+    "ort": "Schreibtisch (5,1)",
+    "wirkung": "Gelingen (ab 0): Geheimfach, dann Schlösser +15",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+10",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL129.CPP:area_events::notice",
+    "bereich": "Dungeon 3: Gewölbe des Namenlosen-Kults",
+    "ort": "Hinweise auf das Losungswort (vier Felder)",
+    "wirkung": "Gelingen (ab 0), solange das Losungswort ungelöst ist: Buchstaben bemerkt",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL131.CPP:dng03_handler",
+    "bereich": "Dungeon 3: Gewölbe des Namenlosen-Kults",
+    "ort": "Zahlenschloss",
+    "wirkung": "keine Probe: Nennung im Text",
+    "probe": false,
+    "gelingt_ab": ""
+   },
+   {
+    "zuschlag": "+8",
+    "wer": "zufälliger Held",
+    "codestelle": "Quelle/Overlays/OVL132.CPP:dng01_skull_ornament",
+    "bereich": "Dungeon 1: Gewölbe unter Tjolmar",
+    "ort": "Totenkopf-Ornament, erster Blick",
+    "wirkung": "Gelingen: etwas stimmt nicht",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+12",
+    "wer": "zufälliger Held",
+    "codestelle": "Quelle/Overlays/OVL132.CPP:dng01_skull_ornament",
+    "bereich": "Dungeon 1: Gewölbe unter Tjolmar",
+    "ort": "Totenkopf-Ornament, zweiter Blick",
+    "wirkung": "Gelingen: Mechanismus entdeckt",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+5",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL195.CPP:dng04_handler",
+    "bereich": "Dungeon 4: Altsvellt-Sumpf",
+    "ort": "Gestrüpp (22,1)",
+    "wirkung": "Gelingen (ab 0): Durchgang erkannt",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+3",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL195.CPP:dng04_snake",
+    "bereich": "Dungeon 4: Altsvellt-Sumpf",
+    "ort": "Kvillotter (vier Felder, erstes Betreten sicher, sonst 15 %)",
+    "wirkung": "Gelingen (ab 0): Schlange erschlagen; Misslingen: Biss",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+7",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
+    "bereich": "Dungeon 5: Phex-Tempel",
+    "ort": "Fallgrube (20,2) (einmalig)",
+    "wirkung": "Gelingen (ab 0): Grube erkannt",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+15",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
+    "bereich": "Dungeon 5: Phex-Tempel",
+    "ort": "Geheimtür (26,6)",
+    "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+20",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
+    "bereich": "Dungeon 5: Phex-Tempel",
+    "ort": "Geheimtür (2,4)",
+    "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+10",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
+    "bereich": "Dungeon 5: Phex-Tempel",
+    "ort": "Geheimtür (24,4)",
+    "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+15",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
+    "bereich": "Dungeon 5: Phex-Tempel",
+    "ort": "Geheimtür (13,7)",
+    "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+15",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
+    "bereich": "Dungeon 5: Phex-Tempel",
+    "ort": "Geheimtür (2,21)",
+    "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+20",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
+    "bereich": "Dungeon 5: Phex-Tempel",
+    "ort": "Geheimtür (8,26)",
+    "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+10",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
+    "bereich": "Dungeon 5: Phex-Tempel",
+    "ort": "Geheimtür (6,17)",
+    "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+20",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
+    "bereich": "Dungeon 5: Phex-Tempel",
+    "ort": "Geheimtür (23,12)",
+    "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+4",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Stolperdraht (25,24)",
+    "wirkung": "Gelingen (ab 0): entdeckt; Misslingen: Draht ausgelöst",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+10",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Wand mit Schlüsselloch (20,10)",
+    "wirkung": "Gelingen (ab 0): Tür erkannt, mit passendem Schlüssel offen",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+10",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Wand mit Schlüsselloch (14,11)",
+    "wirkung": "wie oben",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+4",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL262.CPP:dng06_pit",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Klappgruben (5,19), (25,21), nicht scharf",
+    "wirkung": "Gelingen (ab 0): Hinweis",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+4",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL262.CPP:dng06_pit",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Klappgruben, scharf",
+    "wirkung": "Gelingen (ab 0): Warnung; Misslingen: Sturz",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+6",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL262.CPP:dng06_beetle_pit",
+    "bereich": "Dungeon 6: Orkfestung, Ebene 1",
+    "ort": "Schrötergrube (20,8)",
+    "wirkung": "Gelingen (ab 0): erkannt; Misslingen: 8–15 LE für alle",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+4",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Fallgrube (24,13) (ohne Alarm)",
+    "wirkung": "Gelingen: Grube erkannt",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+4",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Fallgrube (18,3) (ohne Alarm)",
+    "wirkung": "Gelingen: Grube erkannt",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+4",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Fallgrube (12,3) (ohne Alarm)",
+    "wirkung": "Gelingen: Grube erkannt",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+6",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL265.CPP:dng07_shelves",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Regal mit Orkrüstungen",
+    "wirkung": "Gelingen: verdächtiges Regal",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+4",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL265.CPP:dng07_shelves",
+    "bereich": "Dungeon 7: Orkgefängnis",
+    "ort": "Wand hinter dem Regal",
+    "wirkung": "Gelingen: Loch in der Wand gefunden",
+    "probe": true,
+    "gelingt_ab": "> 0"
+   },
+   {
+    "zuschlag": "+4",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL268.CPP:dng08_pit",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Klappgrube (21,14), nicht scharf",
+    "wirkung": "Gelingen (ab 0): Hinweis",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "+4",
+    "wer": "erster handlungsfähiger Held",
+    "codestelle": "Quelle/Overlays/OVL268.CPP:dng08_pit",
+    "bereich": "Dungeon 8: Orkfestung, Ebene 3",
+    "ort": "Klappgrube, scharf (nur bei Alarm)",
+    "wirkung": "Gelingen (ab 0): Warnung; Misslingen: Sturz",
+    "probe": true,
+    "gelingt_ab": ">= 0"
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "bester Held der Gruppe (Summe)",
+    "codestelle": "Quelle/Overlays/OVL113.CPP:tevent_007",
+    "bereich": "Reiseereignis",
+    "ort": "Weg 7 (Elfen), Weg 48 (Waffenklirren), Weg 110 (Stolleneingang)",
+    "wirkung": "keine Probe: der aufmerksamste Held wird im Text genannt",
+    "probe": false,
+    "gelingt_ab": ""
+   },
+   {
+    "zuschlag": "keine Probe",
+    "wer": "Zaubernder",
+    "codestelle": "Quelle/Overlays/OVL235.CPP",
+    "bereich": "Zauber",
+    "ort": "Adleraug und Luchsenohr",
+    "wirkung": "+7 für 540 Zeittakte (6 Minuten)",
+    "probe": false,
+    "gelingt_ab": ""
+   }
+  ],
+  "im_code": "Zauber Adleraug und Luchsenohr +7 (6 Minuten). Häufigste Probe in den Dungeons.",
+  "codestellen": [
+   "Quelle/Overlays/OVL001.C:dng16_stone_plate",
+   "Quelle/Overlays/OVL060.CPP:dng10_coal_basin",
+   "Quelle/Overlays/OVL061.CPP:dng11_bolt_trap",
+   "Quelle/Overlays/OVL064.CPP:dng12_rotten_beams",
+   "Quelle/Overlays/OVL130.CPP:dng02_handler",
+   "Quelle/Overlays/OVL131.CPP:dng03_handler",
+   "Quelle/Overlays/OVL129.CPP:area_events::notice",
+   "Quelle/Overlays/OVL132.CPP:dng01_skull_ornament",
+   "Quelle/Overlays/OVL195.CPP:dng04_handler",
+   "Quelle/Overlays/OVL195.CPP:dng04_snake",
+   "Quelle/Overlays/OVL204.CPP:dng05_handler",
+   "Quelle/Overlays/OVL261.CPP:dng06_handler",
+   "Quelle/Overlays/OVL262.CPP:dng06_pit",
+   "Quelle/Overlays/OVL262.CPP:dng06_beetle_pit",
+   "Quelle/Overlays/OVL264.CPP:dng07_handler",
+   "Quelle/Overlays/OVL265.CPP:dng07_shelves",
+   "Quelle/Overlays/OVL268.CPP:dng08_pit",
+   "Quelle/Overlays/OVL113.CPP:tevent_007",
+   "Quelle/Overlays/OVL235.CPP",
+   "Quelle/Overlays/OVL076.CPP:test_skill"
+  ],
+  "deutung": "Das wichtigste Dungeon-Talent; meist würfelt der erste Held der Gruppe.",
+  "status": "im Code geprüft, im Spiel unbestätigt"
+ }
+]

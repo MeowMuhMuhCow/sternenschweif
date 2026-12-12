@@ -72,6 +72,16 @@ void fig_enemy_attack_enemy(Fight far *f, struct enemy far *att, struct enemy fa
 		/* Angriffspatzer */
 		Lst_add2(g_fight_list, 3, 0, MSG_ENEMY, HERO(att));
 		k = random_interval(2, 12);
+#if FIX_PROBENLOG
+		/* Probenlog: Patzerfolge, Zeile Art 9 Typ 27 (Wurf 2..12, 1 Attacke- / 2 Paradepatzer, 0 Held / 1 Gegner
+		 * patzt, Gegnerart des Patzenden bzw. -1); nur abgelesen */
+		{
+			signed short pw[5];
+
+			pw[0] = 27; pw[1] = k; pw[2] = 1; pw[3] = 1; pw[4] = att->mon_id;
+			probenlog(9, (char far *)0, 5, pw);
+		}
+#endif
 #if FIX_0001
 		/* Fix #1: dangling else: Patzerfolgen 9..12 haengen am Test k >= 3 && k <= 8 */
 		if (k >= 3 && k <= 8) {
@@ -134,6 +144,16 @@ void fig_enemy_attack_enemy(Fight far *f, struct enemy far *att, struct enemy fa
 				hit = 1;
 				Lst_add2(g_fight_list, 4, 0, MSG_ENEMY, HERO(def));
 				k = random_interval(2, 12);
+#if FIX_PROBENLOG
+				/* Probenlog: Patzerfolge, Zeile Art 9 Typ 27 (Wurf 2..12, 1 Attacke- / 2 Paradepatzer, 0 Held / 1 Gegner
+				 * patzt, Gegnerart des Patzenden bzw. -1); nur abgelesen */
+				{
+					signed short pw[5];
+
+					pw[0] = 27; pw[1] = k; pw[2] = 2; pw[3] = 1; pw[4] = def->mon_id;
+					probenlog(9, (char far *)0, 5, pw);
+				}
+#endif
 				if (k >= 3 && k <= 8) {
 					f->atk_twice = 1;
 					if (random_schweif(20) <= at) {

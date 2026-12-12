@@ -35,6 +35,7 @@
 #include <stdio.h>
 #include <bios.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
 
 /* Ortsname in die Textleiste: Farbe 0xff als int wie im Original */
 #define LOC_TEXTBAR(t) ((void (*)(void far *, char far *, signed short))screen_textbar)(g_screen, t, 0xff)
@@ -358,7 +359,20 @@ void Inn::sleep()
 		}
 		if (g_loc_id >= 4 && g_loc_id <= 12) {
 			r = random_schweif(100);
+#if FIX_PROBENLOG
+			/* Probenlog: naechtlicher Dieb in der Herberge, Zeile Art 9 Typ 26 (W100, Schwelle, Dieb kommt); nur abgelesen */
+			{
+				signed short pw[4];
+
+				pw[0] = 26; pw[1] = r; pw[2] = FIX_TESTCHANCEN ? 90 : 20; pw[3] = (r <= pw[2]);
+				probenlog(9, (char far *)0, 4, pw);
+			}
+#endif
+#if FIX_TESTCHANCEN
+			if (r <= 90) {	/* TEST-Fassung (Nr. 4, 51): naechtlicher Dieb in der Herberge zu 90 % statt 20 % */
+#else
 			if (r <= 20) {
+#endif
 				quit = 0;
 				g_resting = 1;
 				wait_midnight();

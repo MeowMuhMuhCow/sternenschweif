@@ -523,7 +523,14 @@ void hero_fur_tick(struct hero far *h)
 					else {
 						helper = g_group->heroes[k];
 						{
+#if FIX_0381
+							/* Fix #381: k ist die Heldennummer aus group_find_item, gebraucht wird der Inventarplatz der
+							 * Fackel (wie bei "waschen" oben mit get_item_pos) - sonst "Fackel verbraucht" bzw. ein
+							 * Koerpergegenstand auf Platz k wurde zur brennenden Fackel */
+							ItemUse o(helper, 0, get_item_pos(helper, 0x41), 0x41, 1);
+#else
 							ItemUse o(helper, 0, k, 0x41, 1);
+#endif
 
 							o.use();
 						}

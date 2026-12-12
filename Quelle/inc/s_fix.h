@@ -140,7 +140,7 @@
  * FIX_0128   wichtig  mittel    -       ja         Fahrender Haendler: falsche Menge beim Zuruecklegen
  * FIX_0129   wichtig  mittel    -       ja         Speicherfehler loescht die falsche Datei
  * FIX_0130   wichtig  mittel    -       ja         Gulmondblatt: Spieltext durch Heldennamen ersetzt
- * FIX_0131   alles    egal      -       ja         Starker Zaubertrank nennt Lebenspunkte
+ * FIX_0131   alles    egal      -       ja         Starker Zaubertrank: Einheit "punkte" klein (Lotos-Flasche 1.5 zurueckgenommen)
  * FIX_0132   alles    egal      -       ja         Ortsszene: Musikwahl zufaellig
  * FIX_0133   alles    egal      -       ja         Binge: Position doppelt gesetzt
  * FIX_0134   wichtig  mittel    -       teilweise  Schwarzmagier-Szene: Abschlusstext und Ton fehlen
@@ -174,7 +174,7 @@
  * FIX_0162   alles    egal      -       teilweise  Reisekarte: Ortssuche ohne Grenze
  * FIX_0163   alles    egal      -       teilweise  Heldenzauber: Lesen hinter der Tabelle
  * FIX_0164   alles    egal      -       ja         Ingerimms Schmiede: Schreiben hinter das Feld
- * FIX_0165   wichtig  mittel    -       ja         DSA-1-Import: Gegenstaende gehen verloren
+ * FIX_0165   wichtig  mittel    -       ja         DSA-1-Import: Magier/Hexe mit vollem Rucksack verlieren Platz 1 (1.5 repariert)
  * FIX_0166   wichtig  mittel    ja      ja         Nihilatio Gravitas ueber die AE hinaus
  * FIX_0167   alles    egal      -       ja         Sonderkampf-Sequenzen: doppeltes Freigeben
  * FIX_0168   alles    egal      -       ja         Kampfaufbau: leere Pruefung
@@ -206,7 +206,7 @@
  * FIX_0194   wichtig  mittel    -       teilweise  Orkfestung Ebene 3: Schaden bei jedem Betreten
  * FIX_0195   alles    egal      -       ja         Abblenden: Palette nur teilweise geloescht
  * FIX_0196   wichtig  mittel    -       teilweise  Treffen mit Teilgruppen unterwegs unzuverlaessig
- * FIX_0197   wichtig  mittel    -       ja         Spielstand laden: eine Einstellung geht verloren
+ * FIX_0197   wichtig  mittel    -       ja         Spielstand laden: Blickrichtung geht verloren (1.5 berichtigt)
  * FIX_0198   alles    egal      -       ja         Ohne EMS: falsche Pixel im Bildschirmrahmen
  * FIX_0199   wichtig  kritisch  ja      ja         Unrathaufen im Orkgefaengnis: endlos Gegenstaende
  * FIX_0200   alles    egal      -       teilweise  Automatische Zielwahl bevorzugt eine Seite
@@ -280,6 +280,9 @@
  * FIX_0376   alles    egal      -       nein       Textfehler "Rechstschritt"
  * FIX_0377   wichtig  mittel    -       ja         Visibili wirkt nur auf den Zaubernden
  * FIX_0378   wichtig  mittel    -       ja         Gardianum schuetzt nicht
+ * FIX_0379   wichtig  mittel    -       ja         DSA-1-Import setzt den Spielmodus auf Anfaenger zurueck (1.5)
+ * FIX_0380   alles    egal      -       ja         Shift in Texteingaben verschiebt das Fenster, Buchstabe fehlt (Komfort, 1.5)
+ * FIX_0381   wichtig  mittel    -       ja         Binge, Pelz abfackeln: Heldennummer statt Inventarplatz (1.5)
  */
 #ifndef S_FIX_H
 #define S_FIX_H
@@ -303,9 +306,18 @@
 
 /* Zusatzfunktion, keine Fehlerbehebung: Probenlog. Jede Probe wird als Zahlenzeile an PROBEN.CSV im Spielordner
  * angehaengt, aber nur, wenn diese Datei schon da ist (Datei anlegen = Log an). Spiel und Spielstand bleiben gleich.
- * Umsetzung: s_plog.h (static je Overlay), Aufrufe in O076, O091, O158..O161. */
+ * Umsetzung: s_plog.h (static je Overlay), Aufrufe in O076, O091, O158..O161, Stufenanstieg O086/O087, ab 1.5
+ * Ereignisse und Schaden (Art 9/10, Liste in s_plog.h) in weiteren Overlays. */
 #ifndef FIX_PROBENLOG
 #define FIX_PROBENLOG FIX_STUFE_W
+#endif
+
+/* Testhilfe, keine Fehlerbehebung (ab 1.5): FIX_TESTCHANCEN 1 macht seltene Ereignisse gezielt erreichbar (nur die
+ * Testfassung SCHWEIF_TEST_CHANCEN = ALLES + dieser Schalter; nie zum normalen Spielen). Geheimtuer Dungeon 3 50 % (Nr. 102),
+ * Fund beim Tauchen (Nr. 361), naechtlicher Dieb in der Herberge 90 % (Nr. 4, 51), Stadtereignis 50 % je Schritt (Nr. 206),
+ * Tollwut durch Tierbiss sicher (Nr. 215), Zufallsbegegnung auf Reisen 1:10 je Wegpunkt (Nr. 8). */
+#ifndef FIX_TESTCHANCEN
+#define FIX_TESTCHANCEN 0
 #endif
 
 #ifndef FIX_0001
@@ -1087,6 +1099,15 @@
 #endif
 #ifndef FIX_0378
 #define FIX_0378 FIX_STUFE_W
+#endif
+#ifndef FIX_0379
+#define FIX_0379 FIX_STUFE_W
+#endif
+#ifndef FIX_0380
+#define FIX_0380 FIX_STUFE_A
+#endif
+#ifndef FIX_0381
+#define FIX_0381 FIX_STUFE_W
 #endif
 
 #endif

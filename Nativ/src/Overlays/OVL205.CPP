@@ -378,7 +378,15 @@ signed short Win::wait(Input far *in)
 			g_key_ascii = CH_ESC;
 			g_mouse_rclick = 0;
 		}
+#if FIX_0380
+		/* Fix #380 (Komfort): waehrend einer Texteingabe (Spielstand- oder Heldenname) startet die Umschalttaste kein
+		 * Fensterverschieben mehr - sonst ging der mit Shift getippte Buchstabe verloren. Ziehen mit der Maus am Titel
+		 * bleibt; ausserhalb von Texteingaben bleibt auch Shift wie im Original. */
+		if (!g_win_centered && (g_action == ACT_TITLE || (g_key_shift && in == 0)) &&
+		    (g_mouse_ldown || (g_key_shift && in == 0))) {
+#else
 		if (!g_win_centered && (g_action == ACT_TITLE || g_key_shift) && (g_mouse_ldown || g_key_shift)) {
+#endif
 			drag(x, y, w, h);
 			if (new_x != x || new_y != y) {
 				mouse_hide(0);

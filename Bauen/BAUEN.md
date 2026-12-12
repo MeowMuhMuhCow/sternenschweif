@@ -36,6 +36,8 @@ Fehlerbehebungen (Schalter `FIX_nnnn` in `Quelle\inc\s_fix.h`, Liste in `FIXES.m
 |---|---|---|
 | `BAUEN.bat wichtig` | `Build\SCHWEIF_FIX_WICHTIG.EXE` | Behebungen der Kategorien *kritisch* und *mittel* (`FIX_BUGS=1`) |
 | `BAUEN.bat alles` | `Build\SCHWEIF_FIX_ALLES.EXE` | zusätzlich alle *egal*-Fehler (`FIX_BUGS=2`) |
+| `BAUEN.bat probenlog` | `Build\SCHWEIF_ORIGINAL_PROBENLOG.EXE` | Original ohne Behebungen, nur mit Probenlog (würfelgleich) |
+| `BAUEN.bat test` | `Build\SCHWEIF_TEST_CHANCEN.EXE` | ab 1.5: wie ALLES, seltene Ereignisse häufiger (`FIX_TESTCHANCEN=1`), nur zum Prüfen |
 
 Gestartet werden sie mit `SCHWEIF_FIX_WICHTIG_STARTEN.bat` bzw. `SCHWEIF_FIX_ALLES_STARTEN.bat` im Projektordner
 (neben `SCHWEIF_STARTEN.bat`). Die Startdateien kopieren die Fix-EXE als `SCHWEIF.EXE` nach `Build\Fix_Wichtig` bzw.

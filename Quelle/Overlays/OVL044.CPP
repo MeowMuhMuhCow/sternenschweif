@@ -28,6 +28,20 @@
 #include <stdio.h>
 #include <string.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
+ * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
+static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
+{
+	signed short w[7];
+
+	w[0] = 23; w[1] = gott; w[2] = anlass;
+	w[3] = (signed short)(alt >> 16); w[4] = (signed short)alt;
+	w[5] = (signed short)(neu >> 16); w[6] = (signed short)neu;
+	probenlog(9, (char far *)0, 7, w);
+}
+#endif
 
 /* Phase B: eigene Daten des Moduls (ds:49c0..4a3c, dsana) - initialisierte Daten in Adressreihenfolge, danach der Literalpool.
  * Tempel je Gott 1..14 (Namen g_ttx[4 + Gott]): Liste der Tempel-Orte (g_loc_id), Ende 0xff; Efferd und Swafnir ohne Tempel. */
@@ -174,7 +188,16 @@ void temple_run(Temple far *t)
 					money = dlg_input(g_dialog, 4, g_text_output_buf, 0, (signed short)don,
 						(signed short)don < 100 ? (signed short)don : 100);
 					if (money > 0) {
+#if FIX_PROBENLOG
+						{
+							signed long plog_alt = g_god_favor[t->god];
+
+							g_god_favor[t->god] += money;
+							plog_gunst(t->god, plog_alt, g_god_favor[t->god], 2);
+						}
+#else
 						g_god_favor[t->god] += money;
+#endif
 						money *= 10;
 						group_sub_money(g_group, money);
 						snd_play(g_snd_fx, 0x47);

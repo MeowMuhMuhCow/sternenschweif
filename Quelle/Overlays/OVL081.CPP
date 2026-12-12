@@ -25,9 +25,28 @@
  */
 #include <stdio.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+
+#if FIX_PROBENLOG
+/* Probenlog: Krankheitsverlauf am Tag, Zeile Art 9 Typ 22 (Krankheit, Ereignis 1 Schaden / 2 Verschlimmerung /
+ * 3 Dauer / 4 Wurf auf das Ende / 5 Todeswurf / 6 dauerhafter Frostschaden / 7 ueberstanden / 8 Dauerschaden am Ende
+ * der Blauen Keuche / 9 Verlust durch Paralyse, dann drei Werte je nach Ereignis). Alle Wuerfe wie im Original,
+ * nur vorher in Variablen gezogen. */
+static void plog_verlauf(struct hero far *h, signed short ill, signed short ev, signed short a, signed short b, signed short c)
+{
+	signed short w[6];
+
+	w[0] = 22; w[1] = ill; w[2] = ev; w[3] = a; w[4] = b; w[5] = c;
+	probenlog(9, h->name, 6, w);
+}
+#endif
 
 void disease_effect(struct hero far *h)
 {
+#if FIX_PROBENLOG
+	signed short pk;
+	signed char pst[8];
+#endif
 	signed short k;				/* Zwischenwert bzw. Schleifenzaehler */
 	signed char was_unconscious;	/* Bit unconscious vor der Bearbeitung */
 	void far *txt_buf;
@@ -37,16 +56,29 @@ void disease_effect(struct hero far *h)
 	if (!(signed char)h->dead) {
 		txt_load_list(g_font, 0x81, 0x32, &txt_buf, &txt);
 		was_unconscious = h->unconscious;
+#if FIX_PROBENLOG
+		for (pk = 1; pk <= 7; pk++)
+			pst[pk] = h->illness[pk].state;
+#endif
 		ill = ILLNESS_WUNDFIEBER;
 		/* 1: Wundfieber */
 		if (!(signed char)h->dead && h->illness[ill].state == ILL_STATE_SICK) {
 			if (h->illness[ill].days > 13) {
+#if FIX_PROBENLOG
+				plog_verlauf(h, ill, 3, h->illness[ill].days, 13, 1);
+#endif
 				h->set_ill_days(ill, 0);
 				h->set_ill_state(ill, ILL_STATE_RECOVER);
 				sprintf(g_text_output_buf, txt[12], h->name);
 				dlg_message(g_dialog, g_text_output_buf);
 			} else {
+#if FIX_PROBENLOG
+				pk = dice_roll(2, 6, -(h->illness[ill].days - 1));
+				plog_verlauf(h, ill, 1, pk, h->illness[ill].days, 0);
+				sub_hero_le(h, pk);
+#else
 				sub_hero_le(h, dice_roll(2, 6, -(h->illness[ill].days - 1)));
+#endif
 				if (!(signed char)h->dead && h->attrib[ATTRIB_KK].cur > 1) {
 					h->add_ill_kk(ill, 1);
 					change_attrib(h, ATTRIB_KK, -1);
@@ -75,7 +107,13 @@ void disease_effect(struct hero far *h)
 			if (h->illness[ill].days > 2) {
 				group_infect(g_group, 2, 20, h);
 			}
+#if FIX_PROBENLOG
+			pk = random_schweif(100);
+			plog_verlauf(h, ill, 2, pk, 4, pk < 5);
+			if (pk < 5) {
+#else
 			if (random_schweif(100) < 5) {
+#endif
 				h->set_ill_days(ill, 0);
 				h->set_ill_state(ill, 0);
 				if ((signed char)h->illness[ill].effect) {
@@ -86,11 +124,25 @@ void disease_effect(struct hero far *h)
 					g_quiet = 0;
 				}
 				hero_get_ill(h, 3);
+#if FIX_PROBENLOG
+			} else {
+				pk = dice_roll(1, 3, 4);
+				plog_verlauf(h, ill, 3, h->illness[ill].days, pk, h->illness[ill].days > pk);
+				if (h->illness[ill].days > pk) {
+					h->set_ill_state(ill, ILL_STATE_RECOVER);
+				} else {
+					pk = dice_roll(1, 6, -1);
+					plog_verlauf(h, ill, 1, pk, h->illness[ill].days, 0);
+					sub_hero_le(h, pk);
+				}
+			}
+#else
 			} else if (h->illness[ill].days > dice_roll(1, 3, 4)) {
 				h->set_ill_state(ill, ILL_STATE_RECOVER);
 			} else {
 				sub_hero_le(h, dice_roll(1, 6, -1));
 			}
+#endif
 		}
 		if (!(signed char)h->dead && h->illness[ill].state == ILL_STATE_RECOVER) {
 			h->set_ill_days(ill, 0);
@@ -117,7 +169,17 @@ void disease_effect(struct hero far *h)
 				change_attrib(h, ATTRIB_KK, -k / 2);
 				h->set_ill_kk(ill, k / 2);
 			}
+#if FIX_PROBENLOG
+			pk = 0;
+			if (h->illness[ill].days > 3) {
+				pk = random_schweif(100);
+				plog_verlauf(h, ill, 4, pk, 25, pk <= 25);
+			}
+			if (h->illness[ill].days > 3 && pk <= 25) {
+				plog_verlauf(h, ill, 8, h->illness[ill].days / 3, h->illness[ill].days / 3, 1);
+#else
 			if (h->illness[ill].days > 3 && random_schweif(100) <= 25) {
+#endif
 				change_attrib_normal(h, ATTRIB_KK, -1);
 				sub_le_max(h, h->illness[ill].days / 3);
 				sub_hero_le(h, h->illness[ill].days / 3);
@@ -129,7 +191,13 @@ void disease_effect(struct hero far *h)
 #else
 				group_infect(g_group, 2, 20, h);	/* Originalfehler: 2 statt 3 */
 #endif
+#if FIX_PROBENLOG
+				pk = dice_roll(1, 6, 2);
+				plog_verlauf(h, ill, 1, pk, h->illness[ill].days, 0);
+				sub_hero_le(h, pk);
+#else
 				sub_hero_le(h, dice_roll(1, 6, 2));
+#endif
 			}
 		}
 		if (!(signed char)h->dead && h->illness[ill].state == ILL_STATE_RECOVER) {
@@ -148,7 +216,13 @@ void disease_effect(struct hero far *h)
 		ill = ILLNESS_PARALYSE;
 		/* 4: Paralyse */
 		if (!(signed char)h->dead && h->illness[ill].state == ILL_STATE_SICK) {
+#if FIX_PROBENLOG
+			pk = dice_roll(1, 3, 4);
+			plog_verlauf(h, ill, 3, h->illness[ill].days, pk, h->illness[ill].days > pk);
+			if (h->illness[ill].days > pk) {
+#else
 			if (h->illness[ill].days > dice_roll(1, 3, 4)) {
+#endif
 				h->set_ill_days(ill, 0);
 				h->set_ill_state(ill, ILL_STATE_RECOVER);
 			} else {
@@ -157,9 +231,15 @@ void disease_effect(struct hero far *h)
 				k = random_schweif(6);
 				h->add_ill_ge(ill, k);
 				change_attrib(h, ATTRIB_GE, -k);
+#if FIX_PROBENLOG
+				pk = k;
+#endif
 				k = random_schweif(6);
 				h->add_ill_kk(ill, k);
 				change_attrib(h, ATTRIB_KK, -k);
+#if FIX_PROBENLOG
+				plog_verlauf(h, ill, 9, pk, k, 0);
+#endif
 			}
 		}
 		if (!(signed char)h->dead && h->illness[ill].state == ILL_STATE_RECOVER) {
@@ -181,7 +261,14 @@ void disease_effect(struct hero far *h)
 		/* 5: Schlachtfeldfieber */
 		if (!(signed char)h->dead && h->illness[ill].state == ILL_STATE_SICK) {
 			if (h->illness[ill].days > 7) {
+#if FIX_PROBENLOG
+				pk = random_schweif(100);
+				plog_verlauf(h, ill, 5, pk, (h->type >= HERO_TYPE_GREEN_ELF ? 30 : 20),
+					pk <= (h->type >= HERO_TYPE_GREEN_ELF ? 30 : 20));
+				if (pk <= (h->type >= HERO_TYPE_GREEN_ELF ? 30 : 20)) {
+#else
 				if (random_schweif(100) <= (h->type >= HERO_TYPE_GREEN_ELF ? 30 : 20)) {
+#endif
 					sprintf(g_text_output_buf, txt[18], h->name);
 					dlg_message(g_dialog, g_text_output_buf);
 					sub_hero_le(h, h->le);
@@ -196,7 +283,13 @@ void disease_effect(struct hero far *h)
 					change_attrib(h, ATTRIB_KK, -5);
 				}
 				group_infect(g_group, 5, 5, h);
+#if FIX_PROBENLOG
+				pk = dice_roll(h->type >= HERO_TYPE_GREEN_ELF ? 2 : 1, 6, h->illness[ill].days - 1);
+				plog_verlauf(h, ill, 1, pk, h->illness[ill].days, 0);
+				sub_hero_le(h, pk);
+#else
 				sub_hero_le(h, dice_roll(h->type >= HERO_TYPE_GREEN_ELF ? 2 : 1, 6, h->illness[ill].days - 1));
+#endif
 			}
 		}
 		if (!(signed char)h->dead && h->illness[ill].state == ILL_STATE_RECOVER) {
@@ -213,7 +306,13 @@ void disease_effect(struct hero far *h)
 		/* 6: Frostschaeden */
 		if (!(signed char)h->dead && h->illness[ill].state == ILL_STATE_SICK) {
 			k = 0;
+#if FIX_PROBENLOG
+			pk = random_schweif(100);
+			plog_verlauf(h, ill, 6, pk, h->illness[ill].days * 5, pk <= h->illness[ill].days * 5);
+			if (pk <= h->illness[ill].days * 5) {
+#else
 			if (random_schweif(100) <= h->illness[ill].days * 5) {
+#endif
 				sprintf(g_text_output_buf, txt[21], h->name);
 				dlg_message(g_dialog, g_text_output_buf);
 				change_attrib_normal(h, ATTRIB_GE, -1);
@@ -223,7 +322,13 @@ void disease_effect(struct hero far *h)
 				sprintf(g_text_output_buf, txt[22], h->name);
 				dlg_message(g_dialog, g_text_output_buf);
 			}
+#if FIX_PROBENLOG
+			pk = dice_roll(1, 6, 0);
+			plog_verlauf(h, ill, 1, pk, h->illness[ill].days, 0);
+			sub_hero_le(h, pk);
+#else
 			sub_hero_le(h, dice_roll(1, 6, 0));
+#endif
 			if (!(signed char)h->dead) {
 				if (h->attrib[ATTRIB_KK].cur) {
 					h->add_ill_kk(ill, 1);
@@ -253,12 +358,24 @@ void disease_effect(struct hero far *h)
 		ill = ILLNESS_TOLLWUT;
 		/* 7: Tollwut */
 		if (!(signed char)h->dead && h->illness[ill].state == ILL_STATE_SICK) {
+#if FIX_PROBENLOG
+			pk = dice_roll(1, 6, 6);
+			plog_verlauf(h, ill, 3, h->illness[ill].days, pk, h->illness[ill].days > pk);
+			if (h->illness[ill].days > pk) {
+#else
 			if (h->illness[ill].days > dice_roll(1, 6, 6)) {
+#endif
 				h->set_ill_days(ill, 0);
 				h->set_ill_state(ill, ILL_STATE_RECOVER);
 			} else {
 				group_infect(g_group, 7, 10, h);
+#if FIX_PROBENLOG
+				pk = dice_roll(h->illness[ill].days > 3 ? 3 : h->illness[ill].days, 6, 0);
+				plog_verlauf(h, ill, 1, pk, h->illness[ill].days, 0);
+				sub_hero_le(h, pk);
+#else
 				sub_hero_le(h, dice_roll(h->illness[ill].days > 3 ? 3 : h->illness[ill].days, 6, 0));
+#endif
 				if (!(signed char)h->dead) {
 					h->add_ill_kk(ill, 2);
 					change_attrib(h, ATTRIB_KK, -2);
@@ -297,6 +414,12 @@ void disease_effect(struct hero far *h)
 			g_quiet = 0;
 			sub_hero_le(h, h->le);
 		}
+#if FIX_PROBENLOG
+		/* Probenlog: Krankheit ganz ueberstanden (Zustand heute auf 0 gegangen) */
+		for (pk = 1; pk <= 7; pk++)
+			if (pst[pk] != 0 && h->illness[pk].state == 0 && !(signed char)h->dead)
+				plog_verlauf(h, pk, 7, 0, 0, 0);
+#endif
 		if ((signed char)h->unconscious != was_unconscious && !(signed char)h->dead && g_silent_mode == 0) {
 			sprintf(g_text_output_buf, txt[42], h->name);
 			dlg_message(g_dialog, g_text_output_buf);

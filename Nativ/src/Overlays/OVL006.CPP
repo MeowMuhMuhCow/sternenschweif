@@ -36,6 +36,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
 
 /* Phase B: eigene Daten des Moduls (ds:0108..011a, dsana) - initialisierte Daten in Adressreihenfolge, danach der Literalpool */
 struct str6 g_select_skill_lvlup = { 0 };
@@ -484,11 +485,27 @@ signed short skill_heal_wounds(struct hero far *h, signed short mod)
 						}
 						dlg_message(g_dialog, g_text_output_buf);
 					} else {
+#if FIX_PROBENLOG
+						/* Probenlog: Wundfieber nach misslungener Wundheilung, Zeile Art 9 Typ 15 (W20, Zustand
+						 * vorher -1 krank / 0 gesund / 1 Genesung, neu begonnen); derselbe W20 */
+						signed short pw[4];
+
+						pw[0] = 15; pw[1] = random_schweif(20);
+						pw[2] = patient->illness[ILLNESS_WUNDFIEBER].state;
+						if (pw[1] <= 7) {
+							sprintf(g_text_output_buf, h->txt[125], h->name, patient->name);
+							hero_get_ill(patient, ILLNESS_WUNDFIEBER);
+						} else
+							sprintf(g_text_output_buf, h->txt[124], h->name, patient->name);
+						pw[3] = (pw[2] != ILL_STATE_SICK && patient->illness[ILLNESS_WUNDFIEBER].state == ILL_STATE_SICK);
+						probenlog(9, patient->name, 4, pw);
+#else
 						if (random_schweif(20) <= 7) {
 							sprintf(g_text_output_buf, h->txt[125], h->name, patient->name);
 							hero_get_ill(patient, ILLNESS_WUNDFIEBER);
 						} else
 							sprintf(g_text_output_buf, h->txt[124], h->name, patient->name);
+#endif
 						dlg_message(g_dialog, g_text_output_buf);
 					}
 				}

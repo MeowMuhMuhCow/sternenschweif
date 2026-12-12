@@ -46,6 +46,20 @@
 #include <stdio.h>
 
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
+#if FIX_PROBENLOG
+/* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
+ * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
+static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
+{
+	signed short w[7];
+
+	w[0] = 23; w[1] = gott; w[2] = anlass;
+	w[3] = (signed short)(alt >> 16); w[4] = (signed short)alt;
+	w[5] = (signed short)(neu >> 16); w[6] = (signed short)neu;
+	probenlog(9, (char far *)0, 7, w);
+}
+#endif
 
 /* automap_cell_write mit short als letztem Parameter (wie im Original deklariert) */
 #define AUTOMAP_CELL_WRITE_W \
@@ -434,7 +448,16 @@ signed short dng06_handler(struct area_events far *ev, struct map_event far *mev
 				dlg_message(g_dialog, ev->txt[0x39]);
 				group_give_item(g_group, ITEM_HEAVY_DAGGER, 1);
 				g_dng06_dagger_taken = 1;
+#if FIX_PROBENLOG
+				{
+					signed long plog_alt = g_god_favor_ingerimm;
+
+					g_god_favor_ingerimm -= 50;
+					plog_gunst(11, plog_alt, g_god_favor_ingerimm, 36);
+				}
+#else
 				g_god_favor_ingerimm -= 50;
+#endif
 			}
 		} else
 			/* BLUT1.LTX[58]: "Dieser Schrein ist wohl Gravesh, dem orkischen Schmiedegott gewidmet." */

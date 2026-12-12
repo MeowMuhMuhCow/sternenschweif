@@ -473,7 +473,7 @@ def stufe_fix(B, dos, T, flags, fn, ausgabe, exename=None, cfg=False):
     for n, o, d in mods:
         m = nm(n)
         f = m + '.CPP' if os.path.exists(os.path.join(B, 'csrc', m + '.CPP')) else m + '.C'
-        if not re.search(rb'FIX_([0-9]|PROBENLOG)', open(os.path.join(B, 'csrc', f), 'rb').read()): continue
+        if not re.search(rb'FIX_([0-9]|PROBENLOG|TESTCHANCEN)', open(os.path.join(B, 'csrc', f), 'rb').read()): continue
         copyfile(os.path.join(B, 'csrc', f), os.path.join(F, f))
         cbat.append(f'..\\bc\\BIN\\BCC.EXE -mlarge {o} {cflags} -c -Y -I..\\names\\inc -E..\\bc\\BIN\\TASM.EXE {f} > {m}.TXT')
         fm.append((n, m, d))
@@ -558,8 +558,9 @@ def stufe_fix(B, dos, T, flags, fn, ausgabe, exename=None, cfg=False):
 def main():
     global LOG
     ap = argparse.ArgumentParser(description='Baut SCHWEIF.EXE aus dem rekonstruierten Quelltext.')
-    ap.add_argument('fix', nargs='?', choices=['wichtig', 'alles', 'probenlog'], type=str.lower,
-                    help='zusaetzlich die Fix-EXE bauen: wichtig (FIX_BUGS=1), alles (FIX_BUGS=2) oder probenlog (Original + Probenlog)')
+    ap.add_argument('fix', nargs='?', choices=['wichtig', 'alles', 'probenlog', 'test'], type=str.lower,
+                    help='zusaetzlich die Fix-EXE bauen: wichtig (FIX_BUGS=1), alles (FIX_BUGS=2), probenlog (Original + Probenlog) '
+                         'oder test (ALLES mit erhoehten Chancen fuer seltene Ereignisse, nur zum Pruefen)')
     ap.add_argument('--exploits-lassen', action='store_true',
                     help='Fix-Modus: Fehler, die dem Spieler nuetzen, nicht beheben (FIX_EXPLOITS=0)')
     ap.add_argument('--fixflags', default='', help='Fix-Modus: weitere Schalter fuer BCC/TASM, z. B. "-DFIX_0020=0"')
@@ -611,6 +612,10 @@ def main():
             # Original ohne Behebungen, nur das Probenlog (aendert keine Wuerfe) -> Build\SCHWEIF_ORIGINAL_PROBENLOG.EXE
             flags = ('-DFIX_BUGS=0 -DFIX_PROBENLOG=1 ' + a.fixflags).strip()
             fixexe = stufe_fix(B, dos, T, flags, 'PROBENLOG', ausgabe, 'SCHWEIF_ORIGINAL_PROBENLOG', cfg=True)
+        elif a.fix == 'test':
+            # TESTFASSUNG: ALLES, dazu die erhoehten Chancen fuer seltene Ereignisse (Quelle\inc\s_fix.h FIX_TESTCHANCEN)
+            flags = ('-DFIX_BUGS=2 -DFIX_TESTCHANCEN=1 ' + a.fixflags).strip()
+            fixexe = stufe_fix(B, dos, T, flags, 'TEST', ausgabe, 'SCHWEIF_TEST_CHANCEN', cfg=True)
         else:
             flags = ('-DFIX_BUGS=1' if a.fix == 'wichtig' else '-DFIX_BUGS=2') + (' -DFIX_EXPLOITS=0' if a.exploits_lassen else '')
             flags = (flags + ' ' + a.fixflags).strip()
