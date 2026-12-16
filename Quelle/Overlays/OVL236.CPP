@@ -136,7 +136,17 @@ void spell_fulminictus(CAST_PTR c)
 	dmg += c->caster->level;
 	if (c->caster->ae < dmg)
 		dmg = c->caster->ae;
+#if FIX_0378
+	/* Der Schild zahlt nicht die AE des Angreifers. */
+	{
+		signed short shield = c->target_kind == TARGET_HERO ? c->target->gardianum : 0;
+		dmg = cast_damage(c, dmg);
+		if (shield > 0)
+			dmg += shield - c->target->gardianum;
+	}
+#else
 	dmg = cast_damage(c, dmg);
+#endif
 	c->result = dmg;
 	c->result += g_spell_cost_mod;
 }
@@ -149,6 +159,10 @@ void spell_ignifaxius(CAST_PTR c)
 	signed short pos;
 	signed short doubled = 0;
 	signed short by_item = 0;
+#if FIX_0378
+	signed short shield;
+	signed short absorbed = 0;
+#endif
 
 	if (c->caster->fb5 == 99)
 		by_item = 1;
@@ -179,9 +193,26 @@ void spell_ignifaxius(CAST_PTR c)
 			dmg *= 2;
 			doubled = 1;
 		}
+#if !FIX_PROBENLOG
 		if (c->target_kind == TARGET_HERO && c->target->fireban)
 			dmg /= 2;
+#endif
+#if FIX_0378
+		shield = c->target_kind == TARGET_HERO ? c->target->gardianum : 0;
+#endif
 		dmg = cast_damage(c, dmg);
+#if FIX_0378
+		if (shield > 0)
+			absorbed = shield - c->target->gardianum;
+		if (absorbed > 0 && !dmg) {
+			/* Vollstaendig abgewehrt: keine RS-, AT- und PA-Verluste. */
+			*g_text_output_buf = 0;
+			c->result = absorbed;
+			if (g_spell_cost_mod != -1)
+				c->result += g_spell_cost_mod;
+			return;
+		}
+#endif
 		rs_lost = dmg / 10;
 		if (c->target_kind == TARGET_HERO) {
 			/* Ruestung (Platz 10) verliert RS, hoechstens bis zu ihrem RS */
@@ -204,6 +235,9 @@ void spell_ignifaxius(CAST_PTR c)
 			c->enemy->add_pa_min0(-lvl / 2);
 			*g_text_output_buf = 0;
 		}
+#if FIX_0378
+		dmg += absorbed;
+#endif
 		if (doubled)
 			dmg /= 2;
 		c->result = dmg;

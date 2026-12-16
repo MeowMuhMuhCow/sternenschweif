@@ -1,8 +1,10 @@
 # Sternenschweif – rekonstruierter Quelltext
 
-## 230 Fehler behoben – 32 Jahre nach Release
+## 233 Fehler behoben – 32 Jahre nach Release
 
 **Inoffizielle Bugfix-Fassung · spielbar ohne Compiler · das Original bleibt unangetastet · [gleich loslegen](#schnellstart-bugfix-fassung-spielen-ohne-compiler)**
+
+**Neu in Version 1.6** sind Shurin bei erneuter Einnahme, Selbstziele im Kampf und die Keuchechance. Korrigiert wurden auch Warenauswahl und Gardianum. Das Probenlog nennt Wege, Dungeons und Kampfklänge. Die [Steigerungsliste](Analyse/Steigerungsliste.md) zeigt Reihenfolge und Grenzen je Heldentyp. [Teststand](BUGFIXES.md#teststand) mit 29 Bestätigungen von Andrean.
 
 **Neu in Version 1.5: Prüfanleitungen, Probenlog wie in der Schicksalsklinge, Listen, Testfassung.** Für die Testrunde von Andrean im Crystals-Forum: „So prüfst du es“ bei jeder Nummer in [BUGFIXES.md](BUGFIXES.md) mit [Teststand](BUGFIXES.md#teststand); das Probenlog zeigt jetzt auch jeden Treffer mit Schaden, Zauberschaden mit Feuerbann und Gardianum, Gegnerzauber, Gegenschlag und Patzerfolge, Lager, Reisebegegnungen, Krankheiten, Regeneration, Göttergunst, Fallen und Stürze (würfelgleich mit dem Original); Listen der [Talente](Analyse/Talentliste.md), [Zauber](Analyse/Zauberliste.md), [Gegenstände](Analyse/Gegenstandsliste.md) und [Kämpfe](Analyse/Kampfliste.md); Testfassung `SCHWEIF_TEST_CHANCEN` für seltene Ereignisse. Neu behoben: Spielmodus beim Import (Nr. 379), Umschalttaste bei Namenseingaben (Nr. 380, Komfort), Pelz abfackeln in der Zwergenbinge (Nr. 381); berichtigt: 131, 165, 197, 120, 15.
 
@@ -19,7 +21,7 @@
 > **Zum ersten Mal seit 1994:** Nach der Gefangennahme durch die Orks liegt eure Ausrüstung wirklich in den Truhen,
 > statt für immer zu verschwinden. Das Lagerhaus frisst euer Vermögen nicht mehr, Händler kassieren nur noch, was
 > sie auch liefern, der Horriphobus-Kampf endet, und zwei Gespräche geben endlich den großen AP-Bonus, den Attic
-> vorgesehen hatte. → [alle 230 Änderungen](BUGFIXES.md)
+> vorgesehen hatte. → [alle 233 Änderungen](BUGFIXES.md)
 
 **Zusammen mit der [Schicksalsklinge](https://github.com/MeowMuhMuhCow/schicksalsklinge): 508 Bugfixes für DSA 1 und DSA 2.**
 
@@ -47,7 +49,7 @@ savegame compatible) behind compile-time switches. Documentation is in German.*
 
 Für alle, die nur spielen wollen. Nötig sind Windows und Sternenschweif von GOG, sonst nichts: kein Python, kein Compiler. (Linux: siehe unten.)
 
-1. Rechts unter **Releases** das Paket `…_Bugfix_1.5.zip` herunterladen (oder oben **Code → Download ZIP**) und irgendwohin entpacken.
+1. Rechts unter **Releases** das Paket `…_Bugfix_1.6.zip` herunterladen (oder oben **Code → Download ZIP**) und irgendwohin entpacken.
 2. **`PATCHEN.bat`** doppelklicken. Es findet den GOG-Spielordner (oder fragt danach), prüft per Prüfsumme, ob die
    eigene EXE genau die passende ist, und erzeugt daraus `Build\SCHWEIF_FIX_WICHTIG.EXE` und `Build\SCHWEIF_FIX_ALLES.EXE`.
    **Die Original-EXE wird nicht verändert**, das Spiel bleibt wie es ist.
@@ -95,7 +97,7 @@ lassen sich per Schalter beheben, von Abstürzen über verlorene Ausrüstung bis
 | Spielstände | **kompatibel**, das Speicherformat ist unverändert. Alte Spielstände lassen sich weiterspielen |
 | Bauen | `Bauen\BAUEN.bat wichtig` oder `Bauen\BAUEN.bat alles` → `Build\SCHWEIF_FIX_WICHTIG.EXE` bzw. `SCHWEIF_FIX_ALLES.EXE` |
 | Spielen | `SCHWEIF_FIX_WICHTIG_STARTEN.bat` bzw. `SCHWEIF_FIX_ALLES_STARTEN.bat` (eigene Spielstand-Ordner) |
-| Stand | statisch vollständig geprüft; Teststand in [BUGFIXES.md](BUGFIXES.md#teststand): 4 Korrekturen von Andrean (Crystals-Forum) im Spiel getestet, 119 prüfbar und offen, 107 nicht gezielt prüfbar. **Tester willkommen** – Anleitung je Nummer unter „So prüfst du es“ |
+| Stand | statisch vollständig geprüft; Teststand in [BUGFIXES.md](BUGFIXES.md#teststand): 29 von 233 Korrekturen von Andrean im Spiel getestet, 91 prüfbar und offen, 113 nicht gezielt prüfbar. **Tester willkommen** – Anleitung je Nummer unter „So prüfst du es“ |
 
 Welcher Fehler wie behoben ist und was bewusst nicht geändert wurde (Spielstandformat, Absicht unklar): [Bauen/FIXES.md](Bauen/FIXES.md).
 Alle Fehler verständlich beschrieben, mit Cheat-Liste: [Fehlerliste](Analyse/Fehlerliste_Sternenschweif.pdf).

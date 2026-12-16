@@ -149,6 +149,13 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 	g_group->set_route_to(*b);
 	way = route_find(p, *a, *b);
 	if (way != 999) {
+#if FIX_PROBENLOG
+		{
+			signed short w[2];
+			w[0] = 28; w[1] = way;
+			probenlog(9, (char far *)0, 2, w);
+		}
+#endif
 		p->nr_points = route_load_points(p, way);
 		p->set_route_len(g_routes[way].len);
 		p->set_road(g_routes[way].road);

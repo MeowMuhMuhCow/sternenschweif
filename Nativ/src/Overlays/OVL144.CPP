@@ -43,6 +43,7 @@
 #include <ctype.h>
 #include <mem.h>
 #include "schweif.h"
+#include "s_plog.h"
 
 /* Phase B: eigene Daten des Moduls (ds:6be6..6c16, dsana) - initialisierte Daten in Adressreihenfolge */
 signed short g_fig_anim_busy = 0;
@@ -510,14 +511,25 @@ signed short fight_printer(struct fight_msgs far *o)
 #if FIX_0181
 					/* Fix #181: Heldenzweig: erstes Ereignis 8 (wie 11 im Gegnerzweig) statt der dort unmoeglichen 11 */
 					else if (MSG.id == 8) {
-						if (value > 20)
+#if FIX_PROBENLOG
+						signed short fx = value > 20 ? (sex == 0 ? 0x51 : 0x50) : (sex == 0 ? 0xa9 : 0xa6);
+						signed short w[3];
+						snd_play2(g_snd_fx, fx);
+						w[0] = 30; w[1] = value; w[2] = fx;
+						probenlog(9, HERO2->name, 3, w);
 #else
-					else if (MSG.id == 11) {
 						if (value > 20)
-#endif
 							snd_play2(g_snd_fx, sex == 0 ? 0x51 : 0x50);
 						else
 							snd_play2(g_snd_fx, sex == 0 ? 0xa9 : 0xa6);
+#endif
+#else
+					else if (MSG.id == 11) {
+						if (value > 20)
+							snd_play2(g_snd_fx, sex == 0 ? 0x51 : 0x50);
+						else
+							snd_play2(g_snd_fx, sex == 0 ? 0xa9 : 0xa6);
+#endif
 					} else
 						snd_play2(g_snd_fx, random_schweif(100) > 50 ? 0x7b : 0x7c);
 				} else if (MSG.id == 6)

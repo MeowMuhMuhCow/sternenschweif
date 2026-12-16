@@ -199,6 +199,17 @@ void add_le_max(struct hero far *h, signed short v)
 /* Gift poi setzen (Bannstaub nur bei Zauberkundigen) */
 void hero_get_poison(struct hero far *h, signed short poi)
 {
+#if FIX_0382
+	/* Erneute Einnahme waehrend der Genesung. Die noch ausstehenden
+	 * KK/GE-Gutschriften bleiben erhalten (wie Schicksalsklinge Nr. 238). */
+	if (!(signed char)h->dead && poi == POISON_SHURINKNOLLE && h->poison[poi].state == ILL_STATE_RECOVER) {
+		h->set_poi_state(poi, ILL_STATE_SICK);
+		h->set_poi_days(poi, 0);
+		h->clr_poi_effect(poi);
+		h->clr_poi_diagnosed(poi);
+		return;
+	}
+#endif
 	if (!(signed char)h->dead && !h->poison[poi].state && (poi != POISON_BANNSTAUB || h->is_mage())) {
 		h->set_poi_state(poi, ILL_STATE_SICK);
 		h->set_poi_days(poi, 0);

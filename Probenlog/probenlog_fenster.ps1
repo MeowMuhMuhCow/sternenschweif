@@ -118,9 +118,11 @@ function Ereignis([string]$name, $w) {
         return "${wer}Wundfieber nach misslungener Wundheilung (vorher $vorher): W20 = $($w[1]), bei höchstens 7 → $e"
     }
     if ($typ -eq 16 -and $w.Count -ge 10) {
-        if ($w[2] -eq 0) { $z = if ($w[4] -eq 1) { 'einen Helden' } else { Gegner $w[5] }; return "$wer$(Nm $ZAUBER $w[1]) auf ${z}: $($w[6]) SP → $($w[9]) SP am Ziel" }
-        $z = if ($w[4] -eq 1) { if ($name) { $name } else { 'einen Helden' } } else { Gegner $w[5] }
-        $t = "$(Gegner $w[3]) zaubert $(Nm $GZAUBER $w[1]) auf ${z}: $($w[6]) SP gewürfelt"
+        if ($w[2] -eq 0) { $z = if ($w[4] -eq 1) { 'einen Helden' } else { Gegner $w[5] }; $t = "$wer$(Nm $ZAUBER $w[1]) auf ${z}: $($w[6]) SP" }
+        else {
+            $z = if ($w[4] -eq 1) { if ($name) { $name } else { 'einen Helden' } } else { Gegner $w[5] }
+            $t = "$(Gegner $w[3]) zaubert $(Nm $GZAUBER $w[1]) auf ${z}: $($w[6]) SP gewürfelt"
+        }
         if ($w[7]) { $t += ", Feuerbann/Schutzgegenstand −$($w[7])" }
         if ($w[8]) { $t += ", Gardianum fängt $($w[8]) ab" }
         return "$t → $($w[9]) SP am Ziel"
@@ -142,6 +144,9 @@ function Ereignis([string]$name, $w) {
     }
     if ($typ -eq 25 -and $w.Count -ge 6) { $e = if ($w[4]) { "Wunder, W$($w[5]) = $($w[4])" } else { 'kein Wunder' }; return "Tempel ($(Nm $GOTT $w[1])): Wunderwurf W100 = $($w[2]), Wunder bei höchstens $($w[3]) → $e" }
     if ($typ -eq 26 -and $w.Count -ge 4) { $e = if ($w[3]) { 'DER DIEB KOMMT' } else { 'ruhige Nacht' }; return "Herberge: nächtlicher Dieb? W100 = $($w[1]), bei höchstens $($w[2]) → $e" }
+    if ($typ -eq 28 -and $w.Count -ge 2) { return "Reiseroute Nr. $($w[1])" }
+    if ($typ -eq 29 -and $w.Count -ge 2) { return "Dungeon/Ebene Nr. $($w[1])" }
+    if ($typ -eq 30 -and $w.Count -ge 3) { return "${wer}Treffer mit $($w[1]) SP, Klang Nr. $($w[2]) angefordert" }
     if ($typ -eq 27 -and $w.Count -ge 5) {
         if ($w[3] -eq 0) { $werT = $name } else { $werT = Gegner $w[4]; if ($name) { $werT += " (gegen $name)" } }
         $folge = if ($w[1] -eq 2) { 'Waffe kann zerbrechen' } elseif ($w[1] -le 8) { 'freier Schlag für den Gegner' } elseif ($w[1] -le 11) { 'Selbstverletzung (W6)' } else { 'keine Folge' }
@@ -232,7 +237,7 @@ function Zeile([string]$roh) {
         else { $t = "${name}: Stufenanstieg (Typ $typ)" }
     } elseif ($art -eq 9 -and $w.Count -ge 1) {
         $script:vor = $null; $t = Ereignis $name $w
-        $farbe = if ($w[0] -in @(16, 17, 18, 27)) { 'Yellow' } else { 'DarkCyan' }
+        $farbe = if ($w[0] -in @(16, 17, 18, 27, 30)) { 'Yellow' } else { 'DarkCyan' }
     } elseif ($art -eq 10 -and $w.Count -ge 15) {
         $script:vor = $null; $t = Gegnerzauber $name $w; $farbe = 'Yellow'
     } else { $t = "${name}: unbekannte Zeile (Art $art)" }

@@ -51,7 +51,7 @@ Stand dieses Pakets: **19.10.2026**. Rechte am Spiel bei den Rechteinhabern, sie
 | Code | 301 Module in C/C++ (rund 119.000 Zeilen), 16 Module in Attics eigenem Assembler, alle kommentiert |
 | Namen | alle 3.215 Funktionen und alle 1.941 Datenobjekte benannt. Die Namen sind unsere, Attics sind nicht erhalten. |
 | Daten | jedes C-Modul trägt seine Daten selbst, so wie bei Attic |
-| Fehler im Original | 268, davon 18 kritisch (14 sicher falsch, 4 unsicher), 22 Exploits. 34 davon waren im Netz schon beschrieben, 228 sind neu |
+| Fehler im Original (erste Bestandsaufnahme) | 268, davon 18 kritisch (14 sicher falsch, 4 unsicher), 22 Exploits. 34 davon waren im Netz schon beschrieben, 228 sind neu |
 | Geprüft | bytegleich in der Cloud-Werkbank **und auf einem echten Windows-Rechner** (GOG-DOSBox 0.74-2, 5,7 Minuten) |
 
 ## Fehler beheben per Schalter
@@ -60,5 +60,5 @@ Stand dieses Pakets: **19.10.2026**. Rechte am Spiel bei den Rechteinhabern, sie
 |---|---|
 | Prinzip | Jede Behebung steht im Quelltext hinter `#if FIX_nnnn`. Ohne Schalter (`FIX_BUGS=0`) ergibt der Bau das bytegleiche Original |
 | Stufen | `FIX_BUGS 1` = wichtig (kritisch + mittel), `2` = alles. `FIX_EXPLOITS 0` lässt die Exploits im Spiel. Jeder Fehler einzeln: `FIX_0020` usw. in `Quelle\inc\s_fix.h` |
-| Umfang | wichtig: 92 Fehler ganz, 17 teilweise behoben. alles: zusätzlich 103 ganz, 13 teilweise. Was nicht geht und warum (Spielstandformat, kein Platz im residenten Teil, Absicht unklar): `Bauen\FIXES.md` |
-| Geprüft | Standardbau bytegleich, beide Fix-EXEs statisch geprüft (Segmente, Datensegment, alle 271 Overlays) und in DOSBox gestartet. **Im Spiel noch nicht getestet** |
+| Umfang | Version 1.6 enthält 96 vollständige und 17 teilweise Korrekturen in WICHTIG, dazu 107 vollständige und 13 teilweise in ALLES. Details in [BUGFIXES.md](BUGFIXES.md). |
+| Geprüft | Standardbau bytegleich, beide Fix-EXEs statisch geprüft (Segmente, Datensegment, alle 271 Overlays) und in DOSBox gestartet. [Teststand 1.6](BUGFIXES.md#teststand) mit 29 von 233 durch Andrean geprüft, 91 prüfbar und offen, 113 nicht gezielt prüfbar. |

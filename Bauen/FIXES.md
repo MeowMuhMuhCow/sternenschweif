@@ -1,6 +1,6 @@
 # Fehlerbehebungen per Schalter (FIXES)
 
-Stand: 11.12.2026 (1.5; Tabelle zuerst 19.10.2026). Quelle der Tabelle: `abschluss/fix_schalter.tsv` (erzeugt von `tools/mkfix.py` aus
+Stand: 16.12.2026 (1.6, Ergänzungen ab 379 von Hand, Tabelle zuerst 19.10.2026). Quelle der Tabelle: `abschluss/fix_schalter.tsv` (erzeugt von `tools/mkfix.py` aus
 `abschluss/fehler_raster.tsv`, `abschluss/fehler_liste.tsv` und `abschluss/fix_titel.tsv`).
 
 **Stufen:** `FIX_BUGS=1` („wichtig“) schaltet alle Behebungen der Kategorien *kritisch* und *mittel* ein,
@@ -24,6 +24,8 @@ Nr. 6 und Nr. 212 sind dieselbe Stelle (`FIX_0006` folgt `FIX_0212`). Nr. 20 und
 **Nr. 352–376** (am Code bestätigte Spielermeldungen, `abschluss/fehler_netz_geprueft.tsv`) kamen während dieser Runde dazu. Sie waren beim Abschluss
 schon eingebaut und sind in beiden Fix-EXEs enthalten (Standardbau weiter bytegleich, fixcheck und Startprobe in Ordnung), aber nur in der Cloud ohne Spieldaten
 geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab (`-DFIX_0352=0` usw.). Was davon nicht umgesetzt ist (nächste Runde bzw. mit Grund), steht in der Spalte „umgesetzt“.
+
+**Version 1.6** erweitert Nr. 24 um die Seitenschaltflächen und Lagerhauspfade sowie Nr. 378 um Heldenzauber. Die Prüfanleitungen und der Teststand stehen in [BUGFIXES.md](../BUGFIXES.md).
 
 **Nr. 379–381** (Version 1.5, 11.12.2026): Rückmeldungen aus der Testrunde (Spielmodus beim Import, Umschalttaste bei Namenseingaben als Komfort-Korrektur in ALLES, Pelz abfackeln in der Zwergenbinge). Dazu berichtigt: 15, 120, 131 (Flaschen-Teil zurückgenommen), 165 (bisher wirkungslos), 197.
 
@@ -56,7 +58,7 @@ geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab 
 | 21 | Händler-Warenliste überlappt bei riesigem Sortiment | egal | nein | alles | ja | Waffen nur bis Platz 69 (ab 70 liegen die Ruestungen) | OVL069.CPP |
 | 22 | Automap findet sehr weite Wege nicht | egal | nein | alles | ja | Puffer ist signed char: Suche bei 127 beenden statt leer bis 0x100 weiterzulaufen | OVL053.CPP |
 | 23 | Versiegelte Schlösser: Erleichterung wirkungslos | egal | nein | alles | nein | die Halbierung nach dem Oeffnen ist toter Code ohne Wirkung; ob ein zugezaubertes Schloss leichter sein sollte, ist eine Designfrage (Vorziehen vor try_open wuerde das Spiel aendern) |  |
-| 24 | Warenauswahl: Pfeil links springt an den Anfang | egal | nein | alles | ja | erste Spalte der ersten Seite: Cursor bleibt stehen (sel -= 10 ergab immer 0) | OVL069.CPP OVL229.C OVL230.CPP |
+| 24 | Warenauswahl: Pfeil links springt an den Anfang | egal | nein | alles | ja | erste Spalte der ersten Seite: Cursor bleibt stehen (sel -= 10 ergab immer 0) | OVL012.CPP OVL068.CPP OVL069.CPP OVL099.CPP OVL100.CPP OVL227.CPP OVL228.CPP OVL229.C OVL230.CPP |
 | 25 | Geld ins Minus: Millionen durch Gruppenteilung | kritisch | ja | wichtig | ja | mit Vorzeichen pruefen: mehr abziehen als vorhanden ergibt 0 statt ~42,9 Mio. Dukaten | OVL200.CPP |
 | 26 | Gruppe entfernen ändert fremdes Byte | egal | nein | alles | ja | nur eine gefundene Gruppe verkleinern (nicht g_group_sizes[6]) | OVL200.CPP |
 | 27 | Texteingabe: fehlende Endnull | egal | nein | alles | ja | Endnull nach strncpy | OVL111.CPP |
@@ -64,7 +66,7 @@ geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab 
 | 29 | Kampfbewegung: Animationsfolge ohne Längengrenze | egal | nein | alles | ja | Laenge der Animationsfolge begrenzen wie in fig_enemy_move | OVL149.CPP |
 | 30 | Reiseereignis Weg 136: gewollter Durchlauf | egal | nein | - | kein Fehler | gewollt: bewusstes Durchfallen (case 1 -> case 2) |  |
 | 31 | Ortswechsel überschreibt den gemerkten alten Ort | egal | nein | alles | ja | Ortswechsel nur einmal: alten Ort behalten; Ortswechsel nur einmal: alten Dungeon behalten | OVL019.C |
-| 32 | Absturz im versteckten Entwicklerbildschirm | mittel | nein | wichtig | teilweise | Eingabe auf buf[40] begrenzen (Enter passt immer noch) — <i>Eingabelaenge begrenzt (Stapelueberlauf behoben); die Indizes der Anzeige-/Setzbefehle bleiben ungeprueft - die Merkerfelder sind Fenster ins Datensegment ohne festgelegte Laenge (Entwicklerbildschirm)</i> | OVL011.CPP |
+| 32 | Pufferüberlauf im Entwicklerbildschirm | mittel | nein | wichtig | teilweise | Eingabe auf buf[40] begrenzen (Enter passt immer noch) — <i>Eingabelaenge begrenzt (Stapelueberlauf behoben); die Indizes der Anzeige-/Setzbefehle bleiben ungeprueft - die Merkerfelder sind Fenster ins Datensegment ohne festgelegte Laenge (Entwicklerbildschirm)</i> | OVL011.CPP |
 | 33 | Kalender: falscher Tagesüberlauf | egal | nein | alles | ja | Tagesueberlauf: Rest in den naechsten Monat | OVL250.CPP |
 | 34 | Kalender: Tick-Überlauf verliert Restzeit | egal | nein | alles | ja | Tagesueberlauf ab einem vollen Tag, Rest behalten | OVL250.CPP |
 | 35 | Kalender: Jahreswechsel ergibt Monat 13 | egal | nein | alles | nein | die beiden Ueberlaufzweige stellen die Namenlosen Tage verschieden dar (Tick-Zweig: Monat 13 mit Tag -5..0, Jahreswechsel erst bei Tag 0; Tageszweig: sofort Monat 1 und Jahr + 1) - welche Darstellung gilt, ist nicht belegbar; der Zweig ist ausserdem unerreichbar (einziger Aufrufer mit ticks = 0) |  |
@@ -119,7 +121,7 @@ geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab 
 | 84 | Laden: Ware bezahlt, aber nicht erhalten | kritisch | nein | wichtig | ja | Stueckpreis vor einer Preisaenderung (build_wares) merken; weiter verteilen, nicht gelieferte Ware nicht berechnen | OVL226.CPP |
 | 85 | Laden-Warenliste überlappt bei riesigem Sortiment | egal | nein | alles | ja | Waffen nur bis Platz 69 (ab 70 liegen die Ruestungen) | OVL226.CPP |
 | 86 | CD-Zwischenspeicher bei Lesefehlern kaputt | egal | nein | alles | ja | unbekannter Typ: Nullzeiger statt Muellzeiger; unbekannter Typ: abbrechen statt mit Muellzeiger zu lesen; _creat pruefen, negatives Leseergebnis nicht schreiben | OVL003.CPP |
-| 87 | Gegenstände scheinen durch Wände | egal | nein | alles | ja | else-Zweig des Quadranten "!rc" gespiegelt ergaenzt (Quadrant "!l11"); else-Zweig des Quadranten "!rc" gespiegelt ergaenzt (Quadrant "!rd"); else-Zweig des Quadranten "!rc" gespiegelt ergaenzt (Quadrant "!rb") | OVL255.C |
+| 87 | Unvollständige Verdeckungsmaske | egal | nein | alles | ja | else-Zweig des Quadranten "!rc" gespiegelt ergaenzt (Quadrant "!l11"); else-Zweig des Quadranten "!rc" gespiegelt ergaenzt (Quadrant "!rd"); else-Zweig des Quadranten "!rc" gespiegelt ergaenzt (Quadrant "!rb") | OVL255.C |
 | 88 | Wegetexte: hängende Zeiger | egal | nein | alles | ja | sub_scene als short sichern; alle vier Zeiger nach dem Freigeben nullen | OVL211.C |
 | 89 | Kobold Mumpitz: Auswahl liest außerhalb | egal | nein | alles | teilweise | jede negative Auswahl wiederholen (kein Zugriff auf h->inv[sel < 0]) — <i>dng11_kobold_send_away liest bei mehr Einzelgruppen weiter in die folgenden Zieltabellen (split/far) - diese Ziele sind im Original de facto festgelegt, eine Grenze wuerde das Verhalten aendern; nur die Auswahlschleife behoben</i> | OVL062.CPP |
 | 90 | Kampf-Figurenliste: mehrere Randfehler | egal | nein | alles | teilweise | Sperre used[0] (id 0) wie im Konstruktor erhalten; Partner nur setzen, wenn er gefunden wurde — <i>clear() und hide/show behoben; add() mit prio -1, die fehlende Kopfknoten-id, getpos und die Spalte x = 24 bleiben - kein Aufrufer erreicht diese Faelle, die Liste ist Teil des Kampfablaufs</i> | OVL153.CPP |
@@ -208,7 +210,7 @@ geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab 
 | 173 | Hexenspeichel heilt mehr, als die AE bezahlt | mittel | ja | wichtig | ja | AE-Obergrenze nach der Rechnung pruefen (wie spell_balsam) | OVL235.CPP |
 | 174 | Unmut eines Gesprächspartners wird vergessen | mittel | nein | wichtig | ja | beim Einfuegen ebenso: nicht nach list[100] schreiben; nur innerhalb der 100 Eintraege schieben (list[100] ist counters[0].id) | OVL257.CPP |
 | 175 | Zwergenskelett: falsches Pronomen | egal | nein | alles | nein | kein Fehler - in BLUT1.LTX[42] ("%s versucht, %s gut zuzureden, doch %s scheint ...") steht das zweite %s fuer den Helden, dem zugeredet wird (h, Dativ "ihm/ihr"); im Erfolgstext [43] bezieht sich das Pronomen dagegen auf h2 - beide Aufrufe sind richtig |  |
-| 176 | Reisekarte: Grafikfehler beim Hochscrollen | egal | nein | alles | ja | gleicher Versatz view_x wie in den anderen Richtungen | OVL187.CPP |
+| 176 | Reisekarte, ungenutzte direkte Ausgabe beim Hochscrollen | egal | nein | alles | ja | gleicher Versatz view_x wie in den anderen Richtungen | OVL187.CPP |
 | 177 | Wegliste: eine Meldung erscheint nie | mittel | nein | wichtig | nein | die unerreichbare Meldung ist FEATURE.LTX[30] "Ihr habt den Endpunkt der geplanten Route erreicht" - sie passt nicht in diesen Zweig (route[i + 1] ist dort gerade nicht das Routenende); welche Bedingung gemeint war, ist nicht belegbar, ein Umordnen zeigte die Meldung an Kreuzungen falsch an |  |
 | 178 | Erschaffung: Grenzwerte uneinheitlich verglichen | egal | nein | alles | ja | Mindestwert wie den Hoechstwert mit Vorzeichen vergleichen | OVL170.CPP |
 | 179 | Kein Hunger und Durst beim Rasten | mittel | nein | wichtig | ja | Zunahme bei Rast anteilig per Zufall statt ganzzahlig 0 | OVL005.CPP |
@@ -252,7 +254,7 @@ geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab 
 | 217 | Bild-Entpacker im Speicher: Zufallswert | egal | nein | alles | nein | im residenten Segment SEG041 kein Platz (die Laengenberechnung kostet 17 Bytes); die Rueckgabe von nvf_process wird nirgends ausgewertet - folgenlos |  |
 | 218 | Unratfund heißt immer „einen Dolch“ | egal | nein | alles | ja | Fundtext BLUT2.LTX[41]; Fundtext BLUT2.LTX[42]; Fundtext BLUT2.LTX[43] | OVL264.CPP |
 | 219 | Gruppenwechsel überspringt NSC-Gruppen nicht | egal | nein | alles | ja | NSC-Zeiger auf g_heroes[6] (0x239a lag 0x20 Bytes davor) | OVL075.CPP |
-| 220 | Meditation mit wenig LE kostet AE | mittel | nein | wichtig | ja | bei zu wenig LE keine Umwandlung (kein negativer AE-Gewinn) | OVL091.CPP |
+| 220 | Meditation mit wenig LE kostet unnötig LE | mittel | nein | wichtig | ja | bei zu wenig LE keine Umwandlung (kein negativer AE-Gewinn) | OVL091.CPP |
 | 221 | Finale: Überblendung von Schwarz (gewollt) | egal | nein | alles | nein | pal_from kommt aus genulltem Speicher (schwarze Palette) - Ueberblenden von/nach Schwarz ist wahrscheinlich gewollt (unsicher), kein Flackern |  |
 | 222 | Steinschlag: danach evtl. falsche Wegtexte | egal | nein | alles | ja | die Ereignistexte des Weges wiederherstellen (SECTION2 nur fuer den Steinschlag) | OVL165.CPP |
 | 223 | Orkschützen an Weg 250 (kein Fehler) | egal | nein | - | kein Fehler | kein Fehler: get_next_hero liefert nie 0 |  |
@@ -302,7 +304,10 @@ geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab 
 | 375 | Agdan-Quest: kein Lowangen-Schlüssel | kritisch | nein | wichtig | ja | Schluessel bei vollem Rucksack ueber die Gruppe geben (fragt nach Ablegen); Zustand nur bei Erfolg, sonst bietet Eolan ihn erneut an | OVL013.CPP |
 | 376 | Textfehler „Rechstschritt“ | egal | nein | alles | nein | Tippfehler in der Spieldatei BLUT3.LTX - kein Programmcode |  |
 | 377 | Visibili wirkt nur auf den Zaubernden | mittel | nein | wichtig | ja | alle lebenden Helden der Gruppe werden unsichtbar (Kosten einmal Spielrunden x 5 AE); der Kampf faellt aus, wenn alle unsichtbar sind | OVL018.CPP OVL237.CPP |
-| 378 | Gardianum schützt nicht | mittel | nein | wichtig | ja | Schaden feindlicher Fulminictus/Ignifaxius zuerst vom Schild des Helden (AE + Stufe) abziehen; ganz abgewehrt -> keine Nebenwirkungen | OVL194.CPP |
+| 378 | Gardianum auch gegen Heldenzauber | mittel | nein | wichtig | ja | Persönlicher Schild gegen Fulminictus und Ignifaxius nach Feuerbann. Bei vollständiger Abwehr entfallen die Begleitverluste. | OVL194.CPP OVL233.CPP OVL236.CPP |
 | 379 | DSA-1-Import setzt den Spielmodus auf Anfänger zurück | mittel | nein | wichtig | ja | savegame_check: gewaehlten g_game_mode ueber das Laden von GAMES\EMPTY hinweg behalten (vor savegame_write und danach zuruecksetzen); neu in 1.5, gemeldet von Andrean | OVL106.CPP |
 | 380 | Umschalttaste schluckt Buchstaben bei Namenseingaben (Komfort) | egal | nein | alles | ja | Win::wait: waehrend einer Texteingabe startet Shift kein Fensterverschieben (Maus am Titel bleibt); neu in 1.5, Wunsch von Andrean | OVL205.CPP |
 | 381 | Binge, Pelz abfackeln: Heldennummer statt Inventarplatz | mittel | nein | wichtig | ja | ItemUse mit get_item_pos(helper, Fackel) statt der Heldennummer aus group_find_item; neu in 1.5 | OVL005.CPP |
+| 382 | Shurinknollengift während der Erholung | egal | nein | alles | ja | Vergiftung neu starten, offene KK und GE bewahren | OVL074.CPP |
+| 383 | Selbstziel im Kampf | egal | nein | alles | ja | Ungültiges Ziel vor der Stellensuche melden | OVL145.CPP, OVL155.CPP |
+| 384 | Dumpfschädel und Blaue Keuche | egal | nein | alles | ja | W100 bis einschließlich 5 | OVL081.CPP |

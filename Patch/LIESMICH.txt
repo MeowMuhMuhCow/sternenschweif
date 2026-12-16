@@ -3,3 +3,5 @@ Anwenden: PATCHEN.bat im Hauptordner. Erzeugt Build\SCHWEIF_FIX_WICHTIG.EXE und 
 sowie Build\SCHWEIF_ORIGINAL_PROBENLOG.EXE (das Original ohne jede Behebung, nur mit Probenlog, wuerfelgleich)
 und ab 1.5 Build\SCHWEIF_TEST_CHANCEN.EXE (Testfassung: wie ALLES, seltene Ereignisse haeufiger, nur zum Pruefen).
 Die Patches enthalten nur die geaenderten Bytes. Format NDP1, erzeugt mit Werkzeuge/mkpatch.py.
+
+Stand 1.6 mit 233 Korrekturen. TEST erhoeht auch leichte Nahkampftreffer auf Helden mit mindestens 26 LE auf 21 SP. Nur zum Pruefen verwenden.

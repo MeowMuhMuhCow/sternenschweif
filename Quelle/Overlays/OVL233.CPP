@@ -142,8 +142,8 @@ signed short Cast::damage(signed short le)
 {
 #if FIX_PROBENLOG
 	/* Probenlog: Schaden durch einen Heldenzauber (Fulminictus, Ignifaxius, Kraehenruf), Zeile Art 9 Typ 16
-	 * (Zauber, 0 = Held zaubert, 0, Zielart 1 Held / 2 Gegner, Ziel (-1 Held bzw. Gegnerart), Schaden, Feuerbann 0,
-	 * Gardianum 0, Schaden am Ziel); kein Wurf */
+	 * (Zauber, 0 = Held zaubert, 0, Zielart 1 Held / 2 Gegner, Ziel (-1 Held bzw. Gegnerart), Schaden, Feuerbann,
+	 * Gardianum, Schaden am Ziel); kein Wurf */
 	signed short w[10];
 
 	w[0] = 16; w[1] = caster->spell_id; w[2] = w[3] = w[7] = w[8] = 0; w[6] = le;
@@ -152,11 +152,38 @@ signed short Cast::damage(signed short le)
 		return 0;
 	if (target_type(caster) == TARGET_HERO) {
 		target = hero_mr_target(caster);
+#if FIX_PROBENLOG
+		/* O236 reicht bei aktivem Probenlog den Wert vor Feuerbann durch.
+		 * Die tatsaechliche Routine gilt auch beim Zauberring. */
+		if (func == g_spell_handlers[SP_IGNIFAXIUS]) {
+			w[1] = SP_IGNIFAXIUS;
+			if (target->fireban) {
+				le /= 2;
+				w[7] = w[6] - le;
+			}
+		}
+#endif
+#if FIX_0378
+		/* Wie O194: erst Feuerbann, dann der persoenliche Gardianum. */
+		if (target->gardianum > 0 && (func == g_spell_handlers[SP_FULMINICTUS] ||
+		                               func == g_spell_handlers[SP_IGNIFAXIUS])) {
+			signed short absorbed = le < target->gardianum ? le : target->gardianum;
+			target->gardianum -= absorbed;
+			le -= absorbed;
+#if FIX_PROBENLOG
+			w[8] = absorbed;
+#endif
+		}
+#endif
 		if (target->le < le)
 			le = target->le;
 #if FIX_PROBENLOG
 		w[4] = 1; w[5] = -1; w[9] = le;
 		probenlog(9, caster->name, 10, w);
+#endif
+#if FIX_0378 || FIX_PROBENLOG
+		if (!le)
+			return 0;
 #endif
 		sub_hero_le(target, le);
 		lst_add_w(g_fight_list, 8, le, 2, caster, 2, target);

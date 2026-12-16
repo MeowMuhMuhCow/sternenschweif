@@ -282,3 +282,24 @@ else
 FIX_0381 = 0
 endif
 endif
+ifndef FIX_0382
+if FIX_BUGS ge 2
+FIX_0382 = 1
+else
+FIX_0382 = 0
+endif
+endif
+ifndef FIX_0383
+if FIX_BUGS ge 2
+FIX_0383 = 1
+else
+FIX_0383 = 0
+endif
+endif
+ifndef FIX_0384
+if FIX_BUGS ge 2
+FIX_0384 = 1
+else
+FIX_0384 = 0
+endif
+endif

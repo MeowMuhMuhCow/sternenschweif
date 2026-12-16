@@ -1,5 +1,15 @@
 # Probenlog – sehen, was das Spiel würfelt
 
+Ab 1.6 zeigt der Filter **Ereignisse** beim Beginn eines Wegstücks die Reiseroute
+und beim Laden einer Dungeonkarte deren Nummer. Jede Ebene hat ihre eigene Nummer
+wie in BUGFIXES.md und Kampfliste.md. Auch nach dem Laden kann die Zeile wiederkehren.
+Diese Einträge (Art 9, Typ 28 und 29) brauchen keinen Würfelwurf.
+
+Im Filter **Kampf** steht bei Nr. 181 (ALLES und TEST) der für den getroffenen Helden
+angeforderte Klang (Art 9, Typ 30). Die Zeile bestätigt die Auswahl, die Wiedergabe
+hängt vom freien Tonkanal und den Klangeinstellungen ab. Bei Zauberschaden zeigt
+das Log nun auch die Halbierung durch Feuerbann beim Ignifaxius eines Helden.
+
 Zusatzfunktion der Bugfix-Fassung (WICHTIG, ALLES, TEST und ORIGINAL MIT PROBENLOG), ab Version 1.2; ab 1.5 so umfangreich wie in der Schicksalsklinge. Jede Probe, die das Spiel würfelt, erscheint
 live in einem zweiten Fenster und wird in einer Datei mitgeschrieben. Das gilt auch für die versteckten Proben,
 die man sonst nie sieht, etwa Gefahrensinn oder Sinnesschärfe an Fallen.

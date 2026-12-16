@@ -235,10 +235,12 @@ void shop_buy_screen(Shop far *s)
 			if (s->base != 0) {
 				s->base -= 15;
 				redraw = 1;
+#if !FIX_0024
 			} else {
 				s->sel -= 10;
 				if (s->sel < 0)
 					s->sel = 0;
+#endif
 			}
 		} else if (cols + 0x80 == g_action || g_key == 0x11b) {
 			done = 1;

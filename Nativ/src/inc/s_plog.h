@@ -37,6 +37,9 @@
  *     Typ 25 Wunderwurf im Tempel (Gott, W100, Schwelle, Wunderwurf, Seiten)                                O033
  *     Typ 26 naechtlicher Dieb in der Herberge (W100, Schwelle, Dieb kommt)                                 O178
  *     Typ 27 Patzerfolge im Kampf (Wurf 2..12, 1 Attacke/2 Parade, 0 Held/1 Gegner patzt, Gegnerart)        O158..O161
+ *     Typ 28 Reiseroute (Wegnummer)                                                                        O215
+ *     Typ 29 Dungeon/Ebene (Kartennummer)                                                                 O014
+ *     Typ 30 Heldentreffer (SP, angeforderte FX-Nummer)                                                    O144
  *   Art 10 Gegnerzauber (Gegnerart, Zauber, Zielart, Zielgegner, 3 Eigenschaften, 3 Werte, Zuschlag, 3 W20,
  *          Ergebnis)                                                                                       O192
  * Klartext daraus machen Probenlog/probenlog_fenster.ps1, probenlog.py und Probenlog_Sternenschweif.html.

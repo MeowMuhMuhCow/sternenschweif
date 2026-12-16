@@ -328,6 +328,11 @@ signed short Enemy::attack_damage(void far *target, signed short vs_enemy)
 	}
 	if (broken)
 		dmg /= 2;
+#if FIX_TESTCHANCEN
+	/* Nur zum Klangtest: positiver Nahkampfschaden, Ziel bleibt bei Bewusstsein. */
+	if (!vs_enemy && dmg > 0 && dmg <= 20 && h->le >= 26)
+		dmg = 21;
+#endif
 #if FIX_PROBENLOG
 	pw[0] = 18; pw[1] = mon_id; pw[2] = 0; pw[6] = saftkraft;
 	if (!vs_enemy) {

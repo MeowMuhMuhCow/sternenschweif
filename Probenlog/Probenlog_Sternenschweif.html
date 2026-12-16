@@ -149,8 +149,9 @@ function ereignisText(name, w) {
     return `${wer}Wundfieber nach misslungener Wundheilung (vorher ${vorher}): W20 = ${w[1]}, bei höchstens 7 → ${w[3] ? 'neu begonnen' : 'kein neues Wundfieber'}`;
   }
   if (typ === 16 && w.length >= 10) {
-    if (w[2] === 0) return `${wer}${nm(D.ZAUBER, w[1])} auf ${w[4] === 1 ? 'einen Helden' : gegner(w[5])}: ${w[6]} SP → ${w[9]} SP am Ziel`;
-    let t = `${gegner(w[3])} zaubert ${nm(D.GZAUBER, w[1])} auf ${w[4] === 1 ? (name || 'einen Helden') : gegner(w[5])}: ${w[6]} SP gewürfelt`;
+    let t;
+    if (w[2] === 0) t = `${wer}${nm(D.ZAUBER, w[1])} auf ${w[4] === 1 ? 'einen Helden' : gegner(w[5])}: ${w[6]} SP`;
+    else t = `${gegner(w[3])} zaubert ${nm(D.GZAUBER, w[1])} auf ${w[4] === 1 ? (name || 'einen Helden') : gegner(w[5])}: ${w[6]} SP gewürfelt`;
     if (w[7]) t += `, Feuerbann/Schutzgegenstand −${w[7]}`;
     if (w[8]) t += `, Gardianum fängt ${w[8]} ab`;
     return t + ` → ${w[9]} SP am Ziel`;
@@ -170,6 +171,9 @@ function ereignisText(name, w) {
   }
   if (typ === 25 && w.length >= 6) return `Tempel (${nm(D.GOTT, w[1])}): Wunderwurf W100 = ${w[2]}, Wunder bei höchstens ${w[3]} → ` + (w[4] ? `Wunder, W${w[5]} = ${w[4]}` : 'kein Wunder');
   if (typ === 26 && w.length >= 4) return `Herberge: nächtlicher Dieb? W100 = ${w[1]}, bei höchstens ${w[2]} → ${w[3] ? 'DER DIEB KOMMT' : 'ruhige Nacht'}`;
+  if (typ === 28 && w.length >= 2) return `Reiseroute Nr. ${w[1]}`;
+  if (typ === 29 && w.length >= 2) return `Dungeon/Ebene Nr. ${w[1]}`;
+  if (typ === 30 && w.length >= 3) return `${wer}Treffer mit ${w[1]} SP, Klang Nr. ${w[2]} angefordert`;
   if (typ === 27 && w.length >= 5) {
     const werT = w[3] === 0 ? name : gegner(w[4]) + (name ? ` (gegen ${name})` : '');
     const folge = w[1] === 2 ? 'Waffe kann zerbrechen' : (w[1] <= 8 ? 'freier Schlag für den Gegner' : (w[1] <= 11 ? 'Selbstverletzung (W6)' : 'keine Folge'));
@@ -185,7 +189,7 @@ function gegnerzauberText(name, w) {
   return `${gegner(mon)} zaubert ${nm(D.GZAUBER, sp)} ${ziel} → Probe auf ${eig}, gesamt${zuschlag(w[10]) || ' ohne Zuschlag'}: ${w.slice(11, 14).join(', ')} → ${ergebnis3(w[14])}`;
 }
 /* Kategorie fuer den Filter: Kampf (Schaden, Zauberschaden), Zauber (Gegnerzauber), sonst Ereignisse */
-const ereignisKat = typ => [16, 17, 18, 27].includes(typ) ? 'kampf' : 'erg';
+const ereignisKat = typ => [16, 17, 18, 27, 30].includes(typ) ? 'kampf' : 'erg';
 const ereignisOk = w => ({9: !w[4], 22: w[2] === 5 ? !w[5] : null, 15: !w[3]})[w[0]] ?? null;
 
   return {ereignisText, gegnerzauberText, ereignisKat, ereignisOk};

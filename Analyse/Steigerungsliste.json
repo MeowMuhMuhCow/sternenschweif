@@ -1,0 +1,3032 @@
+[
+  {
+    "typ": 1,
+    "name": "Gaukler",
+    "talentversuche": 20,
+    "zauberversuche": 0,
+    "gute": [
+      "GE",
+      "FF",
+      "MU",
+      "KK",
+      "KL",
+      "CH",
+      "IN"
+    ],
+    "schlechte": [
+      "AG",
+      "JZ",
+      "HA",
+      "RA",
+      "TA",
+      "GG",
+      "NG"
+    ],
+    "talente": [
+      {
+        "nr": 9,
+        "name": "Akrobatik",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 11,
+        "name": "Körperbeherrschung",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 2,
+        "name": "Stichwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 47,
+        "name": "Musizieren",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 0,
+        "name": "Waffenlos",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 8,
+        "name": "Wurfwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 16,
+        "name": "Tanzen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 9,
+        "name": "Akrobatik",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 10,
+        "name": "Klettern",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 11,
+        "name": "Körperbeherrschung",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 43,
+        "name": "Falschspiel",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 34,
+        "name": "Geographie",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 40,
+        "name": "Sprachen",
+        "unter": 11,
+        "plus": 3
+      },
+      {
+        "nr": 13,
+        "name": "Schleichen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 20,
+        "name": "Betören",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 24,
+        "name": "Menschenkenntnis",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 22,
+        "name": "Gassenwissen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 46,
+        "name": "Heilen Wunden",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 50,
+        "name": "Gefahrensinn",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 15,
+        "name": "Selbstbeherrschung",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 47,
+        "name": "Musizieren",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 12,
+        "name": "Reiten",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 27,
+        "name": "Fesseln",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 36,
+        "name": "Götter/Kulte",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 23,
+        "name": "Lügen",
+        "unter": 99,
+        "plus": 2
+      }
+    ],
+    "zauber": []
+  },
+  {
+    "typ": 2,
+    "name": "Jäger",
+    "talentversuche": 20,
+    "zauberversuche": 0,
+    "gute": [
+      "IN",
+      "GE",
+      "KK",
+      "FF",
+      "MU",
+      "KL",
+      "CH"
+    ],
+    "schlechte": [
+      "RA",
+      "HA",
+      "JZ",
+      "TA",
+      "GG",
+      "AG",
+      "NG"
+    ],
+    "talente": [
+      {
+        "nr": 7,
+        "name": "Schusswaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 5,
+        "name": "Speere",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 26,
+        "name": "Fährtensuchen",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 26,
+        "name": "Fährtensuchen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 0,
+        "name": "Waffenlos",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 30,
+        "name": "Tierkunde",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 31,
+        "name": "Wildnisleben",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 28,
+        "name": "Orientierung",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 29,
+        "name": "Pflanzenkunde",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 13,
+        "name": "Schleichen",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 11,
+        "name": "Körperbeherrschung",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 17,
+        "name": "Verstecken",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 15,
+        "name": "Selbstbeherrschung",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 10,
+        "name": "Klettern",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 1,
+        "name": "Hiebwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 27,
+        "name": "Fesseln",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 31,
+        "name": "Wildnisleben",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 14,
+        "name": "Schwimmen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 30,
+        "name": "Tierkunde",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 51,
+        "name": "Sinnesschärfe",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 38,
+        "name": "Lesen",
+        "unter": 5,
+        "plus": 3
+      },
+      {
+        "nr": 50,
+        "name": "Gefahrensinn",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 46,
+        "name": "Heilen Wunden",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 41,
+        "name": "Abrichten",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 13,
+        "name": "Schleichen",
+        "unter": 99,
+        "plus": 2
+      }
+    ],
+    "zauber": []
+  },
+  {
+    "typ": 3,
+    "name": "Krieger",
+    "talentversuche": 20,
+    "zauberversuche": 0,
+    "gute": [
+      "KK",
+      "MU",
+      "GE",
+      "FF",
+      "IN",
+      "CH",
+      "KL"
+    ],
+    "schlechte": [
+      "JZ",
+      "TA",
+      "GG",
+      "HA",
+      "RA",
+      "AG",
+      "NG"
+    ],
+    "talente": [
+      {
+        "nr": 3,
+        "name": "Schwerter",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 6,
+        "name": "Zweihänder",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 0,
+        "name": "Waffenlos",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 1,
+        "name": "Hiebwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 15,
+        "name": "Selbstbeherrschung",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 11,
+        "name": "Körperbeherrschung",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 7,
+        "name": "Schusswaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 12,
+        "name": "Reiten",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 46,
+        "name": "Heilen Wunden",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 30,
+        "name": "Tierkunde",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 37,
+        "name": "Kriegskunst",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 31,
+        "name": "Wildnisleben",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 5,
+        "name": "Speere",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 28,
+        "name": "Orientierung",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 8,
+        "name": "Wurfwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 50,
+        "name": "Gefahrensinn",
+        "unter": 11,
+        "plus": 1
+      },
+      {
+        "nr": 38,
+        "name": "Lesen",
+        "unter": 5,
+        "plus": 3
+      },
+      {
+        "nr": 51,
+        "name": "Sinnesschärfe",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 15,
+        "name": "Selbstbeherrschung",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 2,
+        "name": "Stichwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 35,
+        "name": "Geschichte",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 36,
+        "name": "Götter/Kulte",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 12,
+        "name": "Reiten",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 46,
+        "name": "Heilen Wunden",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 10,
+        "name": "Klettern",
+        "unter": 99,
+        "plus": 2
+      }
+    ],
+    "zauber": []
+  },
+  {
+    "typ": 4,
+    "name": "Streuner",
+    "talentversuche": 20,
+    "zauberversuche": 0,
+    "gute": [
+      "GE",
+      "FF",
+      "KK",
+      "MU",
+      "IN",
+      "KL",
+      "CH"
+    ],
+    "schlechte": [
+      "GG",
+      "AG",
+      "RA",
+      "HA",
+      "TA",
+      "JZ",
+      "NG"
+    ],
+    "talente": [
+      {
+        "nr": 2,
+        "name": "Stichwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 13,
+        "name": "Schleichen",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 8,
+        "name": "Wurfwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 49,
+        "name": "Taschendiebstahl",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 0,
+        "name": "Waffenlos",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 22,
+        "name": "Gassenwissen",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 17,
+        "name": "Verstecken",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 20,
+        "name": "Betören",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 13,
+        "name": "Schleichen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 10,
+        "name": "Klettern",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 48,
+        "name": "Schlösser",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 22,
+        "name": "Gassenwissen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 11,
+        "name": "Körperbeherrschung",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 21,
+        "name": "Feilschen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 49,
+        "name": "Taschendiebstahl",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 50,
+        "name": "Gefahrensinn",
+        "unter": 11,
+        "plus": 1
+      },
+      {
+        "nr": 51,
+        "name": "Sinnesschärfe",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 17,
+        "name": "Verstecken",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 10,
+        "name": "Klettern",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 46,
+        "name": "Heilen Wunden",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 24,
+        "name": "Menschenkenntnis",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 18,
+        "name": "Zechen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 48,
+        "name": "Schlösser",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 22,
+        "name": "Gassenwissen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 38,
+        "name": "Lesen",
+        "unter": 5,
+        "plus": 3
+      }
+    ],
+    "zauber": []
+  },
+  {
+    "typ": 5,
+    "name": "Thorwaler",
+    "talentversuche": 20,
+    "zauberversuche": 0,
+    "gute": [
+      "KK",
+      "MU",
+      "GE",
+      "FF",
+      "CH",
+      "KL",
+      "IN"
+    ],
+    "schlechte": [
+      "AG",
+      "RA",
+      "NG",
+      "JZ",
+      "TA",
+      "GG",
+      "HA"
+    ],
+    "talente": [
+      {
+        "nr": 4,
+        "name": "Äxte",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 1,
+        "name": "Hiebwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 0,
+        "name": "Waffenlos",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 10,
+        "name": "Klettern",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 15,
+        "name": "Selbstbeherrschung",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 14,
+        "name": "Schwimmen",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 18,
+        "name": "Zechen",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 28,
+        "name": "Orientierung",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 11,
+        "name": "Körperbeherrschung",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 3,
+        "name": "Schwerter",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 8,
+        "name": "Wurfwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 51,
+        "name": "Sinnesschärfe",
+        "unter": 11,
+        "plus": 1
+      },
+      {
+        "nr": 10,
+        "name": "Klettern",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 18,
+        "name": "Zechen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 38,
+        "name": "Lesen",
+        "unter": 5,
+        "plus": 3
+      },
+      {
+        "nr": 35,
+        "name": "Geschichte",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 25,
+        "name": "Schätzen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 27,
+        "name": "Fesseln",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 34,
+        "name": "Geographie",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 40,
+        "name": "Sprachen",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 46,
+        "name": "Heilen Wunden",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 47,
+        "name": "Musizieren",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 50,
+        "name": "Gefahrensinn",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 20,
+        "name": "Betören",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 24,
+        "name": "Menschenkenntnis",
+        "unter": 99,
+        "plus": 2
+      }
+    ],
+    "zauber": []
+  },
+  {
+    "typ": 6,
+    "name": "Zwerg",
+    "talentversuche": 20,
+    "zauberversuche": 0,
+    "gute": [
+      "KK",
+      "FF",
+      "MU",
+      "KL",
+      "IN",
+      "GE",
+      "CH"
+    ],
+    "schlechte": [
+      "RA",
+      "AG",
+      "NG",
+      "HA",
+      "TA",
+      "JZ",
+      "GG"
+    ],
+    "talente": [
+      {
+        "nr": 1,
+        "name": "Hiebwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 18,
+        "name": "Zechen",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 0,
+        "name": "Waffenlos",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 10,
+        "name": "Klettern",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 25,
+        "name": "Schätzen",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 15,
+        "name": "Selbstbeherrschung",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 7,
+        "name": "Schusswaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 10,
+        "name": "Klettern",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 25,
+        "name": "Schätzen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 21,
+        "name": "Feilschen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 51,
+        "name": "Sinnesschärfe",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 38,
+        "name": "Lesen",
+        "unter": 5,
+        "plus": 3
+      },
+      {
+        "nr": 8,
+        "name": "Wurfwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 21,
+        "name": "Feilschen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 32,
+        "name": "Alchimie",
+        "unter": 11,
+        "plus": 3
+      },
+      {
+        "nr": 35,
+        "name": "Geschichte",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 33,
+        "name": "Alte Sprachen",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 43,
+        "name": "Falschspiel",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 46,
+        "name": "Heilen Wunden",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 13,
+        "name": "Schleichen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 44,
+        "name": "Heilen Gift",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 50,
+        "name": "Gefahrensinn",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 18,
+        "name": "Zechen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 17,
+        "name": "Verstecken",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 42,
+        "name": "Fahrzeuge",
+        "unter": 99,
+        "plus": 2
+      }
+    ],
+    "zauber": []
+  },
+  {
+    "typ": 7,
+    "name": "Hexe",
+    "talentversuche": 20,
+    "zauberversuche": 25,
+    "gute": [
+      "IN",
+      "CH",
+      "KL",
+      "FF",
+      "GE",
+      "MU",
+      "KK"
+    ],
+    "schlechte": [
+      "HA",
+      "RA",
+      "AG",
+      "TA",
+      "JZ",
+      "GG",
+      "NG"
+    ],
+    "talente": [
+      {
+        "nr": 2,
+        "name": "Stichwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 46,
+        "name": "Heilen Wunden",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 45,
+        "name": "Heilen Krankheiten",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 0,
+        "name": "Waffenlos",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 8,
+        "name": "Wurfwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 29,
+        "name": "Pflanzenkunde",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 32,
+        "name": "Alchimie",
+        "unter": 11,
+        "plus": 3
+      },
+      {
+        "nr": 46,
+        "name": "Heilen Wunden",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 44,
+        "name": "Heilen Gift",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 20,
+        "name": "Betören",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 38,
+        "name": "Lesen",
+        "unter": 5,
+        "plus": 3
+      },
+      {
+        "nr": 24,
+        "name": "Menschenkenntnis",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 13,
+        "name": "Schleichen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 39,
+        "name": "Magiekunde",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 5,
+        "name": "Speere",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 51,
+        "name": "Sinnesschärfe",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 50,
+        "name": "Gefahrensinn",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 17,
+        "name": "Verstecken",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 47,
+        "name": "Musizieren",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 14,
+        "name": "Schwimmen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 31,
+        "name": "Wildnisleben",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 45,
+        "name": "Heilen Krankheiten",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 20,
+        "name": "Betören",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 29,
+        "name": "Pflanzenkunde",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 30,
+        "name": "Tierkunde",
+        "unter": 99,
+        "plus": 2
+      }
+    ],
+    "zauber": [
+      {
+        "name": "Hexe",
+        "erschaffung": [
+          5,
+          9,
+          15,
+          22,
+          34,
+          37,
+          47,
+          48,
+          55,
+          58,
+          64,
+          42,
+          49,
+          5,
+          9,
+          15,
+          22,
+          34,
+          37,
+          47,
+          48,
+          55,
+          58,
+          64,
+          5,
+          9,
+          15,
+          22,
+          34,
+          37,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zufallsplaetze": 0,
+        "aufstieg": [
+          5,
+          9,
+          15,
+          22,
+          34,
+          37,
+          47,
+          48,
+          55,
+          58,
+          64
+        ],
+        "zusatz": [
+          42,
+          49
+        ],
+        "akademiebereich": []
+      }
+    ]
+  },
+  {
+    "typ": 8,
+    "name": "Druide",
+    "talentversuche": 20,
+    "zauberversuche": 25,
+    "gute": [
+      "KL",
+      "MU",
+      "IN",
+      "FF",
+      "GE",
+      "KK",
+      "CH"
+    ],
+    "schlechte": [
+      "TA",
+      "AG",
+      "JZ",
+      "GG",
+      "NG",
+      "HA",
+      "RA"
+    ],
+    "talente": [
+      {
+        "nr": 2,
+        "name": "Stichwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 29,
+        "name": "Pflanzenkunde",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 1,
+        "name": "Hiebwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 39,
+        "name": "Magiekunde",
+        "unter": 11,
+        "plus": 3
+      },
+      {
+        "nr": 0,
+        "name": "Waffenlos",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 32,
+        "name": "Alchimie",
+        "unter": 11,
+        "plus": 3
+      },
+      {
+        "nr": 23,
+        "name": "Lügen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 29,
+        "name": "Pflanzenkunde",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 30,
+        "name": "Tierkunde",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 31,
+        "name": "Wildnisleben",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 26,
+        "name": "Fährtensuchen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 15,
+        "name": "Selbstbeherrschung",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 46,
+        "name": "Heilen Wunden",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 51,
+        "name": "Sinnesschärfe",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 45,
+        "name": "Heilen Krankheiten",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 44,
+        "name": "Heilen Gift",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 32,
+        "name": "Alchimie",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 13,
+        "name": "Schleichen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 14,
+        "name": "Schwimmen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 35,
+        "name": "Geschichte",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 33,
+        "name": "Alte Sprachen",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 41,
+        "name": "Abrichten",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 28,
+        "name": "Orientierung",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 45,
+        "name": "Heilen Krankheiten",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 38,
+        "name": "Lesen",
+        "unter": 5,
+        "plus": 3
+      }
+    ],
+    "zauber": [
+      {
+        "name": "Druide",
+        "erschaffung": [
+          1,
+          8,
+          10,
+          11,
+          13,
+          17,
+          19,
+          20,
+          80,
+          24,
+          42,
+          5,
+          41,
+          1,
+          8,
+          10,
+          11,
+          13,
+          17,
+          19,
+          20,
+          80,
+          24,
+          1,
+          8,
+          10,
+          11,
+          13,
+          17,
+          19,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zufallsplaetze": 0,
+        "aufstieg": [
+          1,
+          8,
+          10,
+          11,
+          13,
+          17,
+          19,
+          20,
+          24,
+          80
+        ],
+        "zusatz": [
+          42,
+          5,
+          41
+        ],
+        "akademiebereich": []
+      }
+    ]
+  },
+  {
+    "typ": 9,
+    "name": "Magier",
+    "talentversuche": 15,
+    "zauberversuche": 40,
+    "gute": [
+      "KL",
+      "CH",
+      "IN",
+      "KK",
+      "FF",
+      "GE",
+      "MU"
+    ],
+    "schlechte": [
+      "NG",
+      "JZ",
+      "TA",
+      "AG",
+      "HA",
+      "RA",
+      "GG"
+    ],
+    "talente": [
+      {
+        "nr": 5,
+        "name": "Speere",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 39,
+        "name": "Magiekunde",
+        "unter": 11,
+        "plus": 3
+      },
+      {
+        "nr": 2,
+        "name": "Stichwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 32,
+        "name": "Alchimie",
+        "unter": 11,
+        "plus": 3
+      },
+      {
+        "nr": 33,
+        "name": "Alte Sprachen",
+        "unter": 11,
+        "plus": 3
+      },
+      {
+        "nr": 39,
+        "name": "Magiekunde",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 32,
+        "name": "Alchimie",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 29,
+        "name": "Pflanzenkunde",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 40,
+        "name": "Sprachen",
+        "unter": 11,
+        "plus": 3
+      },
+      {
+        "nr": 8,
+        "name": "Wurfwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 35,
+        "name": "Geschichte",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 44,
+        "name": "Heilen Gift",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 51,
+        "name": "Sinnesschärfe",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 46,
+        "name": "Heilen Wunden",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 50,
+        "name": "Gefahrensinn",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 36,
+        "name": "Götter/Kulte",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 25,
+        "name": "Schätzen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 33,
+        "name": "Alte Sprachen",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 29,
+        "name": "Pflanzenkunde",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 38,
+        "name": "Lesen",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 40,
+        "name": "Sprachen",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 13,
+        "name": "Schleichen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 44,
+        "name": "Heilen Gift",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 23,
+        "name": "Lügen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 30,
+        "name": "Tierkunde",
+        "unter": 99,
+        "plus": 2
+      }
+    ],
+    "zauber": [
+      {
+        "name": "Antimagie",
+        "erschaffung": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          42,
+          1,
+          2,
+          3,
+          4,
+          5,
+          82,
+          49,
+          53,
+          33,
+          79,
+          1,
+          2,
+          3,
+          4,
+          5,
+          42,
+          1,
+          2,
+          3,
+          4,
+          5,
+          42
+        ],
+        "zufallsplaetze": 17,
+        "aufstieg": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          42
+        ],
+        "zusatz": [
+          19,
+          33,
+          61,
+          53,
+          35,
+          39,
+          82,
+          62,
+          21,
+          76
+        ],
+        "akademiebereich": [
+          1,
+          5
+        ]
+      },
+      {
+        "name": "Beherrschung",
+        "erschaffung": [
+          7,
+          12,
+          14,
+          16,
+          44,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          82,
+          49,
+          53,
+          33,
+          79,
+          7,
+          12,
+          14,
+          16,
+          44,
+          7,
+          12,
+          14,
+          16,
+          44
+        ],
+        "zufallsplaetze": 13,
+        "aufstieg": [
+          7,
+          12,
+          14,
+          16,
+          44
+        ],
+        "zusatz": [
+          42,
+          44,
+          53,
+          6,
+          46,
+          10,
+          33,
+          47,
+          82,
+          11,
+          40
+        ],
+        "akademiebereich": [
+          6,
+          17
+        ]
+      },
+      {
+        "name": "Beschwörung",
+        "erschaffung": [
+          18,
+          19,
+          21,
+          23,
+          24,
+          59,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          82,
+          49,
+          53,
+          33,
+          79,
+          18,
+          19,
+          21,
+          23,
+          24,
+          59,
+          18,
+          19,
+          21,
+          23,
+          24,
+          59
+        ],
+        "zufallsplaetze": 16,
+        "aufstieg": [
+          18,
+          19,
+          21,
+          23,
+          24,
+          59
+        ],
+        "zusatz": [
+          25,
+          42,
+          26,
+          82,
+          33,
+          53,
+          80,
+          3,
+          50,
+          20,
+          39
+        ],
+        "akademiebereich": [
+          18,
+          26
+        ]
+      },
+      {
+        "name": "Bewegung",
+        "erschaffung": [
+          27,
+          28,
+          29,
+          30,
+          31,
+          24,
+          25,
+          26,
+          82,
+          49,
+          53,
+          33,
+          79,
+          27,
+          28,
+          29,
+          30,
+          31,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "zufallsplaetze": 22,
+        "aufstieg": [
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "zusatz": [
+          33,
+          53,
+          82,
+          43,
+          79,
+          26,
+          42,
+          54,
+          74,
+          75,
+          32
+        ],
+        "akademiebereich": [
+          27,
+          32
+        ]
+      },
+      {
+        "name": "Heilung",
+        "erschaffung": [
+          33,
+          35,
+          36,
+          61,
+          70,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          82,
+          49,
+          53,
+          33,
+          79,
+          33,
+          35,
+          36,
+          61,
+          70,
+          33,
+          35,
+          36,
+          61,
+          70
+        ],
+        "zufallsplaetze": 19,
+        "aufstieg": [
+          33,
+          35,
+          36,
+          61,
+          70
+        ],
+        "zusatz": [
+          76,
+          42,
+          40,
+          62,
+          3,
+          49,
+          37,
+          68,
+          82,
+          51
+        ],
+        "akademiebereich": [
+          33,
+          37
+        ]
+      },
+      {
+        "name": "Hellsicht",
+        "erschaffung": [
+          38,
+          39,
+          41,
+          40,
+          42,
+          43,
+          44,
+          33,
+          34,
+          35,
+          36,
+          37,
+          82,
+          49,
+          53,
+          33,
+          79,
+          38,
+          39,
+          41,
+          40,
+          42,
+          43,
+          44,
+          38,
+          39,
+          41,
+          40,
+          42,
+          43,
+          44
+        ],
+        "zufallsplaetze": 14,
+        "aufstieg": [
+          38,
+          39,
+          41,
+          40,
+          42,
+          43,
+          44
+        ],
+        "zusatz": [
+          33,
+          82,
+          14,
+          53,
+          7,
+          62,
+          61,
+          3,
+          12
+        ],
+        "akademiebereich": [
+          38,
+          44
+        ]
+      },
+      {
+        "name": "Kampf",
+        "erschaffung": [
+          49,
+          51,
+          52,
+          53,
+          54,
+          57,
+          62,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          82,
+          49,
+          53,
+          33,
+          79,
+          49,
+          51,
+          52,
+          53,
+          54,
+          57,
+          62,
+          49,
+          51,
+          52,
+          53,
+          54,
+          57,
+          62
+        ],
+        "zufallsplaetze": 12,
+        "aufstieg": [
+          49,
+          51,
+          52,
+          53,
+          54,
+          57,
+          62
+        ],
+        "zusatz": [
+          3,
+          33,
+          72,
+          82,
+          50,
+          12,
+          80,
+          56,
+          42,
+          18,
+          61,
+          68,
+          66,
+          70
+        ],
+        "akademiebereich": [
+          49,
+          57
+        ]
+      },
+      {
+        "name": "Verwandlung",
+        "erschaffung": [
+          60,
+          62,
+          72,
+          73,
+          75,
+          45,
+          46,
+          47,
+          48,
+          82,
+          49,
+          53,
+          33,
+          79,
+          60,
+          62,
+          72,
+          73,
+          75,
+          60,
+          62,
+          72,
+          73,
+          75
+        ],
+        "zufallsplaetze": 21,
+        "aufstieg": [
+          60,
+          62,
+          72,
+          73,
+          75
+        ],
+        "zusatz": [
+          33,
+          35,
+          53,
+          82,
+          68,
+          61,
+          66,
+          50,
+          74,
+          42,
+          40
+        ],
+        "akademiebereich": [
+          60,
+          75
+        ]
+      },
+      {
+        "name": "Veränderung",
+        "erschaffung": [
+          76,
+          78,
+          79,
+          80,
+          82,
+          83,
+          84,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          82,
+          49,
+          53,
+          33,
+          79,
+          76,
+          78,
+          79,
+          80,
+          82,
+          83,
+          84,
+          76,
+          78,
+          79,
+          80,
+          82,
+          83,
+          84
+        ],
+        "zufallsplaetze": 10,
+        "aufstieg": [
+          76,
+          78,
+          79,
+          80,
+          82,
+          83,
+          84
+        ],
+        "zusatz": [
+          72,
+          62,
+          3,
+          33,
+          53,
+          43,
+          28,
+          81,
+          77,
+          85,
+          54,
+          2
+        ],
+        "akademiebereich": [
+          76,
+          85
+        ]
+      }
+    ]
+  },
+  {
+    "typ": 10,
+    "name": "Auelf",
+    "talentversuche": 20,
+    "zauberversuche": 20,
+    "gute": [
+      "CH",
+      "KK",
+      "GE",
+      "IN",
+      "KL",
+      "MU",
+      "FF"
+    ],
+    "schlechte": [
+      "GG",
+      "JZ",
+      "NG",
+      "AG",
+      "RA",
+      "HA",
+      "TA"
+    ],
+    "talente": [
+      {
+        "nr": 7,
+        "name": "Schusswaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 2,
+        "name": "Stichwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 3,
+        "name": "Schwerter",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 47,
+        "name": "Musizieren",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 31,
+        "name": "Wildnisleben",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 13,
+        "name": "Schleichen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 20,
+        "name": "Betören",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 30,
+        "name": "Tierkunde",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 29,
+        "name": "Pflanzenkunde",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 11,
+        "name": "Körperbeherrschung",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 38,
+        "name": "Lesen",
+        "unter": 5,
+        "plus": 3
+      },
+      {
+        "nr": 14,
+        "name": "Schwimmen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 46,
+        "name": "Heilen Wunden",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 16,
+        "name": "Tanzen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 15,
+        "name": "Selbstbeherrschung",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 0,
+        "name": "Waffenlos",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 51,
+        "name": "Sinnesschärfe",
+        "unter": 11,
+        "plus": 1
+      },
+      {
+        "nr": 23,
+        "name": "Lügen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 17,
+        "name": "Verstecken",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 47,
+        "name": "Musizieren",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 31,
+        "name": "Wildnisleben",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 41,
+        "name": "Abrichten",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 51,
+        "name": "Sinnesschärfe",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 39,
+        "name": "Magiekunde",
+        "unter": 99,
+        "plus": 3
+      },
+      {
+        "nr": 40,
+        "name": "Sprachen",
+        "unter": 99,
+        "plus": 3
+      }
+    ],
+    "zauber": [
+      {
+        "name": "Auelf",
+        "erschaffung": [
+          7,
+          33,
+          38,
+          40,
+          42,
+          44,
+          52,
+          84,
+          62,
+          74,
+          75,
+          82,
+          49,
+          27,
+          7,
+          33,
+          38,
+          40,
+          42,
+          44,
+          52,
+          84,
+          62,
+          74,
+          75,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zufallsplaetze": 0,
+        "aufstieg": [
+          7,
+          33,
+          38,
+          40,
+          42,
+          44,
+          52,
+          62,
+          66,
+          74,
+          75,
+          84
+        ],
+        "zusatz": [
+          82,
+          49,
+          27,
+          35,
+          37,
+          80
+        ],
+        "akademiebereich": []
+      }
+    ]
+  },
+  {
+    "typ": 11,
+    "name": "Firnelf",
+    "talentversuche": 20,
+    "zauberversuche": 20,
+    "gute": [
+      "CH",
+      "KK",
+      "GE",
+      "IN",
+      "KL",
+      "MU",
+      "FF"
+    ],
+    "schlechte": [
+      "GG",
+      "JZ",
+      "NG",
+      "AG",
+      "RA",
+      "HA",
+      "TA"
+    ],
+    "talente": [
+      {
+        "nr": 1,
+        "name": "Hiebwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 26,
+        "name": "Fährtensuchen",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 31,
+        "name": "Wildnisleben",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 8,
+        "name": "Wurfwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 2,
+        "name": "Stichwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 31,
+        "name": "Wildnisleben",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 0,
+        "name": "Waffenlos",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 30,
+        "name": "Tierkunde",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 26,
+        "name": "Fährtensuchen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 15,
+        "name": "Selbstbeherrschung",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 11,
+        "name": "Körperbeherrschung",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 47,
+        "name": "Musizieren",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 13,
+        "name": "Schleichen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 10,
+        "name": "Klettern",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 14,
+        "name": "Schwimmen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 28,
+        "name": "Orientierung",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 46,
+        "name": "Heilen Wunden",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 38,
+        "name": "Lesen",
+        "unter": 5,
+        "plus": 3
+      },
+      {
+        "nr": 30,
+        "name": "Tierkunde",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 15,
+        "name": "Selbstbeherrschung",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 17,
+        "name": "Verstecken",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 7,
+        "name": "Schusswaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 27,
+        "name": "Fesseln",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 11,
+        "name": "Körperbeherrschung",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 40,
+        "name": "Sprachen",
+        "unter": 99,
+        "plus": 3
+      }
+    ],
+    "zauber": [
+      {
+        "name": "Firnelf",
+        "erschaffung": [
+          32,
+          77,
+          82,
+          26,
+          85,
+          70,
+          68,
+          67,
+          65,
+          45,
+          49,
+          38,
+          32,
+          77,
+          82,
+          26,
+          85,
+          70,
+          68,
+          67,
+          65,
+          32,
+          77,
+          82,
+          26,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zufallsplaetze": 0,
+        "aufstieg": [
+          26,
+          32,
+          36,
+          67,
+          68,
+          70,
+          77,
+          82,
+          85
+        ],
+        "zusatz": [
+          33,
+          45,
+          49,
+          38,
+          52,
+          62,
+          84,
+          42,
+          6,
+          27,
+          41
+        ],
+        "akademiebereich": []
+      }
+    ]
+  },
+  {
+    "typ": 12,
+    "name": "Waldelf",
+    "talentversuche": 20,
+    "zauberversuche": 20,
+    "gute": [
+      "CH",
+      "KK",
+      "GE",
+      "IN",
+      "KL",
+      "MU",
+      "FF"
+    ],
+    "schlechte": [
+      "GG",
+      "JZ",
+      "NG",
+      "AG",
+      "RA",
+      "HA",
+      "TA"
+    ],
+    "talente": [
+      {
+        "nr": 7,
+        "name": "Schusswaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 2,
+        "name": "Stichwaffen",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 31,
+        "name": "Wildnisleben",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 26,
+        "name": "Fährtensuchen",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 0,
+        "name": "Waffenlos",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 26,
+        "name": "Fährtensuchen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 31,
+        "name": "Wildnisleben",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 30,
+        "name": "Tierkunde",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 29,
+        "name": "Pflanzenkunde",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 47,
+        "name": "Musizieren",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 51,
+        "name": "Sinnesschärfe",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 5,
+        "name": "Speere",
+        "unter": 99,
+        "plus": 1
+      },
+      {
+        "nr": 13,
+        "name": "Schleichen",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 15,
+        "name": "Selbstbeherrschung",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 11,
+        "name": "Körperbeherrschung",
+        "unter": 11,
+        "plus": 2
+      },
+      {
+        "nr": 10,
+        "name": "Klettern",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 14,
+        "name": "Schwimmen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 38,
+        "name": "Lesen",
+        "unter": 5,
+        "plus": 3
+      },
+      {
+        "nr": 30,
+        "name": "Tierkunde",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 29,
+        "name": "Pflanzenkunde",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 46,
+        "name": "Heilen Wunden",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 11,
+        "name": "Körperbeherrschung",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 10,
+        "name": "Klettern",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 13,
+        "name": "Schleichen",
+        "unter": 99,
+        "plus": 2
+      },
+      {
+        "nr": 20,
+        "name": "Betören",
+        "unter": 99,
+        "plus": 2
+      }
+    ],
+    "zauber": [
+      {
+        "name": "Waldelf",
+        "erschaffung": [
+          6,
+          16,
+          27,
+          30,
+          41,
+          45,
+          49,
+          57,
+          76,
+          60,
+          62,
+          52,
+          38,
+          6,
+          16,
+          27,
+          30,
+          41,
+          45,
+          49,
+          57,
+          76,
+          60,
+          6,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zufallsplaetze": 0,
+        "aufstieg": [
+          6,
+          16,
+          27,
+          30,
+          41,
+          45,
+          49,
+          57,
+          60,
+          65,
+          76
+        ],
+        "zusatz": [
+          84,
+          62,
+          52,
+          38,
+          42,
+          82
+        ],
+        "akademiebereich": []
+      }
+    ]
+  }
+]

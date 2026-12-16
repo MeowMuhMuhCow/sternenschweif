@@ -449,6 +449,12 @@ unsigned char fig_cb_select_target(FIGHT_PTR f, signed short far *px, signed sho
 	signed short first;
 	register signed short i;
 
+#if FIX_0383
+	/* Vorzeichen nur vom Zaubermenue. Normale Sichtlinie fuer alle anderen Felder. */
+	signed short kein_selbstziel = n < 0;
+	if (kein_selbstziel)
+		n = -n;
+#endif
 	quit = 0;
 	ok = 0;
 	special = 0;
@@ -614,6 +620,11 @@ unsigned char fig_cb_select_target(FIGHT_PTR f, signed short far *px, signed sho
 	fight_draw_figures(f);
 	fight_draw_flush(f);
 	mouse_hide(0);
+#if FIX_0383
+	/* Fuer das eigene Feld keine alternativen Standorte suchen. Esc bleibt Abbruch. */
+	if (!quit && kein_selbstziel && *px == sx && *py == sy)
+		return TARGET_ID_SELF;
+#endif
 	if (!ok) {
 		if (!quit) {
 			signed short res;

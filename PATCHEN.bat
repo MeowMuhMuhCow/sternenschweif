@@ -5,7 +5,7 @@ rem  der eigenen SCHWEIF.EXE der GOG-Fassung (Sternenschweif).
 rem  Die Original-EXE wird nur gelesen und NICHT veraendert.
 rem  Ergebnis: Build\SCHWEIF_FIX_WICHTIG.EXE und Build\SCHWEIF_FIX_ALLES.EXE,
 rem  dazu Build\SCHWEIF_ORIGINAL_PROBENLOG.EXE (Original ohne Behebungen, nur Probenlog)
-rem  und Build\SCHWEIF_TEST_CHANCEN.EXE (Testfassung: wie ALLES, seltene Ereignisse haeufiger)
+rem  und Build\SCHWEIF_TEST_CHANCEN.EXE (Testfassung: wie ALLES, seltene Ereignisse und hohe Nahkampftreffer)
 rem  Danach spielen mit SCHWEIF_FIX_WICHTIG_STARTEN.bat bzw. _ALLES_STARTEN.bat
 rem  Den Spielordner findet SPIELPFAD_SUCHEN.cmd (oder fragt nach).
 rem ============================================================
@@ -22,7 +22,7 @@ echo Jetzt spielen: SCHWEIF_FIX_WICHTIG_STARTEN.bat (kritische + mittlere Fehler
 echo          oder: SCHWEIF_FIX_ALLES_STARTEN.bat   (alle behebbaren Fehler)
 echo          oder: SCHWEIF_ORIGINAL_MIT_PROBENLOG_STARTEN.bat (Original, nur mit Probenlog)
 echo Nur zum Pruefen: SCHWEIF_TEST_CHANCEN_STARTEN.bat (seltene Ereignisse haeufiger)
-echo Teststand und Pruefanleitung je Nummer: BUGFIXES.md - Rueckmeldungen willkommen.
+echo Version 1.6 - 29 von 233 im Spiel getestet. Teststand in BUGFIXES.md.
 echo.
 pause
 exit /b 0

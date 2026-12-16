@@ -46,6 +46,7 @@
  */
 #include <stdio.h>
 #include "schweif.h"
+#include "s_plog.h"
 
 /* Phase B: eigene Daten des Moduls (ds:06b4..0ede, dsana) - initialisierte Daten in Adressreihenfolge */
 unsigned char g_dng_occl_05[24] = { 0 };
@@ -167,6 +168,13 @@ void dng_main(void)
 	}
 	loaded = 0;
 	if (g_loaded_dungeon != typ) {
+#if FIX_PROBENLOG
+		{
+			signed short w[2];
+			w[0] = 29; w[1] = typ;
+			probenlog(9, (char far *)0, 2, w);
+		}
+#endif
 		if (g_view_active != 0)
 			view_leave();
 		g_dng_light = g_dng_light2 = 0;

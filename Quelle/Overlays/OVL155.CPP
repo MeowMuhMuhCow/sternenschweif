@@ -98,7 +98,27 @@ signed short fig_menu_spell(Fight far *f, struct hero far *h, signed short x, si
 				range = 1;
 				if (desc->range > 0)
 					range = 99;
+#if FIX_0383
+				/* Nur Sprueche, die der Handler selbst ablehnt, oder reine Gegnerziele.
+				 * Ein leeres Feld hat ebenfalls ID 0, daher auch die Koordinaten pruefen. */
+				if (desc->target_type == 1 || h->spell_id == SP_BEHERRSCHUNG_BRECHEN ||
+				    h->spell_id == SP_BAND_UND_FESSEL || h->spell_id == SP_MAGISCHER_RAUB ||
+				    h->spell_id == SP_SOMNIGRAVIS || h->spell_id == SP_KRAEHENRUF ||
+				    h->spell_id == SP_BLITZ || h->spell_id == SP_EISENROST ||
+				    h->spell_id == SP_FULMINICTUS || h->spell_id == SP_IGNIFAXIUS ||
+				    h->spell_id == SP_PLUMBUMBARUM || h->spell_id == SP_RADAU ||
+				    h->spell_id == SP_CH_STEIGERN || h->spell_id == SP_PARALUE ||
+				    (h->spell_id >= SP_FF_STEIGERN && h->spell_id <= SP_MU_STEIGERN))
+					range = -range;
+#endif
 				t = fig_cb_select_target(f, &tx, &ty, range);
+#if FIX_0383
+				if (range < 0 && t == TARGET_ID_SELF && tx == x && ty == y) {
+					Cast spruch(h);
+					dlg_message(g_dialog, spruch.txt[112]);
+					return 0;
+				}
+#endif
 				ok = 1;
 				if (t == TARGET_ID_NONE) {
 					ok = 0;

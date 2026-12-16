@@ -265,10 +265,12 @@ void store_deposit(Store far *s)
 				if (s->base != 0) {
 					s->base -= 15;
 					redraw = 1;
+#if !FIX_0024
 				} else {
 					s->sel -= 10;
 					if (s->sel < 0)
 						s->sel = 0;
+#endif
 				}
 			} else if (g_action == 0x84 && nr_icons == 5 || g_action == 0x82 && nr_icons == 3) {
 				choose_hero = 1;

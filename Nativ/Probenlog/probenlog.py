@@ -134,9 +134,10 @@ def ereignis(name, w):
     if typ == 16 and len(w) >= 10:
         if w[2] == 0:
             ziel = 'einen Helden' if w[4] == 1 else gegner(w[5])
-            return f'{wer}{nm(ZAUBER, w[1])} auf {ziel}: {w[6]} SP → {w[9]} SP am Ziel'
-        ziel = (name or 'einen Helden') if w[4] == 1 else gegner(w[5])
-        t = f'{gegner(w[3])} zaubert {nm(GZAUBER, w[1])} auf {ziel}: {w[6]} SP gewürfelt'
+            t = f'{wer}{nm(ZAUBER, w[1])} auf {ziel}: {w[6]} SP'
+        else:
+            ziel = (name or 'einen Helden') if w[4] == 1 else gegner(w[5])
+            t = f'{gegner(w[3])} zaubert {nm(GZAUBER, w[1])} auf {ziel}: {w[6]} SP gewürfelt'
         if w[7]: t += f', Feuerbann/Schutzgegenstand −{w[7]}'
         if w[8]: t += f', Gardianum fängt {w[8]} ab'
         return t + f' → {w[9]} SP am Ziel'
@@ -161,6 +162,12 @@ def ereignis(name, w):
                 + (f'Wunder, W{w[5]} = {w[4]}' if w[4] else 'kein Wunder'))
     if typ == 26 and len(w) >= 4:
         return f'Herberge: nächtlicher Dieb? W100 = {w[1]}, bei höchstens {w[2]} → {"DER DIEB KOMMT" if w[3] else "ruhige Nacht"}'
+    if typ == 28 and len(w) >= 2:
+        return f'Reiseroute Nr. {w[1]}'
+    if typ == 29 and len(w) >= 2:
+        return f'Dungeon/Ebene Nr. {w[1]}'
+    if typ == 30 and len(w) >= 3:
+        return f'{wer}Treffer mit {w[1]} SP, Klang Nr. {w[2]} angefordert'
     if typ == 27 and len(w) >= 5:
         wer_t = name if w[3] == 0 else gegner(w[4]) + (f' (gegen {name})' if name else '')
         folge = 'Waffe kann zerbrechen' if w[1] == 2 else ('freier Schlag für den Gegner' if w[1] <= 8 else ('Selbstverletzung (W6)' if w[1] <= 11 else 'keine Folge'))

@@ -120,8 +120,15 @@ void disease_effect(struct hero far *h)
 			}
 #if FIX_PROBENLOG
 			pk = random_schweif(100);
+#if FIX_0384
+			plog_verlauf(h, ill, 2, pk, 5, pk <= 5);
+			if (pk <= 5) {
+#else
 			plog_verlauf(h, ill, 2, pk, 4, pk < 5);
 			if (pk < 5) {
+#endif
+#elif FIX_0384
+			if (random_schweif(100) <= 5) {
 #else
 			if (random_schweif(100) < 5) {
 #endif

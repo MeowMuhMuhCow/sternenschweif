@@ -279,10 +279,13 @@
  * FIX_0375   wichtig  kritisch  -       ja         Agdan-Quest: kein Lowangen-Schluessel
  * FIX_0376   alles    egal      -       nein       Textfehler "Rechstschritt"
  * FIX_0377   wichtig  mittel    -       ja         Visibili wirkt nur auf den Zaubernden
- * FIX_0378   wichtig  mittel    -       ja         Gardianum schuetzt nicht
+ * FIX_0378   wichtig  mittel    -       ja         Gardianum auch gegen Heldenzauber (1.6)
  * FIX_0379   wichtig  mittel    -       ja         DSA-1-Import setzt den Spielmodus auf Anfaenger zurueck (1.5)
  * FIX_0380   alles    egal      -       ja         Shift in Texteingaben verschiebt das Fenster, Buchstabe fehlt (Komfort, 1.5)
  * FIX_0381   wichtig  mittel    -       ja         Binge, Pelz abfackeln: Heldennummer statt Inventarplatz (1.5)
+ * FIX_0382   alles    egal      -       ja         Shurinknollengift: erneute Vergiftung in der Erholung (1.6)
+ * FIX_0383   alles    egal      -       ja         Kampf: unzulaessiges Selbstziel vor der Stellensuche abweisen (1.6)
+ * FIX_0384   alles    egal      -       ja         Dumpfschaedel: 5 statt 4 Prozent fuer Blaue Keuche (1.6)
  */
 #ifndef S_FIX_H
 #define S_FIX_H
@@ -315,7 +318,7 @@
 /* Testhilfe, keine Fehlerbehebung (ab 1.5): FIX_TESTCHANCEN 1 macht seltene Ereignisse gezielt erreichbar (nur die
  * Testfassung SCHWEIF_TEST_CHANCEN = ALLES + dieser Schalter; nie zum normalen Spielen). Geheimtuer Dungeon 3 50 % (Nr. 102),
  * Fund beim Tauchen (Nr. 361), naechtlicher Dieb in der Herberge 90 % (Nr. 4, 51), Stadtereignis 50 % je Schritt (Nr. 206),
- * Tollwut durch Tierbiss sicher (Nr. 215), Zufallsbegegnung auf Reisen 1:10 je Wegpunkt (Nr. 8). */
+ * Tollwut durch Tierbiss sicher (Nr. 215), Zufallsbegegnung auf Reisen 1:10 je Wegpunkt (Nr. 8), Nahkampftreffer auf Helden mit mindestens 26 LE auf 21 SP anheben (Nr. 181). */
 #ifndef FIX_TESTCHANCEN
 #define FIX_TESTCHANCEN 0
 #endif
@@ -1108,6 +1111,15 @@
 #endif
 #ifndef FIX_0381
 #define FIX_0381 FIX_STUFE_W
+#endif
+#ifndef FIX_0382
+#define FIX_0382 FIX_STUFE_A
+#endif
+#ifndef FIX_0383
+#define FIX_0383 FIX_STUFE_A
+#endif
+#ifndef FIX_0384
+#define FIX_0384 FIX_STUFE_A
 #endif
 
 #endif

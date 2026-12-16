@@ -405,10 +405,12 @@ signed short Store::grid_input(signed short far *redraw)
 			if (base != 0) {
 				base -= 15;
 				*redraw = 1;
+#if !FIX_0024
 			} else {
 				sel -= 10;
 				if (sel < 0)
 					sel = 0;
+#endif
 			}
 		}
 	}
