@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<!--
+  index.html - Web-Oberflaeche fuer DSA 2: Sternenschweif (CD-Version C1.02 de) im Browser
+  Lizenz: GNU General Public License Version 3 (GPL v3, siehe COPYING)
+
+  Funktionen:
+    - Exaktes 4:3-Seitenverhaeltnis (320x200 auf 4:3, image-rendering: pixelated, keine Grafikfilter)
+    - Sternenschweif-Farbkleid (Nachtblau / Sternensilber zur sofortigen Unterscheidung von Teil 1)
+    - Spieldaten-Ablage per Drag & Drop (Ordner oder ZIP, inkl. automatischer Extraktion aus gamea.gog)
+      sowie Knoepfe "Ordner/Zip waehlen" / "Spielordner waehlen"
+    - Knopf "Spieldaten vergessen" (loescht gespeicherte Spieldaten aus IndexedDB)
+    - Sichtbarer Hinweis: "Deine Spieldateien werden nur in diesem Browser gelesen und nie hochgeladen."
+    - Spielstaende in IDBFS (/spielstand_schweif <-> /spiel/GAMES/) mit "Spielstaende sichern (Zip)" und "Spielstaende einspielen"
+    - Fix-Stufen-Umschalter (Original / Wichtig / Alle) per Auswahlfeld und URL-Parameter (?stufe=original|wichtig|alles)
+    - Einblendbares Seitenfenster "Probenlog" (liest /spiel/PROBEN.CSV live mit) + Knopf "PROBEN.CSV herunterladen"
+    - Ton-Steuerung (CD-Audio OGG im 2,0-s-Stereo-Ringpuffer + Lautstaerke), Start nach erstem Klick
+    - Vollbild-Knopf
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA 2: Sternenschweif – Browser-Edition</title>
+<style>
+    :root {
+        --bg: #070b14;
+        --panel: #10192b;
+        --panel-border: #283c63;
+        --gold: #72aef5;
+        --gold-bright: #b4d7ff;
+        --text: #e2ebf7;
+        --muted: #8ea3c2;
+        --btn-bg: #17243d;
+        --btn-hover: #213457;
+        --btn-active: #2c4573;
+        --danger: #e06c75;
+        --ok: #78c988;
+        --pz: #c79bf2;
+        --bar-h: 2.65rem;
+        --foot-h: 1.45rem;
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        overflow: hidden;
+        user-select: none;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* ---------- Obere Steuerleiste ---------- */
+    #kopfzeile {
+        height: var(--bar-h);
+        min-height: var(--bar-h);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.22rem;
+        padding: 0 0.38rem;
+        background: var(--panel);
+        border-bottom: 1px solid var(--panel-border);
+        z-index: 10;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+    .gruppe {
+        display: flex;
+        align-items: center;
+        gap: 0.2rem;
+        flex-shrink: 0;
+    }
+    .titel {
+        font: bold 0.82rem Georgia, "Times New Roman", serif;
+        color: var(--gold-bright);
+        letter-spacing: 0.01em;
+        margin-right: 0.12rem;
+        white-space: nowrap;
+    }
+    button, select, input[type="search"] {
+        font: inherit;
+        font-size: 0.72rem;
+        color: var(--text);
+        background: var(--btn-bg);
+        border: 1px solid var(--panel-border);
+        border-radius: 0.3rem;
+        padding: 0.18rem 0.38rem;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.15s, border-color 0.15s;
+    }
+    input[type="search"] {
+        cursor: text;
+    }
+    button:hover, select:hover {
+        background: var(--btn-hover);
+        border-color: var(--gold);
+    }
+    button:active, button.aktiv-knopf {
+        background: var(--btn-active);
+        border-color: var(--gold-bright);
+        color: var(--gold-bright);
+    }
+    button:disabled {
+        opacity: 0.45;
+        cursor: default;
+    }
+    button.gefahr:hover {
+        border-color: var(--danger);
+        color: #ffd6d6;
+    }
+    label.inline {
+        display: flex;
+        align-items: center;
+        gap: 0.18rem;
+        font-size: 0.72rem;
+        color: var(--muted);
+        white-space: nowrap;
+    }
+    input[type="range"] {
+        width: 2.6rem;
+        accent-color: var(--gold);
+        cursor: pointer;
+    }
+    #ton-badge {
+        font-size: 0.7rem;
+        padding: 0.15rem 0.32rem;
+        border-radius: 0.3rem;
+        border: 1px solid var(--panel-border);
+        background: #0b111e;
+        color: var(--muted);
+        white-space: nowrap;
+        cursor: pointer;
+    }
+    #ton-badge.aktiv {
+        color: var(--ok);
+        border-color: #366b46;
+    }
+    #meldung-kurz {
+        font-size: 0.72rem;
+        color: var(--gold-bright);
+        white-space: nowrap;
+    }
+
+    /* ---------- Hauptbereich: 4:3-Buehne + einblendbares Probenlog-Seitenfenster ---------- */
+    #arbeitsbereich {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        overflow: hidden;
+        background: #000;
+    }
+
+    #buehne {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+        position: relative;
+        overflow: hidden;
+    }
+
+    #bild-rahmen {
+        aspect-ratio: 4 / 3;
+        width: 800px;
+        height: 600px;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        box-shadow: 0 0 32px rgba(0, 0, 0, 0.9);
+    }
+
+    #canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        /* Scharfe Pixel-Skalierung ohne Grafikfilter */
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        outline: none;
+    }
+
+    #lade-status {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(7, 11, 20, 0.82);
+        color: var(--gold-bright);
+        font-size: 1rem;
+        pointer-events: none;
+        text-align: center;
+        padding: 1rem;
+    }
+
+    /* ---------- Einblendbares Seitenfenster: Probenlog ---------- */
+    #probenlog-fenster {
+        width: 430px;
+        max-width: 46vw;
+        height: 100%;
+        background: var(--panel);
+        border-left: 1px solid var(--panel-border);
+        display: flex;
+        flex-direction: column;
+        z-index: 9;
+        user-select: text;
+    }
+    #probenlog-fenster[hidden] {
+        display: none !important;
+    }
+    .probenlog-kopf {
+        padding: 0.45rem 0.65rem;
+        border-bottom: 1px solid var(--panel-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.4rem;
+        background: #0b1220;
+    }
+    .probenlog-kopf h3 {
+        margin: 0;
+        font: bold 0.88rem Georgia, serif;
+        color: var(--gold-bright);
+    }
+    .probenlog-filter {
+        padding: 0.4rem 0.65rem;
+        border-bottom: 1px solid var(--panel-border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        align-items: center;
+    }
+    .probenlog-filter select, .probenlog-filter input[type="search"] {
+        font-size: 0.72rem;
+        padding: 0.2rem 0.38rem;
+    }
+    .probenlog-filter input[type="search"] {
+        flex: 1;
+        min-width: 90px;
+    }
+    #probenlog-karten {
+        padding: 0.4rem 0.65rem;
+        border-bottom: 1px solid var(--panel-border);
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+        gap: 0.35rem;
+        max-height: 145px;
+        overflow-y: auto;
+    }
+    .proben-karte {
+        background: #0c1424;
+        border: 1px solid var(--panel-border);
+        border-radius: 0.35rem;
+        padding: 0.3rem 0.45rem;
+        font-size: 0.7rem;
+    }
+    .proben-karte strong {
+        color: var(--gold-bright);
+        display: block;
+        font-size: 0.74rem;
+    }
+    #probenlog-tabelle-wrap {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 0;
+    }
+    #probenlog-tabelle {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.72rem;
+    }
+    #probenlog-tabelle th, #probenlog-tabelle td {
+        text-align: left;
+        padding: 0.28rem 0.45rem;
+        border-bottom: 1px solid #1c2c4a;
+        vertical-align: top;
+    }
+    #probenlog-tabelle th {
+        position: sticky;
+        top: 0;
+        background: #0c1424;
+        color: var(--muted);
+        font-weight: 600;
+        z-index: 1;
+    }
+    .wuerfe-spalte {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        color: var(--gold-bright);
+    }
+    .erg-ok { color: var(--ok); font-weight: 600; }
+    .erg-bad { color: var(--danger); }
+    .erg-pz { color: var(--pz); font-weight: 700; }
+    .proben-leer {
+        padding: 1.2rem 0.75rem;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.76rem;
+    }
+
+    /* ---------- Untere Datenschutz-Hinweiszeile ---------- */
+    #datenschutz-leiste {
+        height: var(--foot-h);
+        min-height: var(--foot-h);
+        background: #0b111e;
+        border-top: 1px solid var(--panel-border);
+        color: var(--muted);
+        font-size: 0.72rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 0.75rem;
+        gap: 0.75rem;
+        z-index: 10;
+    }
+    #datenschutz-leiste strong {
+        color: var(--gold-bright);
+        font-weight: 600;
+    }
+
+    /* Im Vollbildmodus Kopf- und Fusszeile ausblenden */
+    body.vollbild-aktiv #kopfzeile,
+    body.vollbild-aktiv #datenschutz-leiste {
+        display: none;
+    }
+
+    /* ---------- Spieldaten-Ablage (Drag & Drop Dialog) ---------- */
+    #spieldaten-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 8, 15, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 50;
+        padding: 1rem;
+    }
+    #spieldaten-modal[hidden] {
+        display: none !important;
+    }
+    .modal-karte {
+        width: min(41rem, 100%);
+        background: var(--panel);
+        border: 1px solid var(--gold);
+        border-radius: 0.75rem;
+        padding: 1.35rem 1.5rem;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.85);
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+    .modal-karte h2 {
+        margin: 0;
+        font: bold 1.2rem Georgia, "Times New Roman", serif;
+        color: var(--gold-bright);
+    }
+    .modal-karte p {
+        margin: 0;
+        font-size: 0.88rem;
+        line-height: 1.45;
+        color: var(--text);
+    }
+    .datenschutz-banner {
+        background: #0f202c;
+        border: 1px solid #2e6080;
+        color: #bce4ff;
+        border-radius: 0.45rem;
+        padding: 0.48rem 0.75rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+        text-align: center;
+    }
+    #drop-zone {
+        border: 2px dashed var(--gold);
+        border-radius: 0.65rem;
+        padding: 1.35rem 1rem;
+        text-align: center;
+        background: rgba(114, 174, 245, 0.06);
+        transition: background 0.15s, border-color 0.15s, transform 0.1s;
+        cursor: pointer;
+    }
+    #drop-zone.dragover {
+        background: rgba(114, 174, 245, 0.18);
+        border-color: var(--gold-bright);
+        transform: scale(1.01);
+    }
+    #drop-zone .drop-titel {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--gold-bright);
+        margin-bottom: 0.3rem;
+    }
+    #drop-zone .hinweis {
+        font-size: 0.8rem;
+        color: var(--muted);
+    }
+    .auswahl-knoepfe {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        justify-content: center;
+        margin-top: 0.75rem;
+    }
+    .auswahl-knoepfe button {
+        font-size: 0.85rem;
+        padding: 0.42rem 0.9rem;
+        border-color: var(--gold);
+    }
+    .hinweis {
+        font-size: 0.78rem;
+        color: var(--muted);
+    }
+    #spieldaten-status {
+        font-size: 0.86rem;
+        color: var(--gold-bright);
+        min-height: 1.1rem;
+    }
+    #spieldaten-fehler {
+        color: var(--danger);
+        font-weight: 600;
+        font-size: 0.86rem;
+    }
+    #spieldaten-fehler:empty, #spieldaten-status:empty {
+        display: none;
+    }
+    .modal-fuss {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+    }
+</style>
+</head>
+<body>
+
+<header id="kopfzeile">
+    <div class="gruppe">
+        <span class="titel">DSA 2: Sternenschweif</span>
+        <label class="inline" for="select-fix-stufe">Fix-Stufe:
+            <select id="select-fix-stufe" title="Fix-Stufe wählen (lädt das jeweilige WebAssembly-Build)">
+                <option value="alles">Alle Fixes (Stufe 2)</option>
+                <option value="wichtig">Wichtige Fixes (Stufe 1)</option>
+                <option value="original">Original (C1.02 de)</option>
+            </select>
+        </label>
+    </div>
+
+    <div class="gruppe">
+        <button type="button" id="btn-saves-zip" title="Alle Spielstände aus GAMES/ (*.GAM, CHARS1.DAT, LASTGAME, *.CHR) als ZIP-Archiv herunterladen">Spielstände sichern (Zip)</button>
+        <button type="button" id="btn-saves-import" title="Spielstände aus einer ZIP-Datei oder einzelnen .GAM/.CHR-Dateien einspielen">Spielstände einspielen</button>
+        <input id="input-saves-import" type="file" accept=".zip,.gam,.GAM,.chr,.CHR,.dat,.DAT" multiple hidden>
+        <button type="button" id="btn-probenlog-fenster" title="Einblendbares Seitenfenster mit dem Live-Probenlog öffnen/schließen">Probenlog</button>
+        <button type="button" id="btn-proben-csv" title="Aktuelles Würfel- und Probenprotokoll als PROBEN.CSV herunterladen">PROBEN.CSV herunterladen</button>
+    </div>
+
+    <div class="gruppe">
+        <span id="ton-badge" title="Browser starten WebAudio nach dem ersten Mausklick oder Tastendruck">Ton: Klick aktiviert</span>
+        <button type="button" id="btn-musik-modus" title="CD-Musik (OGG-Stream aus MUSIC/Track02..22.ogg)">Musik: CD (OGG)</button>
+        <label class="inline" title="Lautstärke">
+            <span>Lautst.</span>
+            <input type="range" id="input-lautstaerke" min="0" max="100" value="80">
+        </label>
+        <button type="button" id="btn-spieldaten-neu" title="Spieldaten-Dialog öffnen (Ordner oder ZIP neu einlesen)">Spieldaten</button>
+        <button type="button" id="btn-spieldaten-vergessen" class="gefahr" title="Gespeicherte Spieldaten aus dem Browser (IndexedDB) löschen">Spieldaten vergessen</button>
+        <button type="button" id="btn-vollbild" title="Vollbildmodus im exakten 4:3-Seitenverhältnis umschalten (Alt+Enter)">Vollbild</button>
+        <span id="meldung-kurz" role="status"></span>
+    </div>
+</header>
+
+<div id="arbeitsbereich">
+    <main id="buehne">
+        <div id="bild-rahmen">
+            <canvas id="canvas" width="320" height="200" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+            <div id="lade-status">Initialisiere …</div>
+        </div>
+    </main>
+
+    <!-- Einblendbares Seitenfenster fuer das Live-Probenlog aus /spiel/PROBEN.CSV -->
+    <aside id="probenlog-fenster" hidden aria-label="Probenlog">
+        <div class="probenlog-kopf">
+            <h3>Probenlog · Sternenschweif <span id="probenlog-anzahl" style="font-weight:normal;font-size:0.75rem;color:var(--muted)">(0)</span></h3>
+            <div class="gruppe">
+                <button type="button" id="btn-probenlog-leeren" title="Bisherige Einträge in PROBEN.CSV zurücksetzen">Leeren</button>
+                <button type="button" id="btn-probenlog-schliessen" title="Probenlog-Seitenfenster schließen">Schließen</button>
+            </div>
+        </div>
+        <div class="probenlog-filter">
+            <select id="proben-filter-held" title="Nach Held filtern">
+                <option value="">Alle Helden</option>
+            </select>
+            <select id="proben-filter-art" title="Nach Probenart filtern">
+                <option value="">Alle Proben</option>
+                <option value="eig">Eigenschaftsproben</option>
+                <option value="tal">Talentproben</option>
+                <option value="zau">Zauber</option>
+                <option value="kampf">Kampf (AT/PA, Schaden, Zauberschaden)</option>
+                <option value="stg">Stufenanstieg</option>
+                <option value="erg">Ereignisse (Gegnerzahl, Lager, Reise, Krankheit, Göttergunst, Fallen)</option>
+            </select>
+            <input type="search" id="proben-filter-suche" placeholder="Suchen (z. B. Schlösser, Sinnesschärfe) …">
+        </div>
+        <div id="probenlog-karten"></div>
+        <div id="probenlog-tabelle-wrap">
+            <table id="probenlog-tabelle">
+                <thead>
+                    <tr>
+                        <th>Zeit</th>
+                        <th>Wer</th>
+                        <th>Probe</th>
+                        <th>Würfe</th>
+                        <th>Ergebnis</th>
+                    </tr>
+                </thead>
+                <tbody id="probenlog-tbody"></tbody>
+            </table>
+        </div>
+    </aside>
+</div>
+
+<footer id="datenschutz-leiste">
+    <strong>Datenschutz-Hinweis:</strong>
+    <span>Deine Spieldateien werden nur in diesem Browser gelesen und nie hochgeladen.</span>
+</footer>
+
+<!-- Dialog zum Einlesen der GOG-/CD-Spieldaten (Ordner oder ZIP per Drag & Drop oder Dateidialog) -->
+<div id="spieldaten-modal" hidden role="dialog" aria-modal="true" aria-label="Spieldaten wählen">
+    <div class="modal-karte">
+        <h2>Spieldaten laden – DSA 2: Sternenschweif (CD-Version C1.02 de)</h2>
+        <p>Diese Browser-Fassung enthält keine urheberrechtlich geschützten Originaldaten. Bitte wähle deinen installierten Spielordner von <b>Das Schwarze Auge: Sternenschweif</b> (deutsche GOG-Fassung „Realms of Arkania 2“ oder Original-CD mit <code>SCHWEIF.EXE</code> und <code>DATA\STAR.DAT</code>) oder eine ZIP-Datei davon.</p>
+
+        <div class="datenschutz-banner" id="datenschutz-hinweis-modal">
+            Deine Spieldateien werden nur in diesem Browser gelesen und nie hochgeladen.
+        </div>
+
+        <div id="drop-zone">
+            <div class="drop-titel">Spielordner oder ZIP-Datei einfach hierher ziehen &amp; ablegen</div>
+            <p class="hinweis">Erkennt automatisch <code>SCHWEIF.EXE</code>, <code>DATA/STAR.DAT</code>, das GOG-CD-Abbild <code>gamea.gog</code> sowie <code>MUSIC/Track02..22.ogg</code>.</p>
+            <div class="auswahl-knoepfe">
+                <button type="button" id="btn-zip-waehlen">Ordner/Zip wählen …</button>
+                <button type="button" id="btn-ordner-waehlen">Spielordner wählen …</button>
+            </div>
+            <input id="spieldaten-datei" type="file" multiple hidden accept=".zip,application/zip,.DAT,.EXE,.FNT,.GAM,.CHR,.ADV,.CFG,.DRV,.GOG,.OGG,.ogg">
+            <input id="spieldaten-ordner" type="file" webkitdirectory directory multiple hidden>
+        </div>
+
+        <div id="spieldaten-status" aria-live="polite"></div>
+        <div id="spieldaten-fehler" role="alert"></div>
+
+        <div class="modal-fuss">
+            <button type="button" id="btn-modal-vergessen" class="gefahr" title="Gespeicherte Spieldaten aus IndexedDB löschen">Spieldaten vergessen</button>
+            <button type="button" id="btn-modal-schliessen" hidden>Schließen</button>
+        </div>
+    </div>
+</div>
+
+<script src="fflate.min.js"></script>
+<script src="daten.js"></script>
+<script src="spielstand_umzug.js"></script>
+<script>
+(function () {
+    'use strict';
+
+    /* ---------- 1. Fix-Stufe bestimmen (URL-Parameter ?stufe=... oder localStorage) ---------- */
+    const urlParams = new URLSearchParams(window.location.search);
+    const liesSpeicher = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+    const schreibeSpeicher = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+
+    function normiereStufe(wert) {
+        const s = String(wert || '').toLowerCase().trim();
+        if (s === '0' || s === 'orig' || s === 'original') return 'original';
+        if (s === '1' || s === 'wichtig') return 'wichtig';
+        return 'alles';
+    }
+
+    const aktiveStufe = urlParams.has('stufe')
+        ? normiereStufe(urlParams.get('stufe'))
+        : normiereStufe(liesSpeicher('dsa_schweif_fix_stufe') || 'alles');
+    schreibeSpeicher('dsa_schweif_fix_stufe', aktiveStufe);
+
+    const BUILD_DATEIEN = {
+        alles:    { js: 'index.js',           wasm: 'index.wasm',           label: 'Alle Fixes (Stufe 2)' },
+        wichtig:  { js: 'schweif_wichtig.js', wasm: 'schweif_wichtig.wasm', label: 'Wichtige Fixes (Stufe 1)' },
+        original: { js: 'schweif_orig.js',    wasm: 'schweif_orig.wasm',    label: 'Original (C1.02 de)' }
+    };
+    const aktivesBuild = BUILD_DATEIEN[aktiveStufe] || BUILD_DATEIEN.alles;
+
+    const selectStufe = document.getElementById('select-fix-stufe');
+    selectStufe.value = aktiveStufe;
+    selectStufe.addEventListener('change', () => {
+        const neueStufe = normiereStufe(selectStufe.value);
+        schreibeSpeicher('dsa_schweif_fix_stufe', neueStufe);
+        const zielUrl = new URL(window.location.href);
+        zielUrl.searchParams.set('stufe', neueStufe);
+        window.location.href = zielUrl.toString();
+    });
+
+    /* ---------- 2. Exakte 4:3-Skalierung der Buehne ---------- */
+    const buehneEl = document.getElementById('buehne');
+    const bildRahmenEl = document.getElementById('bild-rahmen');
+
+    function aktualisiereRahmen4zu3() {
+        const maxW = buehneEl.clientWidth;
+        const maxH = buehneEl.clientHeight;
+        if (maxW <= 0 || maxH <= 0) return;
+        let h = maxH;
+        let w = Math.round((h * 4) / 3);
+        if (w > maxW) {
+            w = maxW;
+            h = Math.round((w * 3) / 4);
+            w = Math.round((h * 4) / 3);
+        }
+        bildRahmenEl.style.width = `${w}px`;
+        bildRahmenEl.style.height = `${h}px`;
+    }
+    window.addEventListener('resize', aktualisiereRahmen4zu3);
+    aktualisiereRahmen4zu3();
+
+    /* ---------- 3. Kurzmeldungen & Status ---------- */
+    const ladeStatusEl = document.getElementById('lade-status');
+    const meldungKurzEl = document.getElementById('meldung-kurz');
+    let meldungTimer = null;
+    function zeigeKurzmeldung(text, dauerMs = 4000) {
+        meldungKurzEl.textContent = text;
+        if (meldungTimer) clearTimeout(meldungTimer);
+        if (text && dauerMs > 0) {
+            meldungTimer = setTimeout(() => { meldungKurzEl.textContent = ''; }, dauerMs);
+        }
+    }
+
+    /* ---------- 4. Drag & Drop Ordner-Helfer & Spieldaten-Dialog ---------- */
+    async function extrahiereDropDateien(dataTransfer) {
+        const ergebnis = [];
+        const items = dataTransfer?.items ? [...dataTransfer.items] : [];
+        const entries = items.map((it) => it.webkitGetAsEntry?.()).filter(Boolean);
+
+        async function leseEntry(entry, pfadPrefix) {
+            if (entry.isFile) {
+                const file = await new Promise((res, rej) => entry.file(res, rej));
+                try {
+                    Object.defineProperty(file, 'fullPath', { value: pfadPrefix + file.name });
+                } catch (_) {}
+                ergebnis.push(file);
+            } else if (entry.isDirectory) {
+                const reader = entry.createReader();
+                let batch = [];
+                do {
+                    batch = await new Promise((res, rej) => reader.readEntries(res, rej));
+                    for (const sub of batch) {
+                        await leseEntry(sub, pfadPrefix + entry.name + '/');
+                    }
+                } while (batch.length > 0);
+            }
+        }
+
+        if (entries.length > 0) {
+            for (const e of entries) {
+                await leseEntry(e, '');
+            }
+            return ergebnis;
+        }
+        return [...(dataTransfer?.files || [])];
+    }
+
+    const modalEl = document.getElementById('spieldaten-modal');
+    const dropZoneEl = document.getElementById('drop-zone');
+    const inputDateiEl = document.getElementById('spieldaten-datei');
+    const inputOrdnerEl = document.getElementById('spieldaten-ordner');
+    const btnZipWaehlen = document.getElementById('btn-zip-waehlen');
+    const btnOrdnerWaehlen = document.getElementById('btn-ordner-waehlen');
+    const btnModalSchliessen = document.getElementById('btn-modal-schliessen');
+    const statusTextEl = document.getElementById('spieldaten-status');
+    const fehlerTextEl = document.getElementById('spieldaten-fehler');
+
+    let dialogResolve = null;
+    let spielGestartet = false;
+
+    async function verarbeiteSpieldatenEingabe(eingabeListe) {
+        if (!eingabeListe || !eingabeListe.length) return;
+        btnZipWaehlen.disabled = true;
+        btnOrdnerWaehlen.disabled = true;
+        fehlerTextEl.textContent = '';
+        statusTextEl.textContent = 'Prüfe ausgewählte Dateien …';
+        try {
+            const res = await window.DSADaten.importFromFileList(
+                eingabeListe,
+                (fortschritt) => { statusTextEl.textContent = fortschritt; }
+            );
+            window.DSA_GAME_FILES = res.files;
+            statusTextEl.textContent = `${res.meta.fileCount} Dateien erfolgreich im Browser gespeichert (${res.meta.versionLabel}).`;
+            modalEl.hidden = true;
+            aktualisiereRahmen4zu3();
+            if (dialogResolve) {
+                const fn = dialogResolve;
+                dialogResolve = null;
+                fn(res.files);
+            } else if (spielGestartet) {
+                window.location.reload();
+            }
+        } catch (err) {
+            console.warn('Spieldaten-Import:', err);
+            fehlerTextEl.textContent = err?.message || String(err);
+            statusTextEl.textContent = '';
+        } finally {
+            btnZipWaehlen.disabled = false;
+            btnOrdnerWaehlen.disabled = false;
+        }
+    }
+
+    async function spieldatenVergessenAktion() {
+        try {
+            await window.DSADaten.clearSavedGameData();
+            window.DSA_GAME_FILES = {};
+            fehlerTextEl.textContent = '';
+            statusTextEl.textContent = 'Gespeicherte Spieldaten wurden aus dem Browser (IndexedDB) gelöscht.';
+            btnModalSchliessen.hidden = true;
+            modalEl.hidden = false;
+            zeigeKurzmeldung('Spieldaten aus Browser gelöscht.');
+        } catch (err) {
+            console.warn('Spieldaten löschen fehlgeschlagen:', err);
+            zeigeKurzmeldung('Fehler beim Löschen der Spieldaten.');
+        }
+    }
+
+    document.getElementById('btn-spieldaten-vergessen').addEventListener('click', spieldatenVergessenAktion);
+    document.getElementById('btn-modal-vergessen').addEventListener('click', spieldatenVergessenAktion);
+
+    btnZipWaehlen.addEventListener('click', (e) => { e.stopPropagation(); inputDateiEl.click(); });
+    btnOrdnerWaehlen.addEventListener('click', (e) => { e.stopPropagation(); inputOrdnerEl.click(); });
+
+    inputDateiEl.addEventListener('change', async () => {
+        const files = [...(inputDateiEl.files || [])];
+        inputDateiEl.value = '';
+        await verarbeiteSpieldatenEingabe(files);
+    });
+
+    inputOrdnerEl.addEventListener('change', async () => {
+        const files = [...(inputOrdnerEl.files || [])];
+        inputOrdnerEl.value = '';
+        await verarbeiteSpieldatenEingabe(files);
+    });
+
+    for (const ziel of [dropZoneEl, window]) {
+        ziel.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZoneEl.classList.add('dragover');
+        });
+        ziel.addEventListener('dragleave', (e) => {
+            if (e.target === dropZoneEl || e.target === modalEl) {
+                dropZoneEl.classList.remove('dragover');
+            }
+        });
+        ziel.addEventListener('drop', async (e) => {
+            e.preventDefault();
+            dropZoneEl.classList.remove('dragover');
+            if (modalEl.hidden) {
+                modalEl.hidden = false;
+                btnModalSchliessen.hidden = !spielGestartet;
+            }
+            statusTextEl.textContent = 'Lese gezogenen Ordner / Archiv …';
+            fehlerTextEl.textContent = '';
+            const liste = await extrahiereDropDateien(e.dataTransfer);
+            await verarbeiteSpieldatenEingabe(liste);
+        });
+    }
+
+    function zeigeSpieldatenDialog(manuell = false) {
+        statusTextEl.textContent = '';
+        fehlerTextEl.textContent = '';
+        btnModalSchliessen.hidden = !manuell;
+        modalEl.hidden = false;
+        return new Promise((resolve) => {
+            dialogResolve = resolve;
+        });
+    }
+
+    btnModalSchliessen.addEventListener('click', () => {
+        modalEl.hidden = true;
+        if (dialogResolve) {
+            const fn = dialogResolve;
+            dialogResolve = null;
+            fn(null);
+        }
+    });
+
+    document.getElementById('btn-spieldaten-neu').addEventListener('click', () => {
+        zeigeSpieldatenDialog(true);
+    });
+
+    /* ---------- 5. Emscripten Module & Canvas-Eingabe ---------- */
+    const canvasEl = document.getElementById('canvas');
+    try { canvasEl.getContext('2d', { willReadFrequently: true }); } catch (_) {}
+
+    canvasEl.addEventListener('pointerdown', (e) => {
+        canvasEl.focus();
+        const rect = canvasEl.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0 && typeof window.Module?._dsa_web_inject_mouse === 'function') {
+            const x = Math.max(0, Math.min(319, Math.floor(((e.clientX - rect.left) * 320) / rect.width)));
+            const y = Math.max(0, Math.min(199, Math.floor(((e.clientY - rect.top) * 200) / rect.height)));
+            const btn = (e.button === 2) ? 2 : 1;
+            window.Module._dsa_web_inject_mouse(x, y, btn, 0, 0);
+        }
+    }, { capture: true });
+
+    window.addEventListener('keydown', (e) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+        if (
+            ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'PageUp', 'PageDown', 'Tab'].includes(e.code) ||
+            (e.ctrlKey && ['KeyE', 'KeyO', 'KeyP', 'KeyQ', 'KeyS'].includes(e.code)) ||
+            /^F([1-9]|10)$/.test(e.code)
+        ) {
+            e.preventDefault();
+        }
+    }, { capture: true });
+
+    const moduleArgs = [];
+    if (urlParams.get('kein_intro') === '1') moduleArgs.push('--kein-intro');
+    if (urlParams.get('intro') === '1') moduleArgs.push('--intro');
+    if (urlParams.get('save')) moduleArgs.push(urlParams.get('save'));
+
+    window.Module = {
+        arguments: moduleArgs,
+        canvas: canvasEl,
+        locateFile: (pfad) => {
+            if (pfad.endsWith('.wasm')) return aktivesBuild.wasm;
+            return pfad;
+        },
+        print: (t) => console.log(t),
+        printErr: (t) => console.log(t),
+        setStatus: (text) => {
+            if (!text) {
+                ladeStatusEl.style.display = 'none';
+                ladeStatusEl.textContent = '';
+            } else {
+                ladeStatusEl.style.display = 'flex';
+                ladeStatusEl.textContent = text;
+            }
+        },
+        onRuntimeInitialized: () => {
+            ladeStatusEl.style.display = 'none';
+            aktualisiereRahmen4zu3();
+            const gespeicherteVol = Number(liesSpeicher('dsa_schweif_volume') ?? 80);
+            document.getElementById('input-lautstaerke').value = String(gespeicherteVol);
+            if (typeof window.Module._dsa_web_set_volume === 'function') {
+                window.Module._dsa_web_set_volume(gespeicherteVol);
+            }
+        },
+        toggleVollbild: () => schalteVollbildUm()
+    };
+
+    /* ---------- 6. Ton nach erstem Klick aktivieren ---------- */
+    const tonBadgeEl = document.getElementById('ton-badge');
+    const inputLautstaerke = document.getElementById('input-lautstaerke');
+
+    function entsperreWebAudio() {
+        const ctx = window.Module?.SDL2?.audioContext;
+        if (ctx) {
+            if (ctx.state !== 'running') {
+                ctx.resume().then(() => {
+                    tonBadgeEl.textContent = 'Ton: Aktiv';
+                    tonBadgeEl.classList.add('aktiv');
+                }).catch(() => {});
+            } else {
+                tonBadgeEl.textContent = 'Ton: Aktiv';
+                tonBadgeEl.classList.add('aktiv');
+            }
+        }
+    }
+    for (const evName of ['pointerdown', 'mousedown', 'keydown', 'touchend']) {
+        window.addEventListener(evName, entsperreWebAudio, { capture: true, passive: true });
+    }
+
+    inputLautstaerke.addEventListener('input', () => {
+        entsperreWebAudio();
+        const v = Number(inputLautstaerke.value);
+        schreibeSpeicher('dsa_schweif_volume', String(v));
+        if (typeof window.Module?._dsa_web_set_volume === 'function') {
+            window.Module._dsa_web_set_volume(v);
+        }
+    });
+
+    /* ---------- 7. Spielstaende sichern (Zip) & einspielen ---------- */
+    function istSpielstandDatei(name) {
+        if (!name || name === '.' || name === '..') return false;
+        const u = name.toUpperCase();
+        return (
+            u.endsWith('.GAM') ||
+            u.endsWith('.CHR') ||
+            u === 'CHARS1.DAT' ||
+            u === 'LASTGAME' ||
+            u === 'EMPTY' ||
+            u === 'GAMES.TMP'
+        );
+    }
+
+    document.getElementById('btn-saves-zip').addEventListener('click', async () => {
+        try {
+            if (typeof window.dsaSyncSavegames === 'function') {
+                await new Promise((res) => window.dsaSyncSavegames(res));
+            }
+            const FS = window.Module?.FS;
+            if (!FS) {
+                zeigeKurzmeldung('Dateisystem noch nicht bereit.');
+                return;
+            }
+            const zipObj = {};
+            const gesehen = new Set();
+            for (const ordner of ['/spiel/GAMES', '/spielstand_schweif']) {
+                let namen = [];
+                try { namen = FS.readdir(ordner); } catch (_) { continue; }
+                for (const n of namen) {
+                    if (!istSpielstandDatei(n)) continue;
+                    const gross = n.toUpperCase();
+                    if (gesehen.has(gross)) continue;
+                    gesehen.add(gross);
+                    const bytes = FS.readFile(`${ordner}/${n}`);
+                    zipObj[`GAMES/${gross}`] = new Uint8Array(bytes);
+                }
+            }
+            const anzahl = Object.keys(zipObj).length;
+            if (!anzahl) {
+                zeigeKurzmeldung('Keine Spielstände zum Sichern gefunden.');
+                return;
+            }
+            const zipped = fflate.zipSync(zipObj, { level: 6 });
+            const zipBlob = new Blob([zipped], { type: 'application/zip' });
+            const url = URL.createObjectURL(zipBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Sternenschweif_Spielstaende.zip';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 10000);
+            zeigeKurzmeldung(`${anzahl} Spielstand-Dateien als ZIP gesichert.`);
+        } catch (err) {
+            console.warn('Fehler beim ZIP-Export der Spielstände:', err);
+            zeigeKurzmeldung('Fehler beim Sichern der Spielstände.');
+        }
+    });
+
+    const inputSavesImport = document.getElementById('input-saves-import');
+    document.getElementById('btn-saves-import').addEventListener('click', () => {
+        inputSavesImport.value = '';
+        inputSavesImport.click();
+    });
+
+    inputSavesImport.addEventListener('change', async () => {
+        const files = [...(inputSavesImport.files || [])];
+        inputSavesImport.value = '';
+        if (!files.length) return;
+        const FS = window.Module?.FS;
+        if (!FS) {
+            zeigeKurzmeldung('Dateisystem noch nicht bereit.');
+            return;
+        }
+        try {
+            const importiert = [];
+            for (const f of files) {
+                if (/\.zip$/i.test(f.name)) {
+                    const ab = await f.arrayBuffer();
+                    const entpackt = fflate.unzipSync(new Uint8Array(ab));
+                    for (const [pfad, daten] of Object.entries(entpackt)) {
+                        if (pfad.endsWith('/') || !daten || !daten.byteLength) continue;
+                        const basis = pfad.replace(/\\/g, '/').split('/').pop().toUpperCase();
+                        if (istSpielstandDatei(basis)) {
+                            importiert.push({ name: basis, daten: daten });
+                        }
+                    }
+                } else {
+                    const basis = f.name.replace(/\\/g, '/').split('/').pop().toUpperCase();
+                    if (istSpielstandDatei(basis)) {
+                        importiert.push({ name: basis, daten: new Uint8Array(await f.arrayBuffer()) });
+                    }
+                }
+            }
+
+            if (!importiert.length) {
+                zeigeKurzmeldung('Keine gültigen Spielstände (.GAM, .CHR, CHARS1.DAT) gefunden.');
+                return;
+            }
+
+            for (const e of importiert) {
+                FS.writeFile(`/spiel/GAMES/${e.name}`, e.daten);
+                FS.writeFile(`/spielstand_schweif/${e.name}`, e.daten);
+            }
+
+            if (typeof window.dsaSyncSavegames === 'function') {
+                await new Promise((res) => window.dsaSyncSavegames(res));
+            }
+            zeigeKurzmeldung(`${importiert.length} Spielstand-Datei(en) eingespielt und gespeichert.`);
+        } catch (err) {
+            console.warn('Fehler beim Einspielen der Spielstände:', err);
+            zeigeKurzmeldung('Einspielen fehlgeschlagen: ' + (err?.message || err));
+        }
+    });
+
+    /* ---------- 8. Einblendbares Probenlog-Seitenfenster (Sternenschweif-Dekodierung) ---------- */
+    const PROBEN_STAMMDATEN = {
+        EIG: ['MU', 'KL', 'CH', 'FF', 'GE', 'IN', 'KK', 'AG', 'HA', 'RA', 'GG', 'TA', 'NG', 'JZ'],
+        TALENT: [
+            'Waffenlos', 'Hiebwaffen', 'Stichwaffen', 'Schwerter', 'Äxte', 'Speere', 'Zweihänder', 'Schusswaffen',
+            'Wurfwaffen', 'Akrobatik', 'Klettern', 'Körperbeh.', 'Reiten', 'Schleichen', 'Schwimmen', 'Selbstbeh.',
+            'Tanzen', 'Verstecken', 'Zechen', 'Bekehren', 'Betören', 'Feilschen', 'Gassenwissen', 'Lügen',
+            'Menschenkennt.', 'Schätzen', 'Fährtensuchen', 'Fesseln', 'Orientierung', 'Pflanzenkunde', 'Tierkunde',
+            'Wildnisleben', 'Alchimie', 'Alte Sprachen', 'Geographie', 'Geschichte', 'Götter/Kulte', 'Kriegskunst',
+            'Lesen', 'Magiekunde', 'Sprachen', 'Abrichten', 'Fahrzeuge', 'Falschspiel', 'Gift heilen',
+            'Krankheit heilen', 'Wunden heilen', 'Musizieren', 'Schlösser', 'Taschendieb', 'Gefahrensinn',
+            'Sinnesschärfe'
+        ],
+        ZAUBER: [
+            '-', 'Beherrschung', 'Destructibo', 'Gardianum', 'Illusionen', 'Verwandlung', 'Band und Fessel',
+            'Bannbaladin', 'Böser Blick', 'Grosse Gier', 'Gr. Verwirrung', 'Herr der Tiere', 'Horriphobus',
+            'Magischer Raub', 'Respondami', 'Sanftmut', 'Somnigravis', 'Zwingtanz', 'Furor Blut', 'Geister bannen',
+            'Geister rufen', 'Heptagon', 'Krähenruf', 'Skelettarius', 'Elementare', 'Nihilatio', 'Solidirid',
+            'Axxeleratus', 'Foramen', 'Motoricus', 'Spurlos', 'Transversalis', 'Über Eis', 'Balsam', 'Hexenspeichel',
+            'Klarum Purum', 'Ruhe Körper', 'Tiere heilen', 'Adleraug', 'Analüs', 'Eigenschaften', 'Exposami',
+            'Odem Arcanum', 'Penetrizzel', 'Sensibar', 'Chamaelioni', 'Duplicatus', 'Harmlos', 'Hexenknoten',
+            'Blitz', 'Ecliptifactus', 'Eisenrost', 'Fulminictus', 'Ignifaxius', 'Plumbumbarum', 'Radau',
+            'Saft Kraft', 'Scharfes Auge', 'Hexenblick', 'Nekropathia', 'Adler, Wolf', 'Arcano', 'Armatrutz',
+            'CH steigern', 'Feuerbann', 'FF steigern', 'GE steigern', 'IN steigern', 'KK steigern', 'KL steigern',
+            'MU steigern', 'Mutabili', 'Paralü', 'Salander', 'See und Fluss', 'Visibili', 'Abvenenum', 'Aeolitus',
+            'Brenne', 'Claudibus', 'Dunkelheit', 'Erstarre', 'Flim Flam', 'Schmelze', 'Silentium', 'Sturmgebrüll'
+        ],
+        GEGNER: [
+            '', 'Oger', 'Ork', 'Goblin', 'Heshthot', 'Säbelzahntiger', 'Skelett', 'Waldschrat', 'Mumie', 'Harpyie',
+            'Waldspinne', 'Schröter (groß)', 'Pirat', 'Steuermann', 'Kapitän', 'Streuner', 'Zombie', 'Heshthot',
+            'Druide', 'Druide', 'Thorwaler', 'Thorwaler', 'Thorwaler', 'Thorwaler', 'Goblin', 'Goblin', 'Ork', 'Ork',
+            'Pirat', 'Pirat', 'Streuner', 'Streuner', 'Streuner', 'Skelett', 'Folterknecht', 'Grimwolf', 'Grimwolf',
+            'Höhlenspinne', 'Höhlenspinne', 'Höhlenspinne', 'Krieger', 'Gardist', 'Gardist', 'Gardist', 'Krieger',
+            'Mumie', 'Magier', 'Magier', 'Zauberer', 'Zauberer', 'Zwerg', 'Arkandor', 'Mammut', 'Kultist', 'Kultist',
+            'Kultist', 'Kultist', 'Priester', 'Priester', 'Hohepriester', 'Estorik', 'Piratenboss', 'Pirat', 'Magier',
+            'Zwergenveteran', 'Räuber', 'Räuber', 'Räuber', 'Räuber', 'Räuber', 'Gorah', 'Steppenhund', 'Ork',
+            'Pirat', 'Gardist', 'Waldlöwe', 'Spinnendämon', 'Heshthot', 'Troll', 'Ghul', 'Zant', 'Sumpfrantze',
+            'Feuergeist', 'Praioskrieger', 'Kaufmann', 'Edelmann', 'Priester', 'Räuberhauptmann', 'Gardehauptmann',
+            'Bettler', 'Bettler', 'Orkveteran', 'Kriegsoger', 'Skelettkrieger', 'Kriegshund', 'Zwerg (untot)',
+            'Gargoyle', 'Gargoyle', 'Golem', 'Kampfmagier', 'Krieger', 'Streuner', 'Ritter', 'Ritter', 'Büttel',
+            'Berglöwe', 'Aventurier', 'Aventurier', 'Kampfhund', 'Krieger', 'Wolf', 'Wolf', 'Elf', 'Elfenveteran',
+            'Schlinger', 'Zombie', 'Skelett', 'Jäger', 'Jäger', 'Jäger', 'Orkveteran', 'Ork', 'Hexe', ''
+        ],
+        MONAT: ['', 'Praios', 'Rondra', 'Efferd', 'Travia', 'Boron', 'Hesinde', 'Firun', 'Tsa', 'Phex', 'Peraine', 'Ingerimm', 'Rahja', 'Namenlose Tage']
+    };
+
+    const tabName = (liste, idx) => (idx >= 0 && idx < liste.length) ? liste[idx] : `Nr. ${idx}`;
+    const gegnerName = (idx) => (idx > 0 && idx < PROBEN_STAMMDATEN.GEGNER.length && PROBEN_STAMMDATEN.GEGNER[idx]) ? PROBEN_STAMMDATEN.GEGNER[idx] : `Gegner Nr. ${idx}`;
+    const modText = (z) => z > 0 ? `erschwert um ${z}` : (z < 0 ? `erleichtert um ${-z}` : '');
+    const PLOG15 = (function (D0, nm, gegner) {
+      const D = Object.assign({}, D0, {"KAMPF": {"0": "FST004", "1": "FST004_2", "2": "FST004_3", "3": "FST043", "4": "FST072", "5": "RFIGHT01", "6": "RFIGHT02", "7": "RFIGHT03", "8": "RFIGHT11", "9": "FST110", "10": "RFIGHT51", "11": "RFIGHT52", "12": "RFIGHT53", "13": "RFIGHT61", "14": "RFIGHT04", "15": "RFIGHT54", "16": "RFIGHT06", "17": "RFIGHT56", "18": "RFIGHT05", "19": "RFIGHT55", "20": "RFIGHT07", "21": "RFIGHT57", "22": "RFIGHT08", "23": "RFIGHT58", "24": "RFIGHT59", "25": "RFIGHT10", "26": "RFIGHT60", "27": "FST008_1", "28": "RFIGHT12", "29": "RFIGHT62", "30": "FST008_2", "31": "FST008_3", "32": "FST037", "33": "RFIGHT14", "34": "RFIGHT64", "35": "RFIGHT15", "36": "RFIGHT65", "37": "RFIGHT13", "38": "RFIGHT63", "39": "RFIGHT09", "40": "FST089", "41": "FST024", "42": "FST097", "43": "FST008_4", "44": "FST006_3", "45": "FST006_4", "46": "FST007_4", "47": "FST022_3", "48": "FST022_4", "49": "FST048_2", "50": "FST048_1", "51": "FST089_2", "52": "FST089_3", "53": "FST099_3", "54": "FST099_4", "55": "FST100_1", "56": "FST100_2", "57": "FST100_3", "58": "FST100_4", "59": "FST119_1", "60": "FST119_2", "61": "FST126_1", "62": "FST126_2", "63": "FST128_1", "64": "FST128_2", "65": "FST128_3", "66": "FST128_4", "67": "FST144_3", "68": "FST144_4", "69": "FST152_3", "70": "FST152_4", "71": "FST166_3", "72": "FST166_4", "73": "FST186_3", "74": "FST186_4", "75": "FST187_3", "76": "FST187_4", "77": "FST193", "78": "FST163_2", "79": "FST163_1", "80": "FST020_1", "81": "FST020_2", "82": "FST020_3", "83": "FST020_4", "84": "FST200_4", "85": "FST200_3", "86": "FST217_3", "87": "FST217_4", "88": "FST250_4", "89": "FST250_3", "90": "FST225_3", "91": "FST225_6", "92": "FST225_4", "93": "FST225_8", "94": "FRP197_1", "95": "FST225_7", "96": "FST225_1", "97": "FST225_2", "98": "FST225_5", "99": "RF09_1", "100": "RF59_2", "101": "RF59_1", "102": "RF11_1", "103": "RF11_2", "104": "RF11_3", "105": "RF11_4", "106": "RF51_2", "107": "RF51_1", "108": "RF53_1", "109": "RF53_2", "110": "RF53_3", "111": "RF53_4", "112": "RF54_2", "113": "RF54_1", "114": "RF56_1", "115": "RF56_2", "116": "RF56_3", "117": "RF56_4", "118": "RF55_2", "119": "RF55_1", "120": "RF57_2", "121": "RF57_1", "122": "RF57_4", "123": "RF57_3", "124": "RF58_1", "125": "RF58_2", "126": "RF60_1", "127": "RF60_2", "128": "FRP83_2A", "129": "FRP83_2B", "130": "FST004_1", "131": "FST000", "132": "FST179_1", "133": "FST179_2", "134": "RF61_1", "135": "RF61_2", "136": "RF62_1", "137": "RF62_2", "138": "RF67", "139": "RF63_1", "140": "RF63_2", "141": "RF65_1", "142": "RF65_2", "143": "RF64_1", "144": "RF64_2", "145": "RF66_1", "146": "RF66_2", "147": "RF52_1", "148": "RF52_2", "149": "NORDTOR", "150": "SUEDTOR", "151": "GEB60_V", "152": "GEB60_U", "153": "FST149", "154": "GEB56", "155": "SUMPF12", "156": "SUMPF10", "157": "HOLDUP", "158": "PATROL", "159": "FST048_B", "160": "MARKTHALLE", "161": "GEB52UNV", "162": "GEB52VER", "163": "GEB59UNV", "164": "GEB59VOR", "165": "ALTAR", "166": "FALLE22_3", "167": "CITYLOTH", "168": "TRAP1", "169": "HEXE_FIGHT", "170": "TROLL_FIGHT"}, "WAFFE": {"1": "Schwert", "2": "Knüppel", "3": "Säbel", "4": "Messer", "5": "Speer", "6": "Kurzschwert", "8": "Kriegsbeil (alte Axt)", "9": "Kurzbogen", "10": "Pfeil", "11": "Streitaxt", "12": "Armbrust", "13": "Bolzen", "14": "Dolch", "16": "Wurfbeil", "17": "Wurfstern", "18": "Zweihänder", "19": "Langbogen", "20": "Morgenstern", "21": "Vulkanglasdolch", "33": "Wurfaxt", "44": "Pike", "66": "Streitkolben", "67": "Degen", "68": "Florett", "69": "Kampfstab", "71": "Peitsche", "98": "Wurfmesser", "99": "Sichel", "100": "Sense", "101": "Kriegshammer", "102": "Dreizack", "103": "Hellebarde", "104": "Dreschflegel", "105": "Zweililien", "106": "Ochsenherde", "107": "Basiliskenzunge", "108": "Ogerfänger", "109": "Mengbilar", "110": "Dolch (schwer)", "111": "Rondrakamm", "112": "Entermesser", "113": "Bastardschwert", "114": "Tuzakmesser", "115": "Rabenschnabel", "116": "Brabakbengel", "117": "Rapier", "118": "Khunchomer", "119": "Doppelkhunchomer", "133": "Zauberstab", "134": "Skraja", "135": "Kriegsbeil (Zwergengrab)", "136": "Orknase", "137": "Schneidzahn", "138": "Robbentöter", "139": "Wolfmesser", "140": "Hexenbesen", "158": "Bastardschwert (magisch)", "159": "Orknase (magisch)", "160": "Kurzschwert (magisch)", "161": "Sichel (magisch)", "172": "Säbel (magisch)", "178": "Zweihänder (magisch)", "179": "Asthenilmesser", "193": "Kukrisdolch", "199": "Schwert (magisch)", "200": "Kukrismengbilar", "214": "Silberstreitkolben", "216": "Speer (magisch)", "218": "Wurfdolch", "224": "Asthenil Dolch", "235": "Asthenilschwert", "255": "Schwert des Artherion", "256": "Bogen des Artherion", "257": "Schwere Armbrust", "258": "Wurfaxt (golden)", "274": "Orksäbel", "276": "Orkbeil", "277": "Gruufhai", "284": "Borndorn", "298": "Streitkolben (magisch)", "317": "Orkbogen", "340": "Schwert (reich verzierter Griff)", "348": "Drachentöter", "349": "Zweihänder (2. Fassung)"}, "GZAUBER": ["-", "Verwandlung beenden", "Bannbaladin", "Böser Blick", "Horriphobus", "Axxeleratus", "Balsam", "Blitz", "Eisenrost", "Fulminictus", "Ignifaxius", "Plumbumbarum", "Saft, Kraft, Monstermacht", "Armatrutz", "Paralü"], "KRANKHEIT": ["keine", "Wundfieber", "Dumpfschädel", "Blaue Keuche", "Paralyse", "Schlachtfeldfieber", "Frostschäden", "Tollwut"], "GOTT": ["ungenutzter Eintrag 0", "Praios", "Rondra", "Efferd", "Travia", "Boron", "Hesinde", "Firun", "Tsa", "Phex", "Peraine", "Ingerimm", "Rahja", "Swafnir", "Ifirn"], "GUNST_ANLASS": {"2": "Spende im Tempel", "3": "Wunder erbeten (−10 je Bitte)", "14": "Zwergenbinge: Spende am Ingerimm-Altar", "15": "Zwergenbinge: Grollen im Berg (Frevel)", "16": "Zwergenbinge: Feuer am Ingerimm-Altar entzündet", "17": "Dungeon 16: Schatztruhe, Opfer", "18": "Dungeon 16: Schatztruhe, Frevel", "19": "Dungeon 16: Wasserbecken", "20": "Phex-Finale: alle Götter", "21": "Phex-Finale: Phex", "22": "Tsa-Opferschale: Spende", "23": "Tsa-Opferschale: nichts gegeben", "24": "Tsa-Opferschale: nichts gegeben", "25": "Zwergengrab: Kriegsbeil genommen", "26": "Zwergengrab: Kriegsbeil genommen", "27": "Zwergengrab: Frevel", "28": "Dungeon 13: Lavaschacht", "29": "Leiche begraben", "30": "Leiche liegen gelassen (Boron)", "31": "Leiche liegen gelassen (Rondra)", "32": "Reiseereignis 94", "33": "Spende an einem Schrein", "34": "Spende verweigert (alle Götter −3)", "35": "Spende gegeben (alle Götter +1)", "36": "Orkfestung, Ebene 1", "37": "Statue des Brazoragh zerstört", "38": "Brazoragh geopfert", "39": "Statue des Brazoragh nicht beachtet", "40": "Orkfestung, Ebene 3", "41": "Orkfestung, Ebene 3 (Frevel)"}, "LAGER": ["Wildnis", "Stadt", "Dungeon"]});
+    /* Sternenschweif ab 1.5: Art 6 Richtung 3/4, Art 9 (Ereignisse, Schaden) und Art 10 (Gegnerzauber) - gleiche Texte wie probenlog.py */
+    const vz = x => (x >= 0 ? '+' : '') + x;
+    const z32 = (hi, lo) => { const v = ((hi & 0xFFFF) * 65536) + (lo & 0xFFFF); return v >= 2147483648 ? v - 4294967296 : v; };
+    const kampfname = i => (D.KAMPF[i] !== undefined ? D.KAMPF[i] : 'Nr. ' + i);
+    const waffe = i => (D.WAFFE[i] !== undefined ? D.WAFFE[i] : 'Gegenstand ' + i);
+    const ergebnis3 = r => r === -99 ? 'PATZER (zweimal 20)' : (r > 0 ? `gelungen, ${r - 1} Punkte übrig` : `misslungen, ${1 - r} Punkte zu wenig`);
+    const zuschlag = z => z === 0 ? '' : (z > 0 ? ` erschwert um ${z}` : ` erleichtert um ${-z}`);
+    function wuerfelcode(c) {
+      const n = (c >> 12) & 15, s = (c >> 8) & 15; let z = c & 0xFF; if (z >= 128) z -= 256;
+      const seiten = ({1: 6, 2: 20, 3: 3, 4: 4})[s] || 100;
+      return `${n}W${seiten}` + (z ? vz(z) : '');
+    }
+    function krankheitText(name, w) {
+      const kr = nm(D.KRANKHEIT, w[1]), ev = w[2], a = w[3], b = w[4], c = w[5], wer = name ? name + ': ' : '';
+      if (ev === 1) return `${wer}${kr}, Tag ${b}: Schaden → ${a} LE`;
+      if (ev === 2) return `${wer}${kr}: Verschlimmerung zu Blauer Keuche W100 = ${a}, bei höchstens ${b} → ${c ? 'JA, jetzt Blaue Keuche' : 'nein'}`;
+      if (ev === 3) return `${wer}${kr}, Tag ${a}: Krankheitsdauer ${b} Tage → ${c ? 'Genesung beginnt' : 'noch krank'}`;
+      if (ev === 4) return `${wer}${kr}: Wurf auf das Ende W100 = ${a}, bei höchstens ${b} → ${c ? 'die Krankheit endet' : 'noch krank'}`;
+      if (ev === 5) return `${wer}${kr}: Todeswurf W100 = ${a}, bei höchstens ${b} → ${c ? 'STIRBT' : 'überlebt'}`;
+      if (ev === 6) return `${wer}${kr}: Wurf auf dauerhaften Schaden W100 = ${a}, bei höchstens ${b} → ${c ? 'GE −1 dauerhaft' : 'nein'}`;
+      if (ev === 7) return `${wer}${kr}: ganz überstanden`;
+      if (ev === 8) return `${wer}${kr} endet: KK −${c} und LE-Maximum −${a} dauerhaft → LE −${b}`;
+      if (ev === 9) return `${wer}${kr}: Verlust → GE −${a}, KK −${b}`;
+      return `${wer}${kr}: Ereignis ${ev}`;
+    }
+    function trefferHeld(name, w) {
+      const [wf, art, n, c, wurf, z1, probe, gegen, saft, gift, ecl, rs, sonder, zart, ziel, sp, w10] = w.slice(1, 18);
+      const zielT = zart === 1 ? 'einen Helden' : gegner(ziel);
+      let t = art === 2 ? `${name} mit bloßer Hand 1W6: Wurf ${wurf}` : `${name} mit ${waffe(wf)} ${n}W6` + (c ? vz(c) : '') + `: Wurf ${wurf}`;
+      if (art === 0 && z1) t += ` +${z1} KK`;
+      if (art === 1) t += probe > 0 ? (', Fernkampfprobe gelungen' + (z1 ? ` (${vz(z1)} Entfernung)` : '')) : ', Fernkampfprobe misslungen';
+      if (sonder === 4) t += `, Kukris (${vz(gegen)})`; else if (gegen) t += ` +${gegen} gegen diese Gegnerart`;
+      if (saft) t += ` +${saft} Saft, Kraft, Monstermacht`;
+      if (gift) t += ` +${gift} Gift auf der Waffe`;
+      if (ecl) t += ' ×2 Ecliptifactus';
+      if (w10) t += ` +W10 = ${w10} (kritischer Treffer, ohne RS)`;
+      if (rs) t += `, RS −${rs}`;
+      t += sp > 0 ? ` → ${sp} SP auf ${zielT}` : ` → kein Schaden an ${zielT}`;
+      return t + (({1: ' (Ziel versteinert)', 2: ' (nur mit magischer Waffe verwundbar)', 3: ' (auf LE + 1 begrenzt: tödlicher Treffer)'})[sonder] || '');
+    }
+    function trefferGegner(name, w) {
+      const [mon, art, code, wurf, rs, saft, mk, zart, ziel, sp] = w.slice(1, 11);
+      const zielT = zart === 1 ? (name || 'einen Helden') : gegner(ziel);
+      if (art === 0) {
+        let t = `${gegner(mon)} trifft ${zielT}: ${wuerfelcode(code)} = ${wurf}`;
+        if (saft) t += ` +${saft} Saft, Kraft, Monstermacht`;
+        if (mk & 1) t += ', Feuer (RS zählt nicht, Schutz/Feuerbann halbieren)'; else if (rs) t += `, RS −${rs}`;
+        const notiz = [[64, 'Schutz gegen Untote −3'], [2, 'Amulett gegen Untote: kein Schaden'], [4, 'Ziel versteinert'],
+                       [8, 'nur mit magischer Waffe verwundbar'], [16, 'Boron: Untote halbiert'], [32, 'Waffe zerbrochen: halbiert']].filter(x => mk & x[0]).map(x => x[1]);
+        if (notiz.length) t += ' (' + notiz.join(', ') + ')';
+        return t + ` → ${sp} SP`;
+      }
+      if (w.length < 15) return `${gegner(mon)}: Fernangriff`;
+      const [tw, at, aw, awert] = w.slice(11, 15);
+      let t = `${gegner(mon)} ${art === 1 ? 'schießt' : 'wirft'} auf ${zielT}: W20 = ${tw} gegen AT ${at}`;
+      if (tw > at) return t + ' → daneben';
+      t += `, Ausweichen W20 = ${aw} gegen ${awert}`;
+      if (aw <= awert) return t + ' → ausgewichen';
+      t += ` → ${wuerfelcode(code)} = ${wurf}`;
+      if (rs) t += `, RS −${rs}`;
+      if (mk & 4) t += ' (Ziel versteinert)';
+      return t + ` → ${sp} SP`;
+    }
+    function ereignisText(name, w) {
+      const typ = w[0], wer = name ? name + ': ' : '';
+      if (typ === 1 && w.length >= 5) return `Kampf ${kampfname(w[1])}: höchstens ${w[2]} Gegner gewürfelt → ${w[4]} von ${w[3]} Gegnern der Kampfliste kämpfen mit`;
+      if (typ === 2 && w.length >= 8) {
+        const t = `Lager (${nm(D.LAGER, w[5])}, ${w[6]} Std.)`;
+        if (w[3]) return t + ': Travias Segen → kein Überfallwurf, kein Überfall';
+        if (w[7]) return t + `: Überfall vorgegeben → Überfall in der ${w[4] + 1}. Wache`;
+        return t + `: Überfallwurf W100 = ${w[1]}, Überfall bei höchstens ${w[2]} (${w[2] === 25 ? 'ohne' : 'mit'} Wache) → ` + (w[4] >= 0 ? `Überfall in der ${w[4] + 1}. Wache` : 'kein Überfall');
+      }
+      if (typ === 4 && w.length >= 7 && w[1] > 1) return `Reise, Weg ${w[4]} (Gelände ${w[5]}, Stufe ${w[6]}) – W${w[2]} = ${w[1]}, Begegnung bei 1 → keine Begegnung`;
+      if (typ === 4 && w.length >= 7 && w[3] === 1) return `Reise, Weg ${w[4]} (Gelände ${w[5]}, Stufe ${w[6]}) – W${w[2]} = ${w[1]}, Begegnung bei 1 → Zufallsbegegnung`;
+      if (typ === 4 && w.length >= 7) return `Reise, Weg ${w[4]} (Gelände ${w[5]}, Stufe ${w[6]}) – W${w[2]} = ${w[1]}, Begegnung bei 1 → entfällt wegen Wegereignis oder Gelände`;
+      if (typ === 31 && w.length >= 3) return `Kampf ${kampfname(w[1])} (ID ${w[1]}), feste Kampfliste → ${w[2]} Gegner`;
+      if (typ === 32 && w.length >= 3 && w[2] === 1) return `Reise, Gefahr ${w[1]}, Kampf ab 20 → KAMPF`;
+      if (typ === 32 && w.length >= 3) return `Reise, Gefahr ${w[1]}, Kampf ab 20 → kein Kampf`;
+      if (typ === 33 && w.length >= 7 && w[1] === 1 && w[6] < 0) return `Wildnislager, W100 = ${w[2]} → Kampf vorgegeben`;
+      if (typ === 33 && w.length >= 7 && w[1] === 1 && w[5] === 1) return `Wildnislager, Besuch – W${w[3]} = ${w[2]}, höchstens ${w[4]} → Besucherauswahl`;
+      if (typ === 33 && w.length >= 7 && w[1] === 1) return `Wildnislager, Besuch – W${w[3]} = ${w[2]}, höchstens ${w[4]} → Kampfzweig`;
+      if (typ === 33 && w.length >= 7 && w[1] === 2 && w[5] === 1) return `Besuch am Weg ${w[6]} – W${w[3]} = ${w[2]}, höchstens ${w[4]} → Auswahl möglich`;
+      if (typ === 33 && w.length >= 7 && w[1] === 2) return `Besuch am Weg ${w[6]} – W${w[3]} = ${w[2]}, höchstens ${w[4]} → kein Besuch`;
+      if (typ === 33 && w.length >= 7 && w[1] === 3 && w[5] === 1) return `Reise, Hinterhalt – W${w[3]} = ${w[2]}, über ${w[4]} → zweite Variante`;
+      if (typ === 33 && w.length >= 7 && w[1] === 3) return `Reise, Hinterhalt – W${w[3]} = ${w[2]}, über ${w[4]} → erste Variante`;
+      if (typ === 33 && w.length >= 7 && w[1] === 4 && w[5] === 1) return `Stadtereignis – W${w[3]} = ${w[2]}, höchstens ${w[4]} → Ereigniswurf gelungen`;
+      if (typ === 33 && w.length >= 7 && w[1] === 4) return `Stadtereignis – W${w[3]} = ${w[2]}, höchstens ${w[4]} → kein Zufallsereignis`;
+      if (typ === 33 && w.length >= 7 && w[1] === 5 && w[5] === 1) return `Dungeon 3, Geheimtürverdacht – W${w[3]} = ${w[2]}, höchstens ${w[4]} → Verdacht`;
+      if (typ === 33 && w.length >= 7 && w[1] === 5) return `Dungeon 3, Geheimtürverdacht – W${w[3]} = ${w[2]}, höchstens ${w[4]} → kein Verdacht`;
+      if (typ === 33 && w.length >= 7 && w[1] === 6 && w[5] === 1) return `Dungeon 6, Überfall – W${w[3]} = ${w[2]}, höchstens ${w[4]} → KAMPF`;
+      if (typ === 33 && w.length >= 7 && w[1] === 6) return `Dungeon 6, Überfall – W${w[3]} = ${w[2]}, höchstens ${w[4]} → kein Kampf`;
+      if (typ === 33 && w.length >= 7 && w[1] === 7 && w[5] === 1) return `Reise, Weg ${w[6]} – W${w[3]} = ${w[2]}, höchstens ${w[4]} → KAMPF`;
+      if (typ === 33 && w.length >= 7 && w[1] === 7) return `Reise, Weg ${w[6]} – W${w[3]} = ${w[2]}, höchstens ${w[4]} → kein Kampf`;
+      if (typ === 33 && w.length >= 7 && w[1] === 8 && w[5] === 1) return `Dungeon 7, Höhle – W${w[3]} = ${w[2]}, höchstens ${w[4]} → KAMPF`;
+      if (typ === 33 && w.length >= 7 && w[1] === 8) return `Dungeon 7, Höhle – W${w[3]} = ${w[2]}, höchstens ${w[4]} → kein Kampf`;
+      if (typ === 33 && w.length >= 7 && w[1] === 9 && w[5] === 1) return `Dungeon 7, Feld ${w[6]} – W${w[3]} = ${w[2]}, höchstens ${w[4]} → Gegner zugelost`;
+      if (typ === 33 && w.length >= 7 && w[1] === 9) return `Dungeon 7, Feld ${w[6]} – W${w[3]} = ${w[2]}, höchstens ${w[4]} → keine Zuteilung`;
+      if (typ === 33 && w.length >= 7 && w[1] === 10 && w[5] === 1) return `Dungeon 8, Alarm – W${w[3]} = ${w[2]}, höchstens ${w[4]} → KAMPF`;
+      if (typ === 33 && w.length >= 7 && w[1] === 10) return `Dungeon 8, Alarm – W${w[3]} = ${w[2]}, höchstens ${w[4]} → kein Kampf`;
+      if (typ === 33 && w.length >= 7 && w[1] === 11 && w[5] === 1) return `Dungeon 8, Feld ${w[6]} – W${w[3]} = ${w[2]}, höchstens ${w[4]} → Gegner zugelost`;
+      if (typ === 33 && w.length >= 7 && w[1] === 11) return `Dungeon 8, Feld ${w[6]} – W${w[3]} = ${w[2]}, höchstens ${w[4]} → keine Zuteilung`;
+      if (typ === 37 && w.length >= 6 && w[3] === 0 && w[4] === 0 && w[5] === 0) return `Dungeon ${w[1]}, Feld ${w[2]} → kein Kampf`;
+      if (typ === 37 && w.length >= 6) return `Dungeon ${w[1]}, Feld ${w[2]} → KAMPF (Gegner ${w[3]}/${w[4]}/${w[5]})`;
+      if (typ === 34 && w.length >= 5 && w[1] === 1 && w[4] > 0) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 50/90 → Ersatztabelle W4 = ${w[4]}, KAMPF (Gruppe ${w[3]})`;
+      if (typ === 34 && w.length >= 5 && w[1] === 1) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 50/90 → KAMPF (Gruppe ${w[3]})`;
+      if (typ === 34 && w.length >= 5 && w[1] === 4) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 20/50/70 → KAMPF (Gruppe ${w[3]})`;
+      if (typ === 34 && w.length >= 5 && w[1] === 5 && w[4] > 0) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 30/50/70 → Ersatztabelle W4 = ${w[4]}, KAMPF (Gruppe ${w[3]})`;
+      if (typ === 34 && w.length >= 5 && w[1] === 5) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 30/50/70 → KAMPF (Gruppe ${w[3]})`;
+      if (typ === 34 && w.length >= 5 && w[1] === 6 && w[4] > 0) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 20/40/60/80 → Ersatztabelle W4 = ${w[4]}, KAMPF (Gruppe ${w[3]})`;
+      if (typ === 34 && w.length >= 5 && w[1] === 6) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 20/40/60/80 → KAMPF (Gruppe ${w[3]})`;
+      if (typ === 34 && w.length >= 5 && w[1] === 7 && w[4] > 0) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 20/40/60/80 → Ersatztabelle W4 = ${w[4]}, KAMPF (Gruppe ${w[3]})`;
+      if (typ === 34 && w.length >= 5 && w[1] === 7) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 20/40/60/80 → KAMPF (Gruppe ${w[3]})`;
+      if (typ === 34 && w.length >= 5 && w[1] === 8 && w[4] > 0) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 20/40/60/80 → Ersatztabelle W4 = ${w[4]}, KAMPF (Gruppe ${w[3]})`;
+      if (typ === 34 && w.length >= 5 && w[1] === 8) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 20/40/60/80 → KAMPF (Gruppe ${w[3]})`;
+      if (typ === 34 && w.length >= 5 && w[1] === 10) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 40/60 → KAMPF (Gruppe ${w[3]})`;
+      if (typ === 34 && w.length >= 5 && w[1] === 11) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 40/60 → KAMPF (Gruppe ${w[3]})`;
+      if (typ === 34 && w.length >= 5 && w[1] === 12 && w[3] === 0) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 40 → kein Kampf`;
+      if (typ === 34 && w.length >= 5 && w[1] === 12) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 40 → KAMPF (Gruppe ${w[3]})`;
+      if (typ === 34 && w.length >= 5 && w[1] === 13) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 40/60 → KAMPF (Gruppe ${w[3]})`;
+      if (typ === 34 && w.length >= 5 && w[3] === 0) return `Dungeonlager ${w[1]}, W100 = ${w[2]} ohne Einfluss → kein Kampf`;
+      if (typ === 34 && w.length >= 5) return `Dungeonlager ${w[1]}, W100 = ${w[2]} ohne Einfluss → W4 = ${w[4]}, KAMPF (Gruppe ${w[3]})`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 6) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → LE-Änderung ${w[5]}, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 6) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → LE-Änderung ${w[5]}, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[2] === -4) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → abgebrochen, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[2] === -4) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → abgebrochen, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[2] === -2) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → misslungen, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[2] === -2) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → misslungen, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 1 && w[5] === 1 && w[3] > 0) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Versteinerung aufgehoben, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 1 && w[5] === 1 && w[3] > 0) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Versteinerung aufgehoben, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 1 && w[5] === 2 && w[3] > 0) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Pilzverwandlung aufgehoben, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 1 && w[5] === 2 && w[3] > 0) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Pilzverwandlung aufgehoben, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 1 && w[5] === 1) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Aufhebung der Versteinerung versucht, AE aufgebraucht, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 1 && w[5] === 1) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Aufhebung der Versteinerung versucht, AE aufgebraucht, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 1 && w[5] === 2) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Aufhebung der Pilzverwandlung versucht, AE aufgebraucht, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 1 && w[5] === 2) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Aufhebung der Pilzverwandlung versucht, AE aufgebraucht, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 1) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Ziel nicht verwandelt, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 1) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Ziel nicht verwandelt, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 2 && w[5] === 0) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Kristallkugel schützt, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 2 && w[5] === 0) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Kristallkugel schützt, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 3 && w[5] === 0) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Kristallkugel schützt, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 3 && w[5] === 0) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Kristallkugel schützt, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 4 && w[5] === 0) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Kristallkugel schützt, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 4 && w[5] === 0) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Kristallkugel schützt, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 2) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Ziel greift nicht mehr an, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 2) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Ziel greift nicht mehr an, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 3) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Ziel kämpft gegen die eigene Gruppe, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 3) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Ziel kämpft gegen die eigene Gruppe, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 4) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Ziel flieht verängstigt, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 4) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Ziel flieht verängstigt, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 5) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Attacken +1, AT +1, PA +1, BP ×2, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 5) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Attacken +1, AT +1, PA +1, BP ×2, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 7) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → 3 Runden geblendet, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 7) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → 3 Runden geblendet, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 8 && w[5] === 1) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Waffe zerbrochen, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 8 && w[5] === 1) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Waffe zerbrochen, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 8) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → keine Waffe zerbrochen, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 8) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → keine Waffe zerbrochen, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 11) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → AT −3, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 11) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → AT −3, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 12) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → AT +5, PA −5, TP +5, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 12) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → AT +5, PA −5, TP +5, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 13) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → RS +${w[5]}, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 13) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → RS +${w[5]}, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0 && w[1] === 14) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Ziel versteinert, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6 && w[1] === 14) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → Ziel versteinert, ${w[3]} AE übrig`;
+      if (typ === 35 && w.length >= 6 && w[4] >= 0) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → ausgeführt, ${w[3]} AE übrig, Gardianum ${w[4]}`;
+      if (typ === 35 && w.length >= 6) return `Gegnerzauber ${nm(D.GZAUBER, w[1])} → ausgeführt, ${w[3]} AE übrig`;
+      if (typ === 36 && w.length >= 3 && w[2] === 0) return `Lager am Weg ${w[1]} → kein Besuch`;
+      if (typ === 36 && w.length >= 3 && w[2] === 1) return `Lager am Weg ${w[1]} → Landstreicher`;
+      if (typ === 36 && w.length >= 3 && w[2] === 2) return `Lager am Weg ${w[1]} → Druide`;
+      if (typ === 36 && w.length >= 3 && w[2] === 3) return `Lager am Weg ${w[1]} → Gaukler`;
+      if (typ === 36 && w.length >= 3 && w[2] === 4) return `Lager am Weg ${w[1]} → Jäger`;
+      if (typ === 9 && w.length >= 5) return `${wer}Krankheitsprobe ${nm(D.KRANKHEIT, w[1])}: W100 = ${w[2]}, bei höchstens ${w[3]} → ${w[4] ? 'ANGESTECKT' : 'nicht angesteckt'}`;
+      if (typ === 10 && w.length >= 4) return `${wer}Gardianum-Schild mit ${w[1]} AE: +${w[2]} → Schild jetzt ${w[3]}`;
+      if (typ === 12 && w.length >= 7) {
+        const t = `Reise, Art der Begegnung (Gelände ${w[1]}, Stufe ${w[4]}): W60 = ${w[2]} → `;
+        if (w[3] === 99) return t + 'keine Begegnung';
+        return t + `Begegnung Nr. ${w[3]}, ${w[5]} Gegner` + (w[6] ? ' → KAMPF' : ' → kein Kampf');
+      }
+      if (typ === 14 && w.length >= 8) {
+        let t = `${wer}Regeneration im Schlaf (Lager ${vz(w[1])}): W6 LE = ${w[2]}, W6 AE = ${w[3]}`;
+        if (w[5]) t += `, Ruhe Körper +W10 = ${w[5]}`;
+        if (w[4]) t += `, Rastbonus ${vz(w[4])}`;
+        return t + ` → LE ${vz(w[6])}, AE ${vz(w[7])}`;
+      }
+      if (typ === 15 && w.length >= 4) {
+        const vorher = ({'-1': 'krank', '0': 'gesund', '1': 'Genesung'})[w[2]] || String(w[2]);
+        return `${wer}Wundfieber nach misslungener Wundheilung (vorher ${vorher}): W20 = ${w[1]}, bei höchstens 7 → ${w[3] ? 'neu begonnen' : 'kein neues Wundfieber'}`;
+      }
+      if (typ === 16 && w.length >= 10) {
+        let t;
+        if (w[2] === 0) t = `${wer}${nm(D.ZAUBER, w[1])} auf ${w[4] === 1 ? 'einen Helden' : gegner(w[5])}: ${w[6]} SP`;
+        else t = `${gegner(w[3])} zaubert ${nm(D.GZAUBER, w[1])} auf ${w[4] === 1 ? (name || 'einen Helden') : gegner(w[5])}: ${w[6]} SP gewürfelt`;
+        if (w[7]) t += `, Feuerbann/Schutzgegenstand −${w[7]}`;
+        if (w[8]) t += `, Gardianum fängt ${w[8]} ab`;
+        return t + ` → ${w[9]} SP am Ziel`;
+      }
+      if (typ === 17 && w.length >= 18) return trefferHeld(name, w);
+      if (typ === 18 && w.length >= 11) return trefferGegner(name, w);
+      if (typ === 19 && w.length >= 5) return `${wer}Tür/Schloss mit Gewalt öffnen (${w[4]}. Versuch): KK ${w[1]} gegen nötig ${w[2]} (kein Wurf) → ${w[3] ? 'aufgebrochen' : 'misslungen'}`;
+      if (typ === 22 && w.length >= 6) return krankheitText(name, w);
+      if (typ === 23 && w.length >= 7) {
+        const alt = z32(w[3], w[4]), neu = z32(w[5], w[6]);
+        return `Göttergunst ${nm(D.GOTT, w[1])}: ${alt} → ${neu} (${vz(neu - alt)}), Anlass: ${D.GUNST_ANLASS[w[2]] || 'Nr. ' + w[2]}`;
+      }
+      if (typ === 24 && w.length >= 7) {
+        let t = `${wer}Schaden durch ein Ereignis (Falle, Sturz, Steinschlag …): ` + (w[1] === 1 ? `${w[2]} bis ${w[3]}, Wurf ${w[4]}` : `W${w[2]}${vz(w[3])}, Wurf ${w[4]}`);
+        if (w[5]) t += `, RS −${w[5]}`;
+        return t + ` → ${w[6]} LE`;
+      }
+      if (typ === 25 && w.length >= 6) return `Tempel (${nm(D.GOTT, w[1])}): Wunderwurf W100 = ${w[2]}, Wunder bei höchstens ${w[3]} → ` + (w[4] ? `Wunder, W${w[5]} = ${w[4]}` : 'kein Wunder');
+      if (typ === 26 && w.length >= 4) return `Herberge: nächtlicher Dieb? W100 = ${w[1]}, bei höchstens ${w[2]} → ${w[3] ? 'DER DIEB KOMMT' : 'ruhige Nacht'}`;
+      if (typ === 28 && w.length >= 2) return `Reiseroute Nr. ${w[1]}`;
+      if (typ === 29 && w.length >= 2) return `Dungeon/Ebene Nr. ${w[1]}`;
+      if (typ === 30 && w.length >= 3) return `${wer}Treffer mit ${w[1]} SP, Klang Nr. ${w[2]} angefordert`;
+      if (typ === 27 && w.length >= 5) {
+        const werT = w[3] === 0 ? name : gegner(w[4]) + (name ? ` (gegen ${name})` : '');
+        const folge = w[1] === 2 ? 'Waffe kann zerbrechen' : (w[1] <= 8 ? 'freier Schlag für den Gegner' : (w[1] <= 11 ? 'Selbstverletzung (W6)' : 'keine Folge'));
+        return `${werT}: ${w[2] === 1 ? 'Attackepatzer' : 'Paradepatzer'}, Patzerfolge 2–12 = ${w[1]} → ${folge}`;
+      }
+      return `Ereignis (Typ ${typ})`;
+    }
+    function gegnerzauberText(name, w) {
+      const [mon, sp, ztyp, zid] = w;
+      if (ztyp < 0) return `${gegner(mon)} zaubert ${nm(D.GZAUBER, sp)} → ohne Probe: Magie durch Rondra gesperrt`;
+      const eig = [4, 5, 6].map(i => nm(D.EIG, w[i])).join('/') + ' (' + w.slice(7, 10).join('/') + ')';
+      const ziel = ztyp === 0 ? 'auf sich selbst' : (ztyp === 1 ? `auf ${name || 'einen Helden'}` : `auf ${gegner(zid)}`);
+      return `${gegner(mon)} zaubert ${nm(D.GZAUBER, sp)} ${ziel} → Probe auf ${eig}, gesamt${zuschlag(w[10]) || ' ohne Zuschlag'}: ${w.slice(11, 14).join(', ')} → ${ergebnis3(w[14])}`;
+    }
+    /* Kategorie fuer den Filter: Kampf (Schaden, Zauberschaden), Zauber (Gegnerzauber), sonst Ereignisse */
+    const ereignisKat = typ => [16, 17, 18, 27, 30, 35].includes(typ) ? 'kampf' : 'erg';
+    const ereignisOk = w => ({9: !w[4], 22: w[2] === 5 ? !w[5] : null, 15: !w[3]})[w[0]] ?? null;
+    
+      return {ereignisText, gegnerzauberText, ereignisKat, ereignisOk};
+    })(PROBEN_STAMMDATEN, tabName, gegnerName);
+    const htmlEsc = (s) => String(s || '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+    function parsiereProbenCsv(csvText) {
+        const eintraege = [];
+        let vorspann = null;
+        for (const rohZeile of csvText.split(/\r?\n/)) {
+            const felder = rohZeile.trim().split(';');
+            if (felder.length < 6 || !/^-?\d+$/.test(felder[0])) continue;
+            const [art, tag, mon, jahr, minute] = felder.slice(0, 5).map(Number);
+            const name = felder[5];
+            const w = felder.slice(6).filter((x) => x !== '').map(Number);
+            const zeit = `${tag}. ${tabName(PROBEN_STAMMDATEN.MONAT, mon)} ${jahr} Hal, ${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
+            let r = null;
+
+            if (art === 1 && w.length >= 5) {
+                const e = tabName(PROBEN_STAMMDATEN.EIG, w[0]);
+                r = {
+                    zeit, held: name, typ: 'eig', titel: `${e}-Probe`, zusatz: modText(w[2]),
+                    wuerfe: `${w[3]} gegen ${e} ${w[1]}`,
+                    ok: w[4] > 0, pz: w[4] === -99,
+                    erg: w[4] === -99 ? 'Patzer (20)' : (w[4] > 0 ? `gelungen, ${w[4] - 1} übrig` : 'misslungen')
+                };
+            } else if (art === 3 && w.length >= 11) {
+                const eig = [0, 1, 2].map((i) => tabName(PROBEN_STAMMDATEN.EIG, w[i])).join('/') + ' (' + w.slice(3, 6).join('/') + ')';
+                const wu = w.slice(7, 10).filter((x) => x).join(', ');
+                const res = w[10];
+                r = {
+                    zeit, held: name, typ: 'eig', titel: `Probe auf ${eig}`, zusatz: modText(w[6]),
+                    wuerfe: wu,
+                    ok: res > 0, pz: res === -99,
+                    erg: res === -99 ? 'Patzer (zweimal 20)' : (res > 0 ? `gelungen, ${res - 1} übrig` : `misslungen, ${1 - res} zu wenig`)
+                };
+                if (vorspann && vorspann.held === name) {
+                    r.typ = vorspann.typ;
+                    r.titel = vorspann.titel;
+                    r.zusatz = vorspann.zusatz + (vorspann.zusatz ? ', ' : '') + `auf ${eig}` + (w[6] ? ` gesamt ${modText(w[6])}` : '');
+                }
+                vorspann = null;
+            } else if (art === 4 && w.length >= 6) {
+                const ta = tabName(PROBEN_STAMMDATEN.TALENT, w[0]);
+                if (w[3]) {
+                    vorspann = null;
+                    const x = w[5];
+                    r = {
+                        zeit, held: name, typ: 'tal', titel: ta, zusatz: modText(w[2]),
+                        wuerfe: `${w[4]} gegen Zielwert ${w[1]}`,
+                        ok: x > 0, pz: x === -1,
+                        erg: x === -1 ? 'Patzer (20)' : (x === 99 ? 'Glückswurf (1)' : (x > 0 ? `getroffen, ${x - 1} übrig` : 'daneben'))
+                    };
+                } else {
+                    vorspann = { held: name, typ: 'tal', titel: `${ta} (TaW ${w[1]})`, zusatz: modText(w[2]) };
+                    continue;
+                }
+            } else if (art === 5 && w.length >= 3) {
+                const sp = tabName(PROBEN_STAMMDATEN.ZAUBER, w[0]);
+                vorspann = { held: name, typ: 'zau', titel: `${sp} (ZfW ${w[1]})`, zusatz: modText(w[2]) };
+                continue;
+            } else if ((art === 6 || art === 7) && w.length >= 4) {
+                vorspann = null;
+                const [wert, wurf, monIdx, rtg] = w;
+                const ok = wurf <= wert && wurf !== 20;
+                const kurz = art === 6 ? 'AT' : 'PA';
+                let wer = '', held = '', heldOk = null;
+                if (art === 6) {
+                    if (rtg === 0) { wer = `${name} attackiert ${monIdx < 0 ? 'einen Helden' : gegnerName(monIdx)}`; held = name; heldOk = ok; }
+                    else if (rtg === 1) { wer = `${gegnerName(monIdx)} attackiert ${name}`; heldOk = !ok; }
+                    else if (rtg === 3) { wer = `${name} schlägt nach dem Patzer des Angreifers zurück (Gegenschlag)`; held = name; heldOk = ok; }
+                    else if (rtg === 4) { wer = `${gegnerName(monIdx)} schlägt nach dem Patzer von ${name} zurück (Gegenschlag)`; heldOk = !ok; }
+                    else { wer = `${gegnerName(monIdx)} attackiert einen anderen Gegner`; }
+                } else {
+                    if (rtg === 0) { wer = monIdx < 0 ? `${name} pariert` : `${gegnerName(monIdx)} pariert gegen ${name}`; heldOk = !ok; }
+                    else if (rtg === 1) { wer = `${name} pariert gegen ${gegnerName(monIdx)}`; held = name; heldOk = ok; }
+                    else { wer = `Ein Gegner pariert gegen ${gegnerName(monIdx)}`; }
+                }
+                r = {
+                    zeit, held: held || name, typ: 'kampf', kampf: kurz, eigen: Boolean(held),
+                    titel: wer, zusatz: '', wuerfe: `${wurf} gegen ${kurz} ${wert}`,
+                    ok: heldOk, pz: wurf === 20,
+                    erg: (art === 6 ? (ok ? 'trifft' : 'verfehlt') : (ok ? 'pariert' : 'pariert nicht')) + (wurf === 20 ? ' (20: Patzer möglich)' : '')
+                };
+            } else if (art === 8 && w.length >= 5) {
+                vorspann = null;
+                const [typ, nr, alt] = w;
+                let titel = `Typ ${typ}`, wu = '', ok = null, erg = '';
+                if (typ === 1 || typ === 2) {
+                    titel = typ === 1 ? `${tabName(PROBEN_STAMMDATEN.TALENT, nr)} (TaW ${alt})` : `${tabName(PROBEN_STAMMDATEN.ZAUBER, nr)} (ZfW ${alt})`;
+                    wu = `${w[3]} (${alt >= 11 ? '3–18' : '2–12'}) gegen ${alt}`;
+                    ok = Boolean(w[4]);
+                    erg = w[4] ? `gelungen, jetzt ${alt + 1}` : 'misslungen';
+                } else if (typ === 3) {
+                    titel = `${tabName(PROBEN_STAMMDATEN.EIG, nr)} +1`;
+                    erg = `${alt} → ${alt + 1}`;
+                } else if (typ === 4 && w.length >= 7) {
+                    const e = tabName(PROBEN_STAMMDATEN.EIG, nr);
+                    titel = `${e} senken (${e} ${alt})`;
+                    wu = `W20: ${w[3]}, ${w[4]}, ${w[5]} (einer ≤ ${alt})`;
+                    ok = Boolean(w[6]);
+                    erg = w[6] ? `gelungen, jetzt ${alt - 1}` : 'misslungen';
+                } else if (typ === 5) {
+                    titel = 'LE-Wurf';
+                    wu = w[4] > w[3] ? `W6 = ${w[3]} + 2` : `W6 = ${w[3]}`;
+                    erg = w[4] > w[3] ? `${w[4]} Punkte für LE und AE` : `LE ${alt} → ${alt + w[4]}`;
+                } else if (typ === 6) {
+                    titel = '10 Zaubersteigerungen gegen AE';
+                    wu = `${w[3]} (3–8)`;
+                    erg = `AE ${alt} → ${alt + w[4]}`;
+                }
+                r = {
+                    zeit, held: name, typ: 'stg', titel,
+                    zusatz: (typ === 1 || typ === 2) ? 'Steigerung beim Stufenanstieg' : 'Stufenanstieg',
+                    wuerfe: wu, ok, pz: false, erg
+                };
+            } else if ((art === 9 && w.length >= 1) || (art === 10 && w.length >= 15)) {
+                vorspann = null;
+                r = {zeit, held: name || '', eigen: art === 9 && w[0] === 17, typ: art === 10 ? 'zau' : PLOG15.ereignisKat(w[0]), titel: (art === 10 ? PLOG15.gegnerzauberText(name, w) : PLOG15.ereignisText(name, w)), zusatz: '', wuerfe: '', ok: art === 10 ? (w[2] < 0 ? null : w[14] > 0 ? (w[2] === 2 ? null : false) : true) : PLOG15.ereignisOk(w), pz: false, erg: ''};
+            } else {
+                continue;
+            }
+            eintraege.push(r);
+        }
+        return eintraege;
+    }
+
+    const probenFensterEl = document.getElementById('probenlog-fenster');
+    const btnProbenFenster = document.getElementById('btn-probenlog-fenster');
+    const selectProbenHeld = document.getElementById('proben-filter-held');
+    const selectProbenArt = document.getElementById('proben-filter-art');
+    const inputProbenSuche = document.getElementById('proben-filter-suche');
+    const probenKartenEl = document.getElementById('probenlog-karten');
+    const probenTbodyEl = document.getElementById('probenlog-tbody');
+    const probenAnzahlEl = document.getElementById('probenlog-anzahl');
+
+    let letzteProbenCsvGroesse = -1;
+    let gecachteProben = [];
+
+    function leseAktuelleProbenCsvText() {
+        const FS = window.Module?.FS;
+        if (!FS) return '';
+        try {
+            const bytes = FS.readFile('/spiel/PROBEN.CSV');
+            return new TextDecoder('latin1').decode(bytes);
+        } catch (_) {
+            return '';
+        }
+    }
+
+    function zeichneProbenlogFenster(erzwingen = false) {
+        if (probenFensterEl.hidden) return;
+        const FS = window.Module?.FS;
+        let groesse = 0;
+        if (FS) {
+            try {
+                groesse = FS.stat('/spiel/PROBEN.CSV').size;
+            } catch (_) {
+                groesse = 0;
+            }
+        }
+        if (erzwingen || groesse !== letzteProbenCsvGroesse) {
+            letzteProbenCsvGroesse = groesse;
+            const csvText = leseAktuelleProbenCsvText();
+            gecachteProben = parsiereProbenCsv(csvText);
+
+            const bisherHeld = selectProbenHeld.value;
+            const heldenListe = [...new Set(
+                gecachteProben
+                    .filter((r) => r.held && (r.typ !== 'kampf' || r.eigen))
+                    .map((r) => r.held)
+            )].sort();
+            selectProbenHeld.innerHTML =
+                '<option value="">Alle Helden</option>' +
+                heldenListe.map((h) => `<option value="${htmlEsc(h)}"${h === bisherHeld ? ' selected' : ''}>${htmlEsc(h)}</option>`).join('');
+        }
+
+        const fHeld = selectProbenHeld.value;
+        const fArt = selectProbenArt.value;
+        const fSuche = inputProbenSuche.value.trim().toLowerCase();
+
+        const gefiltert = gecachteProben.filter((r) =>
+            (!fHeld || r.held === fHeld) &&
+            (!fArt || r.typ === fArt) &&
+            (!fSuche || `${r.titel} ${r.zusatz} ${r.held} ${r.erg}`.toLowerCase().includes(fSuche))
+        );
+
+        probenAnzahlEl.textContent = `(${gefiltert.length})`;
+
+        const heldStat = {};
+        for (const r of gefiltert) {
+            if (!r.held || r.typ === 'stg' || (r.typ === 'kampf' && !r.eigen)) continue;
+            const st = (heldStat[r.held] ??= { proben: 0, probenOk: 0, at: 0, atOk: 0, pa: 0, paOk: 0 });
+            if (r.typ === 'kampf') {
+                if (r.kampf === 'AT') { st.at++; if (r.ok) st.atOk++; }
+                else { st.pa++; if (r.ok) st.paOk++; }
+            } else {
+                st.proben++;
+                if (r.ok) st.probenOk++;
+            }
+        }
+        const heldKeys = Object.keys(heldStat).sort();
+        probenKartenEl.innerHTML = heldKeys.map((h) => {
+            const st = heldStat[h];
+            const teile = [];
+            if (st.proben) teile.push(`Proben: ${st.probenOk}/${st.proben}`);
+            if (st.at) teile.push(`AT: ${st.atOk}/${st.at}`);
+            if (st.pa) teile.push(`PA: ${st.paOk}/${st.pa}`);
+            return `<div class="proben-karte"><strong>${htmlEsc(h)}</strong><span>${teile.join(' · ') || '–'}</span></div>`;
+        }).join('');
+
+        if (!gefiltert.length) {
+            probenTbodyEl.innerHTML = '<tr><td colspan="5" class="proben-leer">Noch keine Proben für diese Auswahl protokolliert.</td></tr>';
+            return;
+        }
+        const zeilenHtml = [];
+        const ansicht = gefiltert.slice(-250).reverse();
+        for (const r of ansicht) {
+            const ergKlasse = r.pz ? 'erg-pz' : (r.ok === true ? 'erg-ok' : (r.ok === false ? 'erg-bad' : ''));
+            zeilenHtml.push(
+                `<tr>` +
+                `<td style="color:var(--muted);white-space:nowrap">${htmlEsc(r.zeit)}</td>` +
+                `<td>${r.typ === 'kampf' ? '' : htmlEsc(r.held)}</td>` +
+                `<td>${htmlEsc(r.titel)}${r.zusatz ? ` <span style="color:var(--muted)">(${htmlEsc(r.zusatz)})</span>` : ''}</td>` +
+                `<td class="wuerfe-spalte">${htmlEsc(r.wuerfe)}</td>` +
+                `<td class="${ergKlasse}">${htmlEsc(r.erg)}</td>` +
+                `</tr>`
+            );
+        }
+        probenTbodyEl.innerHTML = zeilenHtml.join('');
+    }
+
+    function schalteProbenlogFenster(offen) {
+        const zielOffen = typeof offen === 'boolean' ? offen : probenFensterEl.hidden;
+        probenFensterEl.hidden = !zielOffen;
+        btnProbenFenster.classList.toggle('aktiv-knopf', zielOffen);
+        aktualisiereRahmen4zu3();
+        if (zielOffen) {
+            zeichneProbenlogFenster(true);
+        }
+    }
+
+    btnProbenFenster.addEventListener('click', () => schalteProbenlogFenster());
+    document.getElementById('btn-probenlog-schliessen').addEventListener('click', () => schalteProbenlogFenster(false));
+    document.getElementById('btn-probenlog-leeren').addEventListener('click', () => {
+        const FS = window.Module?.FS;
+        if (FS) {
+            try {
+                FS.writeFile('/spiel/PROBEN.CSV', new Uint8Array(0));
+            } catch (_) {}
+        }
+        letzteProbenCsvGroesse = -1;
+        zeichneProbenlogFenster(true);
+        zeigeKurzmeldung('Probenlog geleert.');
+    });
+
+    selectProbenHeld.addEventListener('change', () => zeichneProbenlogFenster(true));
+    selectProbenArt.addEventListener('change', () => zeichneProbenlogFenster(true));
+    inputProbenSuche.addEventListener('input', () => zeichneProbenlogFenster(true));
+
+    setInterval(() => {
+        if (!probenFensterEl.hidden) {
+            zeichneProbenlogFenster(false);
+        }
+    }, 700);
+
+    document.getElementById('btn-proben-csv').addEventListener('click', () => {
+        const FS = window.Module?.FS;
+        if (!FS) {
+            zeigeKurzmeldung('Dateisystem noch nicht bereit.');
+            return;
+        }
+        let daten;
+        try {
+            daten = FS.readFile('/spiel/PROBEN.CSV');
+        } catch (_) {
+            daten = new Uint8Array(0);
+        }
+        const blob = new Blob([daten], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'PROBEN.CSV';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        const zeilen = new TextDecoder().decode(daten).trim().split(/\r?\n/).filter(Boolean).length;
+        zeigeKurzmeldung(`PROBEN.CSV heruntergeladen (${zeilen} Einträge).`);
+    });
+
+    /* ---------- 9. Vollbild mit exaktem 4:3-Seitenverhaeltnis ---------- */
+    const btnVollbild = document.getElementById('btn-vollbild');
+    function schalteVollbildUm() {
+        if (document.fullscreenElement) {
+            document.exitFullscreen().catch(() => {});
+        } else {
+            document.documentElement.requestFullscreen?.().catch(() => {});
+        }
+    }
+    btnVollbild.addEventListener('click', schalteVollbildUm);
+    document.addEventListener('fullscreenchange', () => {
+        const aktiv = !!document.fullscreenElement;
+        document.body.classList.toggle('vollbild-aktiv', aktiv);
+        btnVollbild.textContent = aktiv ? 'Vollbild beenden' : 'Vollbild';
+        setTimeout(aktualisiereRahmen4zu3, 50);
+    });
+
+    /* ---------- 10. Spieldaten aus IndexedDB pruefen/laden & Emscripten-Build starten ---------- */
+    async function starteAnwendung() {
+        try {
+            const meta = await window.DSADaten.checkSavedGameData();
+            if (meta && meta.fileCount > 0) {
+                ladeStatusEl.textContent = 'Lade gespeicherte Spieldaten aus Browser-Speicher …';
+                window.DSA_GAME_FILES = await window.DSADaten.loadSavedGameFiles((txt) => {
+                    ladeStatusEl.textContent = txt;
+                });
+            } else {
+                ladeStatusEl.textContent = 'Bitte Spieldaten (Ordner oder ZIP) auswählen …';
+                await zeigeSpieldatenDialog(false);
+            }
+        } catch (err) {
+            console.warn('Fehler beim Prüfen der IndexedDB-Spieldaten:', err);
+            await zeigeSpieldatenDialog(false);
+        }
+
+        spielGestartet = true;
+        ladeStatusEl.textContent = `Starte ${aktivesBuild.label} …`;
+        /* eigener Spielstand-Speicher je Spiel (seit 20.11.2026), alte gemeinsame Spielstaende einmalig uebernehmen */
+        await window.dsaSpielstandUmzug('schweif');
+        const scriptEl = document.createElement('script');
+        scriptEl.src = aktivesBuild.js;
+        scriptEl.async = true;
+        document.body.appendChild(scriptEl);
+    }
+
+    starteAnwendung();
+})();
+</script>
+</body>
+</html>
