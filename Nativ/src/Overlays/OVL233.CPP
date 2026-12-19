@@ -263,7 +263,14 @@ signed short Cast::cast(signed short id, signed short handicap)
 				is_in_word_array(id, g_spells_no_sfight) != -1) {
 				result = SPELL_RES_FAIL;
 				strcpy(g_text_output_buf, txt[0x107]);
-			} else if (is_in_word_array(id, g_spells_own_test) != -1) {
+			} else if (is_in_word_array(id, g_spells_own_test) != -1
+#if FIX_0385
+				&& (id != SP_BLITZ || target == caster)
+#endif
+#if FIX_0386
+				&& id != SP_SPURLOS
+#endif
+			) {
 				func = g_spell_handlers[id];
 				(this->*func)();
 				g_cast_spell_id[0] = id;

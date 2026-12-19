@@ -13,7 +13,7 @@ NEU IN 1.0.1
   32-Bit-Pakete.
 - Frisch und einheitlich aus dem veroeffentlichten Quelltext gebaut
   (Repo sternenschweif, Ordner Nativ, Anleitung BAUEN_LINUX.md).
-- Spiellogik der Bugfix-Fassung 1.6. Neue Weg- und Dungeonanzeigen im Probenlog.
+- Spiellogik der Bugfix-Fassung 1.7. Das Probenlog zeigt Zufallswürfe und Kampfnummern.
 
 1. VORAUSSETZUNGEN
 ------------------

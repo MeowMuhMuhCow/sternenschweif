@@ -73,22 +73,22 @@ signed short travel_resume(Travel far *p, register signed short pos, register si
 
 #if FIX_PROBENLOG
 /* Probenlog: Wurf auf eine Zufallsbegegnung an einem Wegpunkt (W200, Begegnung bei 1). Derselbe Wurf wie im
- * Original; eine Zeile Art 9 Typ 4 nur bei einem Treffer (W200, 200, Begegnung ja/nein, Weg, Gelaende, Stufe),
- * sonst wuerde jeder zweite Wegpunkt eine Zeile schreiben. Vor travel_route definiert (kein Overlay-Einsprung). */
+ * Original; eine Zeile Art 9 Typ 4 je Wurf (W200, 200, Begegnung ja/nein, Weg, Gelaende, Stufe),
+ * Vor travel_route definiert (kein Overlay-Einsprung). */
 static signed short plog_wegwurf(Travel far *p, signed short way, signed short enc_lvl)
 {
 	signed short w[7];
 
 #if FIX_TESTCHANCEN
 	w[1] = random_schweif(10);	/* TEST-Fassung (Nr. 8, Reisebegegnungen): 1:10 statt 1:200 je Wegpunkt */
-	if (w[1] == 1) {
+	{
 		w[0] = 4; w[2] = 10;
 #else
 	w[1] = random_schweif(200);
-	if (w[1] == 1) {
+	{
 		w[0] = 4; w[2] = 200;
 #endif
-		w[3] = (g_routes[way].event == 0 && (p->terrain == 0 || p->terrain == 1 || p->terrain == 2 || p->terrain == 5));
+		w[3] = (w[1] == 1 && g_routes[way].event == 0 && (p->terrain == 0 || p->terrain == 1 || p->terrain == 2 || p->terrain == 5));
 		w[4] = way; w[5] = p->terrain; w[6] = enc_lvl;
 		probenlog(9, (char far *)0, 7, w);
 	}
@@ -358,6 +358,13 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 			ev_third = 1;
 			travel_anim_off(p, 1);
 			if (g_ambush_count < 5) {
+#if FIX_PROBENLOG
+				{
+					signed short w[3];
+					w[0] = 32; w[1] = p->danger; w[2] = p->danger >= 20;
+					probenlog(9, (char far *)0, 3, w);
+				}
+#endif
 				if (p->danger >= 18)
 					DLG->message( g_ttxt[23]);
 				if (p->danger >= 20) {

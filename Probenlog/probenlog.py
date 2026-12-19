@@ -111,9 +111,206 @@ def ereignis(name, w):
             return t + f': Überfall vorgegeben → Überfall in der {w[4] + 1}. Wache'
         return (t + f': Überfallwurf W100 = {w[1]}, Überfall bei höchstens {w[2]} ({"ohne" if w[2] == 25 else "mit"} Wache) → '
                 + (f'Überfall in der {w[4] + 1}. Wache' if w[4] >= 0 else 'kein Überfall'))
+    if typ == 4 and len(w) >= 7 and w[1] > 1:
+        return f'Reise, Weg {w[4]} (Gelände {w[5]}, Stufe {w[6]}) – W{w[2]} = {w[1]}, Begegnung bei 1 → keine Begegnung'
+    if typ == 4 and len(w) >= 7 and w[3] == 1:
+        return f'Reise, Weg {w[4]} (Gelände {w[5]}, Stufe {w[6]}) – W{w[2]} = {w[1]}, Begegnung bei 1 → Zufallsbegegnung'
     if typ == 4 and len(w) >= 7:
-        return (f'Reise, Weg {w[4]} (Gelände {w[5]}, Stufe {w[6]}): W200 = {w[1]} → Zufallsbegegnung'
-                + ('' if w[3] else ' entfällt (Wegereignis bzw. Gelände ohne Begegnungen)'))
+        return f'Reise, Weg {w[4]} (Gelände {w[5]}, Stufe {w[6]}) – W{w[2]} = {w[1]}, Begegnung bei 1 → entfällt wegen Wegereignis oder Gelände'
+    if typ == 31 and len(w) >= 3:
+        return f'Kampf {kampfname(w[1])} (ID {w[1]}), feste Kampfliste → {w[2]} Gegner'
+    if typ == 32 and len(w) >= 3 and w[2] == 1:
+        return f'Reise, Gefahr {w[1]}, Kampf ab 20 → KAMPF'
+    if typ == 32 and len(w) >= 3:
+        return f'Reise, Gefahr {w[1]}, Kampf ab 20 → kein Kampf'
+    if typ == 33 and len(w) >= 7 and w[1] == 1 and w[6] < 0:
+        return f'Wildnislager, W100 = {w[2]} → Kampf vorgegeben'
+    if typ == 33 and len(w) >= 7 and w[1] == 1 and w[5] == 1:
+        return f'Wildnislager, Besuch – W{w[3]} = {w[2]}, höchstens {w[4]} → Besucherauswahl'
+    if typ == 33 and len(w) >= 7 and w[1] == 1:
+        return f'Wildnislager, Besuch – W{w[3]} = {w[2]}, höchstens {w[4]} → Kampfzweig'
+    if typ == 33 and len(w) >= 7 and w[1] == 2 and w[5] == 1:
+        return f'Besuch am Weg {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → Auswahl möglich'
+    if typ == 33 and len(w) >= 7 and w[1] == 2:
+        return f'Besuch am Weg {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Besuch'
+    if typ == 33 and len(w) >= 7 and w[1] == 3 and w[5] == 1:
+        return f'Reise, Hinterhalt – W{w[3]} = {w[2]}, über {w[4]} → zweite Variante'
+    if typ == 33 and len(w) >= 7 and w[1] == 3:
+        return f'Reise, Hinterhalt – W{w[3]} = {w[2]}, über {w[4]} → erste Variante'
+    if typ == 33 and len(w) >= 7 and w[1] == 4 and w[5] == 1:
+        return f'Stadtereignis – W{w[3]} = {w[2]}, höchstens {w[4]} → Ereigniswurf gelungen'
+    if typ == 33 and len(w) >= 7 and w[1] == 4:
+        return f'Stadtereignis – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Zufallsereignis'
+    if typ == 33 and len(w) >= 7 and w[1] == 5 and w[5] == 1:
+        return f'Dungeon 3, Geheimtürverdacht – W{w[3]} = {w[2]}, höchstens {w[4]} → Verdacht'
+    if typ == 33 and len(w) >= 7 and w[1] == 5:
+        return f'Dungeon 3, Geheimtürverdacht – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Verdacht'
+    if typ == 33 and len(w) >= 7 and w[1] == 6 and w[5] == 1:
+        return f'Dungeon 6, Überfall – W{w[3]} = {w[2]}, höchstens {w[4]} → KAMPF'
+    if typ == 33 and len(w) >= 7 and w[1] == 6:
+        return f'Dungeon 6, Überfall – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Kampf'
+    if typ == 33 and len(w) >= 7 and w[1] == 7 and w[5] == 1:
+        return f'Reise, Weg {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → KAMPF'
+    if typ == 33 and len(w) >= 7 and w[1] == 7:
+        return f'Reise, Weg {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Kampf'
+    if typ == 33 and len(w) >= 7 and w[1] == 8 and w[5] == 1:
+        return f'Dungeon 7, Höhle – W{w[3]} = {w[2]}, höchstens {w[4]} → KAMPF'
+    if typ == 33 and len(w) >= 7 and w[1] == 8:
+        return f'Dungeon 7, Höhle – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Kampf'
+    if typ == 33 and len(w) >= 7 and w[1] == 9 and w[5] == 1:
+        return f'Dungeon 7, Feld {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → Gegner zugelost'
+    if typ == 33 and len(w) >= 7 and w[1] == 9:
+        return f'Dungeon 7, Feld {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → keine Zuteilung'
+    if typ == 33 and len(w) >= 7 and w[1] == 10 and w[5] == 1:
+        return f'Dungeon 8, Alarm – W{w[3]} = {w[2]}, höchstens {w[4]} → KAMPF'
+    if typ == 33 and len(w) >= 7 and w[1] == 10:
+        return f'Dungeon 8, Alarm – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Kampf'
+    if typ == 33 and len(w) >= 7 and w[1] == 11 and w[5] == 1:
+        return f'Dungeon 8, Feld {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → Gegner zugelost'
+    if typ == 33 and len(w) >= 7 and w[1] == 11:
+        return f'Dungeon 8, Feld {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → keine Zuteilung'
+    if typ == 37 and len(w) >= 6 and w[3] == 0 and w[4] == 0 and w[5] == 0:
+        return f'Dungeon {w[1]}, Feld {w[2]} → kein Kampf'
+    if typ == 37 and len(w) >= 6:
+        return f'Dungeon {w[1]}, Feld {w[2]} → KAMPF (Gegner {w[3]}/{w[4]}/{w[5]})'
+    if typ == 34 and len(w) >= 5 and w[1] == 1 and w[4] > 0:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 50/90 → Ersatztabelle W4 = {w[4]}, KAMPF (Gruppe {w[3]})'
+    if typ == 34 and len(w) >= 5 and w[1] == 1:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 50/90 → KAMPF (Gruppe {w[3]})'
+    if typ == 34 and len(w) >= 5 and w[1] == 4:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 20/50/70 → KAMPF (Gruppe {w[3]})'
+    if typ == 34 and len(w) >= 5 and w[1] == 5 and w[4] > 0:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 30/50/70 → Ersatztabelle W4 = {w[4]}, KAMPF (Gruppe {w[3]})'
+    if typ == 34 and len(w) >= 5 and w[1] == 5:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 30/50/70 → KAMPF (Gruppe {w[3]})'
+    if typ == 34 and len(w) >= 5 and w[1] == 6 and w[4] > 0:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 20/40/60/80 → Ersatztabelle W4 = {w[4]}, KAMPF (Gruppe {w[3]})'
+    if typ == 34 and len(w) >= 5 and w[1] == 6:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 20/40/60/80 → KAMPF (Gruppe {w[3]})'
+    if typ == 34 and len(w) >= 5 and w[1] == 7 and w[4] > 0:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 20/40/60/80 → Ersatztabelle W4 = {w[4]}, KAMPF (Gruppe {w[3]})'
+    if typ == 34 and len(w) >= 5 and w[1] == 7:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 20/40/60/80 → KAMPF (Gruppe {w[3]})'
+    if typ == 34 and len(w) >= 5 and w[1] == 8 and w[4] > 0:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 20/40/60/80 → Ersatztabelle W4 = {w[4]}, KAMPF (Gruppe {w[3]})'
+    if typ == 34 and len(w) >= 5 and w[1] == 8:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 20/40/60/80 → KAMPF (Gruppe {w[3]})'
+    if typ == 34 and len(w) >= 5 and w[1] == 10:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 40/60 → KAMPF (Gruppe {w[3]})'
+    if typ == 34 and len(w) >= 5 and w[1] == 11:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 40/60 → KAMPF (Gruppe {w[3]})'
+    if typ == 34 and len(w) >= 5 and w[1] == 12 and w[3] == 0:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 40 → kein Kampf'
+    if typ == 34 and len(w) >= 5 and w[1] == 12:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 40 → KAMPF (Gruppe {w[3]})'
+    if typ == 34 and len(w) >= 5 and w[1] == 13:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 40/60 → KAMPF (Gruppe {w[3]})'
+    if typ == 34 and len(w) >= 5 and w[3] == 0:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]} ohne Einfluss → kein Kampf'
+    if typ == 34 and len(w) >= 5:
+        return f'Dungeonlager {w[1]}, W100 = {w[2]} ohne Einfluss → W4 = {w[4]}, KAMPF (Gruppe {w[3]})'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 6:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → LE-Änderung {w[5]}, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 6:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → LE-Änderung {w[5]}, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[2] == -4:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → abgebrochen, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[2] == -4:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → abgebrochen, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[2] == -2:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → misslungen, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[2] == -2:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → misslungen, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 1 and w[5] == 1 and w[3] > 0:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Versteinerung aufgehoben, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 1 and w[5] == 1 and w[3] > 0:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Versteinerung aufgehoben, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 1 and w[5] == 2 and w[3] > 0:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Pilzverwandlung aufgehoben, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 1 and w[5] == 2 and w[3] > 0:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Pilzverwandlung aufgehoben, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 1 and w[5] == 1:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Aufhebung der Versteinerung versucht, AE aufgebraucht, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 1 and w[5] == 1:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Aufhebung der Versteinerung versucht, AE aufgebraucht, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 1 and w[5] == 2:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Aufhebung der Pilzverwandlung versucht, AE aufgebraucht, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 1 and w[5] == 2:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Aufhebung der Pilzverwandlung versucht, AE aufgebraucht, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 1:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Ziel nicht verwandelt, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 1:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Ziel nicht verwandelt, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 2 and w[5] == 0:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Kristallkugel schützt, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 2 and w[5] == 0:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Kristallkugel schützt, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 3 and w[5] == 0:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Kristallkugel schützt, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 3 and w[5] == 0:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Kristallkugel schützt, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 4 and w[5] == 0:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Kristallkugel schützt, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 4 and w[5] == 0:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Kristallkugel schützt, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 2:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Ziel greift nicht mehr an, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 2:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Ziel greift nicht mehr an, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 3:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Ziel kämpft gegen die eigene Gruppe, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 3:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Ziel kämpft gegen die eigene Gruppe, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 4:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Ziel flieht verängstigt, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 4:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Ziel flieht verängstigt, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 5:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Attacken +1, AT +1, PA +1, BP ×2, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 5:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Attacken +1, AT +1, PA +1, BP ×2, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 7:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → 3 Runden geblendet, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 7:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → 3 Runden geblendet, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 8 and w[5] == 1:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Waffe zerbrochen, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 8 and w[5] == 1:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Waffe zerbrochen, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 8:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → keine Waffe zerbrochen, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 8:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → keine Waffe zerbrochen, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 11:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → AT −3, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 11:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → AT −3, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 12:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → AT +5, PA −5, TP +5, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 12:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → AT +5, PA −5, TP +5, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 13:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → RS +{w[5]}, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 13:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → RS +{w[5]}, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 14:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Ziel versteinert, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6 and w[1] == 14:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → Ziel versteinert, {w[3]} AE übrig'
+    if typ == 35 and len(w) >= 6 and w[4] >= 0:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → ausgeführt, {w[3]} AE übrig, Gardianum {w[4]}'
+    if typ == 35 and len(w) >= 6:
+        return f'Gegnerzauber {nm(GZAUBER, w[1])} → ausgeführt, {w[3]} AE übrig'
+    if typ == 36 and len(w) >= 3 and w[2] == 0:
+        return f'Lager am Weg {w[1]} → kein Besuch'
+    if typ == 36 and len(w) >= 3 and w[2] == 1:
+        return f'Lager am Weg {w[1]} → Landstreicher'
+    if typ == 36 and len(w) >= 3 and w[2] == 2:
+        return f'Lager am Weg {w[1]} → Druide'
+    if typ == 36 and len(w) >= 3 and w[2] == 3:
+        return f'Lager am Weg {w[1]} → Gaukler'
+    if typ == 36 and len(w) >= 3 and w[2] == 4:
+        return f'Lager am Weg {w[1]} → Jäger'
     if typ == 9 and len(w) >= 5:
         return f'{wer}Krankheitsprobe {nm(KRANKHEIT, w[1])}: W100 = {w[2]}, bei höchstens {w[3]} → {"ANGESTECKT" if w[4] else "nicht angesteckt"}'
     if typ == 10 and len(w) >= 4:

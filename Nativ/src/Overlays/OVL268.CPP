@@ -31,6 +31,18 @@
 #include <stdio.h>
 
 #include "schweif.h"
+#include "s_plog.h"
+#if FIX_PROBENLOG
+static signed short pl_dng268(signed short limit, signed short field)
+{
+ signed short roll = random_schweif(100);
+ PLOG_CHANCE(11, roll, 100, limit, roll <= limit, field);
+ return roll <= limit;
+}
+#else
+#define pl_dng268(limit,field) (random_schweif(100) <= limit)
+#endif
+
 
 /* automap_cell_write mit short als letztem Parameter (wie im Original deklariert) */
 #define AUTOMAP_CELL_WRITE_W \
@@ -102,44 +114,60 @@ signed short dng08_fights(struct area_events far *ev, signed short pos)
 
 	if (pos == 0x1e19 && !g_dng08_orcs_1e19) {
 		if (g_dng08_alarm) {
-			if (random_schweif(100) <= 50) {
+			if (pl_dng268(50, pos)) {
 				a = 2;
 				b = 1;
 			}
-			if (random_schweif(100) <= 10) c = 2;
+			if (pl_dng268(10, pos)) c = 2;
 		} else if (DAY) {
-			if (random_schweif(100) <= 20) {
+			if (pl_dng268(20, pos)) {
 				a = 2;
 				b = 1;
 			}
-			if (random_schweif(100) <= 5) c = 1;
+			if (pl_dng268(5, pos)) c = 1;
 		} else {
-			if (random_schweif(100) <= 10) a = 1;
-			if (random_schweif(100) <= 10) b = 1;
-			if (random_schweif(100) <= 5) c = 1;
+			if (pl_dng268(10, pos)) a = 1;
+			if (pl_dng268(10, pos)) b = 1;
+			if (pl_dng268(5, pos)) c = 1;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=8; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 2, a, 0, 0, 0x1b, b, 0, 0, 0x5c, c, 0, 0)) g_dng08_orcs_1e19 = 1;
 			ret = 1;
 		}
 	} else if (pos == 0x1e15 && !g_dng08_orcs_1e15) {
 		if (g_dng08_alarm) {
-			if (random_schweif(100) <= 50) {
+			if (pl_dng268(50, pos)) {
 				a = 2;
 				b = 1;
 			}
-			if (random_schweif(100) <= 10) c = 2;
+			if (pl_dng268(10, pos)) c = 2;
 		} else if (DAY) {
-			if (random_schweif(100) <= 20) {
+			if (pl_dng268(20, pos)) {
 				a = 2;
 				b = 1;
 			}
-			if (random_schweif(100) <= 5) c = 1;
+			if (pl_dng268(5, pos)) c = 1;
 		} else {
-			if (random_schweif(100) <= 10) a = 1;
-			if (random_schweif(100) <= 10) b = 1;
-			if (random_schweif(100) <= 5) c = 1;
+			if (pl_dng268(10, pos)) a = 1;
+			if (pl_dng268(10, pos)) b = 1;
+			if (pl_dng268(5, pos)) c = 1;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=8; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 2, a, 0, 0, 0x1b, b, 0, 0, 0x5c, c, 0, 0)) g_dng08_orcs_1e15 = 1;
 			ret = 1;
@@ -159,6 +187,14 @@ signed short dng08_fights(struct area_events far *ev, signed short pos)
 			b = 1;
 			c = 1;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=8; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 2, a, 0, 0, 0x1b, b, 0, 0, 0x5c, c, 0, 0)) g_dng08_orcs_1a11 = 1;
 			ret = 1;
@@ -174,6 +210,14 @@ signed short dng08_fights(struct area_events far *ev, signed short pos)
 			a = 2;
 			b = 2;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=8; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 0x48, a, 0, 0, 0x48, b, 0, 5, -1, 0, 0, 0)) g_dng08_orcs_1516 = 1;
 			ret = 1;
@@ -193,6 +237,14 @@ signed short dng08_fights(struct area_events far *ev, signed short pos)
 			b = 1;
 			c = 3;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=8; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 2, a, 0, 0, 0x1b, b, 0, 0, 0x5c, c, 0, 4)) g_dng08_orcs_121b = 1;
 			ret = 1;
@@ -211,6 +263,14 @@ signed short dng08_fights(struct area_events far *ev, signed short pos)
 			b = 1;
 			c = 4;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=8; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 1, a, 0, 0, 2, b, 0, 0, 0x5c, c, 0, 5)) g_dng08_ogres_0e19 = 1;
 			ret = 1;
@@ -229,6 +289,14 @@ signed short dng08_fights(struct area_events far *ev, signed short pos)
 			b = 1;
 			c = 2;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=8; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 0x1b, a, 0, 0, 2, b, 0, 0, 0x1b, c, 0, 5)) g_dng08_orcs_1113 = 1;
 			ret = 1;
@@ -247,6 +315,14 @@ signed short dng08_fights(struct area_events far *ev, signed short pos)
 			b = 1;
 			c = 2;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=8; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 0x1b, a, 0, 0, 2, b, 0, 0, 0x1b, c, 0, 5)) g_dng08_orcs_1110 = 1;
 			ret = 1;
@@ -265,6 +341,14 @@ signed short dng08_fights(struct area_events far *ev, signed short pos)
 			b = 1;
 			c = 2;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=8; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 0x1b, a, 0, 0, 2, b, 0, 0, 0x1b, c, 0, 5)) g_dng08_orcs_0d0f = 1;
 			ret = 1;
@@ -283,6 +367,14 @@ signed short dng08_fights(struct area_events far *ev, signed short pos)
 			b = 2;
 			c = 2;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=8; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 0x1b, a, 0, 0, 2, b, 0, 0, 0x1b, c, 0, 5)) g_dng08_orcs_0f0c = 1;
 			ret = 1;
@@ -302,22 +394,30 @@ signed short dng08_fights(struct area_events far *ev, signed short pos)
 		}
 	} else if ((pos == 0x0511 || pos == 0x0515) && !g_dng08_orcs_0511) {
 		if (g_dng08_alarm) {
-			if (random_schweif(100) <= 50) {
+			if (pl_dng268(50, pos)) {
 				a = 2;
 				b = 2;
 			}
-			if (random_schweif(100) <= 10) c = 2;
+			if (pl_dng268(10, pos)) c = 2;
 		} else if (DAY) {
-			if (random_schweif(100) <= 20) {
+			if (pl_dng268(20, pos)) {
 				a = 2;
 				b = 1;
 			}
-			if (random_schweif(100) <= 5) c = 1;
+			if (pl_dng268(5, pos)) c = 1;
 		} else {
-			if (random_schweif(100) <= 10) a = 1;
-			if (random_schweif(100) <= 10) b = 1;
-			if (random_schweif(100) <= 5) c = 1;
+			if (pl_dng268(10, pos)) a = 1;
+			if (pl_dng268(10, pos)) b = 1;
+			if (pl_dng268(5, pos)) c = 1;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=8; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 2, a, 0, 0, 0x1b, b, 0, 0, 0x5c, c, 0, 0)) g_dng08_orcs_0511 = 1;
 			ret = 1;
@@ -340,50 +440,74 @@ signed short dng08_fights(struct area_events far *ev, signed short pos)
 			a = 1;
 			b = 1;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=8; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 2, a, 0, 0, 0x1b, b, 0, 0, 0x5c, c, 0, 0)) g_dng08_orcs_0309 = 1;
 			ret = 1;
 		}
 	} else if (pos == 0x0e06 && !g_dng08_orcs_0e06) {
 		if (g_dng08_alarm) {
-			if (random_schweif(100) <= 50) {
+			if (pl_dng268(50, pos)) {
 				a = 2;
 				b = 1;
 			}
-			if (random_schweif(100) <= 10) c = 1;
+			if (pl_dng268(10, pos)) c = 1;
 		} else if (DAY) {
-			if (random_schweif(100) <= 20) {
+			if (pl_dng268(20, pos)) {
 				a = 1;
 				b = 1;
 			}
-			if (random_schweif(100) <= 5) c = 1;
+			if (pl_dng268(5, pos)) c = 1;
 		} else {
-			if (random_schweif(100) <= 10) a = 1;
-			if (random_schweif(100) <= 10) b = 2;
-			if (random_schweif(100) <= 5) c = 2;
+			if (pl_dng268(10, pos)) a = 1;
+			if (pl_dng268(10, pos)) b = 2;
+			if (pl_dng268(5, pos)) c = 2;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=8; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 2, a, 0, 0, 0x1b, b, 0, 0, 0x48, c, 0, 0)) g_dng08_orcs_0e06 = 1;
 			ret = 1;
 		}
 	} else if ((pos == 0x0a06 || pos == 0x0a0a) && !g_dng08_orcs_0a06) {
 		if (g_dng08_alarm) {
-			if (random_schweif(100) <= 50) {
+			if (pl_dng268(50, pos)) {
 				a = 2;
 				b = 1;
 			}
-			if (random_schweif(100) <= 10) c = 1;
+			if (pl_dng268(10, pos)) c = 1;
 		} else if (DAY) {
-			if (random_schweif(100) <= 20) {
+			if (pl_dng268(20, pos)) {
 				a = 1;
 				b = 1;
 			}
-			if (random_schweif(100) <= 5) c = 1;
+			if (pl_dng268(5, pos)) c = 1;
 		} else {
-			if (random_schweif(100) <= 10) a = 1;
-			if (random_schweif(100) <= 10) b = 2;
-			if (random_schweif(100) <= 5) c = 2;
+			if (pl_dng268(10, pos)) a = 1;
+			if (pl_dng268(10, pos)) b = 2;
+			if (pl_dng268(5, pos)) c = 2;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=8; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 2, a, 0, 0, 0x1b, b, 0, 0, 0x48, c, 0, 0)) g_dng08_orcs_0a06 = 1;
 			ret = 1;

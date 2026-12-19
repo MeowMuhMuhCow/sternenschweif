@@ -43,6 +43,7 @@
 #include <stdio.h>
 
 #include "schweif.h"
+#include "s_plog.h"
 
 /* Phase B: eigene Daten des Moduls (ds:57dc..5818, dsana) - initialisierte Daten in Adressreihenfolge */
 struct camp_foe g_camp_foes[3][5] = {
@@ -79,7 +80,13 @@ signed short camp_encounter(Camp far *c, signed char a, struct hero far *h)
 	signed short id;
 
 	ret = flag = g_fight_max_enemies = 0;
+	#if FIX_PROBENLOG
+	signed short plr = random_schweif(100);
+	PLOG_CHANCE(1, plr, 100, 29, (plr <= 29 && a >= 0), a);
+	if (plr <= 29 && a >= 0) {
+#else
 	if (random_schweif(100) < 30 && a >= 0) {
+#endif
 		camp_visitor(c, h);
 	} else {
 		flag = 1;
@@ -211,13 +218,26 @@ signed char camp_visitor_type(Camp far *c)
 	res = 0;
 	pos = route_find(TRAVEL_OBJ, g_group->route_from, g_group->route_to);
 	if (t > 0x1a5e0L || t < 0xa8c0L) {
+		#if FIX_PROBENLOG
+		signed short roll = group_all_asleep(g_group) ? 0 : random_schweif(100);
+		if (roll) PLOG_CHANCE(2, roll, 100, 69, roll < 70, pos);
+		if (roll < 70) {
+#else
 		if (group_all_asleep(g_group) || random_schweif(100) < 70) {
+#endif
 			if (pos >= 0x40 && pos <= 0x52 && !g_camp_juggler_met) res = 3;
 			if (pos >= 0x54 && pos <= 0x85 && !g_camp_druid_met) res = 2;
 			if (pos >= 0x86 && pos <= 0x9e && !g_camp_vagabond_met) res = 1;
 			if ((pos >= 0xa2 && pos <= 0xbb || pos >= 0x2f && pos <= 0x3b) && !g_camp_hunter_met) res = 4;
 		}
 	}
+#if FIX_PROBENLOG
+	{
+		signed short w[3];
+		w[0] = 36; w[1] = pos; w[2] = res;
+		probenlog(9, (char far *)0, 3, w);
+	}
+#endif
 	return res;
 }
 

@@ -285,6 +285,8 @@
  * FIX_0381   wichtig  mittel    -       ja         Binge, Pelz abfackeln: Heldennummer statt Inventarplatz (1.5)
  * FIX_0382   alles    egal      -       ja         Shurinknollengift: erneute Vergiftung in der Erholung (1.6)
  * FIX_0383   alles    egal      -       ja         Kampf: unzulaessiges Selbstziel vor der Stellensuche abweisen (1.6)
+ * FIX_0385   alles    egal      -       ja         Blitz dich find: normale Heldenprobe
+ * FIX_0386   alles    egal      -       ja         Spurlos: normale Heldenprobe
  * FIX_0384   alles    egal      -       ja         Dumpfschaedel: 5 statt 4 Prozent fuer Blaue Keuche (1.6)
  */
 #ifndef S_FIX_H
@@ -1117,6 +1119,12 @@
 #endif
 #ifndef FIX_0383
 #define FIX_0383 FIX_STUFE_A
+#endif
+#ifndef FIX_0385
+#define FIX_0385 FIX_STUFE_A
+#endif
+#ifndef FIX_0386
+#define FIX_0386 FIX_STUFE_A
 #endif
 #ifndef FIX_0384
 #define FIX_0384 FIX_STUFE_A

@@ -39,6 +39,7 @@
 #include <stdlib.h>
 
 #include "schweif.h"
+#include "s_plog.h"
 
 void tevent_140(Travel far *o)
 {
@@ -373,6 +374,9 @@ void tevent_154(Travel far *o)
 		return;
 	}
 	n = random_schweif(10);
+#if FIX_PROBENLOG
+	PLOG_CHANCE(7, n, 10, 5, n <= 5, 154);
+#endif
 	if (n <= 5) {
 		n = random_schweif(6) + 2;
 		if (o->from == 0x2e)

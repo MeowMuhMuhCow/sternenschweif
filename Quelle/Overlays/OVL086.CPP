@@ -497,6 +497,10 @@ void Lvl::inc_points()
 	hero->add_skill_incs(ta.v[hero->type - 1]);
 	if (hero->is_mage())
 		hero->add_spell_incs(sa.v[hero->type - 7]);
+#if FIX_0372
+	else
+		hero->spell_incs = 0; /* auch Althelden vor automatischer und manueller Auswahl */
+#endif
 	if (g_game_mode == GAME_MODE_BEGINNER || lvl_auto != 0) {
 		auto_skills();
 		auto_spells();

@@ -32,6 +32,7 @@
 #include <stdio.h>
 
 #include "schweif.h"
+#include "s_plog.h"
 
 void tevent_100(Travel far *o)
 {
@@ -67,6 +68,9 @@ void tevent_103(Travel far *o)
 			random_encounter(o, r, 3);
 	} else {
 		r = random_schweif(10);
+#if FIX_PROBENLOG
+	PLOG_CHANCE(7, r, 10, 5, r <= 5, 103);
+#endif
 		if (r <= 5) {
 			r = random_schweif(6) + 2;
 			if (o->from == 0x64)
@@ -95,6 +99,9 @@ void tevent_105(Travel far *o)
 			random_encounter(o, r, 3);
 	} else {
 		r = random_schweif(10);
+#if FIX_PROBENLOG
+	PLOG_CHANCE(7, r, 10, 5, r <= 5, 105);
+#endif
 		if (r <= 5) {
 			r = random_schweif(6) + 2;
 			if (o->from == 0x63)

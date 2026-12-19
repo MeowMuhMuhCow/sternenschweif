@@ -20,7 +20,7 @@
  *     Typ 1  Gegnerzahl (Kampf, Obergrenze, Gegner in der Kampfliste, davon im Kampf)                       O022
  *     Typ 2  Ueberfallwurf beim Lagern (W100 bzw. 0, Schwelle, Travias Segen, Wache oder -1, Lagerart,
  *            Stunden, Ueberfall vorgegeben)                                                                O072
- *     Typ 4  Zufallsbegegnung am Wegpunkt ausgeloest (W200 = 1, 200, Begegnung ja/nein, Weg, Gelaende, Stufe) O215
+ *     Typ 4  Zufallsbegegnung am Wegpunkt (Wurf, Seiten, Begegnung ja/nein, Weg, Gelaende, Stufe) O215
  *     Typ 9  Krankheitsprobe/Ansteckung (Krankheit, W100, Schwelle, angesteckt)                             O074, O200
  *     Typ 10 Gardianum-Schild (eingesetzte AE, Zuwachs, Schild gesamt)                                     O233
  *     Typ 12 Art der Zufallsbegegnung (Gelaende, W60, Tabelleneintrag oder 99, Stufe, Gegnerzahl, Kampf)     O212
@@ -40,6 +40,10 @@
  *     Typ 28 Reiseroute (Wegnummer)                                                                        O215
  *     Typ 29 Dungeon/Ebene (Kartennummer)                                                                 O014
  *     Typ 30 Heldentreffer (SP, angeforderte FX-Nummer)                                                    O144
+ *     Typ 31 Kampf ohne Obergrenze (ID, Anzahl), 32 Weggefahr (Wert, Kampf), 33 Schwellenwurf (Anlass, Wurf,
+ *            Seiten, Schwelle, Ergebnis, Kontext), 34 Dungeonlager (Karte, W100, Gruppe, W4),
+ *            35 Gegnerzauber (Spruch, Ergebnis, AE, Schild, Wirkung), 36 Lagerbesucher (Weg, Art),
+ *            37 Dungeonkampf (Karte, Feld, drei Gruppengroessen)
  *   Art 10 Gegnerzauber (Gegnerart, Zauber, Zielart, Zielgegner, 3 Eigenschaften, 3 Werte, Zuschlag, 3 W20,
  *          Ergebnis)                                                                                       O192
  * Klartext daraus machen Probenlog/probenlog_fenster.ps1, probenlog.py und Probenlog_Sternenschweif.html.
@@ -49,6 +53,11 @@
 #if FIX_PROBENLOG
 #ifndef S_PLOG_H
 #define S_PLOG_H
+/* Nur bereits ausgewertete Werte uebergeben, nie einen Wuerfelaufruf. */
+#define PLOG_CHANCE(kind,roll,sides,limit,hit,context) do { \
+	signed short plw[7]; plw[0] = 33; plw[1] = (kind); plw[2] = (roll); \
+	plw[3] = (sides); plw[4] = (limit); plw[5] = (hit); plw[6] = (context); \
+	probenlog(9, (char far *)0, 7, plw); } while (0)
 #include <io.h>
 #include <stdio.h>
 #include <fcntl.h>

@@ -84,6 +84,22 @@ signed short enemy_spell_attack(Fight far *f, struct enemy far *e, signed short 
 	register signed short spell = -1;
 	register signed short done;
 
+#if FIX_TESTCHANCEN
+	/* Nur FST007_4: dem anderen lebenden Elf bei >=14 fehlenden LE
+	 * Balsam anbieten. Entfernung ignorieren, echte Probe und Kosten. */
+	if (g_fight_id == 46 && e->mon_id == 112 && e->mag_id == 11 && attack && e->bp >= 5) {
+		for (i = 0; i < 20; i++) {
+			struct enemy far *other = &g_enemies[i];
+			if (other != e && other->mon_id == 112 && !other->dead &&
+			    other->le > 0 && other->le_max - other->le >= 14) {
+				enemy_set_target_enemy(e, other);
+				if (enemy_spell_target_ok(e, MSP_BALSAM))
+					return MSP_BALSAM;
+				e->enemy_id = NO_TARGET;
+			}
+		}
+	}
+#endif
 	last = -2;
 	tries = 0;
 	again = 1;

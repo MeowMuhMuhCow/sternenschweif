@@ -96,8 +96,14 @@ void ambush_fight(Travel far *p, signed char t)
 
 	if (g_ambush_count < 5) {
 		g_ambush_count++;
-		if (random_schweif(10) > 5)
+		#if FIX_PROBENLOG
+	signed short plr = random_schweif(10);
+	PLOG_CHANCE(3, plr, 10, 5, (plr > 5), t);
+	if (plr > 5) t += 4;
+#else
+	if (random_schweif(10) > 5)
 			t += 4;
+#endif
 		p->reenter = 1;
 		travel_leave(p);
 		g_fight_flag = 1;

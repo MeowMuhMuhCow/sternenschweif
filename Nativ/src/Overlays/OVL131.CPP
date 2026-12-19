@@ -43,6 +43,7 @@
 #include <string.h>
 
 #include "schweif.h"
+#include "s_plog.h"
 
 /* Phase B: eigene Daten des Moduls (ds:631c..6600, dsana) - initialisierte Daten in Adressreihenfolge, danach der Literalpool */
 /* BSS ds:cab8..caba: nur O131 benutzt es (die Kampf-Globalen davor ds:c948..cab8 liefert O128, vorher Reststueck DRO131) */
@@ -138,7 +139,12 @@ signed short dng03_handler(struct area_events far *ev, struct map_event far *mev
 		} else
 			ret = dng03_fights(ev, pos);
 		if (g_dng03_last_pos != pos && ret == 0) {
-#if FIX_TESTCHANCEN
+#if FIX_PROBENLOG
+			signed short plr = random_schweif(100);
+			signed short threshold = FIX_TESTCHANCEN ? 50 : 2;
+			PLOG_CHANCE(5, plr, 100, threshold, plr <= threshold, 0);
+			if (plr <= threshold) {
+#elif FIX_TESTCHANCEN
 			/* TEST-Fassung (Nr. 102): Geheimtuer-Vermutung zu 50 % statt 2 % je neuem Feld */
 			if (random_schweif(100) <= 50) {
 #else

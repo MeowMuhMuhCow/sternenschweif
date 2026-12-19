@@ -41,6 +41,7 @@
 #include <string.h>
 
 #include "schweif.h"
+#include "s_plog.h"
 
 /* Phase B: eigene Daten des Moduls (ds:62e4..6318, dsana) - initialisierte Daten in Adressreihenfolge, danach der Literalpool */
 signed char g_anim_slots[30] = "";
@@ -274,6 +275,9 @@ void tevent_053(Travel far *o)
 		return;
 	}
 	n = random_schweif(10);
+#if FIX_PROBENLOG
+	PLOG_CHANCE(7, n, 10, 5, n <= 5, 53);
+#endif
 	if (n <= 5) {
 		n = random_schweif(6) + 2;
 		if (o->from == 0x35)

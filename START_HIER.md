@@ -60,5 +60,5 @@ Stand dieses Pakets: **19.10.2026**. Rechte am Spiel bei den Rechteinhabern, sie
 |---|---|
 | Prinzip | Jede Behebung steht im Quelltext hinter `#if FIX_nnnn`. Ohne Schalter (`FIX_BUGS=0`) ergibt der Bau das bytegleiche Original |
 | Stufen | `FIX_BUGS 1` = wichtig (kritisch + mittel), `2` = alles. `FIX_EXPLOITS 0` lässt die Exploits im Spiel. Jeder Fehler einzeln: `FIX_0020` usw. in `Quelle\inc\s_fix.h` |
-| Umfang | Version 1.6 enthält 96 vollständige und 17 teilweise Korrekturen in WICHTIG, dazu 107 vollständige und 13 teilweise in ALLES. Details in [BUGFIXES.md](BUGFIXES.md). |
-| Geprüft | Standardbau bytegleich, beide Fix-EXEs statisch geprüft (Segmente, Datensegment, alle 271 Overlays) und in DOSBox gestartet. [Teststand 1.6](BUGFIXES.md#teststand) mit 29 von 233 durch Andrean geprüft, 91 prüfbar und offen, 113 nicht gezielt prüfbar. |
+| Umfang | Version 1.7 enthält 96 vollständige und 17 teilweise Korrekturen in WICHTIG, dazu 109 vollständige und 13 teilweise in ALLES. Details in [BUGFIXES.md](BUGFIXES.md). |
+| Geprüft | Standardbau bytegleich, beide Fix-EXEs statisch geprüft (Segmente, Datensegment, alle 271 Overlays) und in DOSBox gestartet. [Teststand 1.7](BUGFIXES.md#teststand) mit 38 von 235 durch Andrean geprüft, 104 offen, 93 nicht gezielt prüfbar. |

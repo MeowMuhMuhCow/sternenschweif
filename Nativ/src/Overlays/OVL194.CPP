@@ -134,6 +134,16 @@ signed short Spell::cast(signed short n)
 		hero = caster->target_hero();
 	else
 		target = caster->target_enemy();
+	#if FIX_PROBENLOG
+	/* Vorher-Zustand nur im jeweils gueltigen Zielzweig lesen. */
+	signed short effect = 0;
+	if (n == MSP_VERWANDLUNG_BEENDEN)
+		effect = target->petrified ? 1 : (target->mushroom ? 2 : 0);
+	if (n == MSP_ARMATRUTZ) effect = caster->rs;
+	if (n == MSP_BALSAM) effect = target->le;
+	if (n == MSP_EISENROST)
+		effect = ENEMY_TARGET_TYPE(caster) == TARGET_HERO ? hero->inv[INV_SLOT_RIGHT_HAND].broken : target->broken;
+#endif
 	func = g_mon_spell_handlers[n];
 	(this->*func)();
 	if (result != SPELL_RES_NONE && result != SPELL_RES_ABORT && g_spell_flags.no_sound == 0 &&
@@ -160,6 +170,22 @@ signed short Spell::cast(signed short n)
 		caster->sub_ae(result);
 		g_spell_success = 1;
 	}
+#if FIX_PROBENLOG
+	{
+		signed short w[6];
+		if (n == MSP_ARMATRUTZ) effect = caster->rs - effect;
+		if (n == MSP_BALSAM) effect = target->le - effect;
+		if (n == MSP_EISENROST)
+			effect = (ENEMY_TARGET_TYPE(caster) == TARGET_HERO ? hero->inv[INV_SLOT_RIGHT_HAND].broken : target->broken) - effect;
+		if (n >= MSP_BANNBALADIN && n <= MSP_HORRIPHOBUS)
+			effect = get_item_pos(hero, 0x108) == -1;
+		w[5] = effect;
+		w[0] = 35; w[1] = n; w[2] = result;
+		w[3] = caster->ae;
+		w[4] = ENEMY_TARGET_TYPE(caster) == TARGET_HERO ? hero->gardianum : -1;
+		probenlog(9, (char far *)0, 6, w);
+	}
+#endif
 	memset(&g_spell_flags, 0, 7);
 	return retval;
 }

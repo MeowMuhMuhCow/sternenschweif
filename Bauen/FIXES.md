@@ -1,6 +1,6 @@
 # Fehlerbehebungen per Schalter (FIXES)
 
-Stand: 16.12.2026 (1.6, Ergänzungen ab 379 von Hand, Tabelle zuerst 19.10.2026). Quelle der Tabelle: `abschluss/fix_schalter.tsv` (erzeugt von `tools/mkfix.py` aus
+Stand: 19.12.2026 (1.7, Ergänzungen ab 379 von Hand, Tabelle zuerst 19.10.2026). Quelle der Tabelle: `abschluss/fix_schalter.tsv` (erzeugt von `tools/mkfix.py` aus
 `abschluss/fehler_raster.tsv`, `abschluss/fehler_liste.tsv` und `abschluss/fix_titel.tsv`).
 
 **Stufen:** `FIX_BUGS=1` („wichtig“) schaltet alle Behebungen der Kategorien *kritisch* und *mittel* ein,
@@ -24,6 +24,14 @@ Nr. 6 und Nr. 212 sind dieselbe Stelle (`FIX_0006` folgt `FIX_0212`). Nr. 20 und
 **Nr. 352–376** (am Code bestätigte Spielermeldungen, `abschluss/fehler_netz_geprueft.tsv`) kamen während dieser Runde dazu. Sie waren beim Abschluss
 schon eingebaut und sind in beiden Fix-EXEs enthalten (Standardbau weiter bytegleich, fixcheck und Startprobe in Ordnung), aber nur in der Cloud ohne Spieldaten
 geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab (`-DFIX_0352=0` usw.). Was davon nicht umgesetzt ist (nächste Runde bzw. mit Grund), steht in der Spalte „umgesetzt“.
+
+**Version 1.7** prüft bei Nr. 372 auch alte Restversuche im Aufstieg (OVL086). TEST bietet bei Nr. 111 dem Elf in FST007_4 Balsam an (OVL152).
+
+**Version 1.7** prüft bei Nr. 372 auch alte Restversuche im Aufstieg (OVL086). TEST bietet bei Nr. 111 dem Elf in FST007_4 Balsam an (OVL152).
+
+**Version 1.7** prüft bei Nr. 372 auch alte Restversuche im Aufstieg (OVL086). TEST bietet bei Nr. 111 dem Elf in FST007_4 Balsam an (OVL152).
+
+**Version 1.7** prüft bei Nr. 372 auch alte Restversuche im Aufstieg (OVL086). TEST bietet bei Nr. 111 dem Elf in FST007_4 Balsam an (OVL152).
 
 **Version 1.6** erweitert Nr. 24 um die Seitenschaltflächen und Lagerhauspfade sowie Nr. 378 um Heldenzauber. Die Prüfanleitungen und der Teststand stehen in [BUGFIXES.md](../BUGFIXES.md).
 
@@ -311,3 +319,5 @@ geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab 
 | 382 | Shurinknollengift während der Erholung | egal | nein | alles | ja | Vergiftung neu starten, offene KK und GE bewahren | OVL074.CPP |
 | 383 | Selbstziel im Kampf | egal | nein | alles | ja | Ungültiges Ziel vor der Stellensuche melden | OVL145.CPP, OVL155.CPP |
 | 384 | Dumpfschädel und Blaue Keuche | egal | nein | alles | ja | W100 bis einschließlich 5 | OVL081.CPP |
+| 385 | Blitz dich find ohne Probe | egal | nein | alles | ja | Allgemeine Heldenzauberprobe und Fehlschlagskosten | OVL233.CPP |
+| 386 | Spurlos ohne Probe | egal | nein | alles | ja | Allgemeine Heldenzauberprobe und Fehlschlagskosten | OVL233.CPP |

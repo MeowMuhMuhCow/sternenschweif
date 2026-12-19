@@ -62,6 +62,15 @@ void fight_setup(Fight far *p)
 	} else
 		fight_setup_env(p);
 #if FIX_PROBENLOG
+	/* Feste Begegnungen haben keine ausgewuerfelte Obergrenze. */
+	if (g_fight_max_enemies <= 0) {
+		signed short w[3];
+		w[0] = 31; w[1] = p->id; w[2] = 0;
+		for (i = 0; i < 20; i++)
+			if (p->monsters[i].mon_id != 0)
+				w[2]++;
+		probenlog(9, (char far *)0, 3, w);
+	}
 	/* Probenlog: Kampf mit gewuerfelter Gegnerzahl, Zeile Art 9 Typ 1 (Kampf, Obergrenze, Gegner in der Kampfliste,
 	 * davon im Kampf); kein Wurf, nur gezaehlt */
 	if (g_fight_max_enemies > 0) {

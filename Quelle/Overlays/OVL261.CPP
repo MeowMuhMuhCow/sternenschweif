@@ -238,7 +238,13 @@ signed short dng06_handler(struct area_events far *ev, struct map_event far *mev
 				dlg_message(g_dialog, ev->txt[0x56]);
 				g_dng06_latrine_seen = 1;
 			}
+			#if FIX_PROBENLOG
+			signed short plr = random_schweif(100);
+			PLOG_CHANCE(6, plr, 100, 10, plr <= 10, 0);
+			if (plr <= 10 && !event_fight1(ev, 0x1b, 1, 0))
+#else
 			if (random_schweif(100) <= 10 && !event_fight1(ev, 0x1b, 1, 0))
+#endif
 				dng06_latrine_ambush((struct area_events far *)g_area_events);
 			ret = 1;
 		} else if (pos == 0x1012) {

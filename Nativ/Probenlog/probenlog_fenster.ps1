@@ -97,7 +97,106 @@ function Ereignis([string]$name, $w) {
         $e = if ($w[4] -ge 0) { "Überfall in der $($w[4] + 1). Wache" } else { 'kein Überfall' }
         return "${t}: Überfallwurf W100 = $($w[1]), Überfall bei höchstens $($w[2]) ($mit Wache) → $e"
     }
-    if ($typ -eq 4 -and $w.Count -ge 7) { $t = "Reise, Weg $($w[4]) (Gelände $($w[5]), Stufe $($w[6])): W200 = $($w[1]) → Zufallsbegegnung"; if (-not $w[3]) { $t += ' entfällt (Wegereignis bzw. Gelände ohne Begegnungen)' }; return $t }
+    if ($typ -eq 4 -and $w.Count -ge 7 -and $w[1] -gt 1) { return "Reise, Weg $($w[4]) (Gelände $($w[5]), Stufe $($w[6])) – W$($w[2]) = $($w[1]), Begegnung bei 1 → keine Begegnung" }
+    if ($typ -eq 4 -and $w.Count -ge 7 -and $w[3] -eq 1) { return "Reise, Weg $($w[4]) (Gelände $($w[5]), Stufe $($w[6])) – W$($w[2]) = $($w[1]), Begegnung bei 1 → Zufallsbegegnung" }
+    if ($typ -eq 4 -and $w.Count -ge 7) { return "Reise, Weg $($w[4]) (Gelände $($w[5]), Stufe $($w[6])) – W$($w[2]) = $($w[1]), Begegnung bei 1 → entfällt wegen Wegereignis oder Gelände" }
+    if ($typ -eq 31 -and $w.Count -ge 3) { return "Kampf $(Kampfname $w[1]) (ID $($w[1])), feste Kampfliste → $($w[2]) Gegner" }
+    if ($typ -eq 32 -and $w.Count -ge 3 -and $w[2] -eq 1) { return "Reise, Gefahr $($w[1]), Kampf ab 20 → KAMPF" }
+    if ($typ -eq 32 -and $w.Count -ge 3) { return "Reise, Gefahr $($w[1]), Kampf ab 20 → kein Kampf" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 1 -and $w[6] -lt 0) { return "Wildnislager, W100 = $($w[2]) → Kampf vorgegeben" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 1 -and $w[5] -eq 1) { return "Wildnislager, Besuch – W$($w[3]) = $($w[2]), höchstens $($w[4]) → Besucherauswahl" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 1) { return "Wildnislager, Besuch – W$($w[3]) = $($w[2]), höchstens $($w[4]) → Kampfzweig" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 2 -and $w[5] -eq 1) { return "Besuch am Weg $($w[6]) – W$($w[3]) = $($w[2]), höchstens $($w[4]) → Auswahl möglich" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 2) { return "Besuch am Weg $($w[6]) – W$($w[3]) = $($w[2]), höchstens $($w[4]) → kein Besuch" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 3 -and $w[5] -eq 1) { return "Reise, Hinterhalt – W$($w[3]) = $($w[2]), über $($w[4]) → zweite Variante" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 3) { return "Reise, Hinterhalt – W$($w[3]) = $($w[2]), über $($w[4]) → erste Variante" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 4 -and $w[5] -eq 1) { return "Stadtereignis – W$($w[3]) = $($w[2]), höchstens $($w[4]) → Ereigniswurf gelungen" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 4) { return "Stadtereignis – W$($w[3]) = $($w[2]), höchstens $($w[4]) → kein Zufallsereignis" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 5 -and $w[5] -eq 1) { return "Dungeon 3, Geheimtürverdacht – W$($w[3]) = $($w[2]), höchstens $($w[4]) → Verdacht" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 5) { return "Dungeon 3, Geheimtürverdacht – W$($w[3]) = $($w[2]), höchstens $($w[4]) → kein Verdacht" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 6 -and $w[5] -eq 1) { return "Dungeon 6, Überfall – W$($w[3]) = $($w[2]), höchstens $($w[4]) → KAMPF" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 6) { return "Dungeon 6, Überfall – W$($w[3]) = $($w[2]), höchstens $($w[4]) → kein Kampf" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 7 -and $w[5] -eq 1) { return "Reise, Weg $($w[6]) – W$($w[3]) = $($w[2]), höchstens $($w[4]) → KAMPF" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 7) { return "Reise, Weg $($w[6]) – W$($w[3]) = $($w[2]), höchstens $($w[4]) → kein Kampf" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 8 -and $w[5] -eq 1) { return "Dungeon 7, Höhle – W$($w[3]) = $($w[2]), höchstens $($w[4]) → KAMPF" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 8) { return "Dungeon 7, Höhle – W$($w[3]) = $($w[2]), höchstens $($w[4]) → kein Kampf" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 9 -and $w[5] -eq 1) { return "Dungeon 7, Feld $($w[6]) – W$($w[3]) = $($w[2]), höchstens $($w[4]) → Gegner zugelost" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 9) { return "Dungeon 7, Feld $($w[6]) – W$($w[3]) = $($w[2]), höchstens $($w[4]) → keine Zuteilung" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 10 -and $w[5] -eq 1) { return "Dungeon 8, Alarm – W$($w[3]) = $($w[2]), höchstens $($w[4]) → KAMPF" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 10) { return "Dungeon 8, Alarm – W$($w[3]) = $($w[2]), höchstens $($w[4]) → kein Kampf" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 11 -and $w[5] -eq 1) { return "Dungeon 8, Feld $($w[6]) – W$($w[3]) = $($w[2]), höchstens $($w[4]) → Gegner zugelost" }
+    if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 11) { return "Dungeon 8, Feld $($w[6]) – W$($w[3]) = $($w[2]), höchstens $($w[4]) → keine Zuteilung" }
+    if ($typ -eq 37 -and $w.Count -ge 6 -and $w[3] -eq 0 -and $w[4] -eq 0 -and $w[5] -eq 0) { return "Dungeon $($w[1]), Feld $($w[2]) → kein Kampf" }
+    if ($typ -eq 37 -and $w.Count -ge 6) { return "Dungeon $($w[1]), Feld $($w[2]) → KAMPF (Gegner $($w[3])/$($w[4])/$($w[5]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 1 -and $w[4] -gt 0) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 50/90 → Ersatztabelle W4 = $($w[4]), KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 1) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 50/90 → KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 4) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 20/50/70 → KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 5 -and $w[4] -gt 0) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 30/50/70 → Ersatztabelle W4 = $($w[4]), KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 5) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 30/50/70 → KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 6 -and $w[4] -gt 0) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 20/40/60/80 → Ersatztabelle W4 = $($w[4]), KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 6) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 20/40/60/80 → KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 7 -and $w[4] -gt 0) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 20/40/60/80 → Ersatztabelle W4 = $($w[4]), KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 7) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 20/40/60/80 → KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 8 -and $w[4] -gt 0) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 20/40/60/80 → Ersatztabelle W4 = $($w[4]), KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 8) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 20/40/60/80 → KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 10) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 40/60 → KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 11) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 40/60 → KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 12 -and $w[3] -eq 0) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 40 → kein Kampf" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 12) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 40 → KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 13) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 40/60 → KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 34 -and $w.Count -ge 5 -and $w[3] -eq 0) { return "Dungeonlager $($w[1]), W100 = $($w[2]) ohne Einfluss → kein Kampf" }
+    if ($typ -eq 34 -and $w.Count -ge 5) { return "Dungeonlager $($w[1]), W100 = $($w[2]) ohne Einfluss → W4 = $($w[4]), KAMPF (Gruppe $($w[3]))" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 6) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → LE-Änderung $($w[5]), $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 6) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → LE-Änderung $($w[5]), $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[2] -eq -4) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → abgebrochen, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[2] -eq -4) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → abgebrochen, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[2] -eq -2) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → misslungen, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[2] -eq -2) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → misslungen, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 1 -and $w[5] -eq 1 -and $w[3] -gt 0) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Versteinerung aufgehoben, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 1 -and $w[5] -eq 1 -and $w[3] -gt 0) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Versteinerung aufgehoben, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 1 -and $w[5] -eq 2 -and $w[3] -gt 0) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Pilzverwandlung aufgehoben, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 1 -and $w[5] -eq 2 -and $w[3] -gt 0) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Pilzverwandlung aufgehoben, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 1 -and $w[5] -eq 1) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Aufhebung der Versteinerung versucht, AE aufgebraucht, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 1 -and $w[5] -eq 1) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Aufhebung der Versteinerung versucht, AE aufgebraucht, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 1 -and $w[5] -eq 2) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Aufhebung der Pilzverwandlung versucht, AE aufgebraucht, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 1 -and $w[5] -eq 2) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Aufhebung der Pilzverwandlung versucht, AE aufgebraucht, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 1) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Ziel nicht verwandelt, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 1) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Ziel nicht verwandelt, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 2 -and $w[5] -eq 0) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Kristallkugel schützt, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 2 -and $w[5] -eq 0) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Kristallkugel schützt, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 3 -and $w[5] -eq 0) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Kristallkugel schützt, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 3 -and $w[5] -eq 0) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Kristallkugel schützt, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 4 -and $w[5] -eq 0) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Kristallkugel schützt, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 4 -and $w[5] -eq 0) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Kristallkugel schützt, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 2) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Ziel greift nicht mehr an, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 2) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Ziel greift nicht mehr an, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 3) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Ziel kämpft gegen die eigene Gruppe, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 3) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Ziel kämpft gegen die eigene Gruppe, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 4) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Ziel flieht verängstigt, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 4) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Ziel flieht verängstigt, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 5) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Attacken +1, AT +1, PA +1, BP ×2, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 5) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Attacken +1, AT +1, PA +1, BP ×2, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 7) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → 3 Runden geblendet, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 7) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → 3 Runden geblendet, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 8 -and $w[5] -eq 1) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Waffe zerbrochen, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 8 -and $w[5] -eq 1) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Waffe zerbrochen, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 8) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → keine Waffe zerbrochen, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 8) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → keine Waffe zerbrochen, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 11) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → AT −3, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 11) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → AT −3, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 12) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → AT +5, PA −5, TP +5, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 12) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → AT +5, PA −5, TP +5, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 13) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → RS +$($w[5]), $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 13) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → RS +$($w[5]), $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0 -and $w[1] -eq 14) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Ziel versteinert, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[1] -eq 14) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → Ziel versteinert, $($w[3]) AE übrig" }
+    if ($typ -eq 35 -and $w.Count -ge 6 -and $w[4] -ge 0) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → ausgeführt, $($w[3]) AE übrig, Gardianum $($w[4])" }
+    if ($typ -eq 35 -and $w.Count -ge 6) { return "Gegnerzauber $(Nm $GZAUBER $w[1]) → ausgeführt, $($w[3]) AE übrig" }
+    if ($typ -eq 36 -and $w.Count -ge 3 -and $w[2] -eq 0) { return "Lager am Weg $($w[1]) → kein Besuch" }
+    if ($typ -eq 36 -and $w.Count -ge 3 -and $w[2] -eq 1) { return "Lager am Weg $($w[1]) → Landstreicher" }
+    if ($typ -eq 36 -and $w.Count -ge 3 -and $w[2] -eq 2) { return "Lager am Weg $($w[1]) → Druide" }
+    if ($typ -eq 36 -and $w.Count -ge 3 -and $w[2] -eq 3) { return "Lager am Weg $($w[1]) → Gaukler" }
+    if ($typ -eq 36 -and $w.Count -ge 3 -and $w[2] -eq 4) { return "Lager am Weg $($w[1]) → Jäger" }
     if ($typ -eq 9 -and $w.Count -ge 5) { $e = if ($w[4]) { 'ANGESTECKT' } else { 'nicht angesteckt' }; return "${wer}Krankheitsprobe $(Nm $KRANKHEIT $w[1]): W100 = $($w[2]), bei höchstens $($w[3]) → $e" }
     if ($typ -eq 10 -and $w.Count -ge 4) { return "${wer}Gardianum-Schild mit $($w[1]) AE: +$($w[2]) → Schild jetzt $($w[3])" }
     if ($typ -eq 12 -and $w.Count -ge 7) {
@@ -237,7 +336,7 @@ function Zeile([string]$roh) {
         else { $t = "${name}: Stufenanstieg (Typ $typ)" }
     } elseif ($art -eq 9 -and $w.Count -ge 1) {
         $script:vor = $null; $t = Ereignis $name $w
-        $farbe = if ($w[0] -in @(16, 17, 18, 27, 30)) { 'Yellow' } else { 'DarkCyan' }
+        $farbe = if ($w[0] -in @(16, 17, 18, 27, 30, 35)) { 'Yellow' } else { 'DarkCyan' }
     } elseif ($art -eq 10 -and $w.Count -ge 15) {
         $script:vor = $null; $t = Gegnerzauber $name $w; $farbe = 'Yellow'
     } else { $t = "${name}: unbekannte Zeile (Art $art)" }

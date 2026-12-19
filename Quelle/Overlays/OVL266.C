@@ -23,6 +23,18 @@
  */
 
 #include "schweif.h"
+#include "s_plog.h"
+#if FIX_PROBENLOG
+static signed short pl_dng266(signed short limit, signed short field)
+{
+ signed short roll = random_schweif(100);
+ PLOG_CHANCE(9, roll, 100, limit, roll <= limit, field);
+ return roll <= limit;
+}
+#else
+#define pl_dng266(limit,field) (random_schweif(100) <= limit)
+#endif
+
 
 #define DAY (g_daytime > 0x93a8 && g_daytime <= 0x190c8)
 
@@ -37,19 +49,27 @@ signed short dng07_fights(struct area_events far *ev, register signed short pos)
 	if (pos == 0x1606 && !g_dng07_orcs_1606) {
 		a = b = c = 0;
 		if (g_dng07_alarm) {
-			if (random_schweif(100) <= 30) {
+			if (pl_dng266(30, pos)) {
 				a = 2;
 				b = 1;
 			}
-			if (random_schweif(100) <= 5) c = 1;
+			if (pl_dng266(5, pos)) c = 1;
 		} else if (DAY) {
-			if (random_schweif(100) <= 5) a = 1;
-			if (random_schweif(100) <= 5) b = 2;
+			if (pl_dng266(5, pos)) a = 1;
+			if (pl_dng266(5, pos)) b = 2;
 		} else {
-			if (random_schweif(100) <= 5) a = 1;
-			if (random_schweif(100) <= 10) b = 2;
-			if (random_schweif(100) <= 5) c = 2;
+			if (pl_dng266(5, pos)) a = 1;
+			if (pl_dng266(10, pos)) b = 2;
+			if (pl_dng266(5, pos)) c = 2;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=7; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 2, a, 0, 0, 0x1b, b, 0, 0, 0x48, c, 0, 0))
 				g_dng07_orcs_1606 = 1;
@@ -70,22 +90,30 @@ signed short dng07_fights(struct area_events far *ev, register signed short pos)
 	} else if ((pos == 0x0d08 || pos == 0x0d0d || pos == 0x0d0f || pos == 0x0d19) && !g_dng07_orcs_0d08) {
 		a = b = c = 0;
 		if (g_dng07_alarm) {
-			if (random_schweif(100) <= 50) {
+			if (pl_dng266(50, pos)) {
 				a = 2;
 				b = 1;
 			}
-			if (random_schweif(100) <= 10) c = 2;
+			if (pl_dng266(10, pos)) c = 2;
 		} else if (DAY) {
-			if (random_schweif(100) <= 20) {
+			if (pl_dng266(20, pos)) {
 				a = 1;
 				b = 1;
 			}
-			if (random_schweif(100) <= 5) c = 2;
+			if (pl_dng266(5, pos)) c = 2;
 		} else {
-			if (random_schweif(100) <= 10) a = 1;
-			if (random_schweif(100) <= 10) b = 1;
-			if (random_schweif(100) <= 5) c = 1;
+			if (pl_dng266(10, pos)) a = 1;
+			if (pl_dng266(10, pos)) b = 1;
+			if (pl_dng266(5, pos)) c = 1;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=7; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 2, a, 0, 0, 0x1a, b, 0, 0, 1, c, 0, 0))
 				g_dng07_orcs_0d08 = 1;
@@ -186,17 +214,25 @@ signed short dng07_fights(struct area_events far *ev, register signed short pos)
 	} else if ((pos == 0x050f || pos == 0x0c0f) && !g_dng07_orcs_050f) {
 		a = b = c = 0;
 		if (g_dng07_alarm) {
-			if (random_schweif(100) <= 50) {
+			if (pl_dng266(50, pos)) {
 				a = 2;
 				b = 1;
 			}
-			if (random_schweif(100) <= 10) c = 2;
+			if (pl_dng266(10, pos)) c = 2;
 		} else if (DAY) {
-			if (random_schweif(100) <= 5) a = 1;
-			if (random_schweif(100) <= 5) b = 2;
+			if (pl_dng266(5, pos)) a = 1;
+			if (pl_dng266(5, pos)) b = 2;
 		} else {
-			if (random_schweif(100) <= 50) b = 1;
+			if (pl_dng266(50, pos)) b = 1;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=7; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 0x1a, a, 0, 0, 0x1b, b, 0, 0, 1, c, 0, 0))
 				g_dng07_orcs_050f = 1;
@@ -205,22 +241,30 @@ signed short dng07_fights(struct area_events far *ev, register signed short pos)
 	} else if ((pos == 0x030e || pos == 0x0310 || pos == 0x0317) && g_ingame_timers[INGAME_TIMER_DNG07_PATROL] == 0) {
 		a = b = c = 0;
 		if (g_dng07_alarm) {
-			if (random_schweif(100) <= 50) {
+			if (pl_dng266(50, pos)) {
 				a = 3;
 				c = 1;
 			}
-			if (random_schweif(100) <= 10) c = 2;
+			if (pl_dng266(10, pos)) c = 2;
 		} else if (DAY) {
-			if (random_schweif(100) <= 20) {
+			if (pl_dng266(20, pos)) {
 				a = 1;
 				b = 1;
 			}
-			if (random_schweif(100) <= 5) c = 2;
+			if (pl_dng266(5, pos)) c = 2;
 		} else {
-			if (random_schweif(100) <= 10) a = 1;
-			if (random_schweif(100) <= 10) b = 1;
-			if (random_schweif(100) <= 5) c = 1;
+			if (pl_dng266(10, pos)) a = 1;
+			if (pl_dng266(10, pos)) b = 1;
+			if (pl_dng266(5, pos)) c = 1;
 		}
+#if FIX_PROBENLOG
+  {
+   signed short group[6];
+   group[0]=37; group[1]=7; group[2]=pos;
+   group[3]=a; group[4]=b; group[5]=c;
+   probenlog(9, (char far *)0, 6, group);
+  }
+#endif
 		if (a || b || c) {
 			if (!event_fight(ev, 2, a, 0, 0, 0x1a, b, 0, 0, 0x1b, c, 0, 0))
 				g_ingame_timers[INGAME_TIMER_DNG07_PATROL] = 0x2a30;

@@ -43,6 +43,7 @@
 #include <stdio.h>
 #include <mem.h>
 #include "schweif.h"
+#include "s_plog.h"
 
 /* Phase B: eigene Daten des Moduls (ds:4a3c..4d38, dsana) - initialisierte Daten in Adressreihenfolge */
 char g_town_occl_04[30] = {
@@ -240,7 +241,12 @@ void town_main(void)
 				if (r <= 50 && typ != 3)
 					town_mugging();
 			}
-#if FIX_TESTCHANCEN
+#if FIX_PROBENLOG
+			signed short plr = random_schweif(100);
+			signed short threshold = FIX_TESTCHANCEN ? 50 : 2;
+			PLOG_CHANCE(4, plr, 100, threshold, plr <= threshold, 0);
+			if (plr <= threshold) {
+#elif FIX_TESTCHANCEN
 			if (random_schweif(100) <= 50) {	/* TEST-Fassung (Nr. 206 u. a.): Stadtereignis zu 50 % statt 2 % je Schritt */
 #else
 			if (random_schweif(100) <= 2) {

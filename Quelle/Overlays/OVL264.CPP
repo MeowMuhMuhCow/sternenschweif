@@ -41,6 +41,18 @@
 #include <stdio.h>
 #include <string.h>
 #include "schweif.h"
+#include "s_plog.h"
+#if FIX_PROBENLOG
+static signed short pl_dng264(signed short limit, signed short field)
+{
+ signed short roll = random_schweif(100);
+ PLOG_CHANCE(8, roll, 100, limit, roll <= limit, field);
+ return roll <= limit;
+}
+#else
+#define pl_dng264(limit,field) (random_schweif(100) <= limit)
+#endif
+
 
 #define FILE_BLUT2	0x374		/* BLUT2.LTX */
 
@@ -194,7 +206,7 @@ signed short dng07_handler(struct area_events far *c, struct map_event far *ev)
 			dlg_message(g_dialog, c->txt[30]);
 			g_dng07_cave_seen = 1;
 			ret = 1;
-			if (random_schweif(100) <= 20)
+			if (pl_dng264(20, pos))
 				event_fight1(c, 0xb, 2, 0);
 		} else if (pos == 0x1e18) {
 			/* BLUT2.LTX[31]: "In etwa dreieinhalb Schritt Hoehe entdeckt Ihr eine Oeffnung in der Decke.@Wollt Ihr" */

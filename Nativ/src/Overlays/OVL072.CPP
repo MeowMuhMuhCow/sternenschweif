@@ -114,6 +114,10 @@ signed short camp_night_encounter(void)
 	a = -1;
 	ret = b = c = 0;
 	r = random_schweif(100);
+#if FIX_PROBENLOG
+	signed short dungeon_roll = r;
+	signed short fallback = 0;
+#endif
 	switch (g_group->dungeon) {
 	case 1:
 		if (r <= 50) {
@@ -192,6 +196,9 @@ signed short camp_night_encounter(void)
 	}
 	if (a == -1) {
 		r = random_schweif(4);
+#if FIX_PROBENLOG
+		fallback = r;
+#endif
 		switch (r) {
 		case 1:
 			a = 5;
@@ -221,6 +228,13 @@ signed short camp_night_encounter(void)
 			break;
 		}
 	}
+#if FIX_PROBENLOG
+	{
+		signed short w[5];
+		w[0] = 34; w[1] = g_group->dungeon; w[2] = dungeon_roll; w[3] = a; w[4] = fallback;
+		probenlog(9, (char far *)0, 5, w);
+	}
+#endif
 	if (a) {
 		camp_set_foes(a, b, c);
 		ret = 1;

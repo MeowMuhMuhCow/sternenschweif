@@ -42,6 +42,17 @@
 #include "schweif.h"
 #include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
 #if FIX_PROBENLOG
+static signed short pl_dng267(signed short limit, signed short field)
+{
+ signed short roll = random_schweif(100);
+ PLOG_CHANCE(10, roll, 100, limit, roll <= limit, field);
+ return roll <= limit;
+}
+#else
+#define pl_dng267(limit,field) (random_schweif(100) <= limit)
+#endif
+
+#if FIX_PROBENLOG
 /* Probenlog: Goettergunst geaendert, Zeile Art 9 Typ 23 (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig);
  * 32 Bit als zwei 16-Bit-Zahlen, kein Wurf */
 static void plog_gunst(signed short gott, signed long alt, signed long neu, signed short anlass)
@@ -147,7 +158,7 @@ signed short dng08_handler(struct area_events far *ev, struct map_event far *mev
 					 * an die Wand und versucht, vollkommen unbeteiligtes Mauerwerk zu spielen. Die Zeit verrinnt..." */
 					sprintf(g_text_output_buf, ev->txt[51], h->name);
 					timewarp_minutes(g_date, 100);
-					if (random_schweif(100) <= 5) {
+					if (pl_dng267(5, pos)) {
 						/* BLUT3.LTX[53]: "ALARM! Ihr habt es tatsaechlich geschafft!@Na dann Prost!" */
 						dlg_message(g_dialog, ev->txt[53]);
 						g_dng08_alarm = 1;
@@ -170,7 +181,7 @@ signed short dng08_handler(struct area_events far *ev, struct map_event far *mev
 					h = get_random_hero(g_group);
 					sprintf(g_text_output_buf, ev->txt[51], h->name);
 					timewarp_minutes(g_date, 100);
-					if (random_schweif(100) <= 5) {
+					if (pl_dng267(5, pos)) {
 						dlg_message(g_dialog, ev->txt[53]);
 						g_dng08_alarm = 1;
 						event_fight(ev, 0x1b, 5, 0, 0, 0x1b, 3, 0, 2, 0x48, 3, 0, 4);

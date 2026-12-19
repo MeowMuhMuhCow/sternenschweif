@@ -3,7 +3,7 @@
   "art": "heldenzauber",
   "nr": 1,
   "name": "1. Beherrschung brechen (Heldenzauber)",
-  "konstante": "SP_VERWANDLUNG_BEENDEN",
+  "konstante": "SP_BEHERRSCHUNG_BRECHEN",
   "gruppe": "Antimagie",
   "herkunft": "Druide",
   "probe": "KL/IN/CH",
@@ -15,7 +15,7 @@
   "eigene_probe": false,
   "im_code_kurz": "umgesetzt",
   "fixes": [],
-  "im_code": "Zauber-ID 1 (`SP_VERWANDLUNG_BEENDEN`, Menüname „Beherrschung“). Gruppe Antimagie, Herkunft Druide. Probe auf KL/IN/CH. AE-Kosten laut Tabelle: variabel (−1, der Zauber legt die Kosten selbst fest; misslungene Probe ohne eigene Regel: 5–10 AE). Einsatz: im Kampf und außerhalb. Ziel: ein Held, Berührung (Nachbarfeld) im Kampf. Steigerung: Hauszauber der Akademie 0 (Antimagie, Startbonus +3) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Ziel: ein Held. Auf sich selbst: kostenlos abgebrochen. Ist das Ziel nicht abtrünnig (nicht von einem Gegner per Böser Blick übernommen), kostenloser Abbruch mit Meldung. Sonst kostet der Zauber zufällig 8, 12, 16 oder 20 AE (W(2..5) × 4); reicht die AE nicht, misslingt er mit der Hälfte dieser Kosten. Gelingt er, ist der Held wieder frei.",
+  "im_code": "Zauber-ID 1 (`SP_BEHERRSCHUNG_BRECHEN`, Menüname „Beherrschung“). Gruppe Antimagie, Herkunft Druide. Probe auf KL/IN/CH. AE-Kosten laut Tabelle: variabel (−1, der Zauber legt die Kosten selbst fest; misslungene Probe ohne eigene Regel: 5–10 AE). Einsatz: im Kampf und außerhalb. Ziel: ein Held, Berührung (Nachbarfeld) im Kampf. Steigerung: Hauszauber der Akademie 0 (Antimagie, Startbonus +3) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Ziel: ein Held. Auf sich selbst: kostenlos abgebrochen. Ist das Ziel nicht abtrünnig (nicht von einem Gegner per Böser Blick übernommen), kostenloser Abbruch mit Meldung. Sonst kostet der Zauber zufällig 8, 12, 16 oder 20 AE (W(2..5) × 4); reicht die AE nicht, misslingt er mit der Hälfte dieser Kosten. Gelingt er, ist der Held wieder frei.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
@@ -30,7 +30,7 @@
   "art": "heldenzauber",
   "nr": 2,
   "name": "2. Destructibo Arcanitas (Heldenzauber)",
-  "konstante": "SP_BANNBALADIN",
+  "konstante": "SP_DESTRUCTIBO",
   "gruppe": "Antimagie",
   "herkunft": "Magier",
   "probe": "KL/IN/FF",
@@ -42,7 +42,7 @@
   "eigene_probe": false,
   "im_code_kurz": "umgesetzt",
   "fixes": [],
-  "im_code": "Zauber-ID 2 (`SP_BANNBALADIN`, Menüname „Destructibo“). Gruppe Antimagie, Herkunft Magier. Probe auf KL/IN/FF. AE-Kosten laut Tabelle: variabel (−1, der Zauber legt die Kosten selbst fest; misslungene Probe ohne eigene Regel: 5–10 AE). Einsatz: nur außerhalb des Kampfes. Ziel: kein Ziel (der Zaubernde). Steigerung: Hauszauber der Akademie 0 (Antimagie, Startbonus +1) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Der Zaubernde wählt einen Gegenstand im eigenen Gepäck. Lässt er sich ablegen, wird er vernichtet und der Zauber kostet zufällig 5–50 AE. Lässt er sich nicht ablegen (z. B. Questgegenstand), kommt eine Meldung, und der Zauber kostet nichts (der Tabellenwert −1 wird nicht abgezogen). Der Zweig für einen Einsatz „auf ein Ereignis hin“ (Merker `g_spell_event`) ist im Original nie aktiv, weil kein Programmteil den Merker setzt.",
+  "im_code": "Zauber-ID 2 (`SP_DESTRUCTIBO`, Menüname „Destructibo“). Gruppe Antimagie, Herkunft Magier. Probe auf KL/IN/FF. AE-Kosten laut Tabelle: variabel (−1, der Zauber legt die Kosten selbst fest; misslungene Probe ohne eigene Regel: 5–10 AE). Einsatz: nur außerhalb des Kampfes. Ziel: kein Ziel (der Zaubernde). Steigerung: Hauszauber der Akademie 0 (Antimagie, Startbonus +1) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Der Zaubernde wählt einen Gegenstand im eigenen Gepäck. Lässt er sich ablegen, wird er vernichtet und der Zauber kostet zufällig 5–50 AE. Lässt er sich nicht ablegen (z. B. Questgegenstand), kommt eine Meldung, und der Zauber kostet nichts (der Tabellenwert −1 wird nicht abgezogen). Der Zweig für einen Einsatz „auf ein Ereignis hin“ (Merker `g_spell_event`) ist im Original nie aktiv, weil kein Programmteil den Merker setzt.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
@@ -57,7 +57,7 @@
   "art": "heldenzauber",
   "nr": 3,
   "name": "3. Gardianum Paradei (Heldenzauber)",
-  "konstante": "SP_BOESER_BLICK",
+  "konstante": "SP_GARDIANUM",
   "gruppe": "Antimagie",
   "herkunft": "Magier",
   "probe": "IN/CH/KK",
@@ -71,7 +71,7 @@
   "fixes": [
    "378 (W)"
   ],
-  "im_code": "Zauber-ID 3 (`SP_BOESER_BLICK`, Menüname „Gardianum“). Gruppe Antimagie, Herkunft Magier. Probe auf IN/CH/KK. AE-Kosten laut Tabelle: variabel (−1, der Zauber legt die Kosten selbst fest; misslungene Probe ohne eigene Regel: 5–10 AE). Einsatz: nur im Kampf. Ziel: kein Ziel (der Zaubernde). Probe nicht vorab: der Handler würfelt sie selbst (`g_spells_own_test`). Steigerung: Hauszauber der Akademie 0 (Antimagie, Startbonus +2) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Der Zaubernde gibt ein, wie viele AE in den Schutzschirm fließen sollen, dann folgt die Probe (eigene Probe im Handler). Gelingt sie, kostet der Zauber genau diese AE, und der Schirm des Zaubernden wächst um AE + Stufe. Misslingt sie: halbe eingegebene AE. Im Original wird der Schirmwert nirgends gelesen und nach dem Kampf auf 0 gesetzt – der Zauber wirkt nicht. Mit Fix 378 (W) fängt der Schirm Schaden aus gegnerischem Fulminictus und Ignifaxius ab, bis er verbraucht ist; wird ein Ignifaxius ganz abgefangen, entfallen auch RS-Verlust und AT/PA-Abzug.",
+  "im_code": "Zauber-ID 3 (`SP_GARDIANUM`, Menüname „Gardianum“). Gruppe Antimagie, Herkunft Magier. Probe auf IN/CH/KK. AE-Kosten laut Tabelle: variabel (−1, der Zauber legt die Kosten selbst fest; misslungene Probe ohne eigene Regel: 5–10 AE). Einsatz: nur im Kampf. Ziel: kein Ziel (der Zaubernde). Probe nicht vorab: der Handler würfelt sie selbst (`g_spells_own_test`). Steigerung: Hauszauber der Akademie 0 (Antimagie, Startbonus +2) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Der Zaubernde gibt ein, wie viele AE in den Schutzschirm fließen sollen, dann folgt die Probe (eigene Probe im Handler). Gelingt sie, kostet der Zauber genau diese AE, und der Schirm des Zaubernden wächst um AE + Stufe. Misslingt sie: halbe eingegebene AE. Im Original wird der Schirmwert nirgends gelesen und nach dem Kampf auf 0 gesetzt – der Zauber wirkt nicht. Mit Fix 378 (W) fängt der Schirm Schaden aus gegnerischem Fulminictus und Ignifaxius ab, bis er verbraucht ist; wird ein Ignifaxius ganz abgefangen, entfallen auch RS-Verlust und AT/PA-Abzug.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
@@ -88,7 +88,7 @@
   "art": "heldenzauber",
   "nr": 4,
   "name": "4. Illusionen zerstören (Heldenzauber)",
-  "konstante": "SP_HORRIPHOBUS",
+  "konstante": "SP_ILLUSIONEN_ZERSTOEREN",
   "gruppe": "Antimagie",
   "herkunft": "Magier",
   "probe": "KL/IN/CH",
@@ -100,7 +100,7 @@
   "eigene_probe": false,
   "im_code_kurz": "ohne Wirkung (keine Illusionen im Spiel)",
   "fixes": [],
-  "im_code": "Zauber-ID 4 (`SP_HORRIPHOBUS`, Menüname „Illusionen“). Gruppe Antimagie, Herkunft Magier. Probe auf KL/IN/CH. AE-Kosten laut Tabelle: variabel (−1, der Zauber legt die Kosten selbst fest; misslungene Probe ohne eigene Regel: 5–10 AE). Einsatz: nur im Kampf. Ziel: ein Gegner, Fernzauber (Reichweite 99) im Kampf. Steigerung: Hauszauber der Akademie 0 (Antimagie, Startbonus +2) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Ziel: ein Gegner. Ist er eine Illusion, kostet der Zauber 2 × (Stufe des Gegners − Stufe des Zaubernden) AE, mindestens 5; bei genug AE verschwindet die Illusion, sonst Fehlschlag mit allen AE. Ist er keine Illusion: Meldung, 2 AE. Im ganzen Quelltext setzt aber kein Programmteil das Illusions-Merkmal eines Gegners, und MONSTER.DAT enthält es nicht – der Zauber trifft im Spiel also immer auf „keine Illusion“ und kostet 2 AE.",
+  "im_code": "Zauber-ID 4 (`SP_ILLUSIONEN_ZERSTOEREN`, Menüname „Illusionen“). Gruppe Antimagie, Herkunft Magier. Probe auf KL/IN/CH. AE-Kosten laut Tabelle: variabel (−1, der Zauber legt die Kosten selbst fest; misslungene Probe ohne eigene Regel: 5–10 AE). Einsatz: nur im Kampf. Ziel: ein Gegner, Fernzauber (Reichweite 99) im Kampf. Steigerung: Hauszauber der Akademie 0 (Antimagie, Startbonus +2) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Ziel: ein Gegner. Ist er eine Illusion, kostet der Zauber 2 × (Stufe des Gegners − Stufe des Zaubernden) AE, mindestens 5; bei genug AE verschwindet die Illusion, sonst Fehlschlag mit allen AE. Ist er keine Illusion: Meldung, 2 AE. Im ganzen Quelltext setzt aber kein Programmteil das Illusions-Merkmal eines Gegners, und MONSTER.DAT enthält es nicht – der Zauber trifft im Spiel also immer auf „keine Illusion“ und kostet 2 AE.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
@@ -115,7 +115,7 @@
   "art": "heldenzauber",
   "nr": 5,
   "name": "5. Verwandlung beenden (Heldenzauber)",
-  "konstante": "SP_AXXELERATUS",
+  "konstante": "SP_VERWANDLUNG_BEENDEN",
   "gruppe": "Antimagie",
   "herkunft": "Hexe",
   "probe": "MU/KL/CH",
@@ -127,7 +127,7 @@
   "eigene_probe": false,
   "im_code_kurz": "umgesetzt (nur Versteinerung)",
   "fixes": [],
-  "im_code": "Zauber-ID 5 (`SP_AXXELERATUS`, Menüname „Verwandlung“). Gruppe Antimagie, Herkunft Hexe. Probe auf MU/KL/CH. AE-Kosten laut Tabelle: variabel (−1, der Zauber legt die Kosten selbst fest; misslungene Probe ohne eigene Regel: 5–10 AE). Einsatz: im Kampf und außerhalb. Ziel: ein Held, Berührung (Nachbarfeld) im Kampf. Steigerung: Hauszauber der Akademie 0 (Antimagie, Startbonus +3) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Ziel: ein Held. Ist er versteinert, kostet der Zauber 5–50 AE (W10 × 5); reicht die AE nicht, misslingt er und verbraucht alle AE. Im Sonderkampf gegen Arkandor (Kampf 0x493) gelingt er bei einem versteinerten NSC nie (alle AE weg). Gelingt er, ist die Versteinerung aufgehoben. Der Zweig für „verwandelte“ Helden (Eigenschaften je +1 zurück) ist im Original unerreichbar, weil kein Programmteil einen Helden verwandelt. Sonst: kostenloser Abbruch mit Meldung.",
+  "im_code": "Zauber-ID 5 (`SP_VERWANDLUNG_BEENDEN`, Menüname „Verwandlung“). Gruppe Antimagie, Herkunft Hexe. Probe auf MU/KL/CH. AE-Kosten laut Tabelle: variabel (−1, der Zauber legt die Kosten selbst fest; misslungene Probe ohne eigene Regel: 5–10 AE). Einsatz: im Kampf und außerhalb. Ziel: ein Held, Berührung (Nachbarfeld) im Kampf. Steigerung: Hauszauber der Akademie 0 (Antimagie, Startbonus +3) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Ziel: ein Held. Ist er versteinert, kostet der Zauber 5–50 AE (W10 × 5); reicht die AE nicht, misslingt er und verbraucht alle AE. Im Sonderkampf gegen Arkandor (Kampf 0x493) gelingt er bei einem versteinerten NSC nie (alle AE weg). Gelingt er, ist die Versteinerung aufgehoben. Der Zweig für „verwandelte“ Helden (Eigenschaften je +1 zurück) ist im Original unerreichbar, weil kein Programmteil einen Helden verwandelt. Sonst: kostenloser Abbruch mit Meldung.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
@@ -143,7 +143,7 @@
   "art": "heldenzauber",
   "nr": 6,
   "name": "6. Band und Fessel (Heldenzauber)",
-  "konstante": "SP_BALSAM",
+  "konstante": "SP_BAND_UND_FESSEL",
   "gruppe": "Beherrschung",
   "herkunft": "Waldelf",
   "probe": "KL/CH/KK",
@@ -155,7 +155,7 @@
   "eigene_probe": false,
   "im_code_kurz": "umgesetzt",
   "fixes": [],
-  "im_code": "Zauber-ID 6 (`SP_BALSAM`, Menüname „Band und Fessel“). Gruppe Beherrschung, Herkunft Waldelf. Probe auf KL/CH/KK, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: 12 (misslungene Probe: 6). Einsatz: nur im Kampf. Ziel: Held oder Gegner, Berührung (Nachbarfeld) im Kampf. Im Sonderkampf gegen Arkandor (Kampf 0x493) misslingt er gegen den Gegner oder sich selbst immer (`g_spells_no_sfight`). Wirkung im Handler: Ziel Gegner: Skelette (Gegner mit Kampfgrafik 0x19 oder 0x3f: Skelett Gegnertyp 6/33/116, Skelettkrieger 93) sind immun, der Zauber misslingt (halbe Kosten); sonst ist er gefesselt (AT −2, PA −2, löst sich je Runde mit Rundenzahl + 5 %, höchstens 50 %). Ziel Held (nicht der Zaubernde selbst): gefesselt. Im Sonderkampf gegen Arkandor misslingt der Zauber gegen den Gegner immer (`g_spells_no_sfight`).",
+  "im_code": "Zauber-ID 6 (`SP_BAND_UND_FESSEL`, Menüname „Band und Fessel“). Gruppe Beherrschung, Herkunft Waldelf. Probe auf KL/CH/KK, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: 12 (misslungene Probe: 6). Einsatz: nur im Kampf. Ziel: Held oder Gegner, Berührung (Nachbarfeld) im Kampf. Im Sonderkampf gegen Arkandor (Kampf 0x493) misslingt er gegen den Gegner oder sich selbst immer (`g_spells_no_sfight`). Wirkung im Handler: Ziel Gegner: Skelette (Gegner mit Kampfgrafik 0x19 oder 0x3f: Skelett Gegnertyp 6/33/116, Skelettkrieger 93) sind immun, der Zauber misslingt (halbe Kosten); sonst ist er gefesselt (AT −2, PA −2, löst sich je Runde mit Rundenzahl + 5 %, höchstens 50 %). Ziel Held (nicht der Zaubernde selbst): gefesselt. Im Sonderkampf gegen Arkandor misslingt der Zauber gegen den Gegner immer (`g_spells_no_sfight`).",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
@@ -171,7 +171,7 @@
   "art": "heldenzauber",
   "nr": 7,
   "name": "7. Bannbaladin (Heldenzauber)",
-  "konstante": "SP_BLITZ",
+  "konstante": "SP_BANNBALADIN",
   "gruppe": "Beherrschung",
   "herkunft": "Auelf",
   "probe": "IN/CH/CH",
@@ -183,7 +183,7 @@
   "eigene_probe": false,
   "im_code_kurz": "umgesetzt",
   "fixes": [],
-  "im_code": "Zauber-ID 7 (`SP_BLITZ`, Menüname „Bannbaladin“). Gruppe Beherrschung, Herkunft Auelf. Probe auf IN/CH/CH, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: 8 (misslungene Probe: 4). Einsatz: nur im Kampf. Ziel: ein Gegner, Berührung (Nachbarfeld) im Kampf. Im Sonderkampf gegen Arkandor (Kampf 0x493) misslingt er gegen den Gegner oder sich selbst immer (`g_spells_no_sfight`). Steigerung: Hauszauber der Akademie 1 (Beherrschung, Startbonus +3) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Ziel: ein Gegner. Tiere: kostenloser Abbruch mit Meldung. Skelette: misslingt (halbe Kosten); nur in einer Sondersituation (Kampfende-Merker 6) beendet er dort den Kampf und besänftigt das Ziel – unklar, wo dieser Merker gesetzt wird. Sonst ist der Gegner besänftigt: er handelt nicht mehr, der Zustand löst sich je Runde mit Rundenzahl + 5 % (höchstens 50 %).",
+  "im_code": "Zauber-ID 7 (`SP_BANNBALADIN`, Menüname „Bannbaladin“). Gruppe Beherrschung, Herkunft Auelf. Probe auf IN/CH/CH, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: 8 (misslungene Probe: 4). Einsatz: nur im Kampf. Ziel: ein Gegner, Berührung (Nachbarfeld) im Kampf. Im Sonderkampf gegen Arkandor (Kampf 0x493) misslingt er gegen den Gegner oder sich selbst immer (`g_spells_no_sfight`). Steigerung: Hauszauber der Akademie 1 (Beherrschung, Startbonus +3) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Ziel: ein Gegner. Tiere: kostenloser Abbruch mit Meldung. Skelette: misslingt (halbe Kosten); nur in einer Sondersituation (Kampfende-Merker 6) beendet er dort den Kampf und besänftigt das Ziel – unklar, wo dieser Merker gesetzt wird. Sonst ist der Gegner besänftigt: er handelt nicht mehr, der Zustand löst sich je Runde mit Rundenzahl + 5 % (höchstens 50 %).",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
@@ -198,7 +198,7 @@
   "art": "heldenzauber",
   "nr": 8,
   "name": "8. Böser Blick (Heldenzauber)",
-  "konstante": "SP_EISENROST",
+  "konstante": "SP_BOESER_BLICK",
   "gruppe": "Beherrschung",
   "herkunft": "Druide",
   "probe": "MU/CH/CH",
@@ -210,7 +210,7 @@
   "eigene_probe": true,
   "im_code_kurz": "umgesetzt (MR doppelt)",
   "fixes": [],
-  "im_code": "Zauber-ID 8 (`SP_EISENROST`, Menüname „Böser Blick“). Gruppe Beherrschung, Herkunft Druide. Probe auf MU/CH/CH, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: 8 (misslungene Probe: 4). Einsatz: nur im Kampf. Ziel: ein Gegner, Berührung (Nachbarfeld) im Kampf. Probe nicht vorab: der Handler würfelt sie selbst (`g_spells_own_test`). Im Sonderkampf gegen Arkandor (Kampf 0x493) misslingt er gegen den Gegner oder sich selbst immer (`g_spells_no_sfight`). Wirkung im Handler: Ziel: ein Gegner. Skelette: misslingt. Der Handler würfelt selbst eine zweite Probe und übergibt dabei Zuschlag + MR des Gegners an `test_spell`, das wegen der MR-Spalte die MR noch einmal aufschlägt – die MR zählt also doppelt. Gelingt sie, kämpft der Gegner auf der Seite der Helden (zwei Angriffe je Runde); die Übernahme endet je Runde mit Rundenzahl + 2 % (höchstens 50 %).",
+  "im_code": "Zauber-ID 8 (`SP_BOESER_BLICK`, Menüname „Böser Blick“). Gruppe Beherrschung, Herkunft Druide. Probe auf MU/CH/CH, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: 8 (misslungene Probe: 4). Einsatz: nur im Kampf. Ziel: ein Gegner, Berührung (Nachbarfeld) im Kampf. Probe nicht vorab: der Handler würfelt sie selbst (`g_spells_own_test`). Im Sonderkampf gegen Arkandor (Kampf 0x493) misslingt er gegen den Gegner oder sich selbst immer (`g_spells_no_sfight`). Wirkung im Handler: Ziel: ein Gegner. Skelette: misslingt. Der Handler würfelt selbst eine zweite Probe und übergibt dabei Zuschlag + MR des Gegners an `test_spell`, das wegen der MR-Spalte die MR noch einmal aufschlägt – die MR zählt also doppelt. Gelingt sie, kämpft der Gegner auf der Seite der Helden (zwei Angriffe je Runde); die Übernahme endet je Runde mit Rundenzahl + 2 % (höchstens 50 %).",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
@@ -225,7 +225,7 @@
   "art": "heldenzauber",
   "nr": 9,
   "name": "9. Große Gier (Heldenzauber)",
-  "konstante": "SP_FULMINICTUS",
+  "konstante": "SP_GROSSE_GIER",
   "gruppe": "Beherrschung",
   "herkunft": "Hexe",
   "probe": "KL/IN/CH",
@@ -237,7 +237,7 @@
   "eigene_probe": false,
   "im_code_kurz": "umgesetzt",
   "fixes": [],
-  "im_code": "Zauber-ID 9 (`SP_FULMINICTUS`, Menüname „Grosse Gier“). Gruppe Beherrschung, Herkunft Hexe. Probe auf KL/IN/CH, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: 8 (misslungene Probe: 4). Einsatz: nur im Kampf. Ziel: ein Gegner, Berührung (Nachbarfeld) im Kampf. Im Sonderkampf gegen Arkandor (Kampf 0x493) misslingt er gegen den Gegner oder sich selbst immer (`g_spells_no_sfight`). Wirkung im Handler: Ziel: ein Gegner. Tiere: kostenloser Abbruch. Sonst ist der Gegner verängstigt und flieht. (Ein Zweig für einen Helden als Ziel existiert, ist über die Zielart „Gegner“ aber nicht erreichbar.) Keine Skelett-Ausnahme.",
+  "im_code": "Zauber-ID 9 (`SP_GROSSE_GIER`, Menüname „Grosse Gier“). Gruppe Beherrschung, Herkunft Hexe. Probe auf KL/IN/CH, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: 8 (misslungene Probe: 4). Einsatz: nur im Kampf. Ziel: ein Gegner, Berührung (Nachbarfeld) im Kampf. Im Sonderkampf gegen Arkandor (Kampf 0x493) misslingt er gegen den Gegner oder sich selbst immer (`g_spells_no_sfight`). Wirkung im Handler: Ziel: ein Gegner. Tiere: kostenloser Abbruch. Sonst ist der Gegner verängstigt und flieht. (Ein Zweig für einen Helden als Ziel existiert, ist über die Zielart „Gegner“ aber nicht erreichbar.) Keine Skelett-Ausnahme.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
@@ -252,7 +252,7 @@
   "art": "heldenzauber",
   "nr": 10,
   "name": "10. Große Verwirrung (Heldenzauber)",
-  "konstante": "SP_IGNIFAXIUS",
+  "konstante": "SP_GROSSE_VERWIRRUNG",
   "gruppe": "Beherrschung",
   "herkunft": "Druide",
   "probe": "KL/KL/CH",
@@ -264,7 +264,7 @@
   "eigene_probe": false,
   "im_code_kurz": "umgesetzt",
   "fixes": [],
-  "im_code": "Zauber-ID 10 (`SP_IGNIFAXIUS`, Menüname „Gr. Verwirrung“). Gruppe Beherrschung, Herkunft Druide. Probe auf KL/KL/CH, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: 8 (misslungene Probe: 4). Einsatz: nur im Kampf. Ziel: ein Gegner, Berührung (Nachbarfeld) im Kampf. Im Sonderkampf gegen Arkandor (Kampf 0x493) misslingt er gegen den Gegner oder sich selbst immer (`g_spells_no_sfight`). Wirkung im Handler: Ziel: ein Gegner. Skelette (Gegner mit Kampfgrafik 0x19 oder 0x3f: Skelett Gegnertyp 6/33/116, Skelettkrieger 93) sind immun, der Zauber misslingt (halbe Kosten). Sonst AT −2 und PA −2 für den Rest des Kampfes (nicht unter 0).",
+  "im_code": "Zauber-ID 10 (`SP_GROSSE_VERWIRRUNG`, Menüname „Gr. Verwirrung“). Gruppe Beherrschung, Herkunft Druide. Probe auf KL/KL/CH, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: 8 (misslungene Probe: 4). Einsatz: nur im Kampf. Ziel: ein Gegner, Berührung (Nachbarfeld) im Kampf. Im Sonderkampf gegen Arkandor (Kampf 0x493) misslingt er gegen den Gegner oder sich selbst immer (`g_spells_no_sfight`). Wirkung im Handler: Ziel: ein Gegner. Skelette (Gegner mit Kampfgrafik 0x19 oder 0x3f: Skelett Gegnertyp 6/33/116, Skelettkrieger 93) sind immun, der Zauber misslingt (halbe Kosten). Sonst AT −2 und PA −2 für den Rest des Kampfes (nicht unter 0).",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
@@ -279,7 +279,7 @@
   "art": "heldenzauber",
   "nr": 11,
   "name": "11. Herr über das Tierreich (Heldenzauber)",
-  "konstante": "SP_PLUMBUMBARUM",
+  "konstante": "SP_HERR_UEBER_DAS_TIERREICH",
   "gruppe": "Beherrschung",
   "herkunft": "Druide",
   "probe": "MU/MU/CH",
@@ -291,7 +291,7 @@
   "eigene_probe": false,
   "im_code_kurz": "umgesetzt",
   "fixes": [],
-  "im_code": "Zauber-ID 11 (`SP_PLUMBUMBARUM`, Menüname „Herr der Tiere“). Gruppe Beherrschung, Herkunft Druide. Probe auf MU/MU/CH, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: variabel (−1, der Zauber legt die Kosten selbst fest; misslungene Probe ohne eigene Regel: 5–10 AE). Einsatz: nur im Kampf. Ziel: ein Gegner, Berührung (Nachbarfeld) im Kampf. Wirkung im Handler: Ziel: ein Gegner. Nur Tiere (Merkmal in MONSTER.DAT), sonst kostenloser Abbruch. Kosten = Abenteuerpunkte, die das Tier beim Sieg bringt (Feld `first_ap`); reicht die AE nicht, misslingt der Zauber und verbraucht alle AE. Bei Erfolg ist das Tier besänftigt (handelt nicht mehr, löst sich je Runde mit Rundenzahl + 5 %, höchstens 50 %).",
+  "im_code": "Zauber-ID 11 (`SP_HERR_UEBER_DAS_TIERREICH`, Menüname „Herr der Tiere“). Gruppe Beherrschung, Herkunft Druide. Probe auf MU/MU/CH, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: variabel (−1, der Zauber legt die Kosten selbst fest; misslungene Probe ohne eigene Regel: 5–10 AE). Einsatz: nur im Kampf. Ziel: ein Gegner, Berührung (Nachbarfeld) im Kampf. Wirkung im Handler: Ziel: ein Gegner. Nur Tiere (Merkmal in MONSTER.DAT), sonst kostenloser Abbruch. Kosten = Abenteuerpunkte, die das Tier beim Sieg bringt (Feld `first_ap`); reicht die AE nicht, misslingt der Zauber und verbraucht alle AE. Bei Erfolg ist das Tier besänftigt (handelt nicht mehr, löst sich je Runde mit Rundenzahl + 5 %, höchstens 50 %).",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
@@ -306,7 +306,7 @@
   "art": "heldenzauber",
   "nr": 12,
   "name": "12. Horriphobus (Heldenzauber)",
-  "konstante": "SP_SAFT_KRAFT",
+  "konstante": "SP_HORRIPHOBUS",
   "gruppe": "Beherrschung",
   "herkunft": "Magier",
   "probe": "MU/IN/CH",
@@ -318,7 +318,7 @@
   "eigene_probe": false,
   "im_code_kurz": "umgesetzt",
   "fixes": [],
-  "im_code": "Zauber-ID 12 (`SP_SAFT_KRAFT`, Menüname „Horriphobus“). Gruppe Beherrschung, Herkunft Magier. Probe auf MU/IN/CH, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: 7 (misslungene Probe: 3). Einsatz: nur im Kampf. Ziel: ein Gegner, Berührung (Nachbarfeld) im Kampf. Im Sonderkampf gegen Arkandor (Kampf 0x493) misslingt er gegen den Gegner oder sich selbst immer (`g_spells_no_sfight`). Steigerung: Hauszauber der Akademie 1 (Beherrschung, Startbonus +4) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Ziel: ein Gegner. Skelette (Gegner mit Kampfgrafik 0x19 oder 0x3f: Skelett Gegnertyp 6/33/116, Skelettkrieger 93) sind immun, der Zauber misslingt (halbe Kosten). Magische Gegner (MONSTER.DAT-Merkmal „magisch“: Heshthot, Spinnendämon, Zant, Feuergeist, Kampfmagier, Hexe) sind ebenfalls immun (misslingt). Sonst ist der Gegner verängstigt und flieht; eine Übernahme durch Böser Blick endet dabei.",
+  "im_code": "Zauber-ID 12 (`SP_HORRIPHOBUS`, Menüname „Horriphobus“). Gruppe Beherrschung, Herkunft Magier. Probe auf MU/IN/CH, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: 7 (misslungene Probe: 3). Einsatz: nur im Kampf. Ziel: ein Gegner, Berührung (Nachbarfeld) im Kampf. Im Sonderkampf gegen Arkandor (Kampf 0x493) misslingt er gegen den Gegner oder sich selbst immer (`g_spells_no_sfight`). Steigerung: Hauszauber der Akademie 1 (Beherrschung, Startbonus +4) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Ziel: ein Gegner. Skelette (Gegner mit Kampfgrafik 0x19 oder 0x3f: Skelett Gegnertyp 6/33/116, Skelettkrieger 93) sind immun, der Zauber misslingt (halbe Kosten). Magische Gegner (MONSTER.DAT-Merkmal „magisch“: Heshthot, Spinnendämon, Zant, Feuergeist, Kampfmagier, Hexe) sind ebenfalls immun (misslingt). Sonst ist der Gegner verängstigt und flieht; eine Übernahme durch Böser Blick endet dabei.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
@@ -333,7 +333,7 @@
   "art": "heldenzauber",
   "nr": 13,
   "name": "13. Magischer Raub (Heldenzauber)",
-  "konstante": "SP_ARMATRUTZ",
+  "konstante": "SP_MAGISCHER_RAUB",
   "gruppe": "Beherrschung",
   "herkunft": "Druide",
   "probe": "MU/KL/KK",
@@ -345,7 +345,7 @@
   "eigene_probe": false,
   "im_code_kurz": "umgesetzt",
   "fixes": [],
-  "im_code": "Zauber-ID 13 (`SP_ARMATRUTZ`, Menüname „Magischer Raub“). Gruppe Beherrschung, Herkunft Druide. Probe auf MU/KL/KK. AE-Kosten laut Tabelle: 6 (misslungene Probe: 3). Einsatz: nur außerhalb des Kampfes. Ziel: ein Held, Berührung (Nachbarfeld) im Kampf. Wirkung im Handler: Ziel: ein anderer Held. Kostenloser Abbruch, wenn es der Zaubernde selbst ist, das Ziel weniger als 7 AE hat oder der Zaubernde schon volle AE hat. Sonst gibt der Spieler 7 bis (AE des Ziels bzw. fehlende AE des Zaubernden) ein; diese AE wandern vom Ziel zum Zaubernden. Der Zauber selbst kostet dazu die Tabellenkosten von 6 AE.",
+  "im_code": "Zauber-ID 13 (`SP_MAGISCHER_RAUB`, Menüname „Magischer Raub“). Gruppe Beherrschung, Herkunft Druide. Probe auf MU/KL/KK. AE-Kosten laut Tabelle: 6 (misslungene Probe: 3). Einsatz: nur außerhalb des Kampfes. Ziel: ein Held, Berührung (Nachbarfeld) im Kampf. Wirkung im Handler: Ziel: ein anderer Held. Kostenloser Abbruch, wenn es der Zaubernde selbst ist, das Ziel weniger als 7 AE hat oder der Zaubernde schon volle AE hat. Sonst gibt der Spieler 7 bis (AE des Ziels bzw. fehlende AE des Zaubernden) ein; diese AE wandern vom Ziel zum Zaubernden. Der Zauber selbst kostet dazu die Tabellenkosten von 6 AE.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
@@ -360,7 +360,7 @@
   "art": "heldenzauber",
   "nr": 14,
   "name": "14. Respondami Veritar (Heldenzauber)",
-  "konstante": "SP_PARALUE",
+  "konstante": "SP_RESPONDAMI",
   "gruppe": "Beherrschung",
   "herkunft": "Magier",
   "probe": "KL/IN/CH",
@@ -372,7 +372,7 @@
   "eigene_probe": false,
   "im_code_kurz": "nur mit NSC",
   "fixes": [],
-  "im_code": "Zauber-ID 14 (`SP_PARALUE`, Menüname „Respondami“). Gruppe Beherrschung, Herkunft Magier. Probe auf KL/IN/CH, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: 5 (misslungene Probe: 2). Einsatz: nur außerhalb des Kampfes. Ziel: kein Ziel (der Zaubernde). Steigerung: Hauszauber der Akademie 1 (Beherrschung, Startbonus +2) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Ist ein NSC in der Gruppe, erscheint ein fester Text je NSC (seine „wahre Antwort“), Kosten 5 AE. Ohne NSC: Meldung, keine Kosten. Die Tabelle setzt die MR-Spalte, Ziel ist aber der Zaubernde selbst – die Probe wird dadurch um die eigene MR erschwert.",
+  "im_code": "Zauber-ID 14 (`SP_RESPONDAMI`, Menüname „Respondami“). Gruppe Beherrschung, Herkunft Magier. Probe auf KL/IN/CH, erschwert um die Magieresistenz des Ziels. AE-Kosten laut Tabelle: 5 (misslungene Probe: 2). Einsatz: nur außerhalb des Kampfes. Ziel: kein Ziel (der Zaubernde). Steigerung: Hauszauber der Akademie 1 (Beherrschung, Startbonus +2) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Ist ein NSC in der Gruppe, erscheint ein fester Text je NSC (seine „wahre Antwort“), Kosten 5 AE. Ohne NSC: Meldung, keine Kosten. Die Tabelle setzt die MR-Spalte, Ziel ist aber der Zaubernde selbst – die Probe wird dadurch um die eigene MR erschwert.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
@@ -813,16 +813,18 @@
   "ziel": "kein Ziel (der Zaubernde)",
   "reichweite": "–",
   "eigene_probe": true,
-  "im_code_kurz": "nur Meldung (kostet AE)",
-  "fixes": [],
-  "im_code": "Zauber-ID 30 (`SP_SPURLOS`, Menüname „Spurlos“). Gruppe Bewegung, Herkunft Waldelf. Probe auf IN/GE/GE. AE-Kosten laut Tabelle: 7 (misslungene Probe: 3). Einsatz: nur außerhalb des Kampfes. Ziel: kein Ziel (der Zaubernde). Probe nicht vorab: der Handler würfelt sie selbst (`g_spells_own_test`). Steigerung: Hauszauber der Akademie 3 (Bewegung, Startbonus +2) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Steht in der Liste der Zauber mit eigener Probe, der Handler würfelt aber keine. Er zeigt nur eine Meldung; der Zauber gilt als gelungen und kostet die Tabellenkosten von 7 AE. Spuren werden nirgends ausgewertet.",
+  "im_code_kurz": "Meldung, ab ALLES mit Probe",
+  "fixes": [
+   "386 (A)"
+  ],
+  "im_code": "Zauber-ID 30 (`SP_SPURLOS`, Menüname „Spurlos“). Gruppe Bewegung, Herkunft Waldelf. Probe auf IN/GE/GE. AE-Kosten laut Tabelle: 7 (misslungene Probe: 3). Einsatz: nur außerhalb des Kampfes. Ziel: kein Ziel (der Zaubernde). In Original und WICHTIG entfällt die Probe. Seit 1.7 nutzt ALLES die normale Probe. Steigerung: Hauszauber der Akademie 3 (Bewegung, Startbonus +2) (bis 3 Steigerungen je Stufenanstieg). Bei Erfolg nur Meldung, keine Spurenauswertung. Ohne Stabbonus 7 AE, bei Misserfolg 3 AE.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
    "Quelle/Overlays/OVL233.CPP:Cast::cast",
    "Quelle/Overlays/OVL235.CPP:spell_spurlos"
   ],
-  "deutung": "Sieht so aus, als koste der Zauber 7 AE ohne jede Wirkung.",
+  "deutung": "In Original und WICHTIG entfällt die Probe. Seit 1.7 nutzt ALLES die normale Probe.",
   "status": "im Code geprüft, im Spiel unbestätigt",
   "menuename": "Spurlos"
  },
@@ -1340,16 +1342,18 @@
   "ziel": "Held oder Gegner",
   "reichweite": "Fernzauber (Reichweite 99)",
   "eigene_probe": true,
-  "im_code_kurz": "umgesetzt (ohne Probe)",
-  "fixes": [],
-  "im_code": "Zauber-ID 49 (`SP_BLITZ`, Menüname „Blitz“). Gruppe Kampf, Herkunft Waldelf. Probe auf KL/IN/GE. AE-Kosten laut Tabelle: 5 (misslungene Probe: 2). Einsatz: nur im Kampf. Ziel: Held oder Gegner, Fernzauber (Reichweite 99) im Kampf. Probe nicht vorab: der Handler würfelt sie selbst (`g_spells_own_test`). Steigerung: Hauszauber der Akademie 6 (Kampf, Startbonus +2) (bis 3 Steigerungen je Stufenanstieg). Wirkung im Handler: Steht in der Liste der Zauber mit eigener Probe (`g_spells_own_test`), der Handler würfelt aber keine – der Zauber gelingt immer. Ziel Held (nicht selbst) oder Gegner: geblendet für 3 Kampfrunden, in denen er seinen Zug verliert (Gegner zusätzlich AT −6, PA −6). Kosten 5 AE.",
+  "im_code_kurz": "Blendung, ab ALLES mit Probe",
+  "fixes": [
+   "385 (A)"
+  ],
+  "im_code": "Zauber-ID 49 (`SP_BLITZ`, Menüname „Blitz“). Gruppe Kampf, Herkunft Waldelf. Probe auf KL/IN/GE. AE-Kosten laut Tabelle: 5 (misslungene Probe: 2). Einsatz: nur im Kampf. Ziel: Held oder Gegner, Fernzauber (Reichweite 99) im Kampf. In Original und WICHTIG entfällt die Probe. Seit 1.7 nutzt ALLES die normale Probe. Steigerung: Hauszauber der Akademie 6 (Kampf, Startbonus +2) (bis 3 Steigerungen je Stufenanstieg). Bei Erfolg drei Runden Blendung für ein fremdes Ziel. Ohne Stabbonus 5 AE, bei Misserfolg 2 AE.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_spell_descriptions",
    "Quelle/Overlays/OVL091.CPP:test_spell",
    "Quelle/Overlays/OVL233.CPP:Cast::cast",
    "Quelle/Overlays/OVL236.CPP:spell_blitz"
   ],
-  "deutung": "Sieht nach einem Originalfehler aus (fehlende Probe), macht den Zauber aber sehr zuverlässig. Kein Fix.",
+  "deutung": "In Original und WICHTIG entfällt die Probe. Seit 1.7 nutzt ALLES die normale Probe.",
   "status": "im Code geprüft, im Spiel unbestätigt",
   "menuename": "Blitz"
  },
@@ -2530,7 +2534,7 @@
    9
   ],
   "fixes": [],
-  "im_code": "Gegnerzauber-ID 1 (`MSP_VERWANDLUNG_BEENDEN`). Probe des Gegners auf MU/KL/CH. AE-Kosten laut Tabelle: 20 AE. Berührungszauber (Ziel muss angrenzen, sonst läuft der Gegner hin). Zielart 1: auf einen verbündeten Gegner (oder sich selbst); ein übergelaufener Gegner setzt ihn nicht ein. Steht in den Spruchbüchern 0, 1, 2, 8, 9. Wirkung im Handler: Ziel: ein verbündeter Gegner. Ist er versteinert oder ein Pilz, kostet der Zauber 5–50 AE (W10 × 5) und hebt das auf; reicht die AE nicht, zahlt der Zaubernde alle AE ohne Wirkung. Sonst 2 AE ohne Wirkung (die Sinnprüfung lässt ihn dann aber gar nicht erst zu).",
+  "im_code": "Gegnerzauber-ID 1 (`MSP_VERWANDLUNG_BEENDEN`). Probe des Gegners auf MU/KL/CH. AE-Kosten laut Tabelle: 20 AE. Berührungszauber (Ziel muss angrenzen, sonst läuft der Gegner hin). Zielart 1 bezeichnet ein verbündetes Ziel. Die reguläre Auswahl verwirft den Spruch schon vor der Zielsuche (Suchmodus 0 oder −1). Steht in den Spruchbüchern 0, 1, 2, 8, 9. Wirkung im Handler: Ziel: ein verbündeter Gegner. Ist er versteinert oder ein Pilz, kostet der Zauber 5–50 AE (W10 × 5) und hebt das auf; reicht die AE nicht, zahlt der Zaubernde alle AE ohne Wirkung. Sonst 2 AE ohne Wirkung (die Sinnprüfung lässt ihn dann aber gar nicht erst zu).",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_descriptions",
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_repertoire",
@@ -2638,7 +2642,7 @@
    10
   ],
   "fixes": [],
-  "im_code": "Gegnerzauber-ID 5 (`MSP_AXXELERATUS`). Probe des Gegners auf KL/GE/KK. AE-Kosten laut Tabelle: 7 AE. Berührungszauber (Ziel muss angrenzen, sonst läuft der Gegner hin). Zielart 1: auf einen verbündeten Gegner (oder sich selbst); ein übergelaufener Gegner setzt ihn nicht ein. Steht in den Spruchbüchern 9, 10. Wirkung im Handler: Ziel: ein verbündeter Gegner. Für den Rest des Kampfes ein Angriff mehr, AT +1, PA +1, Bewegungspunkte verdoppelt.",
+  "im_code": "Gegnerzauber-ID 5 (`MSP_AXXELERATUS`). Probe des Gegners auf KL/GE/KK. AE-Kosten laut Tabelle: 7 AE. Berührungszauber (Ziel muss angrenzen, sonst läuft der Gegner hin). Zielart 1 bezeichnet ein verbündetes Ziel. Die reguläre Auswahl verwirft den Spruch schon vor der Zielsuche (Suchmodus 0 oder −1). Steht in den Spruchbüchern 9, 10. Wirkung im Handler: Ziel: ein verbündeter Gegner. Für den Rest des Kampfes ein Angriff mehr, AT +1, PA +1, Bewegungspunkte verdoppelt.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_descriptions",
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_repertoire",
@@ -2670,7 +2674,7 @@
   "fixes": [
    "111 (W)"
   ],
-  "im_code": "Gegnerzauber-ID 6 (`MSP_BALSAM`). Probe des Gegners auf KL/IN/CH. AE-Kosten laut Tabelle: variabel (−1). Berührungszauber (Ziel muss angrenzen, sonst läuft der Gegner hin). Zielart 1: auf einen verbündeten Gegner (oder sich selbst); ein übergelaufener Gegner setzt ihn nicht ein. Steht in den Spruchbüchern 8, 9, 10, 11, 12. Wirkung im Handler: Ziel: ein verbündeter Gegner. Gerechnet wird die Hälfte der fehlenden LE. Im Original: Ist sie kleiner als 7, werden 7 LE geheilt (Kosten 7 AE, höchstens die vorhandene AE); ist sie 7 oder mehr, bleibt das Ergebnis auf „Abbruch“ (−4) stehen – das Ziel erleidet 4 Schaden, und der Zauber kostet nichts. Mit Fix 111 (W, teilweise) wird mindestens 7, sonst die Hälfte der fehlenden LE geheilt, gedeckelt durch die AE; Kosten gleich der Heilung.",
+  "im_code": "Gegnerzauber-ID 6 (`MSP_BALSAM`). Probe des Gegners auf KL/IN/CH. AE-Kosten laut Tabelle: variabel (−1). Balsam steht bei den Elfen in FST007_4 im Buch 11. Seine Zielart 1 ergibt beim normalen Angriff Suchmodus 0, bei einem Überläufer −1. Nur Werte über 0 gelangen zur Zielsuche. Die Prüfung auf mindestens 6 fehlende LE wird daher nie erreicht. TEST lässt in Kampf 46 einen handlungsfähigen Elf mit mindestens 5 AE und 5 BP den anderen lebenden Elf bei mindestens 14 fehlenden LE unabhängig vom Abstand behandeln. Die Probe bleibt bestehen. Wirkung im Handler: Ziel: ein verbündeter Gegner. Gerechnet wird die Hälfte der fehlenden LE. Im Original: Ist sie kleiner als 7, werden 7 LE geheilt (Kosten 7 AE, höchstens die vorhandene AE); ist sie 7 oder mehr, bleibt das Ergebnis auf „Abbruch“ (−4) stehen – das Ziel erleidet 4 Schaden, und der Zauber kostet nichts. Mit Fix 111 (W, teilweise) wird mindestens 7, sonst die Hälfte der fehlenden LE geheilt, gedeckelt durch die AE; Kosten gleich der Heilung.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_descriptions",
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_repertoire",
@@ -2679,7 +2683,7 @@
    "Quelle/Overlays/OVL194.CPP:Spell::mon_spell_balsam",
    "Quelle/Overlays/OVL151.CPP:enemy_spell_target_ok"
   ],
-  "deutung": "Im Original verletzt der Heiler schwer verwundete Verbündete.",
+  "deutung": "Der Heilcode und die Auswahl sind getrennt. Nur TEST macht den Heilcode hier erreichbar.",
   "status": "im Code geprüft, im Spiel unbestätigt"
  },
  {
@@ -2704,7 +2708,7 @@
    12
   ],
   "fixes": [],
-  "im_code": "Gegnerzauber-ID 7 (`MSP_BLITZ`). Probe des Gegners auf KL/IN/GE, erschwert um die MR des Ziels. AE-Kosten laut Tabelle: 5 AE. Fernzauber. Zielart 3: auf einen Helden; ein übergelaufener Gegner zielt damit auf seine früheren Verbündeten. Steht in den Spruchbüchern 0, 1, 2, 5, 6, 7, 9, 11, 12. Wirkung im Handler: Ziel: Held oder Gegner. Geblendet für 3 Kampfrunden (Zug entfällt).",
+  "im_code": "Gegnerzauber-ID 7 (`MSP_BLITZ`). Probe des Gegners auf KL/IN/GE, erschwert um die MR des Ziels. AE-Kosten laut Tabelle: 5 AE. Fernzauber. Zielart 3 richtet sich gegen einen Helden. Überläufer verwerfen den Spruch vor der Zielsuche (Suchmodus 0). Steht in den Spruchbüchern 0, 1, 2, 5, 6, 7, 9, 11, 12. Wirkung im Handler: Ziel: Held oder Gegner. Geblendet für 3 Kampfrunden (Zug entfällt).",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_descriptions",
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_repertoire",
@@ -2767,7 +2771,7 @@
   "fixes": [
    "378 (W)"
   ],
-  "im_code": "Gegnerzauber-ID 9 (`MSP_FULMINICTUS`). Probe des Gegners auf KL/GE/KK, erschwert um die MR des Ziels. AE-Kosten laut Tabelle: variabel (−1). Fernzauber. Zielart 3: auf einen Helden; ein übergelaufener Gegner zielt damit auf seine früheren Verbündeten. Steht in den Spruchbüchern 2, 3, 4, 5, 6, 7, 10, 11, 12. Wirkung im Handler: Ziel: ein Held (bzw. bei Übergelaufenen ein Gegner). Schaden 3W6 + Stufe des Gegners, gegen Helden halbiert, wenn sie den Asthenilring (286) oder den Ring (grün) (220) im Gepäck haben; höchstens so viel, wie der Gegner AE hat; direkt von der LE. Kosten gleich dem (halbierten) Schaden. Mit Fix 378 (W) fängt ein Gardianum-Schirm des Helden den Schaden ab, bis er verbraucht ist.",
+  "im_code": "Gegnerzauber-ID 9 (`MSP_FULMINICTUS`). Probe des Gegners auf KL/GE/KK, erschwert um die MR des Ziels. AE-Kosten laut Tabelle: variabel (−1). Fernzauber. Zielart 3 richtet sich gegen einen Helden. Überläufer verwerfen den Spruch vor der Zielsuche (Suchmodus 0). Steht in den Spruchbüchern 2, 3, 4, 5, 6, 7, 10, 11, 12. Wirkung im Handler: Ziel: ein Held (bzw. bei Übergelaufenen ein Gegner). Schaden 3W6 + Stufe des Gegners, gegen Helden halbiert, wenn sie den Asthenilring (286) oder den Ring (grün) (220) im Gepäck haben; höchstens so viel, wie der Gegner AE hat; direkt von der LE. Kosten gleich dem (halbierten) Schaden. Mit Fix 378 (W) fängt ein Gardianum-Schirm des Helden den Schaden ab, bis er verbraucht ist.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_descriptions",
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_repertoire",
@@ -2798,7 +2802,7 @@
   "fixes": [
    "378 (W)"
   ],
-  "im_code": "Gegnerzauber-ID 10 (`MSP_IGNIFAXIUS`). Probe des Gegners auf KL/GE/FF, erschwert um die MR des Ziels. AE-Kosten laut Tabelle: variabel (−1). Fernzauber. Zielart 3: auf einen Helden; ein übergelaufener Gegner zielt damit auf seine früheren Verbündeten. Steht in den Spruchbüchern 3, 4, 5, 12. Wirkung im Handler: Ziel: ein Held (bzw. ein Gegner). Schaden Stufe × W6, gegen Helden halbiert durch Asthenilring oder Ring (grün) und noch einmal durch Feuerbann; höchstens die AE des Gegners; direkt von der LE. Danach verliert die Körperrüstung des Helden Schaden/10 RS (höchstens bis 0), AT und PA sinken für 1 Stunde um Stufe/2 (Gegner: dauerhaft). Kosten = Schaden. Mit Fix 378 (W) fängt ein Gardianum-Schirm ab; wird alles abgefangen, entfallen RS-Verlust und AT/PA-Abzug.",
+  "im_code": "Gegnerzauber-ID 10 (`MSP_IGNIFAXIUS`). Probe des Gegners auf KL/GE/FF, erschwert um die MR des Ziels. AE-Kosten laut Tabelle: variabel (−1). Fernzauber. Zielart 3 richtet sich gegen einen Helden. Überläufer verwerfen den Spruch vor der Zielsuche (Suchmodus 0). Steht in den Spruchbüchern 3, 4, 5, 12. Wirkung im Handler: Ziel: ein Held (bzw. ein Gegner). Schaden Stufe × W6, gegen Helden halbiert durch Asthenilring oder Ring (grün) und noch einmal durch Feuerbann; höchstens die AE des Gegners; direkt von der LE. Danach verliert die Körperrüstung des Helden Schaden/10 RS (höchstens bis 0), AT und PA sinken für 1 Stunde um Stufe/2 (Gegner: dauerhaft). Kosten = Schaden. Mit Fix 378 (W) fängt ein Gardianum-Schirm ab; wird alles abgefangen, entfallen RS-Verlust und AT/PA-Abzug.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_descriptions",
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_repertoire",
@@ -2824,7 +2828,7 @@
    5
   ],
   "fixes": [],
-  "im_code": "Gegnerzauber-ID 11 (`MSP_PLUMBUMBARUM`). Probe des Gegners auf CH/GE/KK, erschwert um die MR des Ziels. AE-Kosten laut Tabelle: 5 AE. Fernzauber. Zielart 3: auf einen Helden; ein übergelaufener Gegner zielt damit auf seine früheren Verbündeten. Steht in den Spruchbüchern 5. Wirkung im Handler: Ziel Held: AT −3 für 1 Stunde (der Heldenzauber wirkt nur 5 Kampfrunden). Ziel Gegner: AT −3.",
+  "im_code": "Gegnerzauber-ID 11 (`MSP_PLUMBUMBARUM`). Probe des Gegners auf CH/GE/KK, erschwert um die MR des Ziels. AE-Kosten laut Tabelle: 5 AE. Fernzauber. Zielart 3 richtet sich gegen einen Helden. Überläufer verwerfen den Spruch vor der Zielsuche (Suchmodus 0). Steht in den Spruchbüchern 5. Wirkung im Handler: Ziel Held: AT −3 für 1 Stunde (der Heldenzauber wirkt nur 5 Kampfrunden). Ziel Gegner: AT −3.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_descriptions",
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_repertoire",
@@ -2853,7 +2857,7 @@
    10
   ],
   "fixes": [],
-  "im_code": "Gegnerzauber-ID 12 (`MSP_SAFT_KRAFT`). Probe des Gegners auf MU/IN/CH. AE-Kosten laut Tabelle: variabel (−1). Berührungszauber (Ziel muss angrenzen, sonst läuft der Gegner hin). Zielart 1: auf einen verbündeten Gegner (oder sich selbst); ein übergelaufener Gegner setzt ihn nicht ein. Steht in den Spruchbüchern 4, 5, 7, 10. Wirkung im Handler: Ziel: ein verbündeter Gegner. Für den Rest des Kampfes AT +5, PA −5, +5 Schaden je Treffer. Kosten W20 AE.",
+  "im_code": "Gegnerzauber-ID 12 (`MSP_SAFT_KRAFT`). Probe des Gegners auf MU/IN/CH. AE-Kosten laut Tabelle: variabel (−1). Berührungszauber (Ziel muss angrenzen, sonst läuft der Gegner hin). Zielart 1 bezeichnet ein verbündetes Ziel. Die reguläre Auswahl verwirft den Spruch schon vor der Zielsuche (Suchmodus 0 oder −1). Steht in den Spruchbüchern 4, 5, 7, 10. Wirkung im Handler: Ziel: ein verbündeter Gegner. Für den Rest des Kampfes AT +5, PA −5, +5 Schaden je Treffer. Kosten W20 AE.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_descriptions",
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_repertoire",
@@ -2908,7 +2912,7 @@
    10
   ],
   "fixes": [],
-  "im_code": "Gegnerzauber-ID 14 (`MSP_PARALUE`). Probe des Gegners auf IN/CH/KK, erschwert um die MR des Ziels. AE-Kosten laut Tabelle: 13 AE. Berührungszauber (Ziel muss angrenzen, sonst läuft der Gegner hin). Zielart 3: auf einen Helden; ein übergelaufener Gegner zielt damit auf seine früheren Verbündeten. Steht in den Spruchbüchern 3, 6, 7, 10. Wirkung im Handler: Ziel: Held oder Gegner. Versteinert. Ein versteinerter Held bleibt es nach dem Kampf, bis Verwandlung beenden oder ein Heiler hilft.",
+  "im_code": "Gegnerzauber-ID 14 (`MSP_PARALUE`). Probe des Gegners auf IN/CH/KK, erschwert um die MR des Ziels. AE-Kosten laut Tabelle: 13 AE. Berührungszauber (Ziel muss angrenzen, sonst läuft der Gegner hin). Zielart 3 richtet sich gegen einen Helden. Überläufer verwerfen den Spruch vor der Zielsuche (Suchmodus 0). Steht in den Spruchbüchern 3, 6, 7, 10. Wirkung im Handler: Ziel: Held oder Gegner. Versteinert. Ein versteinerter Held bleibt es nach dem Kampf, bis Verwandlung beenden oder ein Heiler hilft.",
   "codestellen": [
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_descriptions",
    "Quelle/Overlays/OVL032.CPP:g_mon_spell_repertoire",
