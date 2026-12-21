@@ -32,6 +32,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "schweif.h"
+#include "s_plog.h"
 
 /* Phase B: eigene Daten des Moduls (ds:6b9c..6be6, dsana) - initialisierte Daten in Adressreihenfolge, danach der Literalpool */
 struct hero_ptrs7 g_hero_ptrs7_null = { { 0, 0, 0, 0, 0, 0, 0 } };
@@ -407,6 +408,15 @@ void fig_split_ap(Fight far *f)
 		else
 			while (ap % alive)
 				ap++;
+#if FIX_PROBENLOG
+		/* Kampf-AP nach Aufrundung, unmittelbar vor der Gutschrift. */
+		{
+			signed short w[5];
+			w[0] = 38; w[1] = f->id; w[2] = (signed short)ap;
+			w[3] = alive; w[4] = (signed short)(ap / alive);
+			probenlog(9, (char far *)0, 5, w);
+		}
+#endif
 		h = get_first_hero(g_group);
 		do {
 			if (!(signed char)h->dead && !(signed char)h->scared)

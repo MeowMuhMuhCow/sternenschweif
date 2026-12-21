@@ -1,8 +1,10 @@
 # Sternenschweif – rekonstruierter Quelltext
 
-## 235 Fehler behoben – 32 Jahre nach Release
+## 236 Fehler behoben – 32 Jahre nach Release
 
 **Inoffizielle Bugfix-Fassung · spielbar ohne Compiler · das Original bleibt unangetastet · [gleich loslegen](#schnellstart-bugfix-fassung-spielen-ohne-compiler)**
+
+**Neu in Version 1.8** prüft der Speerwurf in ALLES auf Wurfwaffen. Ab WICHTIG lässt sich Eigenschaften seid gelesen auf beiden Feldern eines Verbündeten anwenden. Der Probenlog zeigt die verteilten Kampf-AP. TEST maximiert die gewürfelte Gegnerzahl bei Zufallskämpfen.
 
 **Neu in Version 1.7** sind die Zauberproben für Blitz dich find und Spurlos in ALLES. Der Aufstieg nach einem Typwechsel ist nachgebessert. Das [Probenlog](Probenlog/VERGLEICH_SCHICKSALSKLINGE.md) zeigt auch verfehlte Begegnungswürfe, feste Kampfnummern und die Wirkung von Gegnerzaubern. Die [Zauberliste](Analyse/Zauberliste.md) erklärt die Wahl der Elfen.
 
@@ -23,7 +25,7 @@
 > **Zum ersten Mal seit 1994:** Nach der Gefangennahme durch die Orks liegt eure Ausrüstung wirklich in den Truhen,
 > statt für immer zu verschwinden. Das Lagerhaus frisst euer Vermögen nicht mehr, Händler kassieren nur noch, was
 > sie auch liefern, der Horriphobus-Kampf endet, und zwei Gespräche geben endlich den großen AP-Bonus, den Attic
-> vorgesehen hatte. → [alle 235 Änderungen](BUGFIXES.md)
+> vorgesehen hatte. → [alle 236 Änderungen](BUGFIXES.md)
 
 **Zusammen mit der [Schicksalsklinge](https://github.com/MeowMuhMuhCow/schicksalsklinge): 508 Bugfixes für DSA 1 und DSA 2.**
 
@@ -51,7 +53,7 @@ savegame compatible) behind compile-time switches. Documentation is in German.*
 
 Für alle, die nur spielen wollen. Nötig sind Windows und Sternenschweif von GOG, sonst nichts: kein Python, kein Compiler. (Linux: siehe unten.)
 
-1. Rechts unter **Releases** das Paket `…_Bugfix_1.7.zip` herunterladen (oder oben **Code → Download ZIP**) und irgendwohin entpacken.
+1. Rechts unter **Releases** das Paket `…_Bugfix_1.8.zip` herunterladen (oder oben **Code → Download ZIP**) und irgendwohin entpacken.
 2. **`PATCHEN.bat`** doppelklicken. Es findet den GOG-Spielordner (oder fragt danach), prüft per Prüfsumme, ob die
    eigene EXE genau die passende ist, und erzeugt daraus `Build\SCHWEIF_FIX_WICHTIG.EXE` und `Build\SCHWEIF_FIX_ALLES.EXE`.
    **Die Original-EXE wird nicht verändert**, das Spiel bleibt wie es ist.
@@ -99,7 +101,7 @@ lassen sich per Schalter beheben, von Abstürzen über verlorene Ausrüstung bis
 | Spielstände | **kompatibel**, das Speicherformat ist unverändert. Alte Spielstände lassen sich weiterspielen |
 | Bauen | `Bauen\BAUEN.bat wichtig` oder `Bauen\BAUEN.bat alles` → `Build\SCHWEIF_FIX_WICHTIG.EXE` bzw. `SCHWEIF_FIX_ALLES.EXE` |
 | Spielen | `SCHWEIF_FIX_WICHTIG_STARTEN.bat` bzw. `SCHWEIF_FIX_ALLES_STARTEN.bat` (eigene Spielstand-Ordner) |
-| Stand | statisch vollständig geprüft; Teststand in [BUGFIXES.md](BUGFIXES.md#teststand): 38 von 235 Korrekturen von Andrean im Spiel getestet, 104 offen, 93 nicht gezielt prüfbar. **Tester willkommen** – Anleitung je Nummer unter „So prüfst du es“ |
+| Stand | statisch vollständig geprüft; Teststand in [BUGFIXES.md](BUGFIXES.md#teststand): 44 von 236 Korrekturen von Andrean im Spiel getestet, 92 offen, 100 nicht gezielt prüfbar. **Tester willkommen** – Anleitung je Nummer unter „So prüfst du es“ |
 
 Welcher Fehler wie behoben ist und was bewusst nicht geändert wurde (Spielstandformat, Absicht unklar): [Bauen/FIXES.md](Bauen/FIXES.md).
 Alle Fehler verständlich beschrieben, mit Cheat-Liste: [Fehlerliste](Analyse/Fehlerliste_Sternenschweif.pdf).

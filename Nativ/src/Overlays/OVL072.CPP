@@ -77,26 +77,26 @@ void camp_set_foes(register signed short a, register signed short b, signed shor
 #if FIX_0191
 	/* Fix #191: Anzahl einmal wuerfeln (Vergleich und Wert aus demselben Wurf) */
 	{
-		signed short n_ = g_camp_encounters[a].count * 10 / (random_schweif(11) + 9);
+		signed short n_ = g_camp_encounters[a].count * 10 / (FIX_TESTCHANCEN_TIEF(11) + 9);
 
 		p[1] = n_ > 1 ? n_ : 1;
 	}
 #else
-	p[1] = g_camp_encounters[a].count * 10 / (random_schweif(11) + 9) > 1 ?
-		g_camp_encounters[a].count * 10 / (random_schweif(11) + 9) : 1;
+	p[1] = g_camp_encounters[a].count * 10 / (FIX_TESTCHANCEN_TIEF(11) + 9) > 1 ?
+		g_camp_encounters[a].count * 10 / (FIX_TESTCHANCEN_TIEF(11) + 9) : 1;
 #endif
 	p[2] = g_camp_encounters[a].f4;
 	p[3] = g_camp_encounters[a].f6;
 	p = (signed char far *)&g_encounters[1];
 	p[0] = g_camp_encounters[b].id;
-	p[1] = g_camp_encounters[b].count * 10 / (random_schweif(10) + 10);
+	p[1] = g_camp_encounters[b].count * 10 / (FIX_TESTCHANCEN_TIEF(10) + 10);
 	if (g_group->dungeon == 7)
 		p[1] = p[1] / 2;
 	p[2] = g_camp_encounters[b].f4;
 	p[3] = g_camp_encounters[b].f6;
 	p = (signed char far *)&g_encounters[2];
 	p[0] = g_camp_encounters[c].id;
-	p[1] = g_camp_encounters[c].count * 10 / (random_schweif(10) + 10);
+	p[1] = g_camp_encounters[c].count * 10 / (FIX_TESTCHANCEN_TIEF(10) + 10);
 	if (g_group->dungeon == 7)
 		p[1] = p[1] / 2;
 	p[2] = g_camp_encounters[c].f4;

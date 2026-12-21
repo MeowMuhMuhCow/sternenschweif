@@ -1,6 +1,8 @@
 # Probenlog im Vergleich mit Schicksalsklinge
 
-Stand 19.12.2026. Links steht Schicksalsklinge 1.5s, rechts Sternenschweif 1.6 und 1.7. Die Zahl vor dem Schrägstrich ist die CSV-Art, die dahinter ihr Untertyp. S bezeichnet eine Datei segNNN.c, O ein Overlay. Die Übersicht folgt den Schreibern und ihren Hilfsfunktionen. Der Stellenindex darunter nennt die Zeilen der Aufrufe einschließlich der Hilfsfunktionen. Die ursprünglichen Spiele haben keine Probenlog-Zeilen der Art 2.
+Nachtrag 20.12.2026 für 1.8. In der Schicksalsklinge zeigt seg035.c die verteilten AP im Spiel. Sternenschweif protokolliert in O143 bei der Verteilung die Kampfnummer, die gerundete Summe, die Zahl der Empfänger und den Einzelbetrag als 9/38 im Filter Kampf.
+
+Vergleich und Stellenindex vom 19.12.2026. Links steht Schicksalsklinge 1.5s, rechts Sternenschweif 1.6 und 1.7. Die Zahl vor dem Schrägstrich ist die CSV-Art, die dahinter ihr Untertyp. S bezeichnet eine Datei segNNN.c, O ein Overlay. Die Übersicht folgt den Schreibern und ihren Hilfsfunktionen. Der Stellenindex darunter nennt die Zeilen der Aufrufe einschließlich der Hilfsfunktionen. Die ursprünglichen Spiele haben keine Probenlog-Zeilen der Art 2.
 
 | Typ | Schicksalsklinge | Sternenschweif vorher | Nachher | Grund |
 |---|---|---|---|---|

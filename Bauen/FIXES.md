@@ -1,6 +1,6 @@
 # Fehlerbehebungen per Schalter (FIXES)
 
-Stand: 19.12.2026 (1.7, Ergänzungen ab 379 von Hand, Tabelle zuerst 19.10.2026). Quelle der Tabelle: `abschluss/fix_schalter.tsv` (erzeugt von `tools/mkfix.py` aus
+Stand: 20.12.2026 (1.8, Ergänzungen ab 379 von Hand, Tabelle zuerst 19.10.2026). Quelle der Tabelle: `abschluss/fix_schalter.tsv` (erzeugt von `tools/mkfix.py` aus
 `abschluss/fehler_raster.tsv`, `abschluss/fehler_liste.tsv` und `abschluss/fix_titel.tsv`).
 
 **Stufen:** `FIX_BUGS=1` („wichtig“) schaltet alle Behebungen der Kategorien *kritisch* und *mittel* ein,
@@ -16,7 +16,7 @@ Kommentare an den `#if FIX_nnnn`-Stellen im Code, „Grund“ erklärt Teilumset
 | Stufe | ja | teilweise | nein | kein Fehler |
 |---|---|---|---|---|
 | wichtig | 96 | 17 | 9 | – |
-| alles | 104 | 13 | 24 | – |
+| alles | 110 | 13 | 24 | – |
 | – (kein Fehler/gewollt) | – | – | – | 10 |
 
 Nr. 6 und Nr. 212 sind dieselbe Stelle (`FIX_0006` folgt `FIX_0212`). Nr. 20 und Nr. 84 (Ware bezahlt, aber nicht erhalten) sind *kritisch* und damit in Stufe „wichtig“ (`FIX_BUGS=1`) enthalten.
@@ -25,11 +25,7 @@ Nr. 6 und Nr. 212 sind dieselbe Stelle (`FIX_0006` folgt `FIX_0212`). Nr. 20 und
 schon eingebaut und sind in beiden Fix-EXEs enthalten (Standardbau weiter bytegleich, fixcheck und Startprobe in Ordnung), aber nur in der Cloud ohne Spieldaten
 geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab (`-DFIX_0352=0` usw.). Was davon nicht umgesetzt ist (nächste Runde bzw. mit Grund), steht in der Spalte „umgesetzt“.
 
-**Version 1.7** prüft bei Nr. 372 auch alte Restversuche im Aufstieg (OVL086). TEST bietet bei Nr. 111 dem Elf in FST007_4 Balsam an (OVL152).
-
-**Version 1.7** prüft bei Nr. 372 auch alte Restversuche im Aufstieg (OVL086). TEST bietet bei Nr. 111 dem Elf in FST007_4 Balsam an (OVL152).
-
-**Version 1.7** prüft bei Nr. 372 auch alte Restversuche im Aufstieg (OVL086). TEST bietet bei Nr. 111 dem Elf in FST007_4 Balsam an (OVL152).
+**Version 1.8** berücksichtigt bei Nr. 188 auch die Zustandsprüfung und die Wiederholung. Bei gewürfelten Zufallskämpfen maximiert TEST die Gegnerzahl. Alle Logfassungen melden die verteilten Kampf-AP.
 
 **Version 1.7** prüft bei Nr. 372 auch alte Restversuche im Aufstieg (OVL086). TEST bietet bei Nr. 111 dem Elf in FST007_4 Balsam an (OVL152).
 
@@ -230,7 +226,7 @@ geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab 
 | 185 | Gegenstände weitergeben: falscher Held geprüft | mittel | nein | wichtig | teilweise | Zielgegenstand am Quellplatz beim Quellhelden src pruefen; Zweihandpruefung am Quellplatz beim Quellhelden src; Last einheitlich mit KK + Mod (wie give_hero_new_item); Last einheitlich mit KK + Mod; Grenze vor dem Zugriff pruefen (nicht inv[31] lesen) — <i>Rueckgabe 1 bei leerem bzw. nicht ablegbarem Quellplatz bleibt (Aufrufer werten sie als 'erledigt' aus, eine Aenderung wuerde die Bedienung aendern)</i> | OVL085.CPP |
 | 186 | Stadtereignisse: Text fehlt, gleiche Antworten | mittel | nein | wichtig | teilweise | k fuer unbekannte Felder vorbelegen; erste Herausforderung: Zaehler ist hier schon erhoeht (2) — <i>rematch zeigt fuer Antwort 2 und 3 weiterhin txt[0x43] - der gemeinte zweite Text ist nicht belegbar</i> | OVL166.CPP |
 | 187 | „Sichern“ im Kampf wirkt erst eine Runde später | mittel | nein | wichtig | ja | erst die BP pruefen, dann auf 0 setzen (wie DSA 1) | OVL155.CPP |
-| 188 | Zauberziel gegen Sondergegner falsch geprüft | mittel | nein | wichtig | ja | Ausnahme fuer Zauber Eigenschaften auch bei Sondergegnern 30..49; Obergrenze 50 fuer Sondergegner | OVL155.CPP |
+| 188 | Zauberziel gegen Sondergegner falsch geprüft | mittel | nein | wichtig | ja | Eigenschaften auf beiden Feldern aktiver Verbuendeter auch bei der Zustandspruefung und beim Wiederholen; Obergrenze 50 fuer Sondergegner | OVL155.CPP |
 | 189 | Sonderkampf-Animation läuft falsch | egal | nein | alles | teilweise | zweites Feld (9, 8) wie der Schluessel 0x908 — <i>nur das zweite Feld (9, 8) korrigiert; die Vorbelegung fuer unbekannte Schluessel (alle Positionen sind in der Sonderkampfkarte belegt) und das doppelte &w bleiben</i> | OVL142.CPP |
 | 190 | Abspann: eine Zeile fehlt mit Sprachausgabe | egal | nein | alles | teilweise | nach dem letzten Eintrag nicht hinter das Feld lesen — <i>nur das Lesen hinter dem Feld in voice() behoben; die angeblich fehlende 9. Abspannzeile ist ein Leertext " " (alle 8 echten Zeilen werden gezeigt)</i> | OVL041.CPP |
 | 191 | Lager: Wachen und Diebstahl fehlerhaft | mittel | nein | wichtig | teilweise | Anzahl einmal wuerfeln (Vergleich und Wert aus demselben Wurf); Abstand nur vergleichen, wenn d fuer diesen Weg gesetzt wurde; found je Wache zuruecksetzen; fehlende Gegenstaende nicht ueberspringen (k laeuft normal weiter); last vorbelegen; Meldung nur mit einem gefundenen Helden — <i>mode = -5 bei unbekannter Wachenzahl bleibt (Vorgabe ohne sichtbaren Fehler); Wurf, d, found, Diebstahlschleife und last behoben</i> | OVL072.CPP |
@@ -321,3 +317,4 @@ geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab 
 | 384 | Dumpfschädel und Blaue Keuche | egal | nein | alles | ja | W100 bis einschließlich 5 | OVL081.CPP |
 | 385 | Blitz dich find ohne Probe | egal | nein | alles | ja | Allgemeine Heldenzauberprobe und Fehlschlagskosten | OVL233.CPP |
 | 386 | Spurlos ohne Probe | egal | nein | alles | ja | Allgemeine Heldenzauberprobe und Fehlschlagskosten | OVL233.CPP |
+| 387 | Speerwurf prüft Schusswaffen | egal | nein | alles | ja | Normale und magische Speere auf Wurfwaffen prüfen | OVL079.CPP |

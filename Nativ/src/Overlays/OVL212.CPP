@@ -150,96 +150,96 @@ void travel_encounter(Travel far *p, signed char type, signed char lvl)
 	switch (type) {
 	case 2:
 		if (r <= 3) {
-			g_fight_max_enemies = random_schweif(3) + 2;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(3) + 2;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x23;
 		}
 		if (r > 3 && r <= 6) {
-			g_fight_max_enemies = random_schweif(3) + 3;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(3) + 3;
 			lvl = (lvl + 1) / 2;
 			e = lvl - 1;
 		}
 		if (r > 6 && r <= 10) {
-			g_fight_max_enemies = random_schweif(4);
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(4);
 			lvl = (lvl + 1) / 2;
 			e = lvl + 1;
 		}
 		if (r > 10 && r <= 15) {
-			g_fight_max_enemies = random_schweif(6) + 2;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(6) + 2;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x1d;
 		}
 		if (r > 15 && r <= 20) {
-			g_fight_max_enemies = abs(random_schweif(8) - random_schweif(7)) + 4;
+			g_fight_max_enemies = abs(FIX_TESTCHANCEN_HOCH(8) - FIX_TESTCHANCEN_TIEF(7)) + 4;
 			e = lvl + 5;
 		}
 		if (r > 20 && r <= 25) {
-			g_fight_max_enemies = random_schweif(6) + 2;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(6) + 2;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 3;
 		}
 		if (r > 25 && r <= 35) {
-			g_fight_max_enemies = random_schweif(4) + 1;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(4) + 1;
 			e = lvl + 9;
 		}
 		if (r > 35 && r <= 50) {
-			g_fight_max_enemies = random_schweif(5) + 2;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(5) + 2;
 			e = lvl + 0x0d;
 		}
 		if (r > 50 && r <= 60) {
-			g_fight_max_enemies = random_schweif(6) + 3;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(6) + 3;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x1f;
 		}
 		break;
 	case 1:
 		if (r <= 10) {
-			g_fight_max_enemies = random_schweif(5) + 2;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(5) + 2;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x21;
 		}
 		if (r > 10 && r <= 15) {
-			g_fight_max_enemies = random_schweif(4) + 1;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(4) + 1;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x23;
 		}
 		if (r > 15 && r <= 20) {
-			g_fight_max_enemies = random_schweif(7) + 1;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(7) + 1;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x27;
 		}
 		if (r > 20 && r <= 25) {
-			g_fight_max_enemies = abs(random_schweif(8) - random_schweif(7)) + 3;
+			g_fight_max_enemies = abs(FIX_TESTCHANCEN_HOCH(8) - FIX_TESTCHANCEN_TIEF(7)) + 3;
 			e = lvl + 5;
 		}
 		if (r > 25 && r <= 30) {
-			g_fight_max_enemies = random_schweif(4) + 2;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(4) + 2;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 3;
 		}
 		if (r > 30 && r <= 35) {
-			g_fight_max_enemies = random_schweif(3) + 1;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(3) + 1;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x11;
 		}
 		if (r > 35 && r <= 45) {
-			g_fight_max_enemies = random_schweif(3) + 2;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(3) + 2;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x13;
 		}
 		if (r > 45 && r <= 50) {
-			g_fight_max_enemies = random_schweif(6);
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(6);
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x15;
 		}
 		if (r > 50 && r <= 60) {
-			g_fight_max_enemies = abs(random_schweif(7) - random_schweif(6));
+			g_fight_max_enemies = abs(FIX_TESTCHANCEN_HOCH(7) - FIX_TESTCHANCEN_TIEF(6));
 			e = lvl + 0x0d;
 		}
 		break;
 	case 0:
 		if (r <= 5) {
-			g_fight_max_enemies = random_schweif(4) + 1;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(4) + 1;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x21;
 		}
@@ -249,79 +249,79 @@ void travel_encounter(Travel far *p, signed char type, signed char lvl)
 #else
 		if (r < 5 && r <= 15) {
 #endif
-			g_fight_max_enemies = random_schweif(4) + 2;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(4) + 2;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x1d;
 		}
 		if (r > 15 && r <= 20) {
-			g_fight_max_enemies = abs(random_schweif(10) - random_schweif(9)) + 2;
+			g_fight_max_enemies = abs(FIX_TESTCHANCEN_HOCH(10) - FIX_TESTCHANCEN_TIEF(9)) + 2;
 			e = lvl + 5;
 		}
 		if (r > 20 && r <= 25) {
-			g_fight_max_enemies = random_schweif(4) + 3;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(4) + 3;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 3;
 		}
 		if (r > 25 && r <= 30) {
-			g_fight_max_enemies = random_schweif(3);
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(3);
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x25;
 		}
 		if (r > 30 && r <= 35) {
-			g_fight_max_enemies = random_schweif(3) + 1;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(3) + 1;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 9;
 		}
 		if (r > 35 && r <= 40) {
-			g_fight_max_enemies = abs(random_schweif(5) - random_schweif(4));
+			g_fight_max_enemies = abs(FIX_TESTCHANCEN_HOCH(5) - FIX_TESTCHANCEN_TIEF(4));
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x17;
 		}
 		if (r > 40 && r <= 45) {
-			g_fight_max_enemies = max(random_schweif(g_group->count_check2() - 1), 1);
+			g_fight_max_enemies = max(FIX_TESTCHANCEN_HOCH(g_group->count_check2() - 1), 1);
 			e = 0x2a;
 		}
 		if (r > 45 && r <= 60) {
-			g_fight_max_enemies = random_schweif(9) + 1;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(9) + 1;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x1f;
 		}
 		break;
 	case 5:
 		if (r <= 15) {
-			g_fight_max_enemies = random_schweif(4) + 2;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(4) + 2;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x21;
 		}
 		if (r > 15 && r <= 20) {
-			g_fight_max_enemies = random_schweif(6) + 1;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(6) + 1;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 3;
 		}
 		if (r > 20 && r <= 25) {
-			g_fight_max_enemies = random_schweif(3) + 1;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(3) + 1;
 			e = lvl + 1;
 		}
 		if (r > 25 && r <= 30) {
-			g_fight_max_enemies = random_schweif(4);
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(4);
 			e = lvl + 0x17;
 		}
 		if (r > 30 && r <= 35) {
-			g_fight_max_enemies = random_schweif(4);
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(4);
 			lvl = (lvl + 1) / 2;
 			e = lvl + 9;
 		}
 		if (r > 35 && r <= 40) {
-			g_fight_max_enemies = random_schweif(2) + 2;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(2) + 2;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x1b;
 		}
 		if (r > 40 && r <= 55) {
-			g_fight_max_enemies = max(random_schweif(g_group->count_check2() - 1), 1);
+			g_fight_max_enemies = max(FIX_TESTCHANCEN_HOCH(g_group->count_check2() - 1), 1);
 			e = 0x2a;
 		}
 		if (r > 55 && r <= 60) {
-			g_fight_max_enemies = random_schweif(4) + 1;
+			g_fight_max_enemies = FIX_TESTCHANCEN_HOCH(4) + 1;
 			lvl = (lvl + 1) / 2;
 			e = lvl + 0x25;
 		}

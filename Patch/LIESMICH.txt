@@ -4,4 +4,4 @@ sowie Build\SCHWEIF_ORIGINAL_PROBENLOG.EXE (das Original ohne jede Behebung, nur
 und ab 1.5 Build\SCHWEIF_TEST_CHANCEN.EXE (Testfassung: wie ALLES, seltene Ereignisse haeufiger, nur zum Pruefen).
 Die Patches enthalten nur die geaenderten Bytes. Format NDP1, erzeugt mit Werkzeuge/mkpatch.py.
 
-Stand 1.7 mit 235 Korrekturen. Nur TEST erleichtert die Pruefung von Balsam im Kampf FST007_4. TEST erhoeht auch leichte Nahkampftreffer auf Helden mit mindestens 26 LE auf 21 SP. Nur zum Pruefen verwenden.
+Stand 1.8 mit 236 Korrekturen. Der Probenlog zeigt die Kampf-AP. TEST maximiert die gewuerfelte Gegnerzahl bei Zufallskaempfen. Nur TEST erleichtert die Pruefung von Balsam im Kampf FST007_4. TEST erhoeht auch leichte Nahkampftreffer auf Helden mit mindestens 26 LE auf 21 SP. Nur zum Pruefen verwenden.

@@ -126,6 +126,7 @@ function Ereignis([string]$name, $w) {
     if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 10) { return "Dungeon 8, Alarm – W$($w[3]) = $($w[2]), höchstens $($w[4]) → kein Kampf" }
     if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 11 -and $w[5] -eq 1) { return "Dungeon 8, Feld $($w[6]) – W$($w[3]) = $($w[2]), höchstens $($w[4]) → Gegner zugelost" }
     if ($typ -eq 33 -and $w.Count -ge 7 -and $w[1] -eq 11) { return "Dungeon 8, Feld $($w[6]) – W$($w[3]) = $($w[2]), höchstens $($w[4]) → keine Zuteilung" }
+    if ($typ -eq 38 -and $w.Count -ge 5) { return "Kampf $($w[1]) beendet – $($w[2]) AP insgesamt, je $($w[4]) AP · Empfänger $($w[3])" }
     if ($typ -eq 37 -and $w.Count -ge 6 -and $w[3] -eq 0 -and $w[4] -eq 0 -and $w[5] -eq 0) { return "Dungeon $($w[1]), Feld $($w[2]) → kein Kampf" }
     if ($typ -eq 37 -and $w.Count -ge 6) { return "Dungeon $($w[1]), Feld $($w[2]) → KAMPF (Gegner $($w[3])/$($w[4])/$($w[5]))" }
     if ($typ -eq 34 -and $w.Count -ge 5 -and $w[1] -eq 1 -and $w[4] -gt 0) { return "Dungeonlager $($w[1]), W100 = $($w[2]), Grenzen 50/90 → Ersatztabelle W4 = $($w[4]), KAMPF (Gruppe $($w[3]))" }
@@ -336,7 +337,7 @@ function Zeile([string]$roh) {
         else { $t = "${name}: Stufenanstieg (Typ $typ)" }
     } elseif ($art -eq 9 -and $w.Count -ge 1) {
         $script:vor = $null; $t = Ereignis $name $w
-        $farbe = if ($w[0] -in @(16, 17, 18, 27, 30, 35)) { 'Yellow' } else { 'DarkCyan' }
+        $farbe = if ($w[0] -in @(16, 17, 18, 27, 30, 35, 38)) { 'Yellow' } else { 'DarkCyan' }
     } elseif ($art -eq 10 -and $w.Count -ge 15) {
         $script:vor = $null; $t = Gegnerzauber $name $w; $farbe = 'Yellow'
     } else { $t = "${name}: unbekannte Zeile (Art $art)" }
@@ -344,7 +345,7 @@ function Zeile([string]$roh) {
     return $null
 }
 Write-Host "Probenlog $Spiel - jede Probe erscheint hier, sobald im Spiel gewuerfelt wird."
-Write-Host "Gruen = gelungen fuer die Helden, Rot = misslungen, Violett = Patzer, Tuerkis = Stufenanstieg, Gelb = Schaden und Gegnerzauber, Dunkeltuerkis = Ereignisse. Fenster schliessen beendet nur das Log."
+Write-Host "Gruen = gelungen fuer die Helden, Rot = misslungen, Violett = Patzer, Tuerkis = Stufenanstieg, Gelb = Schaden, Gegnerzauber und Kampf-AP, Dunkeltuerkis = Ereignisse. Fenster schliessen beendet nur das Log."
 Write-Host ''
 try { $enc = [System.Text.Encoding]::GetEncoding(437) } catch { $enc = [System.Text.Encoding]::GetEncoding(28591) }
 while (-not (Test-Path -LiteralPath $Datei)) { Start-Sleep -Milliseconds 500 }

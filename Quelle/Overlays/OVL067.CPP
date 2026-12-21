@@ -96,18 +96,18 @@ signed short camp_encounter(Camp far *c, signed char a, struct hero far *h)
 			r = random_schweif(5) - 1;
 			switch (a) {
 			case 0:
-				g_fight_max_enemies = g_camp_foes[0][r].count - random_schweif(g_camp_foes[0][r].count) * 6 / 7;
+				g_fight_max_enemies = g_camp_foes[0][r].count - FIX_TESTCHANCEN_TIEF(g_camp_foes[0][r].count) * 6 / 7;
 				id = g_camp_foes[0][r].id;
 				break;
 			case 1:
 			case 2:
 			case 3:
-				g_fight_max_enemies = g_camp_foes[1][r].count - random_schweif(g_camp_foes[1][r].count) * 4 / 5;
+				g_fight_max_enemies = g_camp_foes[1][r].count - FIX_TESTCHANCEN_TIEF(g_camp_foes[1][r].count) * 4 / 5;
 				id = g_camp_foes[1][r].id;
 				break;
 			case 4:
 			case 5:
-				g_fight_max_enemies = g_camp_foes[2][r].count - random_schweif(g_camp_foes[2][r].count) * 5 / 6;
+				g_fight_max_enemies = g_camp_foes[2][r].count - FIX_TESTCHANCEN_TIEF(g_camp_foes[2][r].count) * 5 / 6;
 				id = g_camp_foes[2][r].id;
 				break;
 			}

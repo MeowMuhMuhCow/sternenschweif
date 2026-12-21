@@ -159,6 +159,7 @@ function ereignisText(name, w) {
   if (typ === 33 && w.length >= 7 && w[1] === 10) return `Dungeon 8, Alarm – W${w[3]} = ${w[2]}, höchstens ${w[4]} → kein Kampf`;
   if (typ === 33 && w.length >= 7 && w[1] === 11 && w[5] === 1) return `Dungeon 8, Feld ${w[6]} – W${w[3]} = ${w[2]}, höchstens ${w[4]} → Gegner zugelost`;
   if (typ === 33 && w.length >= 7 && w[1] === 11) return `Dungeon 8, Feld ${w[6]} – W${w[3]} = ${w[2]}, höchstens ${w[4]} → keine Zuteilung`;
+  if (typ === 38 && w.length >= 5) return `Kampf ${w[1]} beendet – ${w[2]} AP insgesamt, je ${w[4]} AP · Empfänger ${w[3]}`;
   if (typ === 37 && w.length >= 6 && w[3] === 0 && w[4] === 0 && w[5] === 0) return `Dungeon ${w[1]}, Feld ${w[2]} → kein Kampf`;
   if (typ === 37 && w.length >= 6) return `Dungeon ${w[1]}, Feld ${w[2]} → KAMPF (Gegner ${w[3]}/${w[4]}/${w[5]})`;
   if (typ === 34 && w.length >= 5 && w[1] === 1 && w[4] > 0) return `Dungeonlager ${w[1]}, W100 = ${w[2]}, Grenzen 50/90 → Ersatztabelle W4 = ${w[4]}, KAMPF (Gruppe ${w[3]})`;
@@ -288,7 +289,7 @@ function gegnerzauberText(name, w) {
   return `${gegner(mon)} zaubert ${nm(D.GZAUBER, sp)} ${ziel} → Probe auf ${eig}, gesamt${zuschlag(w[10]) || ' ohne Zuschlag'}: ${w.slice(11, 14).join(', ')} → ${ergebnis3(w[14])}`;
 }
 /* Kategorie fuer den Filter: Kampf (Schaden, Zauberschaden), Zauber (Gegnerzauber), sonst Ereignisse */
-const ereignisKat = typ => [16, 17, 18, 27, 30, 35].includes(typ) ? 'kampf' : 'erg';
+const ereignisKat = typ => [16, 17, 18, 27, 30, 35, 38].includes(typ) ? 'kampf' : 'erg';
 const ereignisOk = w => ({9: !w[4], 22: w[2] === 5 ? !w[5] : null, 15: !w[3]})[w[0]] ?? null;
 
   return {ereignisText, gegnerzauberText, ereignisKat, ereignisOk};

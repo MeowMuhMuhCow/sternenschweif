@@ -366,7 +366,7 @@ void tevent_154(Travel far *o)
 
 	if (g_routes[154].event == 1) {
 		g_routes[154].event++;
-		n = random_schweif(6) + 4;
+		n = FIX_TESTCHANCEN_HOCH(6) + 4;
 		if (o->from == 0x81)
 			random_encounter(o, n, 3);
 		else
@@ -378,7 +378,7 @@ void tevent_154(Travel far *o)
 	PLOG_CHANCE(7, n, 10, 5, n <= 5, 154);
 #endif
 	if (n <= 5) {
-		n = random_schweif(6) + 2;
+		n = FIX_TESTCHANCEN_HOCH(6) + 2;
 		if (o->from == 0x2e)
 			random_encounter(o, n, 3);
 		else

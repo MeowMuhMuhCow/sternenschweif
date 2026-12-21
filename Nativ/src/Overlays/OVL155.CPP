@@ -70,6 +70,14 @@ signed short fig_menu_guard(Fight far *f, struct hero far *h)
 	return ret;
 }
 
+/* #188: fight_check_state schliesst Verbuendete ebenfalls aus. Nur
+ * Eigenschaften darf sie untersuchen, wenn sie noch auf dem Feld stehen. */
+#if FIX_0188
+#define SPELL_TARGET_OK(e) (fight_check_state(e) || (h->spell_id == SP_EIGENSCHAFTEN && enemy_is_renegade_on_field(e)))
+#else
+#define SPELL_TARGET_OK(e) fight_check_state(e)
+#endif
+
 /* Zaubern: Zauber und Ziel waehlen; 1 = Aktion gewaehlt */
 signed short fig_menu_spell(Fight far *f, struct hero far *h, signed short x, signed short y)
 {
@@ -141,7 +149,6 @@ signed short fig_menu_spell(Fight far *f, struct hero far *h, signed short x, si
 					if ((h->spell_id != SP_EIGENSCHAFTEN && t >= TARGET_ID_ENEMY && t < TARGET_ID_SPECIAL &&
 					     (unsigned char)g_enemies[t - TARGET_ID_ENEMY].renegade) ||
 #if FIX_0188
-						/* Fix #188: Ausnahme fuer Zauber Eigenschaften auch bei Sondergegnern 30..49 */
 						(h->spell_id != SP_EIGENSCHAFTEN && t >= TARGET_ID_SPECIAL && t < 50 && (unsigned char)g_enemies[t - TARGET_ID_SPECIAL].renegade)) {
 #else
 						(t >= TARGET_ID_SPECIAL && t < 50 && (unsigned char)g_enemies[t - TARGET_ID_SPECIAL].renegade)) {
@@ -152,9 +159,9 @@ signed short fig_menu_spell(Fight far *f, struct hero far *h, signed short x, si
 					} else if ((t >= TARGET_ID_HERO && t < TARGET_ID_ENEMY &&
 						    (unsigned char)g_heroes[t - TARGET_ID_HERO].dead) ||
 						(t >= TARGET_ID_ENEMY && t < TARGET_ID_SPECIAL && h->spell_id != SP_SKELETTARIUS &&
-						 !fight_check_state(&g_enemies[t - TARGET_ID_ENEMY])) ||
+						 !SPELL_TARGET_OK(&g_enemies[t - TARGET_ID_ENEMY])) ||
 						(t >= TARGET_ID_SPECIAL && t < 50 && h->spell_id != SP_SKELETTARIUS &&
-						 !fight_check_state(&g_enemies[t - TARGET_ID_SPECIAL]))) {
+						 !SPELL_TARGET_OK(&g_enemies[t - TARGET_ID_SPECIAL]))) {
 						dlg_message(g_dialog, f->txt[0x1d]);
 					} else {
 						h->action_id = FIG_ACTION_SPELL;
@@ -184,6 +191,8 @@ signed short fig_menu_spell(Fight far *f, struct hero far *h, signed short x, si
 	}
 	return done;
 }
+
+#undef SPELL_TARGET_OK
 
 /* Gegenstand der linken Hand benutzen; 1 = Aktion gewaehlt */
 signed short fig_menu_use_item(Fight far *f, struct hero far *h, signed short x, signed short y)
@@ -484,7 +493,12 @@ signed short fig_menu_repeat(Fight far *f, struct hero far *h)
 				fight_set_cell(f, h->target_x, h->target_y, TARGET_ID_ENEMY);
 			}
 		}
-		if (((target_type(h) == TARGET_ENEMY || target_type(h) == TARGET_SPECIAL) && !fight_check_state(enemy_mr_target(h))) ||
+		if (((target_type(h) == TARGET_ENEMY || target_type(h) == TARGET_SPECIAL) && !fight_check_state(enemy_mr_target(h))
+#if FIX_0188
+		     && !(h->action_id == FIG_ACTION_SPELL && h->spell_id == SP_EIGENSCHAFTEN &&
+		          enemy_is_renegade_on_field(enemy_mr_target(h)))
+#endif
+		    ) ||
 			(target_type(h) == TARGET_HERO && hero_mr_target(h)->is_dead())) {
 			/* Ziel ausser Gefecht */
 			dlg_message(g_dialog, f->txt[0x1d]);

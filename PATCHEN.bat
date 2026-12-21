@@ -22,7 +22,7 @@ echo Jetzt spielen: SCHWEIF_FIX_WICHTIG_STARTEN.bat (kritische + mittlere Fehler
 echo          oder: SCHWEIF_FIX_ALLES_STARTEN.bat   (alle behebbaren Fehler)
 echo          oder: SCHWEIF_ORIGINAL_MIT_PROBENLOG_STARTEN.bat (Original, nur mit Probenlog)
 echo Nur zum Pruefen: SCHWEIF_TEST_CHANCEN_STARTEN.bat (seltene Ereignisse haeufiger)
-echo Version 1.7 - 38 von 235 im Spiel getestet. Teststand in BUGFIXES.md.
+echo Version 1.8 - 44 von 236 im Spiel getestet. Teststand in BUGFIXES.md.
 echo.
 pause
 exit /b 0

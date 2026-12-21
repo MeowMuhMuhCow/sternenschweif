@@ -267,7 +267,7 @@ signed short lowangen_food_thugs(void)
 		    (g_group->nr_heroes * 4 == sum && random_schweif(100) <= 75) ||
 		    (g_group->nr_heroes * 3 == sum && random_schweif(100) <= 50) ||
 		    (g_group->nr_heroes * 2 == sum && random_schweif(100) <= 25)) {
-			g_street_thugs = random_schweif(15) + 5;
+			g_street_thugs = FIX_TESTCHANCEN_HOCH(15) + 5;
 			talk(&g_talk, TALK_L_STREET, 0, 1);
 			res = 1;
 		}
@@ -300,7 +300,7 @@ void lowangen_weapon_check(void)
 		    (cnt >= 15 && random_schweif(100) <= 50) ||
 		    (cnt >= 10 && random_schweif(100) <= 25)) {
 			g_street_flag1 = g_street_flag2 = 0;
-			g_street_guards = random_schweif(4) + 3;
+			g_street_guards = FIX_TESTCHANCEN_HOCH(4) + 3;
 			talk(&g_talk, TALK_L_STREET, 1, 1);
 		}
 	}

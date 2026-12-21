@@ -1,5 +1,13 @@
 # Probenlog – sehen, was das Spiel würfelt
 
+Ab 1.8 zeigt **Kampf** die nach dem Kampf verteilten Abenteuerpunkte.
+Die Zeile enthält die Kampfnummer, die aufgerundete Summe, die Zahl der
+Empfänger und die AP je Empfänger (Art 9, Typ 38). Tote und geflohene Helden
+zählen nicht mit. Die Zeile erscheint nur bei einer Verteilung, auch in
+ORIGINAL MIT PROBENLOG. Zusätzliche AP aus späteren Ereignissen gehören
+nicht zur Kampfsumme. Nur TEST maximiert die gewürfelten Gegnerzahlen.
+Feste Gruppen und die verfügbare Zahl in der Kampfliste bleiben maßgeblich.
+
 Ab 1.7 zeigt **Ereignisse** jeden tatsächlich ausgeführten Begegnungswurf am Wegpunkt,
 auch Fehlschläge und blockierte Treffer. In TEST ist es ein W10. Dazu kommen
 Weggefahr, Hinterhalt, wiederholbare Wegkämpfe, Besuch im Wildnislager, die

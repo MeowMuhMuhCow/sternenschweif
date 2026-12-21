@@ -287,6 +287,7 @@
  * FIX_0383   alles    egal      -       ja         Kampf: unzulaessiges Selbstziel vor der Stellensuche abweisen (1.6)
  * FIX_0385   alles    egal      -       ja         Blitz dich find: normale Heldenprobe
  * FIX_0386   alles    egal      -       ja         Spurlos: normale Heldenprobe
+ * FIX_0387   alles    egal      -       ja         Speerwurf auf Wurfwaffen
  * FIX_0384   alles    egal      -       ja         Dumpfschaedel: 5 statt 4 Prozent fuer Blaue Keuche (1.6)
  */
 #ifndef S_FIX_H
@@ -323,6 +324,16 @@
  * Tollwut durch Tierbiss sicher (Nr. 215), Zufallsbegegnung auf Reisen 1:10 je Wegpunkt (Nr. 8), Nahkampftreffer auf Helden mit mindestens 26 LE auf 21 SP anheben (Nr. 181). */
 #ifndef FIX_TESTCHANCEN
 #define FIX_TESTCHANCEN 0
+#endif
+
+/* Nur die Anzahl maximieren. Bei Abzug oder Divisor bringt eine Eins die
+ * meisten Gegner. Begegnungswahl und feste Kampflisten bleiben unveraendert. */
+#if FIX_TESTCHANCEN
+#define FIX_TESTCHANCEN_HOCH(n) (n)
+#define FIX_TESTCHANCEN_TIEF(n) 1
+#else
+#define FIX_TESTCHANCEN_HOCH(n) random_schweif(n)
+#define FIX_TESTCHANCEN_TIEF(n) random_schweif(n)
 #endif
 
 #ifndef FIX_0001
@@ -1125,6 +1136,9 @@
 #endif
 #ifndef FIX_0386
 #define FIX_0386 FIX_STUFE_A
+#endif
+#ifndef FIX_0387
+#define FIX_0387 FIX_STUFE_A
 #endif
 #ifndef FIX_0384
 #define FIX_0384 FIX_STUFE_A

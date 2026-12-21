@@ -169,6 +169,8 @@ def ereignis(name, w):
         return f'Dungeon 8, Feld {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → Gegner zugelost'
     if typ == 33 and len(w) >= 7 and w[1] == 11:
         return f'Dungeon 8, Feld {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → keine Zuteilung'
+    if typ == 38 and len(w) >= 5:
+        return f'Kampf {w[1]} beendet – {w[2]} AP insgesamt, je {w[4]} AP · Empfänger {w[3]}'
     if typ == 37 and len(w) >= 6 and w[3] == 0 and w[4] == 0 and w[5] == 0:
         return f'Dungeon {w[1]}, Feld {w[2]} → kein Kampf'
     if typ == 37 and len(w) >= 6:

@@ -156,12 +156,19 @@ signed short hero_attack_damage(struct hero far *hero, void far *target, signed 
 			} else {
 				target_size = enemy_p->size;
 			}
-			if (PLOG_SET(pw[7], test_skill(hero, g_items[right_hand].subtype == TA_WURFWAFFEN ? TA_WURFWAFFEN : TA_SCHUSSWAFFEN,
+#if FIX_0387
+			/* Beide Speere werden geworfen, genau wie bei der Jagd. */
+#define RANGED_SKILL ((right_hand == 5 || right_hand == 216 || g_items[right_hand].subtype == TA_WURFWAFFEN) ? TA_WURFWAFFEN : TA_SCHUSSWAFFEN)
+#else
+#define RANGED_SKILL (g_items[right_hand].subtype == TA_WURFWAFFEN ? TA_WURFWAFFEN : TA_SCHUSSWAFFEN)
+#endif
+			if (PLOG_SET(pw[7], test_skill(hero, RANGED_SKILL,
 					p_rng->handicap + 2 * distance - 2 * target_size)) > 0)
 				damage_mod = g_ranged_weapons_table[p_wpn->ranged].dmg_mod[distance];
 			else
 				damage_mod = -damage;
 			damage += damage_mod;
+#undef RANGED_SKILL
 			if (g_items[right_hand].subtype == TA_SCHUSSWAFFEN)
 				slot = INV_SLOT_LEFT_HAND;	/* Munition */
 		} else {

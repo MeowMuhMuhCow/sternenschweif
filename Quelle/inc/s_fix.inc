@@ -317,3 +317,10 @@ else
 FIX_0386 = 0
 endif
 endif
+ifndef FIX_0387
+if FIX_BUGS ge 2
+FIX_0387 = 1
+else
+FIX_0387 = 0
+endif
+endif

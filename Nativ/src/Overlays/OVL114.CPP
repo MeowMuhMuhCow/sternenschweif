@@ -298,7 +298,7 @@ void tevent_020(Travel far *o)
 
 	if (g_routes[20].event == 1) {
 		g_routes[20].event = g_routes[20].event + 1;
-		n = random_schweif(6) + 4;
+		n = FIX_TESTCHANCEN_HOCH(6) + 4;
 		if (o->from == 0x2e)
 			random_encounter(o, n, 3);
 		else
@@ -310,7 +310,7 @@ void tevent_020(Travel far *o)
 	PLOG_CHANCE(7, n, 10, 5, n <= 5, 20);
 #endif
 	if (n <= 5) {
-		n = random_schweif(6) + 2;
+		n = FIX_TESTCHANCEN_HOCH(6) + 2;
 		if (o->from == 0x2e)
 			random_encounter(o, n, 3);
 		else
@@ -519,7 +519,7 @@ void tevent_035(Travel far *o)
 
 	if (g_routes[35].event == 1) {
 		g_routes[35].event = g_routes[35].event + 1;
-		n = random_schweif(6) + 4;
+		n = FIX_TESTCHANCEN_HOCH(6) + 4;
 		if (o->from == 0x35)
 			random_encounter(o, n, 1);
 		else
@@ -531,7 +531,7 @@ void tevent_035(Travel far *o)
 	PLOG_CHANCE(7, n, 10, 5, n <= 5, 35);
 #endif
 	if (n <= 5) {
-		n = random_schweif(6) + 2;
+		n = FIX_TESTCHANCEN_HOCH(6) + 2;
 		if (o->from == 0x35)
 			random_encounter(o, n, 1);
 		else
