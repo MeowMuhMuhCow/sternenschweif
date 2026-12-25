@@ -1,7 +1,28 @@
 ===========================================================================
 Das Schwarze Auge: Sternenschweif — Nativer Linux-Port (x86 / 32-Bit ELF)
-Version 1.0.1 (12.12.2026)
+Version 1.0.2 (25.12.2026)
 ===========================================================================
+
+NEU IN 1.0.2
+------------
+- CD-Musik direkt aus dem eigenen CD-Image: --cue="/pfad/Spiel.cue" angeben oder
+  die .cue mit ihrer .bin in den Spielordner legen (BINARY, 2352 Bytes je
+  Sektor). Vorhandene MUSIC/Track*.ogg gehen vor.
+- Sternenschweif hat zwei CDs. Titel der zweiten CD kommen aus MUSIC/CD2/ oder
+  aus der zweiten .cue im Spielordner. Bisher spielte das Spiel fuer CD 2
+  faelschlich Titel von CD 1. Fehlt die zweite CD, bleibt es dort still.
+- gamea.gog und gameb.gog duerfen auch MODE1/2352 oder ISO mit 2048 Bytes je
+  Sektor sein, und die CD darf mehr Dateien haben als bisher.
+- Laeuft das Bild ueber die Grafikkarte nicht, wechselt das Spiel jetzt selbst
+  auf Software statt schwarz zu bleiben. Findet es unter Wayland keinen
+  passenden Treiber, nimmt es X11 statt abzustuerzen. Eine Zeile im Terminal
+  nennt Renderer und Anzeige.
+- Das Spiel gibt seine Speicherverwaltung nicht mehr nach aussen. Das brachte
+  nachgeladene Grafiktreiber zum Haengen.
+- Alle drei Spiele mit einem Startfenster: Paket Nordlandtrilogie_Linux.tar.gz.
+- Einrichten mit eigenen CDs: nordland_einrichten.py von Obi-Wahn liegt bei
+  https://github.com/MeowMuhMuhCow/nordlandtrilogie im Ordner Linux.
+- Danke an Obi-Wahn fuer die genauen Berichte und Tests unter Linux.
 
 NEU IN 1.0.1
 ------------

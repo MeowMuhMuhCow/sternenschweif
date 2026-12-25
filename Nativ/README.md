@@ -12,7 +12,7 @@ Nativer 32-Bit-Windows-Port der deutschen CD-Version C1.02 von **Das Schwarze Au
   - `SCHWEIF_PORT_WICHTIG.EXE` (`FIX_BUGS=1`, `WICHTIG`): Nur sichere Fehlerbehebungen.
   - `SCHWEIF_PORT_ORIG.EXE` (`FIX_BUGS=0`, `ORIG`): Originalverhalten der DOS-EXE C1.02.
 - **Original-Vorspann & Abspann:** Kompletter Vorspann (FLI + 2D-Szenen synchron zur CD-Musik, abbrechbar per `ESC`, `Leertaste` oder Mausklick; überspringbar mit `--kein-intro`) sowie vollständiger Abspann nach dem Endkampf.
-- **Originalgetreuer Ton:** CD-Musik (`MUSIC\Track02.ogg`..`Track22.ogg`) über `stb_vorbis` + `waveOut`, gemischt mit digitalen `.VOC`-Kampf-/Umgebungsklängen und Sprachausgabe (`SPEECH.ACD`).
+- **Originalgetreuer Ton:** CD-Musik (`MUSIC\Track02.ogg`..`Track22.ogg` oder direkt aus `.cue`/`.bin` im Spielordner) über `stb_vorbis` + `waveOut`, gemischt mit digitalen `.VOC`-Kampf-/Umgebungsklängen und Sprachausgabe (`SPEECH.ACD`).
 - **Live-Probenlog (`Probenlog\`):** In den Stufen `ALLES` und `WICHTIG` protokolliert das Spiel auf Wunsch jede gewürfelte Probe live in `PROBEN.CSV` und zeigt sie in einem Begleitfenster (`probenlog_fenster.ps1` / `probenlog.py`) oder im Browser (`Probenlog_Sternenschweif.html`) an.
 - **Schreibschutz-Absicherung:** Ist das Spielverzeichnis nicht beschreibbar, werden Spielstände (`GAMES\`, `TEMP\`) und `PROBEN.CSV` automatisch nach `Spielstaende\` neben der EXE umgeleitet.
 

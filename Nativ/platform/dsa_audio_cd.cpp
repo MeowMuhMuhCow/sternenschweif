@@ -27,6 +27,20 @@ extern "C" {
 }
 
 #include "dsa_platform.h"
+#include "dsa_cd_abbild.h"
+
+/* K132: Laengen der Titel 2..22 beider Original-CDs in CD-Frames (75 je Sekunde), Pruefwert fuer CD-Abbilder */
+static const int g_cd1_laenge[21] = { 12985, 6492, 6880, 10728, 17899, 10285, 13806, 12491, 14484, 11424, 13167, 13543, 14979, 4063, 13093, 11235, 13120, 19435, 4204, 4210, 5601 };
+static const int g_cd2_laenge[21] = { 14934, 11410, 9474, 10081, 10603, 8935, 13884, 7427, 15324, 15234, 12064, 16359, 9384, 14016, 19284, 10146, 13120, 19430, 4199, 4204, 14104 };
+static const cdabbild::Vorlage g_cd_vorlage[2] = {
+    { "DSA2_CD1", "STARCD.DAT", 22, g_cd1_laenge },
+    { "DSA2_CD2", "STARCD.DAT", 22, g_cd2_laenge },
+};
+static cdabbild::Strom g_strom;
+extern void *g_cd; /* CD-Objekt des Spiels, +4 = verlangte CD */
+
+extern "C" void dsa_cd_init(const char *cue, const char *gamedir) { cdabbild::init(cue, gamedir, g_cd_vorlage, 2); }
+extern "C" const char *dsa_cd_daten(int cd) { return cdabbild::daten(cd); }
 
 enum { CD_BUFS = 4, CD_FRAMES = 2048 };
 
@@ -109,7 +123,9 @@ static void apply_volume(int16_t *dst, const int16_t *src, int n) {
 static void fill_buffer(int16_t *dst) {
     int16_t tmp[CD_FRAMES * 2];
     int got = 0;
-    if (g_vorb) {
+    if (g_strom.fp) {
+        got = cdabbild::lies(&g_strom, tmp, CD_FRAMES);
+    } else if (g_vorb) {
         got = stb_vorbis_get_samples_short_interleaved(g_vorb, 2, tmp, CD_FRAMES * 2);
         if (got <= 0) {
             stb_vorbis_seek_start(g_vorb);
@@ -173,6 +189,8 @@ static void close_wave(void) {
      * Der Rueckruf darf dabei nicht auf dieselbe Sperre warten. */
     HWAVEOUT wave = g_wave;
     stb_vorbis *vorb = g_vorb;
+    cdabbild::Strom strom = g_strom;
+    g_strom.fp = NULL;
     g_wave = NULL;
     g_vorb = NULL;
     g_playing = 0;
@@ -189,6 +207,7 @@ static void close_wave(void) {
     }
     if (vorb)
         stb_vorbis_close(vorb);
+    cdabbild::schliesse(&strom);
     cd_lock();
     g_wave_closing = 0;
 }
@@ -258,6 +277,8 @@ static void sdl_audio_cb(void *, Uint8 *stream, int len) {
 static void close_wave(void) {
     SDL_AudioDeviceID dev = g_sdl_dev;
     stb_vorbis *vorb = g_vorb;
+    cdabbild::Strom strom = g_strom;
+    g_strom.fp = NULL;
     g_sdl_dev = 0;
     g_vorb = NULL;
     g_playing = 0;
@@ -269,6 +290,7 @@ static void close_wave(void) {
     }
     if (vorb)
         stb_vorbis_close(vorb);
+    cdabbild::schliesse(&strom);
     cd_lock();
     g_wave_closing = 0;
 }
@@ -351,30 +373,25 @@ static void write_probe_wav(const char *path) {
     stb_vorbis_seek_start(g_vorb);
 }
 
-extern "C" int dsa_platform_play_cd_track(int track_no) {
-    cd_lock();
-    close_wave();
-    g_track = track_no;
-    g_decoded_samples = 0;
-    g_peak = 0;
-    const char *dir = dsa_platform_get_gamedir();
+/* Titel als OGG: CD 1 in MUSIC, CD 2 in MUSIC/CD2 (Aufbau der GOG-Fassung) */
+static void ogg_oeffnen(const char *dir, int cd, int track_no) {
     char path[1024];
     int err = 0;
 #ifdef _WIN32
-    snprintf(path, sizeof(path), "%s\\MUSIC\\Track%02d.ogg", dir && dir[0] ? dir : ".", track_no);
+    snprintf(path, sizeof(path), "%s\\MUSIC\\%sTrack%02d.ogg", dir, cd == 2 ? "CD2\\" : "", track_no);
     g_vorb = stb_vorbis_open_filename(path, &err, NULL);
     if (!g_vorb) {
-        snprintf(path, sizeof(path), "%s/MUSIC/Track%02d.ogg", dir && dir[0] ? dir : ".", track_no);
+        snprintf(path, sizeof(path), "%s/MUSIC/%sTrack%02d.ogg", dir, cd == 2 ? "CD2/" : "", track_no);
         g_vorb = stb_vorbis_open_filename(path, &err, NULL);
     }
 #else
-    const char *base_dir = (dir && dir[0]) ? dir : ".";
     const char *music_dirs[] = { "MUSIC", "music", "Music" };
     char track_want[32];
     snprintf(track_want, sizeof(track_want), "Track%02d.ogg", track_no);
-    for (int md = 0; md < 3 && !g_vorb; ++md) {
+    for (int md = 0; md < 6 && !g_vorb; ++md) {
         char mdir[1024];
-        snprintf(mdir, sizeof(mdir), "%s/%s", base_dir, music_dirs[md]);
+        if (cd != 2 && md > 2) break;
+        snprintf(mdir, sizeof(mdir), "%s/%s%s", dir, music_dirs[md % 3], cd != 2 ? "" : md < 3 ? "/CD2" : "/cd2");
         snprintf(path, sizeof(path), "%s/%s", mdir, track_want);
         g_vorb = stb_vorbis_open_filename(path, &err, NULL);
         if (!g_vorb) {
@@ -393,14 +410,44 @@ extern "C" int dsa_platform_play_cd_track(int track_no) {
         }
     }
 #endif
-    if (!g_vorb) {
+}
+
+extern "C" int dsa_platform_play_cd_track(int track_no) {
+    cd_lock();
+    close_wave();
+    g_track = track_no;
+    g_decoded_samples = 0;
+    g_peak = 0;
+    const char *dir = dsa_platform_get_gamedir();
+    if (!dir || !dir[0]) dir = ".";
+    /* K132: Gleiche Nummer heisst auf den beiden CDs meist ein anderer Titel. Die Musiktabelle des Originals
+     * (SONGTABL.DAT) verlangt 2-4, 13-17 und 22 von einer bestimmten CD, 5-12 und 18-21 von der gerade eingelegten. */
+    int cd = g_cd && ((const signed char *)g_cd)[4] == 2 ? 2 : 1;
+    int egal = (track_no >= 5 && track_no <= 12) || (track_no >= 18 && track_no <= 21);
+    int quelle = 0;
+    for (int i = 0; i <= egal && !quelle; ++i, cd = 3 - cd) {
+        ogg_oeffnen(dir, cd, track_no);
+        if (g_vorb) quelle = cd;
+        else if (cdabbild::oeffne(&g_strom, cd, track_no)) quelle = cd + 2;
+    }
+    if (!quelle) {
         cd_unlock();
         ton_log("cd_fehlt");
         return 0;
     }
-    stb_vorbis_info info = stb_vorbis_get_info(g_vorb);
-    g_rate = info.sample_rate > 0 ? (int)info.sample_rate : 44100;
-    g_channels = info.channels > 0 ? info.channels : 2;
+    if (g_strom.fp) {
+        g_rate = 44100;
+        g_channels = 2;
+    } else {
+        stb_vorbis_info info = stb_vorbis_get_info(g_vorb);
+        g_rate = info.sample_rate > 0 ? (int)info.sample_rate : 44100;
+        g_channels = info.channels > 0 ? info.channels : 2;
+    }
+    {
+        char msg[80];
+        snprintf(msg, sizeof(msg), "quelle=%s cd=%d", quelle > 2 ? "cue" : "ogg", quelle > 2 ? quelle - 2 : quelle);
+        ton_log(msg);
+    }
     const char *dump = getenv("DSA_DUMP_WAV");
     if (dump && dump[0]) write_probe_wav(dump);
 

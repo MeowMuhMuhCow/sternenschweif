@@ -28,7 +28,7 @@ Je nach gewünschter Bugfix-Stufe eine der Startdateien doppelklicken:
 - Übergibt man einen Spielstandnamen (z. B. `SCHWEIF_PORT.EXE START`), wird direkt dieser Spielstand geladen.
 
 ## Ton & Steuerung
-- **CD-Musik:** Spielt die Original-CD-Spuren `MUSIC\Track02.ogg` bis `Track22.ogg` exakt wie die GOG-Fassung ab.
+- **CD-Musik:** Spielt die Original-CD-Spuren `MUSIC\Track02.ogg` bis `Track22.ogg` exakt wie die GOG-Fassung ab. Liegen keine OGG-Dateien da, nimmt der Port das eigene CD-Image: `.cue` und `.bin` in den Spielordner legen. Titel der zweiten CD kommen von der zweiten CD oder aus `MUSIC/CD2`, bisher lief dort ein falscher Titel der ersten. (Neu am 25.12.2026, Danke an Obi-Wahn.)
 - **Digitale Effekte & Sprache:** VOC-Klänge und Sprachausgabe (`SPEECH.ACD`) werden direkt gemischt.
 - **Tasten:** `F10` = Pause (wie im Original), `F11` / `F12` = Musiklautstärke leiser/lauter, `Strg+F11` / `Strg+F12` = Effektlautstärke, `Alt+Enter` = Vollbild/Fenster.
 

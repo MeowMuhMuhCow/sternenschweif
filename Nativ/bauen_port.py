@@ -31,6 +31,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import glob
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -203,6 +204,20 @@ def elf_lader_und_suchpfade(pfad: Path) -> tuple[str, list[str]]:
             if t in (15, 29):
                 pfade += d[strtab + v:d.index(b"\0", strtab + v)].decode("latin-1").split(":")
     return lader, pfade
+
+
+# K132 (Hinweis von Obi-Wahn): Diese Namen gehoeren nur dem Spiel. Blieben sie sichtbar, naehmen auch nachgeladene
+# Bibliotheken (Mesa, LLVM) die Speicherverwaltung des Spiels und stuerzten ab.
+NUR_LOKAL = "{ local: _Znw*; _Zna*; _Zdl*; _Zda*; _ZT*; _Unwind_*; __gxx_personality_sj0; __cyg_profile_func_*; };\n"
+
+
+def pruefe_lokale_symbole(exe: Path) -> None:
+    """Bricht ab, wenn das Programm new/delete oder C++-Typtabellen nach aussen anbietet."""
+    aus = subprocess.run(["nm", "-D", "--defined-only", str(exe)], capture_output=True, text=True, check=True).stdout
+    offen = [z.split()[-1] for z in aus.splitlines() if re.search(r" (_Zn[wa]|_Zd[la]|_ZT)", z)]
+    if offen:
+        raise SystemExit(f"FEHLER: {exe.name} exportiert {', '.join(offen)}")
+    print(f"      Symbole: {exe.name} exportiert weder new/delete noch Typtabellen", flush=True)
 
 
 def pruefe_elf_pfade(pfad: Path, arch_flag: str) -> None:
@@ -425,10 +440,13 @@ def build_stufe(
         # neben dem Programm; Toolchain-Ordner nur in -rpath-link. Alle Schalter stehen in einer Antwortdatei: ein
         # Compiler-Wrapper, der bei "-m32" eigene Lader-/RPATH-Schalter anhaengt (ausgepackte Toolchain), sieht sie so nicht.
         rl = linux_rpath_link()
+        lokal = build_dir / "nur_lokal.map"
+        lokal.write_text(NUR_LOKAL, encoding="utf-8")
         link_args = (
             [arch_flag, "-no-pie", "-O2", "-Wl,--allow-multiple-definition",
              f"-Wl,--dynamic-linker={LINUX_LADER.get(arch_flag, LINUX_LADER['-m32'])}",
-             "-Wl,--disable-new-dtags", "-Wl,-rpath,$ORIGIN/lib"]
+             "-Wl,--disable-new-dtags", "-Wl,-rpath,$ORIGIN/lib",
+             f"-Wl,--version-script={lokal.relative_to(ROOT_DIR).as_posix()}"]
             + ([f"-Wl,-rpath-link,{':'.join(rl)}"] if rl else [])
             + WRAP_FLAGS
             + objs
@@ -468,6 +486,7 @@ def build_stufe(
 
     if is_linux:
         pruefe_elf_pfade(out_exe, arch_flag)
+        pruefe_lokale_symbole(out_exe)
     if not is_linux:
         patch_pe_rdata_writable(out_exe)
         release_dirs = [PORT_DIR / "release"] + list(ROOT_DIR.parent.glob("*Schicksalsklinge*/Starter/release"))

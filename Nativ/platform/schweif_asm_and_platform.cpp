@@ -131,10 +131,16 @@ struct iso_file_entry {
     uint32_t size;
 };
 
-#define MAX_ISO_FILES 128
-static struct iso_file_entry g_iso_files[MAX_ISO_FILES];
+/* K132: waechst mit, denn manche alten CDs haben mehrere hundert Dateien */
+static struct iso_file_entry *g_iso_files = NULL;
 static int g_num_iso_files = 0;
+static int g_max_iso_files = 0;
 static FILE *g_gog_fp[2] = { NULL, NULL };
+/* Lage der Nutzdaten: MODE2/2352 (24), MODE1/2352 (16) oder ISO mit 2048 Byte je Sektor (0) */
+static uint32_t g_gog_sektor[2] = { 2352, 2352 };
+static uint32_t g_gog_kopf[2] = { 24, 24 };
+extern "C" void dsa_cd_init(const char *cue, const char *gamedir);
+extern "C" const char *dsa_cd_daten(int cd);
 
 struct vfd_slot {
     int      in_use;
@@ -148,15 +154,16 @@ struct vfd_slot {
 #define MAX_VFDS 32
 static struct vfd_slot g_vfds[MAX_VFDS];
 
-static void iso_read_bytes(FILE *fp, uint32_t lba, uint32_t offset, void *buf, uint32_t len) {
+static void iso_read_bytes(int disc, uint32_t lba, uint32_t offset, void *buf, uint32_t len) {
     uint8_t *dst = (uint8_t *)buf;
     uint32_t cur_pos = offset;
+    FILE *fp = g_gog_fp[disc];
     while (len > 0) {
         uint32_t sec = lba + (cur_pos >> 11);
         uint32_t sec_off = cur_pos & 0x7FFu;
         uint32_t chunk = 2048u - sec_off;
         if (chunk > len) chunk = len;
-        fseek(fp, (long)(sec * 2352u + 24u + sec_off), SEEK_SET);
+        fseek(fp, (long)(sec * g_gog_sektor[disc] + g_gog_kopf[disc] + sec_off), SEEK_SET);
         size_t got = fread(dst, 1, chunk, fp);
         if (got == 0) break;
         dst += got;
@@ -165,10 +172,10 @@ static void iso_read_bytes(FILE *fp, uint32_t lba, uint32_t offset, void *buf, u
     }
 }
 
-static void iso_scan_dir(FILE *fp, int disc, uint32_t dir_lba, uint32_t dir_len, const char *prefix) {
+static void iso_scan_dir(int disc, uint32_t dir_lba, uint32_t dir_len, const char *prefix) {
     uint8_t *data = (uint8_t *)malloc(dir_len);
     if (!data) return;
-    iso_read_bytes(fp, dir_lba, 0, data, dir_len);
+    iso_read_bytes(disc, dir_lba, 0, data, dir_len);
     uint32_t pos = 0;
     while (pos < dir_len) {
         uint8_t reclen = data[pos];
@@ -195,8 +202,16 @@ static void iso_scan_dir(FILE *fp, int disc, uint32_t dir_lba, uint32_t dir_len,
                 snprintf(full, sizeof(full), "%s", name);
 
             if (flags & 2) {
-                iso_scan_dir(fp, disc, flba, flen, full);
-            } else if (g_num_iso_files < MAX_ISO_FILES) {
+                iso_scan_dir(disc, flba, flen, full);
+            } else {
+                if (g_num_iso_files == g_max_iso_files) {
+                    int neu = g_max_iso_files + 256;
+                    void *p = realloc(g_iso_files, neu * sizeof(*g_iso_files));
+                    if (!p) break;
+                    g_iso_files = (struct iso_file_entry *)p;
+                    g_max_iso_files = neu;
+                }
+                memset(&g_iso_files[g_num_iso_files], 0, sizeof(*g_iso_files));
                 strncpy(g_iso_files[g_num_iso_files].path, full, sizeof(g_iso_files[0].path) - 1);
                 g_iso_files[g_num_iso_files].disc = disc;
                 g_iso_files[g_num_iso_files].lba  = flba;
@@ -233,14 +248,31 @@ static void iso_init_images(const char *gamedir) {
             fp = fopen(path, "rb");
 #endif
         }
+        if (!fp) {
+            const char *cue_daten = dsa_cd_daten(d + 1);
+#ifdef __linux__
+            if (cue_daten) fp = fopen64(cue_daten, "rb");
+#else
+            if (cue_daten) fp = fopen(cue_daten, "rb");
+#endif
+        }
         if (!fp) continue;
+        static const uint32_t lage[3][2] = { {2352, 24}, {2352, 16}, {2048, 0} };
         uint8_t pvd[2048];
-        fseek(fp, 16L * 2352L + 24L, SEEK_SET);
-        if (fread(pvd, 1, 2048, fp) == 2048 && memcmp(pvd + 1, "CD001", 5) == 0) {
+        int gefunden = 0;
+        for (int i = 0; i < 3 && !gefunden; ++i) {
+            fseek(fp, (long)(16 * lage[i][0] + lage[i][1]), SEEK_SET);
+            gefunden = fread(pvd, 1, 2048, fp) == 2048 && memcmp(pvd + 1, "CD001", 5) == 0;
+            if (gefunden) {
+                g_gog_sektor[d] = lage[i][0];
+                g_gog_kopf[d] = lage[i][1];
+            }
+        }
+        if (gefunden) {
             g_gog_fp[d] = fp;
             uint32_t root_lba = *(uint32_t *)(pvd + 156 + 2);
             uint32_t root_len = *(uint32_t *)(pvd + 156 + 10);
-            iso_scan_dir(fp, d, root_lba, root_len, "");
+            iso_scan_dir(d, root_lba, root_len, "");
         } else {
             fclose(fp);
         }
@@ -728,7 +760,7 @@ int __wrap__read(int fd, void *buf, unsigned int cnt) {
         if (s->pos >= s->size) return 0;
         uint32_t rem = s->size - s->pos;
         uint32_t to_read = cnt < rem ? cnt : rem;
-        iso_read_bytes(g_gog_fp[s->disc], s->start_lba, s->pos, buf, to_read);
+        iso_read_bytes(s->disc, s->start_lba, s->pos, buf, to_read);
         s->pos += to_read;
         return (int)to_read;
     }
@@ -3250,6 +3282,17 @@ void dsa_log_guru_meditation(const char *msg, const void *ptr) {
         write_game_state_summary(fd);
         crt_close_fn(fd);
     }
+    /* K132: guru_meditation holt selbst Speicher. Ist die Tabelle voll, riefe sie sich ueber mem_free_slot endlos
+     * selbst auf. Dann hier geordnet beenden, die Meldung steht schon im Absturzprotokoll. */
+    if (g_mem_blocks) {
+        int frei = 0;
+        for (int i = 0; i < NR_MEM_BLOCKS && !frei; ++i) frei = !g_mem_blocks[i].start;
+        if (!frei) {
+            fprintf(stderr, "[GURU MEDITATION] %s (Speichertabelle voll)\n", msg ? msg : "");
+            dsa_platform_shutdown();
+            _exit(3);
+        }
+    }
 }
 
 #ifdef _WIN32
@@ -3696,6 +3739,7 @@ int main(int argc, char **argv) {
     }
 
     static char *game_argv[32];
+    const char *cue_arg = NULL;
     int game_argc = 0;
     int has_replay = 0;
     int is_headless = 0;
@@ -3710,6 +3754,8 @@ int main(int argc, char **argv) {
             dsa_platform_set_replay_file(argv[++i]);
             has_replay = 1;
             g_has_replay = 1;
+        } else if (strncmp(argv[i], "--cue=", 6) == 0) {
+            cue_arg = argv[i] + 6;
         } else if (strcmp(argv[i], "--headless") == 0) {
             is_headless = 1;
         } else if (strcmp(argv[i], "--kein-intro") == 0 || strcmp(argv[i], "--no-intro") == 0) {
@@ -3763,6 +3809,7 @@ int main(int argc, char **argv) {
     }
 
     gamedir = dsa_platform_get_gamedir();
+    dsa_cd_init(cue_arg, gamedir);
     iso_init_images(gamedir);
     setup_save_dir(gamedir);
     _chdir(gamedir);

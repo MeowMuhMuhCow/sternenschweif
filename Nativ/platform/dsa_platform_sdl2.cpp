@@ -10,6 +10,7 @@
 #endif
 
 #include "dsa_platform.h"
+#include "dsa_renderer.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -761,8 +762,7 @@ int dsa_platform_init(const char *title, int scale) {
 
     try_load_spielpfad();
 
-    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER | SDL_INIT_EVENTS) != 0) {
-        fprintf(stderr, "[DSA-Platform] SDL_Init fehlgeschlagen: %s\n", SDL_GetError());
+    if (dsa_sdl_start(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER | SDL_INIT_EVENTS) != 0) {
         return -1;
     }
 
@@ -790,10 +790,8 @@ int dsa_platform_init(const char *title, int scale) {
         return -1;
     }
 
-    g_renderer = SDL_CreateRenderer(g_window, -1, SDL_RENDERER_ACCELERATED);
-    if (!g_renderer) {
-        g_renderer = SDL_CreateRenderer(g_window, -1, SDL_RENDERER_SOFTWARE);
-    }
+    g_renderer = dsa_renderer_anlegen(g_window);
+    if (!g_renderer) return -1;
     SDL_RenderSetLogicalSize(g_renderer, DSA_SCREEN_W, DSA_SCREEN_H);
     SDL_ShowCursor(SDL_DISABLE);
 
