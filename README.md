@@ -4,6 +4,8 @@
 
 **Inoffizielle Bugfix-Fassung · spielbar ohne Compiler · das Original bleibt unangetastet · [gleich loslegen](#schnellstart-bugfix-fassung-spielen-ohne-compiler)**
 
+**Im Browser spielen:** https://meowmuhmuhcow.github.io/sternenschweif/, der Quelltext dieser Fassung liegt in [`Browser/`](Browser/LIESMICH.md).
+
 **Neu in Version 1.8** prüft der Speerwurf in ALLES auf Wurfwaffen. Ab WICHTIG lässt sich Eigenschaften seid gelesen auf beiden Feldern eines Verbündeten anwenden. Der Probenlog zeigt die verteilten Kampf-AP. TEST maximiert die gewürfelte Gegnerzahl bei Zufallskämpfen.
 
 **Neu in Version 1.7** sind die Zauberproben für Blitz dich find und Spurlos in ALLES. Der Aufstieg nach einem Typwechsel ist nachgebessert. Das [Probenlog](Probenlog/VERGLEICH_SCHICKSALSKLINGE.md) zeigt auch verfehlte Begegnungswürfe, feste Kampfnummern und die Wirkung von Gegnerzaubern. Die [Zauberliste](Analyse/Zauberliste.md) erklärt die Wahl der Elfen.

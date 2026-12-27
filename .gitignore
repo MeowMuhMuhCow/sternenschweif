@@ -14,3 +14,7 @@ __pycache__/
 *.pyc
 GITHUB_HOCHLADEN.sh
 Linux/starten.conf
+
+# Browserfassung: Bauergebnis
+Browser/dist/
+Browser/pages/
