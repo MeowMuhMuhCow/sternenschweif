@@ -11,7 +11,8 @@
  *   Art 5 Zauber             (Zauber, Zauberfertigkeit, Zuschlag mit MR); die Dreifachprobe folgt
  *   Art 6 Attacke, 7 Parade  (Wert, W20, Gegnerart (-1 = Held), Richtung 0 Held greift an, 1 Gegner greift Held an,
  *                            2 Gegner gegen Gegner)
- *   Art 8 Stufenanstieg      (Typ, Nr., alter Wert, Wurf, Ergebnis; Typ 1 Talent, 2 Zauber, 3 positive Eigenschaft +1,
+ *   Art 8 Stufenanstieg      (Typ, Nr., alter Wert, Wurf, Ergebnis; Typ 1 Talent (bei gelungenem Nahkampftalent
+ *                            ab 1.9 sechster Wert: 1 auf Attacke, 2 auf Parade), 2 Zauber, 3 positive Eigenschaft +1,
  *                            4 negative Eigenschaft senken mit 3 W20 (Nr., Wert, W20, W20, W20, Ergebnis), 5 LE-Wurf,
  *                            6 AE-Tausch des Magiers; Aufrufe in O086/O087)
  *   Art 6 Richtung 3/4       freier Gegenschlag nach einem Patzer des Angreifers (3 Held schlaegt zurueck, 4 Gegner)
@@ -21,7 +22,7 @@
  *     Typ 2  Ueberfallwurf beim Lagern (W100 bzw. 0, Schwelle, Travias Segen, Wache oder -1, Lagerart,
  *            Stunden, Ueberfall vorgegeben)                                                                O072
  *     Typ 4  Zufallsbegegnung am Wegpunkt (Wurf, Seiten, Begegnung ja/nein, Weg, Gelaende, Stufe) O215
- *     Typ 9  Krankheitsprobe/Ansteckung (Krankheit, W100, Schwelle, angesteckt)                             O074, O200
+ *     Typ 9  Krankheitsprobe/Ansteckung (Krankheit, W100, Schwelle, angesteckt)                       O074, O080, O200
  *     Typ 10 Gardianum-Schild (eingesetzte AE, Zuwachs, Schild gesamt)                                     O233
  *     Typ 12 Art der Zufallsbegegnung (Gelaende, W60, Tabelleneintrag oder 99, Stufe, Gegnerzahl, Kampf)     O212
  *     Typ 14 Regeneration im Schlaf (Lager, W6 LE, W6 AE, Rastbonus, W10 Ruhe Koerper, LE, AE)              O074
@@ -31,7 +32,7 @@
  *     Typ 17 Schaden eines Helden-Treffers (18 Werte, siehe O079)                                          O079
  *     Typ 18 Schaden eines Gegner-Treffers (Nahkampf 11 Werte, Fernkampf mit Treffer-/Ausweichwurf 15)       O192
  *     Typ 19 Tuer/Schloss mit Gewalt (KK, noetig, gelungen, Versuch)                                       O108
- *     Typ 22 Krankheitsverlauf (Krankheit, Ereignis 1..9, drei Werte)                                      O081
+ *     Typ 22 Krankheitsverlauf (Krankheit, Ereignis 1..11, drei Werte)                                     O081
  *     Typ 23 Goettergunst (Gott, Anlass, alt hoch/niedrig, neu hoch/niedrig)                                16 Overlays
  *     Typ 24 Schaden an der Gruppe durch ein Ereignis (Art 1 von..bis / 2 W+, a, b, Wurf, RS, Schaden)       O200
  *     Typ 25 Wunderwurf im Tempel (Gott, W100, Schwelle, Wunderwurf, Seiten)                                O033

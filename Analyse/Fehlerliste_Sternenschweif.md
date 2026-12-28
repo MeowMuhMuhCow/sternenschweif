@@ -528,7 +528,8 @@ Hat der erste Held keinen Platz, bekommt die Gruppe den Lowangen-Schlüssel nich
 
 **Nr. 371: Stufenanstieg: Kampftalent steigert immer die Attacke**  
 Steigert man beim Stufenanstieg ein Kampftalent, wächst nur die Attacke, die Parade nie.  
-*Warum unsicher:* Der Stufenanstieg erhöht ein Kampftalent immer um 1 (add_skill_value(…, 1)). add_skill_value verteilt die Hälfte auf AT und PA und schlägt den ungeraden Rest der AT zu. Bei +1 bekommt die AT also immer +1 und die PA nie etwas. Eine Wahl gibt es nirgends. Damit steigt die PA durch Stufenanstiege nie, nur über den Grundwert. Ob Attic das so wollte, ist offen (nach den DSA-Regeln wählt der Spieler).  
+*Warum unsicher:* Der Stufenanstieg erhöht ein Kampftalent immer um 1 (add_skill_value(…, 1)). add_skill_value verteilt die Hälfte auf AT und PA und schlägt den ungeraden Rest der AT zu. Bei +1 bekommt die AT also immer +1 und die PA nie etwas. Eine Wahl gibt es nirgends. Damit steigt die PA durch Stufenanstiege nie, nur über den Grundwert. Ob Attic das so wollte, blieb zunächst offen.  
+*Umgesetzt in 1.9 (ab WICHTIG):* Teil 1 und Teil 3 fragen an dieser Stelle den Spieler, nur in Sternenschweif fehlt die Abfrage. Deshalb gilt es jetzt als Fehler. Von Hand wählt der Spieler Attacke oder Parade, die Automatik erhöht den niedrigeren Wert.  
 *Im Netz bekannt:* ja: im Netz gemeldet, bei der Rekonstruktion am Code bestätigt  
 
 **Nr. 373: Weitere Importfehler (toter Held, Kampfwerte)**  

@@ -20,7 +20,11 @@
  * - can_inc_spells ohne Aufrufe -> Schleifenzaehler in DX.
  * Originalfehler: lvl_inc_skill_auto setzt im Erfolgszweig tries = 0 und dann tries++ (statt incs++), die Grenze
  *   g_skill_max_incs greift dort also nie.
+ *   Bei Nahkampftalenten gibt add_skill_value den ungeraden Rest immer der Attacke, bei +1 steigt die Parade also nie
+ *   (Nr. 371; Teil 1 seg050 fragt bzw. gleicht aus, Teil 3 ch_skill_P1 fragt ebenfalls).
  */
+#include <stdlib.h>
+#include <string.h>
 #include "schweif.h"
 #include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
 #if FIX_PROBENLOG
@@ -35,6 +39,61 @@ static void stufenlog(struct hero far *h, signed short typ, signed short nr, sig
 
 	w[0] = typ; w[1] = nr; w[2] = alt; w[3] = wurf; w[4] = erg;
 	probenlog(8, h->name, 5, w);
+}
+
+/* Talent (Typ 1) mit sechstem Wert bei gelungenem Nahkampftalent: der Punkt geht auf 1 Attacke, 2 Parade */
+static void talentlog(struct hero far *h, signed short nr, signed short wurf, signed short seite)
+{
+	signed short w[6];
+
+	w[0] = 1; w[1] = nr; w[2] = get_skill_value(h, nr); w[3] = wurf; w[4] = w[2] < wurf; w[5] = seite;
+	probenlog(8, h->name, w[4] && nr <= TA_ZWEIHAENDER ? 6 : 5, w);
+}
+#endif
+
+#if FIX_0371
+/* Fix #371: ein Punkt im Nahkampftalent geht wie in der Schicksalsklinge auf Attacke oder Parade. Von Hand fragt das Spiel
+ * mit den aktuellen Werten (Abbruch fragt erneut), die Automatik erhoeht die Parade, wenn die Attacke hoeher ist, sonst
+ * die Attacke. Nur hier beim Stufenanstieg, add_skill_value bleibt wie im Original.
+ * Die eigenen Woerter entstehen Zeichen fuer Zeichen: kein neuer Text im Datensegment. */
+static char far *wort_attacke(char far *p)
+{
+	*p++ = 'A'; *p++ = 't'; *p++ = 't'; *p++ = 'a'; *p++ = 'c'; *p++ = 'k'; *p++ = 'e'; *p = '\0';
+	return p;
+}
+
+static char far *wort_parade(char far *p)
+{
+	*p++ = 'P'; *p++ = 'a'; *p++ = 'r'; *p++ = 'a'; *p++ = 'd'; *p++ = 'e'; *p = '\0';
+	return p;
+}
+
+/* 1 Attacke, 2 Parade */
+static signed short at_oder_pa(struct hero far *h, signed short id, signed short fragen)
+{
+	signed short r;
+	char far *p;
+
+	if (!fragen)
+		return h->at[id] > h->pa[id] ? 2 : 1;
+	strcpy(g_text_output_buf, g_ttx[id + 75]);	/* Talentname */
+	p = g_text_output_buf + strlen(g_text_output_buf);
+	*p++ = ':'; *p++ = ' ';
+	p = wort_attacke(p);
+	*p++ = ' '; *p++ = 'o'; *p++ = 'd'; *p++ = 'e'; *p++ = 'r'; *p++ = ' ';
+	p = wort_parade(p);
+	*p++ = ' '; *p++ = 's'; *p++ = 't'; *p++ = 'e'; *p++ = 'i'; *p++ = 'g'; *p++ = 'e'; *p++ = 'r'; *p++ = 'n';
+	*p++ = '?'; *p = '\0';
+	p = wort_attacke(g_text_output_buf + 100);
+	*p++ = '~';
+	itoa(h->at[id], p, 10);
+	p = wort_parade(g_text_output_buf + 150);
+	*p++ = '~';
+	itoa(h->pa[id], p, 10);
+	do {
+		r = dlg_choose(g_dialog, g_text_output_buf, 2, g_text_output_buf + 100, g_text_output_buf + 150);
+	} while (r != 1 && r != 2);
+	return r;
 }
 #endif
 
@@ -94,6 +153,9 @@ void Lvl::inc_skill(register signed short id)
 {
 	signed short max_incs;
 	signed short r;
+#if FIX_0371 || FIX_PROBENLOG
+	signed short seite = 1;		/* Original: der Punkt geht immer auf die Attacke */
+#endif
 
 	max_incs = g_skill_max_incs[id].max_incs;
 	if (g_inc_skills[id].incs >= max_incs) {
@@ -109,16 +171,29 @@ void Lvl::inc_skill(register signed short id)
 		r = random_interval(3, 18);
 	else
 		r = random_interval(2, 12);
-#if FIX_PROBENLOG
-	stufenlog(hero, 1, id, get_skill_value(hero, id), r, get_skill_value(hero, id) < r);
-#endif
 	if (get_skill_value(hero, id) < r) {
 		dlg_message(g_dialog, txt[61]);
+#if FIX_0371
+		if (id <= TA_ZWEIHAENDER)
+			seite = at_oder_pa(hero, id, 1);
+#endif
+#if FIX_PROBENLOG
+		talentlog(hero, id, r, seite);
+#endif
 		add_skill_value_w(hero, id, 1);
+#if FIX_0371
+		if (seite == 2) {
+			hero->at[id]--;
+			hero->pa[id]++;
+		}
+#endif
 		g_inc_skills[id].tries = 0;
 		g_inc_skills[id].incs++;
 		return;
 	}
+#if FIX_PROBENLOG
+	talentlog(hero, id, r, 0);
+#endif
 	dlg_message(g_dialog, txt[62]);
 	g_inc_skills[id].tries++;
 }
@@ -148,6 +223,9 @@ void Lvl::inc_skill_auto(register signed short id)
 	signed short r;
 	signed short max_incs;
 	signed short done;
+#if FIX_0371 || FIX_PROBENLOG
+	signed short seite = 1;		/* Original: der Punkt geht immer auf die Attacke */
+#endif
 
 	done = 0;
 	max_incs = g_skill_max_incs[id].max_incs;
@@ -166,11 +244,21 @@ void Lvl::inc_skill_auto(register signed short id)
 				r = random_interval(3, 18);
 			else
 				r = random_interval(2, 12);
+#if FIX_0371
+			if (id <= TA_ZWEIHAENDER)
+				seite = at_oder_pa(hero, id, 0);
+#endif
 #if FIX_PROBENLOG
-			stufenlog(hero, 1, id, get_skill_value(hero, id), r, get_skill_value(hero, id) < r);
+			talentlog(hero, id, r, seite);
 #endif
 			if (get_skill_value(hero, id) < r) {
 				add_skill_value_w(hero, id, 1);
+#if FIX_0371
+				if (seite == 2) {
+					hero->at[id]--;
+					hero->pa[id]++;
+				}
+#endif
 #if FIX_0002
 				/* Fix #2: Steigerungen zaehlen (incs), nicht tries */
 				g_inc_skills[id].tries = 0;

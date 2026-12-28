@@ -30,7 +30,8 @@
 #if FIX_PROBENLOG
 /* Probenlog: Krankheitsverlauf am Tag, Zeile Art 9 Typ 22 (Krankheit, Ereignis 1 Schaden / 2 Verschlimmerung /
  * 3 Dauer / 4 Wurf auf das Ende / 5 Todeswurf / 6 dauerhafter Frostschaden / 7 ueberstanden / 8 Dauerschaden am Ende
- * der Blauen Keuche / 9 Verlust durch Paralyse, dann drei Werte je nach Ereignis). Alle Wuerfe wie im Original,
+ * der Blauen Keuche / 9 Verlust durch Paralyse / 10 Schlachtfeldfieber: Beginn der Wirkung (Tag, KK-Verlust) /
+ * 11 Schlachtfeldfieber: Ende der Wirkung (Tag, KK zurueck), dann drei Werte je nach Ereignis). Alle Wuerfe wie im Original,
  * nur vorher in Variablen gezogen. */
 static void plog_verlauf(struct hero far *h, signed short ill, signed short ev, signed short a, signed short b, signed short c)
 {
@@ -288,6 +289,9 @@ void disease_effect(struct hero far *h)
 					dlg_message(g_dialog, g_text_output_buf);
 					h->set_ill_effect(ill);
 					change_attrib(h, ATTRIB_KK, -5);
+#if FIX_PROBENLOG
+					plog_verlauf(h, ill, 10, h->illness[ill].days, 5, 0);
+#endif
 				}
 				group_infect(g_group, 5, 5, h);
 #if FIX_PROBENLOG
@@ -300,6 +304,10 @@ void disease_effect(struct hero far *h)
 			}
 		}
 		if (!(signed char)h->dead && h->illness[ill].state == ILL_STATE_RECOVER) {
+#if FIX_PROBENLOG
+			if ((signed char)h->illness[ill].effect)
+				plog_verlauf(h, ill, 11, h->illness[ill].days, 5, 0);
+#endif
 			h->set_ill_days(ill, 0);
 			h->set_ill_state(ill, 0);
 			if ((signed char)h->illness[ill].effect) {

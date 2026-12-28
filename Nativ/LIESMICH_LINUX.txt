@@ -1,7 +1,14 @@
 ===========================================================================
 Das Schwarze Auge: Sternenschweif — Nativer Linux-Port (x86 / 32-Bit ELF)
-Version 1.0.2 (25.12.2026)
+Version 1.0.3 (28.12.2026)
 ===========================================================================
+
+NEU IN 1.0.3
+------------
+- Stand der Bugfix-Fassung 1.9. Beim Stufenanstieg waehlt man nach einem
+  gelungenen Nahkampftalent selbst zwischen Attacke und Parade (ab WICHTIG).
+- Der Probenlog zeigt beim Schlachtfeldfieber auch die Ansteckung nach dem
+  Kampf, den Beginn der Wirkung und die Genesung.
 
 NEU IN 1.0.2
 ------------

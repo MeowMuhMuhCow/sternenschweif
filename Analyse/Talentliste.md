@@ -46,7 +46,7 @@
   - Pro Stufenanstieg bekommt jeder Held **20 Talentsteigerungsversuche** (Magier 15, `g_lvl_skill_incs`); nicht verbrauchte bleiben erhalten. Zauberkundige bekommen zusätzlich Zauberversuche (Hexe und Druide 25, Magier 40, Elfen 20); Hexe, Druide und Magier dürfen bis zu 5 davon zwischen Talenten und Zaubern umschichten.
   - Jeder Versuch kostet einen Punkt. Pro Stufe darf ein Talent höchstens so oft steigen, wie „Steig./Stufe“ angibt (Kampf und Intuition 1, Wissen 3, alle anderen 2). Nach **drei Fehlversuchen** in Folge ist das Talent für diesen Aufstieg gesperrt. Höchstwert 18.
   - Der Wurf ist **gleichverteilt**: bei TaW bis 10 eine Zahl von 2 bis 12, ab TaW 11 von 3 bis 18. Die Steigerung gelingt, wenn der TaW kleiner ist.
-  - **Nahkampftalente:** `add_skill_value` verteilt eine Änderung halb auf Attacke, halb auf Parade, der ungerade Rest geht auf die Attacke. Ein Steigerungspunkt gibt darum **immer +1 Attacke und nie Parade**, auch im Profimodus gibt es keine Wahl (als Fehler Nr. 371 erfasst, im Patch nicht umgesetzt).
+  - **Nahkampftalente:** `add_skill_value` verteilt eine Änderung halb auf Attacke, halb auf Parade, der ungerade Rest geht auf die Attacke. Ein Steigerungspunkt gibt darum **immer +1 Attacke und nie Parade**, auch im Profimodus gibt es keine Wahl (Fehler Nr. 371, ab Version 1.9 in WICHTIG behoben: von Hand wählt man Attacke oder Parade, die Automatik erhöht den niedrigeren Wert).
   - **Anfängermodus** (und Wahl „automatisch“): Das Spiel geht bis zu sechsmal die Liste des Heldentyps aus `BSKILLS.DAT` durch (25 Einträge, siehe unten) und steigert jedes Talent, das unter dem Zielwert liegt, bis zu einem Erfolg. Übrige Versuche gehen auf zufällige Talente 1–51 (Waffenlos nie). Im Original zählt das automatische Steigern die Erfolge nicht mit; die Grenze je Stufe gilt dort nicht, und nach einem Erfolg stehen schon zwei weitere Fehlversuche bis zur Sperre aus (**Fix 2 W**: Grenze und Zähler wie im Profimodus).
 
 | TaW vorher | Chance pro Versuch |
@@ -242,7 +242,7 @@ Alchimie-Rezepte (`g_recipes`, Zuschlag der Alchimie-Probe und AE-Kosten):
   - Lowangen, Straßengespräch (`Quelle/Overlays/OVL101.CPP:talk_format`): misslingt Gassenwissen, werden die Gegner weniger (Hälfte + 1). Unklar, ob vertauscht.
   - Orkgefängnis, Schacht: die zweite Kletterprobe endet bei Gelingen und Misslingen im Fehlschlag.
   - Orkfestung: Lärmfelder ohne Wirkung; zwei Lärmfelder sind unerreichbare Doppel ((15,9) in Dungeon 7, (8,19) in Dungeon 8).
-  - Heilen Wunden würfelt zweimal (Nr. 117), Steigern von Kampftalenten gibt nur Attacke (Nr. 371): beide als Fehler erfasst, im Patch nicht geändert.
+  - Heilen Wunden würfelt zweimal (Nr. 117): als Fehler erfasst, im Patch nicht geändert. Steigern von Kampftalenten gibt nur Attacke (Nr. 371): ab Version 1.9 in WICHTIG behoben.
 - **Status:** im Code geprüft, im Spiel unbestätigt
 
 ---

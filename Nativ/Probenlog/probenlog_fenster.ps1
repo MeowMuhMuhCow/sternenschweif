@@ -42,6 +42,8 @@ function Krankheit([string]$name, $w) {
         7 { return "$wer${kr}: ganz überstanden" }
         8 { return "$wer$kr endet: KK −$c und LE-Maximum −$a dauerhaft → LE −$b" }
         9 { return "$wer${kr}: Verlust → GE −$a, KK −$b" }
+        10 { return "$wer$kr, Tag ${a}: die Wirkung beginnt → KK −$b" }
+        11 { return "$wer$kr, Tag ${a}: Genesung, die Wirkung endet → KK +$b" }
     }
     "$wer${kr}: Ereignis $ev"
 }
@@ -324,7 +326,8 @@ function Zeile([string]$roh) {
             if ($typ -eq 1) { $was = "$(Nm $TALENT $nr) (TaW $alt)" } else { $was = "$(Nm $ZAUBER $nr) (ZfW $alt)" }
             $ber = if ($alt -ge 11) { '3–18' } else { '2–12' }
             $t = "${name}: Stufenanstieg, ${was}: Steigerungswurf $($w[3]) ($ber), muss über $alt liegen"
-            if ($w[4]) { $t += " → gelungen, jetzt $($alt + 1)"; $farbe = 'Green' } else { $t += ' → misslungen'; $farbe = 'Red' }
+            $auf = if ($typ -eq 1 -and $w.Count -ge 6) { if ($w[5] -eq 1) { ', auf Attacke' } elseif ($w[5] -eq 2) { ', auf Parade' } else { '' } } else { '' }
+            if ($w[4]) { $t += " → gelungen, jetzt $($alt + 1)$auf"; $farbe = 'Green' } else { $t += ' → misslungen'; $farbe = 'Red' }
         } elseif ($typ -eq 3) { $t = "${name}: Stufenanstieg, $(Nm $EIG $nr) +1 ($alt → $($alt + 1))" }
         elseif ($typ -eq 4 -and $w.Count -ge 7) {
             $e = Nm $EIG $nr

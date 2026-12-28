@@ -81,6 +81,8 @@ function krankheitText(name, w) {
   if (ev === 7) return `${wer}${kr}: ganz überstanden`;
   if (ev === 8) return `${wer}${kr} endet: KK −${c} und LE-Maximum −${a} dauerhaft → LE −${b}`;
   if (ev === 9) return `${wer}${kr}: Verlust → GE −${a}, KK −${b}`;
+  if (ev === 10) return `${wer}${kr}, Tag ${a}: die Wirkung beginnt → KK −${b}`;
+  if (ev === 11) return `${wer}${kr}, Tag ${a}: Genesung, die Wirkung endet → KK +${b}`;
   return `${wer}${kr}: Ereignis ${ev}`;
 }
 function trefferHeld(name, w) {
@@ -340,7 +342,7 @@ function lies(text) {
     } else if (art === 8 && w.length >= 5) {
       vor = null; const [typ, nr, alt] = w; let titel, wu = '', ok = null, erg = '';
       if (typ === 1 || typ === 2) { titel = (typ === 1 ? `${nm(D.TALENT, nr)} (TaW ${alt})` : `${nm(D.ZAUBER, nr)} (ZfW ${alt})`);
-        wu = `${w[3]} (${alt >= 11 ? '3–18' : '2–12'}) gegen ${alt}`; ok = !!w[4]; erg = w[4] ? `gelungen, jetzt ${alt + 1}` : 'misslungen'; }
+        wu = `${w[3]} (${alt >= 11 ? '3–18' : '2–12'}) gegen ${alt}`; ok = !!w[4]; erg = w[4] ? `gelungen, jetzt ${alt + 1}${typ === 1 && w.length >= 6 ? (['', ', auf Attacke', ', auf Parade'][w[5]] || '') : ''}` : 'misslungen'; }
       else if (typ === 3) { titel = `${nm(D.EIG, nr)} +1`; erg = `${alt} → ${alt + 1}`; }
       else if (typ === 4 && w.length >= 7) { const e = nm(D.EIG, nr); titel = `${e} senken (${e} ${alt})`; wu = `W20: ${w[3]}, ${w[4]}, ${w[5]} (einer ≤ ${alt})`;
         ok = !!w[6]; erg = w[6] ? `gelungen, jetzt ${alt - 1}` : 'misslungen'; }

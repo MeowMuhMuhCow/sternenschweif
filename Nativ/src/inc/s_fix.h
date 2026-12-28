@@ -272,7 +272,7 @@
  * FIX_0368   wichtig  mittel    ja      ja         Hesinde-Statue als AP-Quelle
  * FIX_0369   wichtig  kritisch  ja      ja         Kraeuterwirkungen verfallen nicht, Werte kippen
  * FIX_0370   wichtig  mittel    ja      ja         Kraeutersuche ueber "Alte Einstellungen" ohne Malus
- * FIX_0371   wichtig  mittel    -       nein       Stufenanstieg: Kampftalent steigert immer die Attacke
+ * FIX_0371   wichtig  mittel    -       ja         Stufenanstieg: Kampftalent steigert immer die Attacke (1.9)
  * FIX_0372   alles    egal      -       ja         Nichtzauberer bekommen Zaubersteigerungen angeboten
  * FIX_0373   wichtig  mittel    -       nein       Weitere Importfehler (toter Held, Kampfwerte)
  * FIX_0374   wichtig  mittel    ja      ja         Markthalle Lowangen: Ereignis bleibt haengen

@@ -1091,6 +1091,8 @@
       if (ev === 7) return `${wer}${kr}: ganz überstanden`;
       if (ev === 8) return `${wer}${kr} endet: KK −${c} und LE-Maximum −${a} dauerhaft → LE −${b}`;
       if (ev === 9) return `${wer}${kr}: Verlust → GE −${a}, KK −${b}`;
+      if (ev === 10) return `${wer}${kr}, Tag ${a}: die Wirkung beginnt → KK −${b}`;
+      if (ev === 11) return `${wer}${kr}, Tag ${a}: Genesung, die Wirkung endet → KK +${b}`;
       return `${wer}${kr}: Ereignis ${ev}`;
     }
     function trefferHeld(name, w) {
@@ -1392,7 +1394,7 @@
                     titel = typ === 1 ? `${tabName(PROBEN_STAMMDATEN.TALENT, nr)} (TaW ${alt})` : `${tabName(PROBEN_STAMMDATEN.ZAUBER, nr)} (ZfW ${alt})`;
                     wu = `${w[3]} (${alt >= 11 ? '3–18' : '2–12'}) gegen ${alt}`;
                     ok = Boolean(w[4]);
-                    erg = w[4] ? `gelungen, jetzt ${alt + 1}` : 'misslungen';
+                    erg = w[4] ? `gelungen, jetzt ${alt + 1}${typ === 1 && w.length >= 6 ? (['', ', auf Attacke', ', auf Parade'][w[5]] || '') : ''}` : 'misslungen';
                 } else if (typ === 3) {
                     titel = `${tabName(PROBEN_STAMMDATEN.EIG, nr)} +1`;
                     erg = `${alt} → ${alt + 1}`;

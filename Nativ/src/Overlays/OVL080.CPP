@@ -31,6 +31,7 @@
  * - set_asleep steht unten -> far call aus fight_end_heroes (TLINK macht nop/push cs/call near daraus).
  */
 #include "schweif.h"
+#include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
 
 signed short count_heroes_except(struct group far *g, struct hero far *ex)
 {
@@ -114,6 +115,9 @@ void fight_end_heroes(struct group far *g)
 	struct hero far *h;
 	struct hero far *worst;		/* am schwersten verwundeter Held */
 	register signed short i;
+#if FIX_PROBENLOG
+	signed short w[5];
+#endif
 
 	min_le = 10000;
 	worst = 0;
@@ -137,8 +141,22 @@ void fight_end_heroes(struct group far *g)
 			}
 		}
 	}
+#if FIX_PROBENLOG
+	/* Probenlog: Schlachtfeldfieber nach dem Kampf, Zeile Art 9 Typ 9 wie in O074. Der W100 faellt wie im Original immer,
+	 * geschrieben wird nur bei einem verwundeten Helden (kleiner als 5 = hoechstens 4) */
+	w[0] = 9; w[1] = ILLNESS_SCHLACHTFELDFIEBER; w[3] = 4;
+	w[2] = random_schweif(100);
+	if (worst) {
+		w[4] = worst->illness[ILLNESS_SCHLACHTFELDFIEBER].state;
+		if (w[2] < 5)
+			hero_get_ill(worst, ILLNESS_SCHLACHTFELDFIEBER);
+		w[4] = (w[4] != ILL_STATE_SICK && worst->illness[ILLNESS_SCHLACHTFELDFIEBER].state == ILL_STATE_SICK);
+		probenlog(9, worst->name, 5, w);
+	}
+#else
 	if (random_schweif(100) < 5 && worst)
 		hero_get_ill(worst, ILLNESS_SCHLACHTFELDFIEBER);
+#endif
 	for (i = 0, h = g_heroes; i <= 6; i++, h++) {
 		if (h->type != 0 && !group_has_hero(g, h)) {
 			h->tied = 0;

@@ -60,7 +60,8 @@ def stufe(name, w):
     if typ in (1, 2):
         was = f'{nm(TALENT, nr)} (TaW {alt})' if typ == 1 else f'{nm(ZAUBER, nr)} (ZfW {alt})'
         t = f'{name}: Stufenanstieg, {was}: Steigerungswurf {w[3]} ({"3–18" if alt >= 11 else "2–12"}), muss über {alt} liegen'
-        return t + (f' → gelungen, jetzt {alt + 1}' if w[4] else ' → misslungen')
+        auf = {1: ', auf Attacke', 2: ', auf Parade'}.get(w[5], '') if typ == 1 and len(w) >= 6 else ''
+        return t + (f' → gelungen, jetzt {alt + 1}{auf}' if w[4] else ' → misslungen')
     if typ == 3:
         return f'{name}: Stufenanstieg, {nm(EIG, nr)} +1 ({alt} → {alt + 1})'
     if typ == 4 and len(w) >= 7:
@@ -396,6 +397,10 @@ def krankheit(name, w):
         return f'{wer}{kr} endet: KK −{c} und LE-Maximum −{a} dauerhaft → LE −{b}'
     if ev == 9:
         return f'{wer}{kr}: Verlust → GE −{a}, KK −{b}'
+    if ev == 10:
+        return f'{wer}{kr}, Tag {a}: die Wirkung beginnt → KK −{b}'
+    if ev == 11:
+        return f'{wer}{kr}, Tag {a}: Genesung, die Wirkung endet → KK +{b}'
     return f'{wer}{kr}: Ereignis {ev}'
 
 

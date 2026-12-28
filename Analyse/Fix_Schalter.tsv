@@ -261,7 +261,7 @@ nr	schalter	titel	kategorie	exploit	stufe	umgesetzt	grund	dateien
 368	FIX_0368	Hesinde-Statue als AP-Quelle	mittel	ja	wichtig	ja		OVL132.CPP
 369	FIX_0369	Kräuterwirkungen verfallen nicht, Werte kippen	kritisch	ja	wichtig	ja		SEG002.C
 370	FIX_0370	Kräutersuche über „Alte Einstellungen“ ohne Malus	mittel	ja	wichtig	ja		OVL071.CPP
-371	FIX_0371	Stufenanstieg: Kampftalent steigert immer die Attacke	mittel	nein	wichtig	nein	unsicher - ob AT oder PA steigen soll, ist eine Regelfrage (DSA: Spielerwahl); eine Abfrage waere neue Bedienung, eine feste Verteilung eine Spielaenderung	
+371	FIX_0371	Stufenanstieg: Kampftalent steigert immer die Attacke	mittel	nein	wichtig	ja	Teil 1 und Teil 3 fragen an dieser Stelle den Spieler. Von Hand waehlt er Attacke oder Parade, die Automatik erhoeht den niedrigeren Wert (bei Gleichstand die Attacke)	OVL087.CPP
 372	FIX_0372	Nichtzauberer bekommen Zaubersteigerungen angeboten	egal	nein	alles	ja		OVL167.CPP
 373	FIX_0373	Weitere Importfehler (toter Held, Kampfwerte)	mittel	nein	wichtig	nein	unsicher - tote Helden und Kampfwerte beim DSA-1-Import; die Neuberechnung von RS/BE und AT/PA aus der Ausruestung braucht Funktionen, die der Import nicht kennt; ohne DSA-1-Spielstand nicht pruefbar	
 374	FIX_0374	Markthalle Lowangen: Ereignis bleibt hängen	mittel	ja	wichtig	ja		OVL184.CPP

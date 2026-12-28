@@ -1,5 +1,7 @@
 # Probenlog im Vergleich mit Schicksalsklinge
 
+Nachtrag 28.12.2026 für 1.9. Sternenschweif protokolliert auch die Ansteckung mit Schlachtfeldfieber nach dem Kampf (O080, 9/9) sowie Beginn und Ende seiner Wirkung (O081, 9/22 mit Ereignis 10 und 11). Bei einem gelungenen Nahkampftalent nennt 8/1 zusätzlich Attacke oder Parade.
+
 Nachtrag 20.12.2026 für 1.8. In der Schicksalsklinge zeigt seg035.c die verteilten AP im Spiel. Sternenschweif protokolliert in O143 bei der Verteilung die Kampfnummer, die gerundete Summe, die Zahl der Empfänger und den Einzelbetrag als 9/38 im Filter Kampf.
 
 Vergleich und Stellenindex vom 19.12.2026. Links steht Schicksalsklinge 1.5s, rechts Sternenschweif 1.6 und 1.7. Die Zahl vor dem Schrägstrich ist die CSV-Art, die dahinter ihr Untertyp. S bezeichnet eine Datei segNNN.c, O ein Overlay. Die Übersicht folgt den Schreibern und ihren Hilfsfunktionen. Der Stellenindex darunter nennt die Zeilen der Aufrufe einschließlich der Hilfsfunktionen. Die ursprünglichen Spiele haben keine Probenlog-Zeilen der Art 2.
@@ -12,7 +14,7 @@ Vergleich und Stellenindex vom 19.12.2026. Links steht Schicksalsklinge 1.5s, re
 | 5 | Heldenzauber S098 | O091 | auch Blitz und Spurlos in ALLES | Die zwei neuen Proben laufen über dieselbe Routine |
 | 6 | Attacke S042, S043 | O158–161 | gleich | Einschließlich freier Gegenschläge, Richtung 3 und 4 |
 | 7 | Parade S042, S043 | O158–161 | gleich | Held, Gegner und Kampf unter Gegnern |
-| 8/1, 2 | Talent und Zauber S050 | O086, O087 | gleich | Steigerungswurf mit altem Wert |
+| 8/1, 2 | Talent und Zauber S050 | O086, O087 | seit 1.9 mit Attacke oder Parade | Steigerungswurf mit altem Wert |
 | 8/3, 4 | Positive und negative Eigenschaften S050 | O086, O087 | gleich | Einschließlich der drei W20 |
 | 8/5, 6 | LE und AE-Tausch S050, Sonderfall S095 | O086, O087 | gleich | Harikas eigener Aufstieg existiert hier nicht |
 | 9/1 | Gegnerzahl mit oder ohne Obergrenze S032 | O022 nur mit Grenze | 9/1 mit Grenze, 9/31 ohne | ID und Listenzahl auch für Ereigniskämpfe |
@@ -23,7 +25,7 @@ Vergleich und Stellenindex vom 19.12.2026. Links steht Schicksalsklinge 1.5s, re
 | 9/6 | Totenschiff S063 | fehlt | entfällt | Keine solche Zufallsbegegnung auf der Schiffsreise O183 |
 | 9/7 | Krakenmolch S063 | fehlt | entfällt | Kein entsprechender Seeangriff in O183 |
 | 9/8 | Piraten S063 | fehlt | entfällt | Kein Piratenwurf der Schiffspassage in O183 |
-| 9/9 | Ansteckung S047, S119 | O074, O200 | gleich | Krankheit, W100, Grenze und Ergebnis |
+| 9/9 | Ansteckung S047, S119 | O074, O200 | seit 1.9 auch O080 | Krankheit, W100, Grenze und Ergebnis |
 | 9/10 | Gardianum S099 | O233 | zusätzlich 9/35 | Hier persönlicher Schild, dort Gruppenwert |
 | 9/11 | Grube und Sturz im Dunkeln S075, S076 | 9/24 O200 | gleich | Bei der Grube in O268 gibt es keinen Wurf über die Anzahl Stürzender wie in Teil 1. Schaden je Held |
 | 9/12 | Begegnung und Kampfwurf S117 | O212 | W60 mit Ergebnis, dazu 9/33 | Gelände und Gegnerzahl bestimmen das Ergebnis, kein zusätzlicher W100 gegen 33 |
@@ -36,7 +38,7 @@ Vergleich und Stellenindex vom 19.12.2026. Links steht Schicksalsklinge 1.5s, re
 | 9/19 | Tür aufbrechen S047 | O108 | gleich | Einzelne KK statt der Gruppenrechnung aus Teil 1 |
 | 9/20 | Erdrutsch S111 | fehlt | entfällt | Strecke Ottarje–Orvil mit Seilberechnung fehlt. Sonst Ereignisschaden 9/24 |
 | 9/21 | Krakenmolch-Ablauf S117 | fehlt | entfällt | Ohne Seeangriff kein Tentakel- oder Befreiungswurf |
-| 9/22 | Verlauf 1 bis 9 S119 | O081 | gleich | Tagesfolgen bis Genesung, Verschlimmerung oder Tod |
+| 9/22 | Verlauf 1 bis 9 S119 | O081 | seit 1.9 auch 10 und 11 | Tagesfolgen bis Genesung, Verschlimmerung oder Tod |
 | 9/23 | Göttergunst S002, S061, S062, S069, S070, S077, S080, S082, S084, S087, S110, S112 | 16 Overlays | gleich | Anlass und Alt-/Neuwert je Gott, andere Orte und Anlässe |
 | 10 | Gegnerzauber S102 | O192 und 9/16 | zusätzlich 9/35 O194 | Probe und Ziel sowie Wirkung, AE und ggf. Schild |
 
@@ -106,9 +108,10 @@ Zusätzlich hat Sternenschweif 9/24 bis 30 für Gruppenschaden, Tempelwunder, He
 | OVL074.CPP | `probenlog` 249, 367 |
 | OVL076.CPP | `probenlog` 224, 260, 352, 372 |
 | OVL079.CPP | `probenlog` 370 |
-| OVL081.CPP | `plog_verlauf` 35, 68, 77, 113, 116, 137, 142, 183, 186, 203, 228, 248, 273, 295, 318, 334, 370, 381, 428 · `probenlog` 40 |
+| OVL080.CPP | `probenlog` 154 |
+| OVL081.CPP | `plog_verlauf` 36, 69, 78, 114, 117, 138, 143, 184, 187, 204, 229, 249, 274, 293, 299, 309, 326, 342, 378, 389, 436 · `probenlog` 41 |
 | OVL086.CPP | `stufenlog` 51, 181, 195, 281, 309 · `probenlog` 57, 232, 259 |
-| OVL087.CPP | `stufenlog` 31, 80, 113, 170, 229 · `probenlog` 37 |
+| OVL087.CPP | `stufenlog` 35, 139, 317 · `talentlog` 45, 181, 195, 252 · `probenlog` 41, 50 |
 | OVL091.CPP | `probenlog` 287 |
 | OVL108.CPP | `probenlog` 242 |
 | OVL113.CPP | `plog_gunst` 53, 246, 259, 269, 346, 359, 369 · `probenlog` 60 |

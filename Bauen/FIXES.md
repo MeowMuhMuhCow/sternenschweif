@@ -1,6 +1,6 @@
 # Fehlerbehebungen per Schalter (FIXES)
 
-Stand: 20.12.2026 (1.8, Ergänzungen ab 379 von Hand, Tabelle zuerst 19.10.2026). Quelle der Tabelle: `abschluss/fix_schalter.tsv` (erzeugt von `tools/mkfix.py` aus
+Stand: 28.12.2026 (1.9, Ergänzungen ab 379 von Hand, Tabelle zuerst 19.10.2026). Quelle der Tabelle: `abschluss/fix_schalter.tsv` (erzeugt von `tools/mkfix.py` aus
 `abschluss/fehler_raster.tsv`, `abschluss/fehler_liste.tsv` und `abschluss/fix_titel.tsv`).
 
 **Stufen:** `FIX_BUGS=1` („wichtig“) schaltet alle Behebungen der Kategorien *kritisch* und *mittel* ein,
@@ -15,7 +15,7 @@ Kommentare an den `#if FIX_nnnn`-Stellen im Code, „Grund“ erklärt Teilumset
 
 | Stufe | ja | teilweise | nein | kein Fehler |
 |---|---|---|---|---|
-| wichtig | 96 | 17 | 9 | – |
+| wichtig | 97 | 17 | 8 | – |
 | alles | 110 | 13 | 24 | – |
 | – (kein Fehler/gewollt) | – | – | – | 10 |
 
@@ -24,6 +24,8 @@ Nr. 6 und Nr. 212 sind dieselbe Stelle (`FIX_0006` folgt `FIX_0212`). Nr. 20 und
 **Nr. 352–376** (am Code bestätigte Spielermeldungen, `abschluss/fehler_netz_geprueft.tsv`) kamen während dieser Runde dazu. Sie waren beim Abschluss
 schon eingebaut und sind in beiden Fix-EXEs enthalten (Standardbau weiter bytegleich, fixcheck und Startprobe in Ordnung), aber nur in der Cloud ohne Spieldaten
 geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab (`-DFIX_0352=0` usw.). Was davon nicht umgesetzt ist (nächste Runde bzw. mit Grund), steht in der Spalte „umgesetzt“.
+
+**Version 1.9** setzt Nr. 371 um (OVL087). Der Stufenanstieg fragt nach Attacke oder Parade, `add_skill_value` und die übrigen Aufrufer sind unverändert. Alle Logfassungen melden die Ansteckung mit Schlachtfeldfieber nach dem Kampf (OVL080) sowie Beginn und Ende der Wirkung (OVL081).
 
 **Version 1.8** berücksichtigt bei Nr. 188 auch die Zustandsprüfung und die Wiederholung. Bei gewürfelten Zufallskämpfen maximiert TEST die Gegnerzahl. Alle Logfassungen melden die verteilten Kampf-AP.
 
@@ -301,7 +303,7 @@ geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab 
 | 368 | Hesinde-Statue als AP-Quelle | mittel | ja | wichtig | ja | 20 AP je Held nur nach einem Opfer (Merker gesetzt), nicht bei jeder Ablehnung | OVL132.CPP |
 | 369 | Kräuterwirkungen verfallen nicht, Werte kippen | kritisch | ja | wichtig | ja | Wirkung von Platz 0 auch im Heldenbogen (g_dialog_depth != 0) wirklich zuruecknehmen | SEG002.C |
 | 370 | Kräutersuche über „Alte Einstellungen“ ohne Malus | mittel | ja | wichtig | ja | 1-Bit-Merker setzen statt +1; 1-Bit-Merker setzen statt +1 (1 + 1 ergab 0) | OVL071.CPP |
-| 371 | Stufenanstieg: Kampftalent steigert immer die Attacke | mittel | nein | wichtig | nein | unsicher - ob AT oder PA steigen soll, ist eine Regelfrage (DSA: Spielerwahl); eine Abfrage waere neue Bedienung, eine feste Verteilung eine Spielaenderung |  |
+| 371 | Stufenanstieg: Kampftalent steigert immer die Attacke | mittel | nein | wichtig | ja | Teil 1 und Teil 3 fragen an dieser Stelle den Spieler. Von Hand waehlt er Attacke oder Parade, die Automatik erhoeht den niedrigeren Wert (bei Gleichstand die Attacke) | OVL087.CPP |
 | 372 | Nichtzauberer bekommen Zaubersteigerungen angeboten | egal | nein | alles | ja | Zaubersteigerungen eines vorher gewaehlten Zaubertyps zuruecksetzen | OVL167.CPP |
 | 373 | Weitere Importfehler (toter Held, Kampfwerte) | mittel | nein | wichtig | nein | unsicher - tote Helden und Kampfwerte beim DSA-1-Import; die Neuberechnung von RS/BE und AT/PA aus der Ausruestung braucht Funktionen, die der Import nicht kennt; ohne DSA-1-Spielstand nicht pruefbar |  |
 | 374 | Markthalle Lowangen: Ereignis bleibt hängen | mittel | ja | wichtig | ja | Merker nach dem Kampf zuruecksetzen (bei leerem Kampf laeuft fight_finish nicht und der naechste Kampf endet sonst mit Bettlerflucht) | OVL184.CPP |
