@@ -1,5 +1,7 @@
 # Probenlog im Vergleich mit Schicksalsklinge
 
+Nachtrag 31.12.2026 für 1.10. Bei Kämpfen in Dungeons nennt Sternenschweif zusätzlich Dungeon, Feld (x,y) und jede Gegnergruppe mit Anzahl (O022, 9/39). Teil 1 zeigt an dieser Stelle weiter nur Kampfname und Gegnerzahl.
+
 Nachtrag 28.12.2026 für 1.9. Sternenschweif protokolliert auch die Ansteckung mit Schlachtfeldfieber nach dem Kampf (O080, 9/9) sowie Beginn und Ende seiner Wirkung (O081, 9/22 mit Ereignis 10 und 11). Bei einem gelungenen Nahkampftalent nennt 8/1 zusätzlich Attacke oder Parade.
 
 Nachtrag 20.12.2026 für 1.8. In der Schicksalsklinge zeigt seg035.c die verteilten AP im Spiel. Sternenschweif protokolliert in O143 bei der Verteilung die Kampfnummer, die gerundete Summe, die Zahl der Empfänger und den Einzelbetrag als 9/38 im Filter Kampf.
@@ -96,7 +98,7 @@ Zusätzlich hat Sternenschweif 9/24 bis 30 für Gruppenschaden, Tempelwunder, He
 | OVL006.CPP | `probenlog` 501 |
 | OVL007.C | `plog_gunst` 40, 349, 359 · `probenlog` 47 |
 | OVL014.CPP | `probenlog` 311 |
-| OVL022.CPP | `probenlog` 78, 92 |
+| OVL022.CPP | `probenlog` 82, 89, 103 |
 | OVL031.CPP | `plog_gunst` 44, 649, 663, 675 · `probenlog` 51 |
 | OVL033.CPP | `plog_gunst` 36, 73 · `probenlog` 43, 89 |
 | OVL044.CPP | `plog_gunst` 35, 196 · `probenlog` 42 |
@@ -104,15 +106,15 @@ Zusätzlich hat Sternenschweif 9/24 bis 30 für Gruppenschaden, Tempelwunder, He
 | OVL064.CPP | `plog_gunst` 41, 306, 318, 372 · `probenlog` 48 |
 | OVL065.CPP | `plog_gunst` 53, 270 · `probenlog` 60 |
 | OVL067.CPP | `PLOG_CHANCE` 85, 223 · `probenlog` 238 |
-| OVL072.CPP | `probenlog` 266, 543 |
+| OVL072.CPP | `probenlog` 266, 550 |
 | OVL074.CPP | `probenlog` 249, 367 |
 | OVL076.CPP | `probenlog` 224, 260, 352, 372 |
-| OVL079.CPP | `probenlog` 370 |
+| OVL079.CPP | `probenlog` 388 |
 | OVL080.CPP | `probenlog` 154 |
 | OVL081.CPP | `plog_verlauf` 36, 69, 78, 114, 117, 138, 143, 184, 187, 204, 229, 249, 274, 293, 299, 309, 326, 342, 378, 389, 436 · `probenlog` 41 |
 | OVL086.CPP | `stufenlog` 51, 181, 195, 281, 309 · `probenlog` 57, 232, 259 |
 | OVL087.CPP | `stufenlog` 35, 139, 317 · `talentlog` 45, 181, 195, 252 · `probenlog` 41, 50 |
-| OVL091.CPP | `probenlog` 287 |
+| OVL091.CPP | `probenlog` 293 |
 | OVL108.CPP | `probenlog` 242 |
 | OVL113.CPP | `plog_gunst` 53, 246, 259, 269, 346, 359, 369 · `probenlog` 60 |
 | OVL114.CPP | `PLOG_CHANCE` 310, 531 |

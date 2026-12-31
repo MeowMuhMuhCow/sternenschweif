@@ -14217,7 +14217,7 @@
   "ausloeser": [
    {
     "art": "Dungeon",
-    "ort": "Altsvellt-Sumpf (Dungeon 4), Feld (8,30) oder (8,29)",
+    "ort": "Altsvellt-Sumpf (Dungeon 4), Feld (30,8) oder (29,8)",
     "bedingung": "nur bei Eolan-Zustand 2; bis zum Sieg bei jedem Betreten",
     "codestelle": "Quelle/Overlays/OVL195.CPP:dng04_handler",
     "fixe": []
@@ -15983,7 +15983,7 @@
   "ausloeser": [
    {
     "art": "Dungeon",
-    "ort": "Binge (Dungeon 11), Hebel (Ereignistyp 0x66, nicht der Hebel auf Feld 13,6)",
+    "ort": "Binge (Dungeon 11), Hebel (Ereignistyp 0x66, nicht der Hebel auf Feld (6,13))",
     "bedingung": "Hebel umlegen: der Boden gibt nach, Schaden, dann Kampf",
     "codestelle": "Quelle/Overlays/OVL062.CPP:dng11_lever_floor",
     "fixe": []
@@ -16078,7 +16078,7 @@
   "ausloeser": [
    {
     "art": "Dungeon",
-    "ort": "Gewölbe unter Tjolmar (Dungeon 1), Feld (6,1)",
+    "ort": "Gewölbe unter Tjolmar (Dungeon 1), Feld (1,6)",
     "bedingung": "Troll auf der Truhe; bis zum Sieg bei jedem Betreten",
     "codestelle": "Quelle/Overlays/OVL132.CPP:dng01_handler",
     "fixe": []

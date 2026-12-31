@@ -294,3 +294,24 @@ Spielermeldungen aus Foren, die bei der Rekonstruktion zunächst fehlten. Vollst
 | 376 | Spieltext BLUT3.LTX[13] | Textfehler „Rechstschritt“ (sicher) | Ein Truhentext in den Blutzinnen schreibt „Rechstschritt“. | niedrig |
 | 377 | O237 spell_visibili; O018 Fight::run Z. 249 | Visibili wirkt nur auf den Zaubernden (sicher) | Nur der Zaubernde wird unsichtbar, der Kampf entfällt nur bei einem Einzelhelden. Das Lösungsbuch zur Schicksalsklinge: „macht die Gruppe unsichtbar“. Fix 377 (Version 1.1) | mittel |
 | 378 | O233 Cast::spell_gardianum; O194 mon_spell_fulminictus/ignifaxius; O080 | Gardianum schützt nicht (sicher) | hero->gardianum (AE + Stufe) wird geschrieben und nach dem Kampf genullt, aber nie gelesen. Fix 378 (Version 1.1) | mittel |
+
+## Nachtrag: Hinweise aus dem Crystals-Forum, ab Nr. 388 (Version 1.10)
+
+| Nr | Stelle | Fehler | Folge für den Spieler | Schwere |
+|---|---|---|---|---|
+| 388 | O091 test_spell | Zauber auf das hintere Feld eines großen Gegners (sicher) | Klickt man bei einem Gegner, der zwei Felder belegt (Tiger, Wolf, Hund), das hintere Feld an, nimmt das Spiel statt seiner Magieresistenz einen Zufallswert aus dem Speicher. Der Zauber ist dann viel zu leicht oder unmöglich. | mittel |
+| 389 | O062 dng11_kobold_gift | Kobold: Geschenk lässt sich nicht abbrechen (sicher) | Verspricht man dem Kobold in der Binge ein Geschenk, lässt sich die Auswahl nicht abbrechen. Trägt niemand etwas, hängt das Spiel. | mittel |
+| 390 | O059 binge_wall_hole | Rattenloch: Edelstein weg bei vollem Rucksack (sicher) | Greift ein Held mit vollem Rucksack in das Loch in der Wand, ist der Edelstein ohne Meldung verloren. | mittel |
+| 391 | O072 camp_rest | Lager: Wache vom letzten Mal senkt die Überfallgefahr (sicher) | Hat man einmal Wachen eingeteilt, bleibt die Gefahr eines Überfalls auch in späteren Lagern ohne Wache bei 15 statt 25 %. | egal |
+| 392 | O071 | Lager: alter Jäger bleibt eingeteilt (sicher) | Teilt man im neuen Lager einen anderen Helden zur Jagd ein, bleibt der Jäger vom letzten Lager zusätzlich stehen. | egal |
+| 393 | O082 rabies_effect | Tollwut: Beruhigen und Sanftmut (sicher) | Beim Tollwutanfall muss der Kranke selbst mitwürfeln, ein misslungener Sanftmut zählt trotzdem als Erfolg, und wer nicht zaubern kann, vertut den Versuch. | mittel |
+| 394 | O129 dragon_claw | Drachenklaue: Sanftmut vom falschen Helden (sicher) | Wer sich an der Drachenklaue festklammert, soll mit Sanftmut beruhigt werden. Das Spiel fragt nach dem Zauberer, prüft aber die Werte des Finders. | mittel |
+| 395 | O155 fig_menu_spell | Skelettarius auf tote Verbündete (sicher) | Ein Gegner, der auf der Seite der Helden gekämpft hat und dabei gefallen ist, lässt sich nicht mit Skelettarius wieder aufrichten. | mittel |
+| 396 | O128 fight_hero_turn | Blitz dich find auf fliehende Helden (sicher) | Ein geblendeter Gegner verliert seine Züge auch auf der Flucht. Ein fliehender Held läuft trotz Blendung weiter. | egal |
+| 397 | S002 add_effect | Eigenschaften fallen unter 0 (sicher) | Befristete Abzüge senken Eigenschaften unter 0. Nach vielen Abzügen springt der Wert sogar auf über 100. | mittel |
+| 398 | O079 | Schneidzahn trifft immer (sicher, Exploit) | Der geworfene Schneidzahn trifft ohne Probe. Ihm fehlt die Tabelle für die Entfernung. | mittel |
+| 399 | O217 travel_reverse | Umkehren kurz vor dem Ziel überspringt den Rückweg (sicher) | Kehrt man auf den letzten Metern eines Weges um, steht die Gruppe sofort wieder am Ausgangsort. Die Tage für den Rückweg fehlen. | mittel |
+| 400 | O218 route_plan | Routenplanung springt an den Anfang (sicher) | Endet eine Planung in einer Sackgasse oder will man ab der letzten Auswahl neu planen, springt das Spiel bei Orten mit mehreren Toren ganz an den Anfang der Reise. | mittel |
+| 401 | O022 | Gegner stehen halb außerhalb des Kampffelds (sicher) | In acht Kämpfen stehen einzelne Gegner beim Start auf den Fluchtfeldern am rechten Rand. | egal |
+| 402 | O152 test_foe_melee_attack | Nahkampftreffer über das ganze Feld (sicher) | Ein Gegner am oberen Rand des Kampffelds kann einen weit entfernten Helden im Nahkampf treffen. | mittel |
+| 403 | O179 inn_conv_callback | Antwort zur Mühle in Gashok verschwindet sofort (sicher) | Fragt man in den Herbergen von Gashok nach der Mühle, ist die Antwort nach einem Augenblick wieder weg. | mittel |

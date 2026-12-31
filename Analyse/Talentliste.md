@@ -5,7 +5,7 @@
 > **Stand:** Bugfix-Fassung 1.5 (11.12.2026) zur deutschen GOG-Fassung C1.02. Alle Angaben gelten für das Originalverhalten. Wo ein Fix des Patches etwas ändert, steht die Fix-Nummer dabei, mit Stufe W (in WICHTIG und ALLES) oder A (nur in ALLES); Liste aller Fixes: `BUGFIXES.md`.
 
 - **Grundlage:** Quelltext `Quelle/` (Talentprobe `Quelle/Overlays/OVL076.CPP:test_skill`, alle Aufrufe von `test_skill`, `count_failed_skill` und `bargain`, dazu die Heldenwahl über `get_best_hero_skill`/`get_worst_hero_skill`), die Tabellen im Datensegment (`g_skill_attribs`, `g_skills_index`, Lager-, Schloss-, Gift- und Krankheitstabellen) und die Spieldatei `BSKILLS.DAT` (automatisches Steigern). Wege- und Ortsnummern sind die Nummern im Code (`tevent_NNN` = Weg NNN, `place_event_NNN` = Ort NNN); Ortsnamen der Wege ließen sich aus dem Code nicht sicher zuordnen.
-- **Felder in Dungeons:** als (x,y) wie im Code (Position 0xYYXX: x = Spalte im niederwertigen, y = Zeile im höherwertigen Byte).
+- **Felder in Dungeons:** als (x,y) wie auf der Karte im Spiel (im Code Position 0xXXYY: x im höherwertigen, y im niederwertigen Byte). Bis Fassung 1.9 standen x und y hier vertauscht.
 - **Prüfstand:** Jede Angabe unter „Im Code“ wurde gegen die genannte Codestelle nachgelesen („Status: im Code geprüft“). „Im Spiel bestätigt“ setzen wir erst, wenn Spieler es im Spiel nachgeprüft haben.
 
 ## Inhaltsverzeichnis
@@ -202,7 +202,7 @@ Alchimie-Rezepte (`g_recipes`, Zuschlag der Alchimie-Probe und AE-Kosten):
 
 ### Lärm in der Orkfestung (Dungeons 6–8)
 
-- **Im Code:** Auf vielen Feldern würfelt jeder Held Schleichen; die Misserfolge erhöhen einen Lärmzähler (`g_dng06_noise`, `g_dng07_noise`). Nach jeder Erhöhung steht nur ein leerer Aufruf (`blut_nop`). Die Prüfung `blut_noise_check` (W100 < Lärm → Lärm 100) wird nur an wenigen anderen Stellen aufgerufen, und den Wert 100 liest danach keine Stelle im Code. Wirkung haben nur die Felder mit direktem Kampf (Dungeon 6 (4,27) und (17,14), Dungeon 8 Blick in die Halle) und die Steinschläge.
+- **Im Code:** Auf vielen Feldern würfelt jeder Held Schleichen; die Misserfolge erhöhen einen Lärmzähler (`g_dng06_noise`, `g_dng07_noise`). Nach jeder Erhöhung steht nur ein leerer Aufruf (`blut_nop`). Die Prüfung `blut_noise_check` (W100 < Lärm → Lärm 100) wird nur an wenigen anderen Stellen aufgerufen, und den Wert 100 liest danach keine Stelle im Code. Wirkung haben nur die Felder mit direktem Kampf (Dungeon 6 (27,4) und (14,17), Dungeon 8 Blick in die Halle) und die Steinschläge.
 - **Deutung der KI:** Sieht so aus, als sei eine Alarm-Mechanik geplant und nicht fertig geworden. Die Lärmfelder sind laut Code folgenlos. Unklar, weil nicht im Spiel geprüft.
 - **Status:** im Code geprüft, Deutung unklar
 
@@ -241,7 +241,7 @@ Alchimie-Rezepte (`g_recipes`, Zuschlag der Alchimie-Probe und AE-Kosten):
   - Lowangen, Einbruch ins Schauhaus (`Quelle/Overlays/OVL184.CPP:Ev::count_sneak_fails`): nur die Ergebnisse 0 (+1 Lärm) und −1 (sofort ertappt) zählen; deutlichere Misserfolge (−2 und schlechter, auch Patzer) gelten als leise. Vermutlich ein Originalfehler.
   - Lowangen, Straßengespräch (`Quelle/Overlays/OVL101.CPP:talk_format`): misslingt Gassenwissen, werden die Gegner weniger (Hälfte + 1). Unklar, ob vertauscht.
   - Orkgefängnis, Schacht: die zweite Kletterprobe endet bei Gelingen und Misslingen im Fehlschlag.
-  - Orkfestung: Lärmfelder ohne Wirkung; zwei Lärmfelder sind unerreichbare Doppel ((15,9) in Dungeon 7, (8,19) in Dungeon 8).
+  - Orkfestung: Lärmfelder ohne Wirkung; zwei Lärmfelder sind unerreichbare Doppel ((9,15) in Dungeon 7, (19,8) in Dungeon 8).
   - Heilen Wunden würfelt zweimal (Nr. 117): als Fehler erfasst, im Patch nicht geändert. Steigern von Kampftalenten gibt nur Attacke (Nr. 371): ab Version 1.9 in WICHTIG behoben.
 - **Status:** im Code geprüft, im Spiel unbestätigt
 
@@ -423,7 +423,7 @@ Alchimie-Rezepte (`g_recipes`, Zuschlag der Alchimie-Probe und AE-Kosten):
 | Bereich | Ort | Zuschlag | Wer | Wirkung | Codestelle |
 |---|---|---|---|---|---|
 | Reiseereignis | Weg 257: Steilwand im Gebirge | W20 − 5 × Absturzzähler | schlechtester Held der Gruppe (Summe) | Misslingen: Absturz. Angeseilt: Held überlebt, verliert linke Hand, zu 40 % rechte Hand, Wasserschlauch und zwei Rucksackplätze; nicht angeseilt: Held tot und aus der Gruppe. Jeder Absturz erhöht den Zähler (bis 40), die Probe wird danach leichter | `Quelle/Overlays/OVL124.CPP:tevent_257` |
-| Dungeon 7: Orkgefängnis | Schacht in der Decke (24,30), hinaufklettern | +8 | jeder Held einzeln | Alle gelingen: Ausbruch nach Dungeon 8 (Gruppe für einige Zeit geschwächt) | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
+| Dungeon 7: Orkgefängnis | Schacht in der Decke (30,24), hinaufklettern | +8 | jeder Held einzeln | Alle gelingen: Ausbruch nach Dungeon 8 (Gruppe für einige Zeit geschwächt) | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
 | Dungeon 7: Orkgefängnis | Schacht in der Decke, zweite Probe nach Misslingen der ersten | +2 | jeder Held einzeln | Gelingt sie allen: alle stürzen (1–3 LE); misslingt sie einem: erster Held rutscht ab (2 LE), dann alle 1–3 LE. Beide Ausgänge sind Fehlschläge (Logik wirkt vertauscht, unklar) | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
 
 - **Deutung der KI:** Selten, aber an Weg 257 lebensgefährlich (ohne Seil tödlich). Anseilen lohnt sich.
@@ -468,43 +468,43 @@ Alchimie-Rezepte (`g_recipes`, Zuschlag der Alchimie-Probe und AE-Kosten):
 | Stadt: Lowangen | Einbruch ins Schauhaus, Holztreppe | +4 | jeder handlungsfähige Held | wie in der Halle | `Quelle/Overlays/OVL184.CPP:Ev::count_sneak_fails` |
 | Stadt: Lowangen | Verfolgung des Gavron, letzte Etappe | +2 | jeder handlungsfähige Held | Misslingen bei allen oder mehr als zwei Helden: Gavron bemerkt Euch, Verfolgung vorbei | `Quelle/Overlays/OVL185.CPP:Ev::gavron_chase` |
 | Dungeon 3: Gewölbe des Namenlosen-Kults | Schreibtisch schon durchsucht | keine Probe | schlechtester Held der Gruppe (Summe) | keine Probe: Nörgel-Text des schlechtesten Schleichers | `Quelle/Overlays/OVL131.CPP:dng03_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (4,27), (4,28), (5,27), (5,28) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×1; einmalig Kampf gegen Orks, wenn einer misslingt) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (5,21) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×1) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (27,4), (28,4), (27,5), (28,5) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×1; einmalig Kampf gegen Orks, wenn einer misslingt) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (21,5) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×1) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
 | Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (4,4) | +1 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×1) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (5,11) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (5,15) | +1 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (9,18) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×3) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (23,19) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×3) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (25,22) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×1) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (27,20) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (26,24), (27,24), (25,25), (26,25) | +1 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×1) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (20,11) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×5) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (17,14) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (+3; einmalig Kampf gegen Orks, wenn einer misslingt) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Steinschlag (7,3), (9,7), (12,3) (nur bei mehr als 3 Helden) | −5 | jeder Held einzeln | misslingt einem: Steinschlag, 1–3 LE für alle (nach misslungener GE-Probe 5–10), einmalig | `Quelle/Overlays/OVL262.CPP:blut_rockfall` |
-| Dungeon 6: Orkfestung, Ebene 1 | Steinschlag (10,3), (12,6) (nur bei mehr als 1 Held) | −1 | jeder Held einzeln | misslingt einem: Steinschlag, 2–5 LE für alle (nach misslungener GE-Probe 8–12), einmalig | `Quelle/Overlays/OVL262.CPP:blut_rockfall` |
-| Dungeon 7: Orkgefängnis | Lärmfeld (13,16), (13,18), (13,20), (7,3), (23,3) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×1) | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
-| Dungeon 7: Orkgefängnis | Lärmfeld (27,7) | −2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
-| Dungeon 7: Orkgefängnis | Lärmfeld (15,11), (15,9) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×3) | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
-| Dungeon 7: Orkgefängnis | Lärmfeld (15,10) | +4 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×10; das Feld (15,9) steht auch hier, wird aber schon im Zweig davor behandelt) | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (11,5) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (15,5) | +1 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (18,9) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×3) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (19,23) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×3) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (22,25) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×1) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (20,27) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (24,26), (24,27), (25,25), (25,26) | +1 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×1) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (11,20) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×5) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Lärmfeld (14,17) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (+3; einmalig Kampf gegen Orks, wenn einer misslingt) | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Steinschlag (3,7), (7,9), (3,12) (nur bei mehr als 3 Helden) | −5 | jeder Held einzeln | misslingt einem: Steinschlag, 1–3 LE für alle (nach misslungener GE-Probe 5–10), einmalig | `Quelle/Overlays/OVL262.CPP:blut_rockfall` |
+| Dungeon 6: Orkfestung, Ebene 1 | Steinschlag (3,10), (6,12) (nur bei mehr als 1 Held) | −1 | jeder Held einzeln | misslingt einem: Steinschlag, 2–5 LE für alle (nach misslungener GE-Probe 8–12), einmalig | `Quelle/Overlays/OVL262.CPP:blut_rockfall` |
+| Dungeon 7: Orkgefängnis | Lärmfeld (16,13), (18,13), (20,13), (3,7), (3,23) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×1) | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
+| Dungeon 7: Orkgefängnis | Lärmfeld (7,27) | −2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
+| Dungeon 7: Orkgefängnis | Lärmfeld (11,15), (9,15) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×3) | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
+| Dungeon 7: Orkgefängnis | Lärmfeld (10,15) | +4 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×10; das Feld (9,15) steht auch hier, wird aber schon im Zweig davor behandelt) | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
 | Dungeon 7: Orkgefängnis | Steinschlag (22,22) (nur bei mehr als 3 Helden) | −4 | jeder Held einzeln | misslingt einem: Steinschlag, 1–3 LE für alle (nach misslungener GE-Probe 5–10), einmalig | `Quelle/Overlays/OVL262.CPP:blut_rockfall` |
-| Dungeon 7: Orkgefängnis | Steinschlag (26,26), (29,28) (nur bei mehr als 3 Helden) | −2 | jeder Held einzeln | misslingt einem: Steinschlag, 2–4 LE für alle (nach misslungener GE-Probe 6–12), einmalig | `Quelle/Overlays/OVL262.CPP:blut_rockfall` |
-| Dungeon 7: Orkgefängnis | Steinschlag (34,14) (nur bei mehr als 3 Helden) | −4 | jeder Held einzeln | misslingt einem: Steinschlag, 1–4 LE für alle (nach misslungener GE-Probe 5–8), einmalig | `Quelle/Overlays/OVL262.CPP:blut_rockfall` |
-| Dungeon 7: Orkgefängnis | Steinschlag (39,10), (39,11) (nur bei mehr als 3 Helden) | −4 | jeder Held einzeln | misslingt einem: Steinschlag, 8 LE für alle (nach misslungener GE-Probe 8–15), einmalig | `Quelle/Overlays/OVL262.CPP:blut_rockfall` |
-| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (17,28), (24,21), (27,16) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
-| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (10,7), (10,9), (24,7) | −2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
-| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (8,19), (17,2) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×4) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
-| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (8,19) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×3; unerreichbar, (8,19) wird schon im Zweig davor behandelt) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
-| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (3,24) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
-| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (15,2) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×6) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
-| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (14,15) | +3 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×1) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
-| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (15,15), (16,15), (19,15) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×1) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
-| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (5,25) | +3 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×3) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
-| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (25,16) | +1 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
-| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (21,10), (21,6), (13,10), (13,6) | +6 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×4) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
-| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (22,6), (22,7), (22,9), (22,10), (12,6), (12,7), (12,9), (12,10) | +3 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×5) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
-| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (22,8), (12,8) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
-| Dungeon 8: Orkfestung, Ebene 3 | Blick in die große Halle (21,12) | ±0 | jeder Held einzeln | misslingt einem: Lärm ×10, die Orks werden aufmerksam (100 Minuten, zu 5 % Alarm mit Kampf) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
-| Dungeon 8: Orkfestung, Ebene 3 | Blick in die große Halle (21,4) | ±0 | jeder Held einzeln | wie (21,12) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
+| Dungeon 7: Orkgefängnis | Steinschlag (26,26), (28,29) (nur bei mehr als 3 Helden) | −2 | jeder Held einzeln | misslingt einem: Steinschlag, 2–4 LE für alle (nach misslungener GE-Probe 6–12), einmalig | `Quelle/Overlays/OVL262.CPP:blut_rockfall` |
+| Dungeon 7: Orkgefängnis | Steinschlag (14,34) (nur bei mehr als 3 Helden) | −4 | jeder Held einzeln | misslingt einem: Steinschlag, 1–4 LE für alle (nach misslungener GE-Probe 5–8), einmalig | `Quelle/Overlays/OVL262.CPP:blut_rockfall` |
+| Dungeon 7: Orkgefängnis | Steinschlag (10,39), (11,39) (nur bei mehr als 3 Helden) | −4 | jeder Held einzeln | misslingt einem: Steinschlag, 8 LE für alle (nach misslungener GE-Probe 8–15), einmalig | `Quelle/Overlays/OVL262.CPP:blut_rockfall` |
+| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (28,17), (21,24), (16,27) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
+| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (7,10), (9,10), (7,24) | −2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
+| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (19,8), (2,17) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×4) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
+| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (19,8) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×3; unerreichbar, (19,8) wird schon im Zweig davor behandelt) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
+| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (24,3) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
+| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (2,15) | +2 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×6) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
+| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (15,14) | +3 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×1) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
+| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (15,15), (15,16), (15,19) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×1) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
+| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (25,5) | +3 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×3) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
+| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (16,25) | +1 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
+| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (10,21), (6,21), (10,13), (6,13) | +6 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×4) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
+| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (6,22), (7,22), (9,22), (10,22), (6,12), (7,12), (9,12), (10,12) | +3 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×5) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
+| Dungeon 8: Orkfestung, Ebene 3 | Lärmfeld (8,22), (8,12) | ±0 | jeder Held einzeln | Misserfolge erhöhen den Lärmzähler (×2) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
+| Dungeon 8: Orkfestung, Ebene 3 | Blick in die große Halle (12,21) | ±0 | jeder Held einzeln | misslingt einem: Lärm ×10, die Orks werden aufmerksam (100 Minuten, zu 5 % Alarm mit Kampf) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
+| Dungeon 8: Orkfestung, Ebene 3 | Blick in die große Halle (4,21) | ±0 | jeder Held einzeln | wie (12,21) | `Quelle/Overlays/OVL267.CPP:dng08_handler` |
 
 - **Deutung der KI:** Das meistgeprüfte Talent der Orkfestung; dort wirken die Lärmpunkte aber laut Code nicht (siehe Abschnitt 1).
 - **Status:** im Code geprüft, im Spiel unbestätigt
@@ -705,8 +705,8 @@ Alchimie-Rezepte (`g_recipes`, Zuschlag der Alchimie-Probe und AE-Kosten):
 | Reiseereignis | Kräuterstelle an Weg 165 | Zähler von Weg 153 × 3 + 5 | bester Held der Gruppe (Summe) | Gelingen: 2 Wirselkraut, 3 Einbeeren, 1 Alraune. Zähler von Weg 165 steigt bei jedem Vorbeikommen (liest den Zähler von Weg 153; Fix 45 WX) | `Quelle/Overlays/OVL122.CPP:tevent_165` |
 | Reiseereignis | Kräuterstelle an Weg 185 | Zähler von Weg 185 × 3 + 5 | bester Held der Gruppe (Summe) | Gelingen: 2 Wirselkraut. Zähler von Weg 185 steigt bei jedem Vorbeikommen (Zähler bis 41: Byte-Überlauf, kein Fix) | `Quelle/Overlays/OVL122.CPP:tevent_185` |
 | Reiseereignis | Kräuterstelle an Weg 201 | Zähler von Weg 3 × 3 + 5 | bester Held der Gruppe (Summe) | Gelingen: 1 Wirselkraut. Zähler von Weg 201 steigt bei jedem Vorbeikommen (liest den Zähler von Weg 3; Fix 63 WX) | `Quelle/Overlays/OVL123.CPP:tevent_201` |
-| Dungeon 4: Altsvellt-Sumpf | Belmart (9,20) | +5 | erster handlungsfähiger Held | Gelingen (ab 0): 1 Belmart, einmalig | `Quelle/Overlays/OVL195.CPP:dng04_handler` |
-| Dungeon 4: Altsvellt-Sumpf | Einbeeren (29,45) | keine Probe | bester Held der Gruppe (Summe) | keine Probe: 5 Einbeeren, einmalig | `Quelle/Overlays/OVL195.CPP:dng04_handler` |
+| Dungeon 4: Altsvellt-Sumpf | Belmart (20,9) | +5 | erster handlungsfähiger Held | Gelingen (ab 0): 1 Belmart, einmalig | `Quelle/Overlays/OVL195.CPP:dng04_handler` |
+| Dungeon 4: Altsvellt-Sumpf | Einbeeren (45,29) | keine Probe | bester Held der Gruppe (Summe) | keine Probe: 5 Einbeeren, einmalig | `Quelle/Overlays/OVL195.CPP:dng04_handler` |
 | Gegenstand | Sichel im Gepäck | keine Probe | Träger | +3 Pflanzenkunde, solange getragen (je Sichel) | `Quelle/Overlays/OVL085.CPP:give_hero_new_item` |
 
 - **Deutung der KI:** Wichtig für Kräuter im Lager und an den Kräuterstellen der Wege.
@@ -720,7 +720,7 @@ Alchimie-Rezepte (`g_recipes`, Zuschlag der Alchimie-Probe und AE-Kosten):
 
 | Bereich | Ort | Zuschlag | Wer | Wirkung | Codestelle |
 |---|---|---|---|---|---|
-| Dungeon 7: Orkgefängnis | Spinnengeruch (24,17) | +6 | jeder Held einzeln | Original: Warnung vor Höhlenspinnen, sobald einer misslingt; mit Fix 366 A, sobald einer es schafft | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
+| Dungeon 7: Orkgefängnis | Spinnengeruch (17,24) | +6 | jeder Held einzeln | Original: Warnung vor Höhlenspinnen, sobald einer misslingt; mit Fix 366 A, sobald einer es schafft | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
 | Reiseereignis | Weg 66: Bärenjunges einfangen | keine Probe | schlechtester Held der Gruppe (Summe) | keine Probe: Biss 2 LE, Tollwut 5 %, Wundfieber 45 %, danach +2 Tierkunde dauerhaft | `Quelle/Overlays/OVL117.CPP:tevent_066` |
 | Reiseereignis | Weg 143: Luchse | keine Probe | schlechtester Held der Gruppe (Summe) | keine Probe: schwere Verletzung, CH −3 für 2 Tage, 10 AP und +1 Tierkunde dauerhaft | `Quelle/Overlays/OVL121.CPP:tevent_143` |
 | Dungeon (Ereignisobjekt) | Drachenklaue | keine Probe | bester Held der Gruppe (Summe) | keine Probe: Nennung im Text | `Quelle/Overlays/OVL129.CPP:dragon_claw` |
@@ -946,12 +946,12 @@ Alchimie-Rezepte (`g_recipes`, Zuschlag der Alchimie-Probe und AE-Kosten):
 | Türen | Schloss mit Dietrichen öffnen | Schlossart 0 bis +30 (gesperrt 99); versiegelt doppelt | Held, der die Dietriche trägt (handlungsunfähig: zufälliger Held) | Gelingen (ab 0): offen; Misslingen: Fallenfolge bzw. Meldung | `Quelle/Overlays/OVL108.CPP:Lock::pick` |
 | Truhen | Truhe mit Dietrichen öffnen | Truhenart 0 bis +30 (gesperrt 99, Art 16: +157) | Held, der die Dietriche trägt | Gelingen (ab 0): offen | `Quelle/Overlays/OVL078.CPP:Chest::pick` |
 | Stadt: Lowangen | Einbruch ins Schauhaus: Fensterläden (nachts) | +10 | erster handlungsfähiger Held | Gelingen: leise offen; Misslingen: +1 Lärmpunkt | `Quelle/Overlays/OVL031.CPP:Ev::showhouse` |
-| Dungeon 2: Keller des Namenlosen-Dieners | Geheimer Schalter (2,5) | +20 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür offen | `Quelle/Overlays/OVL130.CPP:dng02_handler` |
-| Dungeon 2: Keller des Namenlosen-Dieners | Schlüsselloch (17,18) | +10 | erster handlungsfähiger Held | Gelingen (ab 0) und Bronzeschlüssel: Wand öffnet sich | `Quelle/Overlays/OVL130.CPP:dng02_handler` |
-| Dungeon 3: Gewölbe des Namenlosen-Kults | Schreibtisch (5,1), Geheimfach | +15 | erster handlungsfähiger Held | Misslingen: Giftnadel | `Quelle/Overlays/OVL131.CPP:dng03_handler` |
-| Dungeon 3: Gewölbe des Namenlosen-Kults | Geheimtür (14,17) | +12 | erster handlungsfähiger Held | Gelingen (ab 0): Tür geöffnet | `Quelle/Overlays/OVL131.CPP:dng03_handler` |
-| Dungeon 3: Gewölbe des Namenlosen-Kults | Geheimtür (11,12) | +12 | erster handlungsfähiger Held | Gelingen (ab 0): Tür geöffnet | `Quelle/Overlays/OVL131.CPP:dng03_handler` |
-| Dungeon 8: Orkfestung, Ebene 3 | Bolzenfalle entschärfen (0,21) bzw. (19,2) | +3 bzw. +5 | vom Spieler gewählter Held (Vorauswahl: bester) | Gelingen (ab 0): entschärft; Misslingen: 8–15 LE, Lärm | `Quelle/Overlays/OVL267.CPP:dng08_bolt_trap` |
+| Dungeon 2: Keller des Namenlosen-Dieners | Geheimer Schalter (5,2) | +20 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür offen | `Quelle/Overlays/OVL130.CPP:dng02_handler` |
+| Dungeon 2: Keller des Namenlosen-Dieners | Schlüsselloch (18,17) | +10 | erster handlungsfähiger Held | Gelingen (ab 0) und Bronzeschlüssel: Wand öffnet sich | `Quelle/Overlays/OVL130.CPP:dng02_handler` |
+| Dungeon 3: Gewölbe des Namenlosen-Kults | Schreibtisch (1,5), Geheimfach | +15 | erster handlungsfähiger Held | Misslingen: Giftnadel | `Quelle/Overlays/OVL131.CPP:dng03_handler` |
+| Dungeon 3: Gewölbe des Namenlosen-Kults | Geheimtür (17,14) | +12 | erster handlungsfähiger Held | Gelingen (ab 0): Tür geöffnet | `Quelle/Overlays/OVL131.CPP:dng03_handler` |
+| Dungeon 3: Gewölbe des Namenlosen-Kults | Geheimtür (12,11) | +12 | erster handlungsfähiger Held | Gelingen (ab 0): Tür geöffnet | `Quelle/Overlays/OVL131.CPP:dng03_handler` |
+| Dungeon 8: Orkfestung, Ebene 3 | Bolzenfalle entschärfen (21,0) bzw. (2,19) | +3 bzw. +5 | vom Spieler gewählter Held (Vorauswahl: bester) | Gelingen (ab 0): entschärft; Misslingen: 8–15 LE, Lärm | `Quelle/Overlays/OVL267.CPP:dng08_bolt_trap` |
 | Dungeon 11: Binge | Kurbel der Fallblock-Mechanik | keine Probe | bester Held der Gruppe (Summe) | keine Probe: Nennung im Text | `Quelle/Overlays/OVL061.CPP:dng11_winch` |
 | Dungeon 14: Binge mit Wasserbecken | Bodenplatte ohne Werkzeug | keine Probe | bester Held der Gruppe (Summe) | keine Probe: Nennung im Text | `Quelle/Overlays/OVL066.C:dng14_floor_plate` |
 
@@ -1001,36 +1001,36 @@ Alchimie-Rezepte (`g_recipes`, Zuschlag der Alchimie-Probe und AE-Kosten):
 | Dungeon 11: Binge | Bolzenfallen 1–3 entdecken | 8 − 3/2/2 je schon gefundener Falle | erster handlungsfähiger Held | Gelingen: Falle entdeckt | `Quelle/Overlays/OVL061.CPP:dng11_bolt_trap` |
 | Dungeon 12: Binge-Stollen | morsche Deckenbalken | +6 | jeder handlungsfähige Held der Reihe nach | Gelingen: Warnung, 10 AP | `Quelle/Overlays/OVL064.CPP:dng12_rotten_beams` |
 | Dungeon 2: Keller des Namenlosen-Dieners | Regal mit Gartengeräten (zweiter Besuch) | +5 | erster handlungsfähiger Held | Gelingen (ab 0): Bronzeschlüssel im Stiefel | `Quelle/Overlays/OVL130.CPP:dng02_handler` |
-| Dungeon 2: Keller des Namenlosen-Dieners | Krüge (7,9) (zweiter Besuch) | +5 | erster handlungsfähiger Held | Gelingen (ab 0): Trockenwirselkraut | `Quelle/Overlays/OVL130.CPP:dng02_handler` |
-| Dungeon 2: Keller des Namenlosen-Dieners | Papiere (27,5) | +5 | erster handlungsfähiger Held | Gelingen (ab 0): Rezept für Schlaftrunk | `Quelle/Overlays/OVL130.CPP:dng02_handler` |
-| Dungeon 3: Gewölbe des Namenlosen-Kults | Schreibtisch (5,1) | +5 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimfach, dann Schlösser +15 | `Quelle/Overlays/OVL131.CPP:dng03_handler` |
+| Dungeon 2: Keller des Namenlosen-Dieners | Krüge (9,7) (zweiter Besuch) | +5 | erster handlungsfähiger Held | Gelingen (ab 0): Trockenwirselkraut | `Quelle/Overlays/OVL130.CPP:dng02_handler` |
+| Dungeon 2: Keller des Namenlosen-Dieners | Papiere (5,27) | +5 | erster handlungsfähiger Held | Gelingen (ab 0): Rezept für Schlaftrunk | `Quelle/Overlays/OVL130.CPP:dng02_handler` |
+| Dungeon 3: Gewölbe des Namenlosen-Kults | Schreibtisch (1,5) | +5 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimfach, dann Schlösser +15 | `Quelle/Overlays/OVL131.CPP:dng03_handler` |
 | Dungeon 3: Gewölbe des Namenlosen-Kults | Hinweise auf das Losungswort (vier Felder) | +10 | erster handlungsfähiger Held | Gelingen (ab 0), solange das Losungswort ungelöst ist: Buchstaben bemerkt | `Quelle/Overlays/OVL129.CPP:area_events::notice` |
 | Dungeon 3: Gewölbe des Namenlosen-Kults | Zahlenschloss | keine Probe | bester Held der Gruppe (Summe) | keine Probe: Nennung im Text | `Quelle/Overlays/OVL131.CPP:dng03_handler` |
 | Dungeon 1: Gewölbe unter Tjolmar | Totenkopf-Ornament, erster Blick | +8 | zufälliger Held | Gelingen: etwas stimmt nicht | `Quelle/Overlays/OVL132.CPP:dng01_skull_ornament` |
 | Dungeon 1: Gewölbe unter Tjolmar | Totenkopf-Ornament, zweiter Blick | +12 | zufälliger Held | Gelingen: Mechanismus entdeckt | `Quelle/Overlays/OVL132.CPP:dng01_skull_ornament` |
-| Dungeon 4: Altsvellt-Sumpf | Gestrüpp (22,1) | +5 | erster handlungsfähiger Held | Gelingen (ab 0): Durchgang erkannt | `Quelle/Overlays/OVL195.CPP:dng04_handler` |
+| Dungeon 4: Altsvellt-Sumpf | Gestrüpp (1,22) | +5 | erster handlungsfähiger Held | Gelingen (ab 0): Durchgang erkannt | `Quelle/Overlays/OVL195.CPP:dng04_handler` |
 | Dungeon 4: Altsvellt-Sumpf | Kvillotter (vier Felder, erstes Betreten sicher, sonst 15 %) | +3 | erster handlungsfähiger Held | Gelingen (ab 0): Schlange erschlagen; Misslingen: Biss | `Quelle/Overlays/OVL195.CPP:dng04_snake` |
-| Dungeon 5: Phex-Tempel | Fallgrube (20,2) (einmalig) | +7 | erster handlungsfähiger Held | Gelingen (ab 0): Grube erkannt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
-| Dungeon 5: Phex-Tempel | Geheimtür (26,6) | +15 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
-| Dungeon 5: Phex-Tempel | Geheimtür (2,4) | +20 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
-| Dungeon 5: Phex-Tempel | Geheimtür (24,4) | +10 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
-| Dungeon 5: Phex-Tempel | Geheimtür (13,7) | +15 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
-| Dungeon 5: Phex-Tempel | Geheimtür (2,21) | +15 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
-| Dungeon 5: Phex-Tempel | Geheimtür (8,26) | +20 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
-| Dungeon 5: Phex-Tempel | Geheimtür (6,17) | +10 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
-| Dungeon 5: Phex-Tempel | Geheimtür (23,12) | +20 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Stolperdraht (25,24) | +4 | erster handlungsfähiger Held | Gelingen (ab 0): entdeckt; Misslingen: Draht ausgelöst | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Wand mit Schlüsselloch (20,10) | +10 | erster handlungsfähiger Held | Gelingen (ab 0): Tür erkannt, mit passendem Schlüssel offen | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Wand mit Schlüsselloch (14,11) | +10 | erster handlungsfähiger Held | wie oben | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
-| Dungeon 6: Orkfestung, Ebene 1 | Klappgruben (5,19), (25,21), nicht scharf | +4 | erster handlungsfähiger Held | Gelingen (ab 0): Hinweis | `Quelle/Overlays/OVL262.CPP:dng06_pit` |
+| Dungeon 5: Phex-Tempel | Fallgrube (2,20) (einmalig) | +7 | erster handlungsfähiger Held | Gelingen (ab 0): Grube erkannt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
+| Dungeon 5: Phex-Tempel | Geheimtür (6,26) | +15 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
+| Dungeon 5: Phex-Tempel | Geheimtür (4,2) | +20 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
+| Dungeon 5: Phex-Tempel | Geheimtür (4,24) | +10 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
+| Dungeon 5: Phex-Tempel | Geheimtür (7,13) | +15 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
+| Dungeon 5: Phex-Tempel | Geheimtür (21,2) | +15 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
+| Dungeon 5: Phex-Tempel | Geheimtür (26,8) | +20 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
+| Dungeon 5: Phex-Tempel | Geheimtür (17,6) | +10 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
+| Dungeon 5: Phex-Tempel | Geheimtür (12,23) | +20 | erster handlungsfähiger Held | Gelingen (ab 0): Geheimtür entdeckt | `Quelle/Overlays/OVL204.CPP:dng05_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Stolperdraht (24,25) | +4 | erster handlungsfähiger Held | Gelingen (ab 0): entdeckt; Misslingen: Draht ausgelöst | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Wand mit Schlüsselloch (10,20) | +10 | erster handlungsfähiger Held | Gelingen (ab 0): Tür erkannt, mit passendem Schlüssel offen | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Wand mit Schlüsselloch (11,14) | +10 | erster handlungsfähiger Held | wie oben | `Quelle/Overlays/OVL261.CPP:dng06_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Klappgruben (19,5), (21,25), nicht scharf | +4 | erster handlungsfähiger Held | Gelingen (ab 0): Hinweis | `Quelle/Overlays/OVL262.CPP:dng06_pit` |
 | Dungeon 6: Orkfestung, Ebene 1 | Klappgruben, scharf | +4 | erster handlungsfähiger Held | Gelingen (ab 0): Warnung; Misslingen: Sturz | `Quelle/Overlays/OVL262.CPP:dng06_pit` |
-| Dungeon 6: Orkfestung, Ebene 1 | Schrötergrube (20,8) | +6 | erster handlungsfähiger Held | Gelingen (ab 0): erkannt; Misslingen: 8–15 LE für alle | `Quelle/Overlays/OVL262.CPP:dng06_beetle_pit` |
-| Dungeon 7: Orkgefängnis | Fallgrube (24,13) (ohne Alarm) | +4 | erster handlungsfähiger Held | Gelingen: Grube erkannt | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
-| Dungeon 7: Orkgefängnis | Fallgrube (18,3) (ohne Alarm) | +4 | erster handlungsfähiger Held | Gelingen: Grube erkannt | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
-| Dungeon 7: Orkgefängnis | Fallgrube (12,3) (ohne Alarm) | +4 | erster handlungsfähiger Held | Gelingen: Grube erkannt | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
+| Dungeon 6: Orkfestung, Ebene 1 | Schrötergrube (8,20) | +6 | erster handlungsfähiger Held | Gelingen (ab 0): erkannt; Misslingen: 8–15 LE für alle | `Quelle/Overlays/OVL262.CPP:dng06_beetle_pit` |
+| Dungeon 7: Orkgefängnis | Fallgrube (13,24) (ohne Alarm) | +4 | erster handlungsfähiger Held | Gelingen: Grube erkannt | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
+| Dungeon 7: Orkgefängnis | Fallgrube (3,18) (ohne Alarm) | +4 | erster handlungsfähiger Held | Gelingen: Grube erkannt | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
+| Dungeon 7: Orkgefängnis | Fallgrube (3,12) (ohne Alarm) | +4 | erster handlungsfähiger Held | Gelingen: Grube erkannt | `Quelle/Overlays/OVL264.CPP:dng07_handler` |
 | Dungeon 7: Orkgefängnis | Regal mit Orkrüstungen | +6 | erster handlungsfähiger Held | Gelingen: verdächtiges Regal | `Quelle/Overlays/OVL265.CPP:dng07_shelves` |
 | Dungeon 7: Orkgefängnis | Wand hinter dem Regal | +4 | erster handlungsfähiger Held | Gelingen: Loch in der Wand gefunden | `Quelle/Overlays/OVL265.CPP:dng07_shelves` |
-| Dungeon 8: Orkfestung, Ebene 3 | Klappgrube (21,14), nicht scharf | +4 | erster handlungsfähiger Held | Gelingen (ab 0): Hinweis | `Quelle/Overlays/OVL268.CPP:dng08_pit` |
+| Dungeon 8: Orkfestung, Ebene 3 | Klappgrube (14,21), nicht scharf | +4 | erster handlungsfähiger Held | Gelingen (ab 0): Hinweis | `Quelle/Overlays/OVL268.CPP:dng08_pit` |
 | Dungeon 8: Orkfestung, Ebene 3 | Klappgrube, scharf (nur bei Alarm) | +4 | erster handlungsfähiger Held | Gelingen (ab 0): Warnung; Misslingen: Sturz | `Quelle/Overlays/OVL268.CPP:dng08_pit` |
 | Reiseereignis | Weg 7 (Elfen), Weg 48 (Waffenklirren), Weg 110 (Stolleneingang) | keine Probe | bester Held der Gruppe (Summe) | keine Probe: der aufmerksamste Held wird im Text genannt | `Quelle/Overlays/OVL113.CPP:tevent_007` |
 | Zauber | Adleraug und Luchsenohr | keine Probe | Zaubernder | +7 für 540 Zeittakte (6 Minuten) | `Quelle/Overlays/OVL235.CPP` |

@@ -1,5 +1,12 @@
 # Probenlog – sehen, was das Spiel würfelt
 
+Ab 1.10 nennt **Ereignisse** bei jedem Kampf im Dungeon den Namen des Dungeons, das Feld
+und alle Gegnergruppen mit Anzahl, auch Nachzügler („ab Runde 5“). Beim Lagern steht der
+Wurf für den Überfall mit der Grenze und der ersten Gegnergruppe. Felder stehen überall als
+(x,y) wie auf der Karte im Spiel. Beim Nehmen der Kriegsaxt steht „(Frevel)“. Neu ist der
+Untertyp 39 von Art 9 (Dungeon, x, y, dreimal Gegner, Anzahl und Runde). Alle Kämpfe je
+Dungeon stehen in `Analyse/Dungeonkaempfe.md`. Das gilt auch in ORIGINAL MIT PROBENLOG.
+
 Ab 1.9 zeigt **Ereignisse** das Schlachtfeldfieber vollständig: den Wurf nach
 dem Kampf (W100, höchstens 4), wenn ein Held verletzt ist, den Beginn der Wirkung
 (KK −5) und die Genesung (KK +5). Beim **Stufenanstieg** steht nach einem
@@ -19,7 +26,7 @@ auch Fehlschläge und blockierte Treffer. In TEST ist es ein W10. Dazu kommen
 Weggefahr, Hinterhalt, wiederholbare Wegkämpfe, Besuch im Wildnislager, die
 Gegnerauswahl im Dungeonlager und Begegnungen in den Blutzinnen. Ein erfolgreicher
 Gruppenwurf teilt zunächst nur Gegner zu. Ob ein Kampf beginnt, steht in der
-anschließenden Summenzeile. Die Feldangabe ist der interne Zahlenwert des Feldes.
+anschließenden Summenzeile. Die Feldangabe ist das Feld als (x,y).
 Jeder geladene Kampf bekommt eine Kennung, auch ohne ausgewürfelte Obergrenze.
 Unter **Kampf** stehen die Wirkung des Gegnerzaubers, verbleibende AE und bei
 Heldenzielen gegebenenfalls der persönliche Schild.

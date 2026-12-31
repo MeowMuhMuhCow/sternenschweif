@@ -491,8 +491,14 @@ void Conv::unlock_topic(register signed short k)
 
 				for (j = 0; list[j] < k; j++)
 					;
+#if FIX_0174
+				/* Fix #174: auch hier nicht nach list[100] schreiben (= counters[0].id, zuletzt veraergerter Partner) */
+				for (i = 98; i >= j; i--)
+					list[i + 1] = list[i];
+#else
 				for (i = 99; i >= j; i--)
 					list[i + 1] = list[i];
+#endif
 				list[j] = k;
 				if (((k >= TOPIC_SCRIPT_FIRST && k < TOPIC_SCRIPT_END) || k == TOPIC_57) && topic_buf[k] == 0 && topic_txts[k] == 0) {
 					struct conv_topic_txt t;

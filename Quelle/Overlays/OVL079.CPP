@@ -99,6 +99,13 @@ signed short hero_attack_damage(struct hero far *hero, void far *target, signed 
 	signed short weapon_type;
 	signed char slot = INV_SLOT_RIGHT_HAND;
 	signed short flag;
+#if FIX_0398
+	/* Fix #398: der Schneidzahn (Wurfwaffe) hat keine Entfernungstabelle: die von Wurfbeil und Wurfaxt nehmen */
+	signed short rng_table;
+#define RANGED_TABLE rng_table
+#else
+#define RANGED_TABLE p_wpn->ranged
+#endif
 	signed short poison = 0;
 #if FIX_PROBENLOG
 	/* Probenlog Art 9 Typ 17: Schaden eines Helden-Treffers (Waffe, Art 0 Nahkampf / 1 Fernkampf / 2 ohne Waffe,
@@ -124,11 +131,14 @@ signed short hero_attack_damage(struct hero far *hero, void far *target, signed 
 	weapon_type = hero_weapon_type2(hero);
 	if (weapon_type != -1) {
 		p_wpn = &g_weapons_table[g_items[right_hand].table_index];
+#if FIX_0398
+		rng_table = right_hand == 137 ? 2 : p_wpn->ranged;
+#endif
 		damage = dice_roll(p_wpn->dmg_d6, 6, p_wpn->dmg_add);
 #if FIX_PROBENLOG
-		pw[2] = (p_wpn->ranged != -1); pw[3] = p_wpn->dmg_d6; pw[4] = p_wpn->dmg_add; pw[5] = damage;
+		pw[2] = (RANGED_TABLE != -1); pw[3] = p_wpn->dmg_d6; pw[4] = p_wpn->dmg_add; pw[5] = damage;
 #endif
-		if (p_wpn->ranged != -1) {
+		if (RANGED_TABLE != -1) {
 			hero_idx = get_hero_index(hero);
 			fight_find_cell(hero_idx + 1, &x_hero, &y_hero);
 			fight_find_cell(hero->enemy_id, &x_target, &y_target);
@@ -147,7 +157,7 @@ signed short hero_attack_damage(struct hero far *hero, void far *target, signed 
 				distance = 5;
 			else
 				distance = 6;
-			p_rng = &g_ranged_weapons_table[p_wpn->ranged];
+			p_rng = &g_ranged_weapons_table[RANGED_TABLE];
 			if (kind == DMG_VS_HERO) {
 				if (hero_t->type == HERO_TYPE_DWARF)
 					target_size = 2;
@@ -164,11 +174,12 @@ signed short hero_attack_damage(struct hero far *hero, void far *target, signed 
 #endif
 			if (PLOG_SET(pw[7], test_skill(hero, RANGED_SKILL,
 					p_rng->handicap + 2 * distance - 2 * target_size)) > 0)
-				damage_mod = g_ranged_weapons_table[p_wpn->ranged].dmg_mod[distance];
+				damage_mod = g_ranged_weapons_table[RANGED_TABLE].dmg_mod[distance];
 			else
 				damage_mod = -damage;
 			damage += damage_mod;
 #undef RANGED_SKILL
+#undef RANGED_TABLE
 			if (g_items[right_hand].subtype == TA_SCHUSSWAFFEN)
 				slot = INV_SLOT_LEFT_HAND;	/* Munition */
 		} else {

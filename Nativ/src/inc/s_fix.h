@@ -289,6 +289,23 @@
  * FIX_0386   alles    egal      -       ja         Spurlos: normale Heldenprobe
  * FIX_0387   alles    egal      -       ja         Speerwurf auf Wurfwaffen
  * FIX_0384   alles    egal      -       ja         Dumpfschaedel: 5 statt 4 Prozent fuer Blaue Keuche (1.6)
+ * FIX_0388   wichtig  mittel    -       ja         Zauber auf das hintere Feld eines Zweifeldgegners: Magieresistenz zufaellig (1.10)
+ * FIX_0389   wichtig  mittel    -       ja         Kobold in Dungeon 11: Geschenk laesst sich nicht abbrechen (1.10)
+ * FIX_0390   wichtig  mittel    -       ja         Rattenloch in Dungeon 11: Edelstein geht bei vollem Rucksack verloren (1.10)
+ * FIX_0391   alles    egal      -       ja         Lager: Wache des letzten Lagers senkt die Ueberfallgefahr (1.10)
+ * FIX_0392   alles    egal      -       ja         Lager: Jaeger des letzten Lagers bleibt eingeteilt (1.10)
+ * FIX_0393   wichtig  mittel    -       ja         Tollwutanfall: Kranker wuerfelt mit, misslungener Sanftmut gilt als Erfolg (1.10)
+ * FIX_0394   wichtig  mittel    -       ja         Drachenklaue: Sanftmut prueft den falschen Helden (1.10)
+ * FIX_0395   wichtig  mittel    -       ja         Skelettarius auf tote Verbuendete nicht moeglich (1.10)
+ * FIX_0396   alles    egal      -       ja         Fliehende Helden sind gegen Blitz dich find immun (1.10)
+ * FIX_0397   wichtig  mittel    -       ja         Befristete Abzuege senken Eigenschaften unter 0 (1.10)
+ * FIX_0398   wichtig  mittel    ja      ja         Schneidzahn trifft im Fernkampf immer (1.10)
+ * FIX_0399   wichtig  mittel    -       ja         Umkehren kurz vor dem Ziel ueberspringt den Rueckweg (1.10)
+ * FIX_0400   wichtig  mittel    -       ja         Routenplanung springt bei Orten mit mehreren Toren zum Anfang statt zur letzten Kreuzung (1.10)
+ * FIX_0401   alles    gering    -       ja         Gegner stehen beim Kampfbeginn halb ausserhalb des Kampffelds (1.10)
+ * FIX_0402   wichtig  mittel    -       ja         Gegner am Feldrand trifft Helden im Nahkampf ueber das ganze Kampffeld (1.10)
+ * FIX_0403   wichtig  mittel    -       ja         Antwort zur Muehle in Gashok verschwindet sofort wieder (1.10)
+ * FIX_0404   wichtig  mittel    -       ja         Lagerwachen: zweiter Dienst und Meldung (bisher Teil von 191) (OVL072.CPP)
  */
 #ifndef S_FIX_H
 #define S_FIX_H
@@ -1142,6 +1159,57 @@
 #endif
 #ifndef FIX_0384
 #define FIX_0384 FIX_STUFE_A
+#endif
+#ifndef FIX_0388
+#define FIX_0388 FIX_STUFE_W
+#endif
+#ifndef FIX_0389
+#define FIX_0389 FIX_STUFE_W
+#endif
+#ifndef FIX_0390
+#define FIX_0390 FIX_STUFE_W
+#endif
+#ifndef FIX_0391
+#define FIX_0391 FIX_STUFE_A
+#endif
+#ifndef FIX_0392
+#define FIX_0392 FIX_STUFE_A
+#endif
+#ifndef FIX_0393
+#define FIX_0393 FIX_STUFE_W
+#endif
+#ifndef FIX_0394
+#define FIX_0394 FIX_STUFE_W
+#endif
+#ifndef FIX_0395
+#define FIX_0395 FIX_STUFE_W
+#endif
+#ifndef FIX_0396
+#define FIX_0396 FIX_STUFE_A
+#endif
+#ifndef FIX_0397
+#define FIX_0397 FIX_STUFE_W
+#endif
+#ifndef FIX_0398
+#define FIX_0398 FIX_STUFE_WX
+#endif
+#ifndef FIX_0399
+#define FIX_0399 FIX_STUFE_W
+#endif
+#ifndef FIX_0400
+#define FIX_0400 FIX_STUFE_W
+#endif
+#ifndef FIX_0401
+#define FIX_0401 FIX_STUFE_A
+#endif
+#ifndef FIX_0402
+#define FIX_0402 FIX_STUFE_W
+#endif
+#ifndef FIX_0403
+#define FIX_0403 FIX_STUFE_W
+#endif
+#ifndef FIX_0404
+#define FIX_0404 FIX_STUFE_W
 #endif
 
 #endif

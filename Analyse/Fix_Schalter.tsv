@@ -189,7 +189,7 @@ nr	schalter	titel	kategorie	exploit	stufe	umgesetzt	grund	dateien
 188	FIX_0188	Zauberziel gegen Sondergegner falsch geprüft	mittel	nein	wichtig	ja		OVL155.CPP
 189	FIX_0189	Sonderkampf-Animation läuft falsch	egal	nein	alles	teilweise	nur das zweite Feld (9, 8) korrigiert; die Vorbelegung fuer unbekannte Schluessel (alle Positionen sind in der Sonderkampfkarte belegt) und das doppelte &w bleiben	OVL142.CPP
 190	FIX_0190	Abspann: eine Zeile fehlt mit Sprachausgabe	egal	nein	alles	teilweise	nur das Lesen hinter dem Feld in voice() behoben; die angeblich fehlende 9. Abspannzeile ist ein Leertext " " (alle 8 echten Zeilen werden gezeigt)	OVL041.CPP
-191	FIX_0191	Lager: Wachen und Diebstahl fehlerhaft	mittel	nein	wichtig	teilweise	mode = -5 bei unbekannter Wachenzahl bleibt (Vorgabe ohne sichtbaren Fehler); Wurf, d, found, Diebstahlschleife und last behoben	OVL072.CPP
+191	FIX_0191	Lager: Wachen und Diebstahl fehlerhaft	mittel	nein	wichtig	ja	Wachenteil jetzt 404	OVL072.CPP
 192	FIX_0192	Bolzenfalle im Phex-Tempel tötet hintere Helden	kritisch	nein	wichtig	ja		OVL204.CPP
 193	FIX_0193	Lager: Entscheidung zufällig	mittel	nein	wichtig	ja		OVL071.CPP
 194	FIX_0194	Orkfestung Ebene 3: Schaden bei jedem Betreten	mittel	nein	wichtig	teilweise	nur die ueberschriebene Rueckgabe behoben; der doppelte Zweig 0x1308 ist toter Code (Entfernen aendert nichts), der Schaden an 0x213 bei jedem Betreten kann gewollt sein	OVL267.CPP
@@ -269,3 +269,29 @@ nr	schalter	titel	kategorie	exploit	stufe	umgesetzt	grund	dateien
 376	FIX_0376	Textfehler „Rechstschritt“	egal	nein	alles	nein	Tippfehler in der Spieldatei BLUT3.LTX - kein Programmcode	
 377	FIX_0377	Visibili wirkt nur auf den Zaubernden	mittel	nein	wichtig	ja		OVL018.CPP
 378	FIX_0378	Gardianum schützt nicht	mittel	nein	wichtig	ja		OVL194.CPP
+379	FIX_0379	DSA-1-Import setzt den Spielmodus auf Anfänger zurück	mittel	nein	wichtig	ja	savegame_check: gewaehlten g_game_mode ueber das Laden von GAMES\EMPTY hinweg behalten (vor savegame_write und danach zuruecksetzen); neu in 1.5, gemeldet von Andrean	OVL106.CPP
+380	FIX_0380	Umschalttaste schluckt Buchstaben bei Namenseingaben (Komfort)	egal	nein	alles	ja	Win::wait: waehrend einer Texteingabe startet Shift kein Fensterverschieben (Maus am Titel bleibt); neu in 1.5, Wunsch von Andrean	OVL205.CPP
+381	FIX_0381	Binge, Pelz abfackeln: Heldennummer statt Inventarplatz	mittel	nein	wichtig	ja	ItemUse mit get_item_pos(helper, Fackel) statt der Heldennummer aus group_find_item; neu in 1.5	OVL005.CPP
+382	FIX_0382	Shurinknollengift während der Erholung	egal	nein	alles	ja	Vergiftung neu starten, offene KK und GE bewahren	OVL074.CPP
+383	FIX_0383	Selbstziel im Kampf	egal	nein	alles	ja	Ungültiges Ziel vor der Stellensuche melden	OVL145.CPP, OVL155.CPP
+384	FIX_0384	Dumpfschädel und Blaue Keuche	egal	nein	alles	ja	W100 bis einschließlich 5	OVL081.CPP
+385	FIX_0385	Blitz dich find ohne Probe	egal	nein	alles	ja	Allgemeine Heldenzauberprobe und Fehlschlagskosten	OVL233.CPP
+386	FIX_0386	Spurlos ohne Probe	egal	nein	alles	ja	Allgemeine Heldenzauberprobe und Fehlschlagskosten	OVL233.CPP
+387	FIX_0387	Speerwurf prüft Schusswaffen	egal	nein	alles	ja	Normale und magische Speere auf Wurfwaffen prüfen	OVL079.CPP
+388	FIX_0388	Zauber auf das hintere Feld eines großen Gegners	mittel	nein	wichtig	ja	hinteres Feld eines Zweifeldgegners wie das vordere behandeln	OVL091.CPP
+389	FIX_0389	Kobold: Geschenk lässt sich nicht abbrechen	mittel	nein	wichtig	ja	Abbruch gilt als kein Geschenk	OVL062.CPP
+390	FIX_0390	Rattenloch: Edelstein weg bei vollem Rucksack	mittel	nein	wichtig	ja	Edelstein über die Gruppe geben, Geld und Merker nur bei Erfolg	OVL059.CPP
+391	FIX_0391	Lager: Wache vom letzten Mal senkt die Überfallgefahr	egal	nein	alles	ja	15 % nur, wenn die Wache in diesem Lager wirklich steht	OVL072.CPP
+392	FIX_0392	Lager: alter Jäger bleibt eingeteilt	egal	nein	alles	ja	erste Einteilung im neuen Lager ersetzt die alten Jäger	OVL071.CPP
+393	FIX_0393	Tollwut: Beruhigen und Sanftmut	mittel	nein	wichtig	ja	Kranker würfelt nicht mit, nur eine gelungene Probe beruhigt, Meldung statt verlorenem Versuch	OVL082.CPP
+394	FIX_0394	Drachenklaue: Sanftmut vom falschen Helden	mittel	nein	wichtig	ja	der gewählte Zauberer zaubert und zahlt	OVL129.CPP
+395	FIX_0395	Skelettarius auf tote Verbündete	mittel	nein	wichtig	ja	auch tote Verbündete sind als Ziel wählbar	OVL155.CPP
+396	FIX_0396	Blitz dich find auf fliehende Helden	egal	nein	alles	ja	Blendung gilt auch für fliehende Helden	OVL128.CPP
+397	FIX_0397	Eigenschaften fallen unter 0	mittel	nein	wichtig	ja	Abzug höchstens bis 0, genau dieser Betrag kommt später zurück	SEG002.C
+398	FIX_0398	Schneidzahn trifft immer	mittel	ja	wichtig	ja	Entfernungstabelle von Wurfbeil und Wurfaxt verwenden	OVL079.CPP
+399	FIX_0399	Umkehren kurz vor dem Ziel überspringt den Rückweg	mittel	nein	wichtig	ja	Position auf die Wegstrecke begrenzen	OVL217.CPP
+400	FIX_0400	Routenplanung springt an den Anfang	mittel	nein	wichtig	ja	den Ort suchen, nicht das Tor	OVL218.CPP
+401	FIX_0401	Gegner stehen halb außerhalb des Kampffelds	egal	nein	alles	ja	Startplatz auf einem Fluchtfeld: nächstes freies Feld	OVL022.CPP
+402	FIX_0402	Nahkampftreffer über das ganze Feld	mittel	nein	wichtig	ja	Nachbarfeld außerhalb der Karte ist kein Ziel	OVL152.CPP
+403	FIX_0403	Antwort zur Mühle in Gashok verschwindet sofort	mittel	nein	wichtig	ja	Antwort stehen lassen wie an den übrigen Stellen	OVL179.CPP
+404	FIX_0404	Lagerwachen: Meldung und zweiter Dienst	mittel	nein	wichtig	teilweise	Merker je Wache zurücksetzen, Meldung nur mit gefundenem Helden	OVL072.CPP

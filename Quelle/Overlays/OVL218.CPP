@@ -350,7 +350,13 @@ void route_plan(Travel far *p, unsigned char v)
 			switch (ans) {
 			case 1:
 				n--;
+#if FIX_0400
+				/* Fix #400: ein Ort mit mehreren Toren steht mit dem Ankunftstor in der Route, cross_from ist das Tor der
+				 * gewaehlten Richtung - den Ort suchen, sonst geht es bis zum Anfang der Planung zurueck */
+				while (n != 0 && place_area(p, p->route[n]) != place_area(p, cross_from)) {
+#else
 				while (n != 0 && p->route[n] != cross_from) {
+#endif
 					v = p->route[n];
 					next = cross_from;
 					p->route[n] = 0;
@@ -373,7 +379,12 @@ void route_plan(Travel far *p, unsigned char v)
 			case 1:
 				n--;
 				mode = 2;
+#if FIX_0400
+				/* Fix #400: den Ort suchen, nicht das Tor (s. o.) */
+				while (n != 0 && place_area(p, p->route[n]) != place_area(p, cross_from)) {
+#else
 				while (n != 0 && p->route[n] != cross_from) {
+#endif
 					v = p->route[n];
 					next = cross_from;
 					p->route[n] = 0;

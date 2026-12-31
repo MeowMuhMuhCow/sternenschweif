@@ -76,6 +76,13 @@ def transform_schweif_h(txt):
 #ifndef __rotl__
 #define __rotl__(v, c) ((unsigned short)((((unsigned short)(v)) << (c)) | (((unsigned short)(v)) >> (16 - (c)))))
 #endif
+/* Borlands _rotl dreht 16 Bit, die gleichnamige Funktion von GCC/Windows 32 Bit. Mit 32 Bit wuerfelte der Port falsch
+   (W20 nie 3, 7, 11, 15, 19; W8 nur 1, 2, 8; W4 nie 3). transform_source ersetzt darum jedes _rotl durch dsa_rotl16. */
+static __inline__ unsigned short dsa_rotl16(unsigned int v, int s) {
+    v &= 0xffffu;
+    s &= 15;
+    return (unsigned short)((v << s) | (v >> (16 - s)));
+}
 #ifndef _OvrInitExt
 #define _OvrInitExt(a, b) 0
 #endif
@@ -169,6 +176,7 @@ def replace_func_body(txt, func_header_regex, new_body):
 def transform_source(rel_path, txt):
     txt = txt.replace("\r\n", "\n")
     base = os.path.basename(rel_path)
+    txt = re.sub(r"(?<![\w])_rotl\(", "dsa_rotl16(", txt)
 
     # 1. SEG001.CPP: COPYPROT_MARK + dsa_platform_poll_events in game_idle
     if base == "SEG001.CPP":
@@ -177,6 +185,18 @@ def transform_source(rel_path, txt):
             "void game_idle(void)\n{",
             'extern "C" int dsa_platform_poll_events(void);\nvoid game_idle(void)\n{\n\tdsa_platform_poll_events();'
         )
+
+    # SEG037.C: random_interval und dice_roll rufen random_schweif in derselben Datei; --wrap erfasst das nicht. Ohne die
+    # Uhr-Nachbildung laeuft der Zufallsgenerator in engen Schleifen im Kreis (Haenger beim Aufstellen der Helden im
+    # Dungeonkampf, OVL140 fight_place_hero). Darum rufen beide die abgesicherte Fassung.
+    elif base == "SEG037.C":
+        for alt, neu in (("return lo + random_schweif(", "return lo + __wrap_random_schweif("),
+                         ("sum += random_schweif(", "sum += __wrap_random_schweif(")):
+            if txt.count(alt) != 1:
+                raise RuntimeError("SEG037.C: Aufruf nicht gefunden: " + alt)
+            txt = txt.replace(alt, neu)
+        k = "signed short random_interval(signed short lo"
+        txt = txt.replace(k, "signed short __wrap_random_schweif(signed short range);\n" + k, 1)
 
     # 2. SEG002.C: EMS_map + set_palette, set_color
     elif base == "SEG002.C":

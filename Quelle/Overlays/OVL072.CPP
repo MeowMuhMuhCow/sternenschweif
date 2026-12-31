@@ -464,6 +464,13 @@ signed short camp_other_group_near(Camp far *p)
 	return found;
 }
 
+/* Schwelle des Ueberfallwurfs beim Lagern: 15 statt 25 Prozent mit Wache */
+#if FIX_0391
+/* Fix #391: nur wenn die Wache in diesem Lager wirklich steht, nicht schon mit den Namen des letzten Lagers */
+#define WACHE_FEHLT (g_camp_watch_names[0][0] == 0 || !(p->job || p->watch_set))
+#else
+#define WACHE_FEHLT (g_camp_watch_names[0][0] == 0)
+#endif
 signed short camp_rest(Camp far *p)
 {
 	signed char k;
@@ -528,7 +535,7 @@ signed short camp_rest(Camp far *p)
 				if (g_ingame_timers[INGAME_TIMER_TRAVIA_SAFE_REST] == 0) {
 					pw[3] = 0;
 					if (g_camp_ambush_watch == 0) {
-						pw[2] = (g_camp_watch_names[0][0] == 0 ? 0x19 : 0x0f);
+						pw[2] = (WACHE_FEHLT ? 0x19 : 0x0f);
 						pw[1] = random_schweif(100);
 						if (pw[1] <= pw[2])
 							sel = random_schweif(3) - 1;
@@ -545,7 +552,7 @@ signed short camp_rest(Camp far *p)
 #else
 			if (g_ingame_timers[INGAME_TIMER_TRAVIA_SAFE_REST] == 0) {
 				if (g_camp_ambush_watch == 0) {
-					if (random_schweif(100) <= (g_camp_watch_names[0][0] == 0 ? 0x19 : 0x0f))
+					if (random_schweif(100) <= (WACHE_FEHLT ? 0x19 : 0x0f))
 						sel = random_schweif(3) - 1;
 				} else
 					sel = g_camp_ambush_watch - 1;
@@ -565,8 +572,8 @@ signed short camp_rest(Camp far *p)
 					case 1:
 						mode = -8;
 						break;
-#if FIX_0191
-					/* Fix #191: found je Wache zuruecksetzen */
+#if FIX_0404
+					/* Fix #404: found je Wache zuruecksetzen */
 					case 2:
 						found = 0;
 						for (k = 0; k < w; k++)
@@ -879,8 +886,8 @@ void camp_wake_up(Camp far *p, signed short w)
 	struct hero far *hw;
 	struct hero far *hw2;
 
-#if FIX_0191
-	/* Fix #191: last vorbelegen */
+#if FIX_0404
+	/* Fix #404: last vorbelegen */
 	h = get_first_hero(g_group);
 	last = 0;
 	fail = 0;
@@ -925,8 +932,8 @@ void camp_wake_up(Camp far *p, signed short w)
 			h = get_next_hero(g_group, h);
 		} while (get_first_hero(g_group) != h);
 		dlg_message(g_dialog, g_text_output_buf);
-#if FIX_0191
-		/* Fix #191: Meldung nur mit einem gefundenen Helden */
+#if FIX_0404
+		/* Fix #404: Meldung nur mit einem gefundenen Helden */
 		if (last != 0) {
 			sprintf(g_text_output_buf, p->txt[47], last->name);
 			dlg_message(g_dialog, g_text_output_buf);

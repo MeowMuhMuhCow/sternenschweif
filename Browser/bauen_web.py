@@ -650,6 +650,7 @@ def build_stufe(fix_bugs: int, js_name: str, env: dict[str, str], global_aliases
         "-lidbfs.js",
         "-Wl,--fatal-warnings",
         "-Wl,--wrap=font_print_wrapped",
+        "-Wl,--wrap=random_schweif",
         "--pre-js", str(pre_js),
         '-sEXPORTED_RUNTIME_METHODS=["FS","IDBFS","ccall","cwrap","UTF8ToString"]',
         '-sEXPORTED_FUNCTIONS=["_main","_dsa_web_set_volume","_dsa_web_get_volume","_dsa_web_inject_mouse","_dsa_web_inject_key","_dsa_web_set_arrows","_dsa_platform_set_fast_replay","_dsa_web_get_audio_underruns","_dsa_web_get_audio_callbacks","_dsa_web_get_nonzero_frames","_dsa_web_get_voc_mixed_frames","_dsa_web_get_voc_samples","_dsa_web_get_voc_plays","_dsa_web_get_max_switch_block_ms","_dsa_web_get_last_switch_block_ms","_dsa_web_get_current_track","_dsa_web_reset_audio_perf_stats","_dsa_web_start_wav_capture","_dsa_web_stop_wav_capture","_dsa_web_get_wav_capture_frames","_dsa_web_get_wav_capture_nonzero_frames","_dsa_web_get_wav_capture_voc_frames","_dsa_web_get_speech_on","_dsa_web_get_speech_ext_avail","_dsa_web_get_data_on_cd","_dsa_web_get_cd_speech","_dsa_web_get_cd_drive_letter","_dsa_web_get_opened_speechcd_path","_dsa_web_get_opened_speech_path","_dsa_web_clear_seq_log","_dsa_web_get_seq_log"]',

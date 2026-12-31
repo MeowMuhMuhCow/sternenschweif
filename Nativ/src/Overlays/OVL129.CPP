@@ -314,7 +314,12 @@ void area_events::dragon_claw(struct hero far *h)
 				break;
 			case 3:
 				if ((h3 = get_active_mage(g_group, txt[0x2c])) != 0) {
+#if FIX_0394
+					/* Fix #394: der gewaehlte Zauberer h3 zaubert, nicht der Finder h */
+					if (h3->ae >= 5 && test_spell(h3, SP_SANFTMUT, 0) > 0) {
+#else
 					if (h->ae >= 5 && test_spell(h, SP_SANFTMUT, 0) > 0) {
+#endif
 						sub_ae_splash(h3, 6);
 						sprintf(g_text_output_buf, txt[0x2d], h2->name);
 						g_coward_stuck = 0;

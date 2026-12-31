@@ -61,7 +61,18 @@ void rabies_effect(struct hero far *h, char far * far *txt)
 				done = 1;
 			} else if (answer == 2) {
 				/* beruhigen */
-#if FIX_0215
+#if FIX_0393
+				/* Fix #393: der Kranke selbst wuerfelt nicht mit (sonst wie Fix #215: keiner darf scheitern) */
+				signed short k;
+
+				answer = 0;
+				for (k = 0; k <= 6; k++) {
+					healer = g_group->heroes[k];
+					if (healer && healer != h && check_hero3(healer) && test_attrib(healer, ATTRIB_CH, 0) <= 0)
+						answer++;
+				}
+				if (answer == 0) {
+#elif FIX_0215
 				/* Fix #215: Rueckgabe = Zahl der gescheiterten Helden: gelungen bei 0 */
 				if (group_test_attrib_dmg(g_group, ATTRIB_CH, 0, 0) == 0) {
 #else
@@ -82,9 +93,23 @@ void rabies_effect(struct hero far *h, char far * far *txt)
 				/* Zauber */
 				g_hero_excluded = group_hero_pos(g_group, h);
 				healer = get_active_hero(g_group, txt[31]);
+#if FIX_0393
+				/* Fix #393: wer den Zauber nicht sprechen kann, bekommt die Meldung, danach wieder das Menue */
+				if (healer && (!healer->is_mage() || healer->spells[SP_SANFTMUT] < -5 || healer->ae < 15)) {
+					sprintf(g_text_output_buf, !healer->is_mage() ? g_ttx[0x152] :
+						healer->spells[SP_SANFTMUT] < -5 ? g_ttx[0x15b] : txt[33], healer->name);
+					dlg_message(g_dialog, g_text_output_buf);
+					continue;
+				}
+#endif
 				if (healer && healer->is_mage()) {
 					if (healer->ae >= 15) {
+#if FIX_0393
+						/* Fix #393: nur eine gelungene Probe (> 0) beruhigt */
+						if (test_spell(healer, SP_SANFTMUT, 0) > 0) {
+#else
 						if (test_spell(healer, SP_SANFTMUT, 0)) {
+#endif
 							done = 1;
 							sub_ae_splash(healer, 15);
 							sprintf(g_text_output_buf, txt[32], h->name);

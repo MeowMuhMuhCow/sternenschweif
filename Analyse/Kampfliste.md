@@ -5,7 +5,7 @@
 > **Stand:** Bugfix-Fassung 1.5 (11.12.2026) zur deutschen GOG-Fassung C1.02. Alle Angaben gelten für das Originalverhalten. Wo ein Fix des Patches etwas ändert, steht die Fix-Nummer dabei, mit Stufe W (in WICHTIG und ALLES) oder A (nur in ALLES); Liste aller Fixes: `BUGFIXES.md`.
 
 - **Grundlage:** `FIGHT.LST` (Archivdatei 0x8e in STAR.DAT, 171 Kampfsätze zu je 216 Bytes), Gegnernamen aus `MONNAMES.LTX`, Gegnerstufen aus `MONSTER.DAT`, Wegtabelle `SECTION.DAT` (262 Wege), dazu jeder Aufruf von `start_fight()` im Quelltext `Quelle/` (128 Aufrufe in 64 Funktionen) sowie die Tabellen für Zufallsbegegnungen, Lagerüberfälle und Verfolger.
-- **Koordinaten:** Dungeonfelder als (x, y) mit 0,0 links oben; im Code steht ein Feld als `(y << 8) | x`. Wege und Orte der Reisekarte mit der Nummer aus der Wegtabelle. Die Ortsnamen sind nur dort sicher, wo der Code den Ort einer Stadt bzw. einem Dorf zuordnet (Städte, Dörfer, Flusshäfen); für Wegpunkte steht in Klammern der nächste benannte Ort auf jeder Seite (gezählt in Wegstücken) – das ist eine Orientierungshilfe, keine Angabe aus dem Spiel.
+- **Koordinaten:** Dungeonfelder als (x, y) wie auf der Karte im Spiel, 0,0 links oben; im Code steht ein Feld als `(x << 8) | y`. Bis Fassung 1.9 standen x und y hier vertauscht. Wege und Orte der Reisekarte mit der Nummer aus der Wegtabelle. Die Ortsnamen sind nur dort sicher, wo der Code den Ort einer Stadt bzw. einem Dorf zuordnet (Städte, Dörfer, Flusshäfen); für Wegpunkte steht in Klammern der nächste benannte Ort auf jeder Seite (gezählt in Wegstücken) – das ist eine Orientierungshilfe, keine Angabe aus dem Spiel.
 - **Prüfstand:** Jede Angabe wurde gegen die genannte Codestelle nachgelesen („Status: im Code geprüft“). „Im Spiel bestätigt“ setzen wir erst, wenn Spieler es im Spiel nachgeprüft haben.
 
 ## Inhaltsverzeichnis
@@ -24,7 +24,7 @@
 ## 1. Wie ein Kampf startet
 
 - **Im Code:**
-  - Jeder Kampf beginnt mit `start_fight(Nummer, Seite)` (`Quelle/Overlays/OVL018.CPP:start_fight`). Nummern 0–170 sind Sätze aus FIGHT.LST (`Quelle/Overlays/OVL023.CPP:fight_read_rec`). Nummern ab 171 (0xab–0xb1) stellt das Spiel aus Gegnergruppen zusammen (Dungeons, Lager in Stadt und Dungeon; `Quelle/Overlays/OVL140.CPP`), 0x493 und 0x495 sind zwei Sonderkämpfe. Diese stehen nicht in FIGHT.LST (Abschnitt 7).
+  - Jeder Kampf beginnt mit `start_fight(Nummer, Seite)` (`Quelle/Overlays/OVL018.CPP:start_fight`). Nummern 0–170 sind Sätze aus FIGHT.LST (`Quelle/Overlays/OVL023.CPP:fight_read_rec`). Nummern ab 171 (0xab–0xb1) stellt das Spiel aus Gegnergruppen zusammen (Dungeons, Lager im Dungeon; `Quelle/Overlays/OVL140.CPP`), 0x493 und 0x495 sind zwei Sonderkämpfe. Diese stehen nicht in FIGHT.LST (Abschnitt 7).
   - **Gegnerzahl:** Vor manchen Kämpfen setzt der Code eine Höchstzahl (`g_fight_max_enemies`). Dann bleiben nur die **ersten** Plätze der Aufstellung, der Rest wird gelöscht (`Quelle/Overlays/OVL022.CPP`). Bei gemischten Kämpfen entscheidet also die Reihenfolge in FIGHT.LST, welche Gegner kommen. In den Tabellen stehen alle Plätze.
   - **Ergebnis:** 0 = gewonnen, 1 = geflohen, 2 = Gruppe tot bzw. verloren. Viele Wegereignisse löschen ihren Merker nur nach einem Sieg; dann kommt der Kampf nach einer Flucht beim nächsten Durchqueren wieder.
   - **Wegereignisse:** Jeder Weg hat in der Wegtabelle einen Merker. Werte 1–49: Ereignis bei halber Strecke; ab 50: bei 1/30 und bei 29/30 der Strecke; 0: kein Ereignis (`Quelle/Overlays/OVL215.CPP:travel_route`, `Quelle/Overlays/OVL211.C:tevent_run`). Die Ereignisfunktion `tevent_NNN` gehört zu Weg NNN. Viele Ereignisse unterscheiden die Richtung (`o->from` = Ort, von dem der Weg ausging) und nehmen dann den Kampf `…_1`/`…_3` bzw. `…_2`/`…_4`.
@@ -93,7 +93,7 @@
 | Wald, Flussau oder Sumpf | 4/5 | RFIGHT01 (Nr. 5, 4), RFIGHT02 (Nr. 6, 8), RFIGHT05 (Nr. 18, 10), RFIGHT10 (Nr. 25, 8), RFIGHT04 (Nr. 14, 6) |
 | Gebirge oder Bergtal | 5/6 | RFIGHT13 (Nr. 37, 8), RFIGHT09 (Nr. 39, 5), RFIGHT14 (Nr. 33, 5), RFIGHT08 (Nr. 22, 6), RFIGHT15 (Nr. 35, 5) |
 
-- **Lager in Stadt und Dungeon:** Dort kommt der Überfall aus einer eigenen Tabelle nach Dungeon (`g_camp_encounters`, `camp_night_encounter`) und wird als zusammengestellter Kampf 0xab gestartet, nicht aus FIGHT.LST.
+- **Lager im Dungeon:** Dort kommt der Überfall aus einer eigenen Tabelle je Dungeon (`g_camp_encounters`, `camp_night_encounter`) und wird als zusammengestellter Kampf 0xab gestartet, nicht aus FIGHT.LST. Alle Gegner je Dungeon: `Dungeonkaempfe.md`. **In der Stadt** gibt es beim Lagern keinen Kampf, sondern höchstens einen Diebstahl.
 - **Fixe:** Fix 191 (W) und Fix 193 (W) betreffen die Wachen bzw. Entscheidungen im Lager, nicht die Auswahl der Kämpfe.
 - **Status:** im Code geprüft, im Spiel unbestätigt
 
@@ -1692,7 +1692,7 @@
 - **Nummer:** 155 (0x9b) · **Kampffeld:** Szenario 97 · **Gegner:** 1× Sumpfrantze (ID 81, Stufe 1)
 - **Beute:** – · **Geld:** –
 - **Im Code:** ausgelöst
-  - **Dungeon** – Altsvellt-Sumpf (Dungeon 4), Feld (8,30) oder (8,29): nur bei Eolan-Zustand 2; bis zum Sieg bei jedem Betreten. Code: `Quelle/Overlays/OVL195.CPP:dng04_handler`
+  - **Dungeon** – Altsvellt-Sumpf (Dungeon 4), Feld (30,8) oder (29,8): nur bei Eolan-Zustand 2; bis zum Sieg bei jedem Betreten. Code: `Quelle/Overlays/OVL195.CPP:dng04_handler`
 - **Status:** im Code geprüft, im Spiel unbestätigt
 
 <a id="kampf-156"></a>
@@ -1807,7 +1807,7 @@
 - **Nummer:** 168 (0xa8) · **Kampffeld:** Szenario 106 · **Gegner:** 5× Zwerg (untot) (ID 95, Stufe 8)
 - **Beute:** 5× Kriegsbeil (135) · **Geld:** –
 - **Im Code:** ausgelöst
-  - **Dungeon** – Binge (Dungeon 11), Hebel (Ereignistyp 0x66, nicht der Hebel auf Feld 13,6): Hebel umlegen: der Boden gibt nach, Schaden, dann Kampf. Code: `Quelle/Overlays/OVL062.CPP:dng11_lever_floor`
+  - **Dungeon** – Binge (Dungeon 11), Hebel (Ereignistyp 0x66, nicht der Hebel auf Feld (6,13)): Hebel umlegen: der Boden gibt nach, Schaden, dann Kampf. Code: `Quelle/Overlays/OVL062.CPP:dng11_lever_floor`
 - **Status:** im Code geprüft, im Spiel unbestätigt
 
 <a id="kampf-169"></a>
@@ -1825,12 +1825,12 @@
 - **Nummer:** 170 (0xaa) · **Kampffeld:** Szenario 108 · **Gegner:** 1× Troll (ID 78, Stufe 1)
 - **Beute:** – · **Geld:** –
 - **Im Code:** ausgelöst
-  - **Dungeon** – Gewölbe unter Tjolmar (Dungeon 1), Feld (6,1): Troll auf der Truhe; bis zum Sieg bei jedem Betreten. Code: `Quelle/Overlays/OVL132.CPP:dng01_handler`
+  - **Dungeon** – Gewölbe unter Tjolmar (Dungeon 1), Feld (1,6): Troll auf der Truhe; bis zum Sieg bei jedem Betreten. Code: `Quelle/Overlays/OVL132.CPP:dng01_handler`
 - **Status:** im Code geprüft, im Spiel unbestätigt
 
 ## 7. Kämpfe ohne FIGHT.LST
 
-- **Im Code:** Die meisten Dungeonkämpfe stehen nicht in FIGHT.LST. Die Ereignisroutinen der Dungeons rufen `event_fight1/2/event_fight` (`Quelle/Overlays/OVL129.CPP`) mit bis zu drei Gegnergruppen (Gegner-ID, Anzahl) auf; das Spiel startet daraus Kampf 0xab mit einem Kampffeld aus der Umgebung. Insgesamt 153 solche Aufrufe:
+- **Im Code:** Die meisten Dungeonkämpfe stehen nicht in FIGHT.LST. Die Ereignisroutinen der Dungeons rufen `event_fight1/2/event_fight` (`Quelle/Overlays/OVL129.CPP`) mit bis zu drei Gegnergruppen (Gegner-ID, Anzahl) auf; das Spiel startet daraus Kampf 0xab mit einem Kampffeld aus der Umgebung. Insgesamt 146 solche Aufrufe (bis Fassung 1.9 stand hier 153, darin steckten doppelte Fassungen aus eigenen Fixes). Die Liste nach Feldern mit Bedingungen steht in `Dungeonkaempfe.md`:
 
 | Dungeon | Aufrufe | Gegnerarten | Module |
 |---|---:|---|---|
@@ -1843,12 +1843,12 @@
 | Altsvellt-Sumpf (Dungeon 4) | 18 | Sumpfrantze (ID 81), Goblin (ID 25), Zombie (ID 16), Zombie (ID 115), Ork (ID 27), Ork (ID 72), Schlinger (ID 114) | `Quelle/Overlays/OVL195.CPP` |
 | Phex-Tempel (Dungeon 5) | 18 | Skelettkrieger (ID 93), Priester (ID 58), Hohepriester (ID 59), Golem (ID 98), Mumie (ID 8), Mumie (ID 45), Priester (ID 57), Skelett (ID 33), Skelett (ID 116) | `Quelle/Overlays/OVL204.CPP` |
 | Orkfestung, Ebene 1 (Dungeon 6) | 11 | Ork (ID 27), Kriegshund (ID 94), Orkveteran (ID 120), Ork (ID 2), Schröter (groß) (ID 11) | `Quelle/Overlays/OVL261.CPP`, `Quelle/Overlays/OVL262.CPP` |
-| Orkgefängnis (Dungeon 7) | 34 | Kampfhund (ID 108), Höhlenspinne (ID 38), Höhlenspinne (ID 39), Ork (ID 2), Ork (ID 27), Ork (ID 72), Kriegshund (ID 94), Ork (ID 26), Oger (ID 1), Schröter (groß) (ID 11) | `Quelle/Overlays/OVL265.CPP`, `Quelle/Overlays/OVL266.C` |
-| Orkfestung, Ebene 3 (Dungeon 8) | 28 | Ork (ID 27), Ork (ID 72), Zwerg (untot) (ID 95), Ork (ID 2), Kriegsoger (ID 92), Oger (ID 1), Orkveteran (ID 91) | `Quelle/Overlays/OVL267.CPP`, `Quelle/Overlays/OVL268.CPP` |
+| Orkgefängnis (Dungeon 7) | 30 | Kampfhund (ID 108), Höhlenspinne (ID 38), Höhlenspinne (ID 39), Ork (ID 2), Ork (ID 27), Ork (ID 72), Kriegshund (ID 94), Ork (ID 26), Oger (ID 1), Schröter (groß) (ID 11) | `Quelle/Overlays/OVL265.CPP`, `Quelle/Overlays/OVL266.C` |
+| Orkfestung, Ebene 3 (Dungeon 8) | 25 | Ork (ID 27), Ork (ID 72), Zwerg (untot) (ID 95), Ork (ID 2), Kriegsoger (ID 92), Oger (ID 1), Orkveteran (ID 91) | `Quelle/Overlays/OVL267.CPP`, `Quelle/Overlays/OVL268.CPP` |
 
-- Dazu kommen der Rastüberfall in Stadt und Dungeon (Kampf 0xab aus `g_camp_encounters`), der Sonderkampf 0x493 im Gewölbe des Namenlosen-Kults (`Quelle/Overlays/OVL131.CPP:dng03_fights`, Arkandor mit eigener Zauberliste) und der Rätselkampf 0x495 im Turm des Zauberers im Altsvellt-Sumpf (`Quelle/Overlays/OVL195.CPP:dng04_handler`, `Quelle/Overlays/OVL021.CPP`).
+- Dazu kommen der Rastüberfall im Dungeon (Kampf 0xab aus `g_camp_encounters`), der Sonderkampf 0x493 im Gewölbe des Namenlosen-Kults (`Quelle/Overlays/OVL131.CPP:dng03_fights`, Arkandor mit eigener Zauberliste) und der Rätselkampf 0x495 im Turm des Zauberers im Altsvellt-Sumpf (`Quelle/Overlays/OVL195.CPP:dng04_handler`, `Quelle/Overlays/OVL021.CPP`).
 - Feste FIGHT.LST-Kämpfe in Dungeons gibt es nur fünf: TROLL_FIGHT (Dungeon 1), SUMPF12 und HEXE_FIGHT (Altsvellt-Sumpf), ALTAR (Phex-Tempel), TRAP1 (Binge).
-- **Deutung der KI:** Eine feldgenaue Liste dieser Dungeonkämpfe wäre eine eigene Arbeit (Bedingungen und Merker je Feld); sie ist hier nicht enthalten.
+- Feld, Bedingung, Anzahl und Häufigkeit jedes dieser Kämpfe: `Dungeonkaempfe.md`.
 - **Status:** im Code geprüft (Zählung), im Spiel unbestätigt
 
 ## 8. Auffälligkeiten und mögliche Originalfehler

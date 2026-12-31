@@ -14,7 +14,7 @@ MONAT = ["", "Praios", "Rondra", "Efferd", "Travia", "Boron", "Hesinde", "Firun"
          "Ingerimm", "Rahja", "Namenlose Tage"]
 
 WAFFE = {1: "Schwert", 2: "Knüppel", 3: "Säbel", 4: "Messer", 5: "Speer", 6: "Kurzschwert", 8: "Kriegsbeil (alte Axt)", 9: "Kurzbogen", 10: "Pfeil", 11: "Streitaxt", 12: "Armbrust", 13: "Bolzen", 14: "Dolch", 16: "Wurfbeil", 17: "Wurfstern", 18: "Zweihänder", 19: "Langbogen", 20: "Morgenstern", 21: "Vulkanglasdolch", 33: "Wurfaxt", 44: "Pike", 66: "Streitkolben", 67: "Degen", 68: "Florett", 69: "Kampfstab", 71: "Peitsche", 98: "Wurfmesser", 99: "Sichel", 100: "Sense", 101: "Kriegshammer", 102: "Dreizack", 103: "Hellebarde", 104: "Dreschflegel", 105: "Zweililien", 106: "Ochsenherde", 107: "Basiliskenzunge", 108: "Ogerfänger", 109: "Mengbilar", 110: "Dolch (schwer)", 111: "Rondrakamm", 112: "Entermesser", 113: "Bastardschwert", 114: "Tuzakmesser", 115: "Rabenschnabel", 116: "Brabakbengel", 117: "Rapier", 118: "Khunchomer", 119: "Doppelkhunchomer", 133: "Zauberstab", 134: "Skraja", 135: "Kriegsbeil (Zwergengrab)", 136: "Orknase", 137: "Schneidzahn", 138: "Robbentöter", 139: "Wolfmesser", 140: "Hexenbesen", 158: "Bastardschwert (magisch)", 159: "Orknase (magisch)", 160: "Kurzschwert (magisch)", 161: "Sichel (magisch)", 172: "Säbel (magisch)", 178: "Zweihänder (magisch)", 179: "Asthenilmesser", 193: "Kukrisdolch", 199: "Schwert (magisch)", 200: "Kukrismengbilar", 214: "Silberstreitkolben", 216: "Speer (magisch)", 218: "Wurfdolch", 224: "Asthenil Dolch", 235: "Asthenilschwert", 255: "Schwert des Artherion", 256: "Bogen des Artherion", 257: "Schwere Armbrust", 258: "Wurfaxt (golden)", 274: "Orksäbel", 276: "Orkbeil", 277: "Gruufhai", 284: "Borndorn", 298: "Streitkolben (magisch)", 317: "Orkbogen", 340: "Schwert (reich verzierter Griff)", 348: "Drachentöter", 349: "Zweihänder (2. Fassung)"}
-KAMPF = {0: "FST004", 1: "FST004_2", 2: "FST004_3", 3: "FST043", 4: "FST072", 5: "RFIGHT01", 6: "RFIGHT02", 7: "RFIGHT03", 8: "RFIGHT11", 9: "FST110", 10: "RFIGHT51", 11: "RFIGHT52", 12: "RFIGHT53", 13: "RFIGHT61", 14: "RFIGHT04", 15: "RFIGHT54", 16: "RFIGHT06", 17: "RFIGHT56", 18: "RFIGHT05", 19: "RFIGHT55", 20: "RFIGHT07", 21: "RFIGHT57", 22: "RFIGHT08", 23: "RFIGHT58", 24: "RFIGHT59", 25: "RFIGHT10", 26: "RFIGHT60", 27: "FST008_1", 28: "RFIGHT12", 29: "RFIGHT62", 30: "FST008_2", 31: "FST008_3", 32: "FST037", 33: "RFIGHT14", 34: "RFIGHT64", 35: "RFIGHT15", 36: "RFIGHT65", 37: "RFIGHT13", 38: "RFIGHT63", 39: "RFIGHT09", 40: "FST089", 41: "FST024", 42: "FST097", 43: "FST008_4", 44: "FST006_3", 45: "FST006_4", 46: "FST007_4", 47: "FST022_3", 48: "FST022_4", 49: "FST048_2", 50: "FST048_1", 51: "FST089_2", 52: "FST089_3", 53: "FST099_3", 54: "FST099_4", 55: "FST100_1", 56: "FST100_2", 57: "FST100_3", 58: "FST100_4", 59: "FST119_1", 60: "FST119_2", 61: "FST126_1", 62: "FST126_2", 63: "FST128_1", 64: "FST128_2", 65: "FST128_3", 66: "FST128_4", 67: "FST144_3", 68: "FST144_4", 69: "FST152_3", 70: "FST152_4", 71: "FST166_3", 72: "FST166_4", 73: "FST186_3", 74: "FST186_4", 75: "FST187_3", 76: "FST187_4", 77: "FST193", 78: "FST163_2", 79: "FST163_1", 80: "FST020_1", 81: "FST020_2", 82: "FST020_3", 83: "FST020_4", 84: "FST200_4", 85: "FST200_3", 86: "FST217_3", 87: "FST217_4", 88: "FST250_4", 89: "FST250_3", 90: "FST225_3", 91: "FST225_6", 92: "FST225_4", 93: "FST225_8", 94: "FRP197_1", 95: "FST225_7", 96: "FST225_1", 97: "FST225_2", 98: "FST225_5", 99: "RF09_1", 100: "RF59_2", 101: "RF59_1", 102: "RF11_1", 103: "RF11_2", 104: "RF11_3", 105: "RF11_4", 106: "RF51_2", 107: "RF51_1", 108: "RF53_1", 109: "RF53_2", 110: "RF53_3", 111: "RF53_4", 112: "RF54_2", 113: "RF54_1", 114: "RF56_1", 115: "RF56_2", 116: "RF56_3", 117: "RF56_4", 118: "RF55_2", 119: "RF55_1", 120: "RF57_2", 121: "RF57_1", 122: "RF57_4", 123: "RF57_3", 124: "RF58_1", 125: "RF58_2", 126: "RF60_1", 127: "RF60_2", 128: "FRP83_2A", 129: "FRP83_2B", 130: "FST004_1", 131: "FST000", 132: "FST179_1", 133: "FST179_2", 134: "RF61_1", 135: "RF61_2", 136: "RF62_1", 137: "RF62_2", 138: "RF67", 139: "RF63_1", 140: "RF63_2", 141: "RF65_1", 142: "RF65_2", 143: "RF64_1", 144: "RF64_2", 145: "RF66_1", 146: "RF66_2", 147: "RF52_1", 148: "RF52_2", 149: "NORDTOR", 150: "SUEDTOR", 151: "GEB60_V", 152: "GEB60_U", 153: "FST149", 154: "GEB56", 155: "SUMPF12", 156: "SUMPF10", 157: "HOLDUP", 158: "PATROL", 159: "FST048_B", 160: "MARKTHALLE", 161: "GEB52UNV", 162: "GEB52VER", 163: "GEB59UNV", 164: "GEB59VOR", 165: "ALTAR", 166: "FALLE22_3", 167: "CITYLOTH", 168: "TRAP1", 169: "HEXE_FIGHT", 170: "TROLL_FIGHT"}
+KAMPF = {0: "FST004", 1: "FST004_2", 2: "FST004_3", 3: "FST043", 4: "FST072", 5: "RFIGHT01", 6: "RFIGHT02", 7: "RFIGHT03", 8: "RFIGHT11", 9: "FST110", 10: "RFIGHT51", 11: "RFIGHT52", 12: "RFIGHT53", 13: "RFIGHT61", 14: "RFIGHT04", 15: "RFIGHT54", 16: "RFIGHT06", 17: "RFIGHT56", 18: "RFIGHT05", 19: "RFIGHT55", 20: "RFIGHT07", 21: "RFIGHT57", 22: "RFIGHT08", 23: "RFIGHT58", 24: "RFIGHT59", 25: "RFIGHT10", 26: "RFIGHT60", 27: "FST008_1", 28: "RFIGHT12", 29: "RFIGHT62", 30: "FST008_2", 31: "FST008_3", 32: "FST037", 33: "RFIGHT14", 34: "RFIGHT64", 35: "RFIGHT15", 36: "RFIGHT65", 37: "RFIGHT13", 38: "RFIGHT63", 39: "RFIGHT09", 40: "FST089", 41: "FST024", 42: "FST097", 43: "FST008_4", 44: "FST006_3", 45: "FST006_4", 46: "FST007_4", 47: "FST022_3", 48: "FST022_4", 49: "FST048_2", 50: "FST048_1", 51: "FST089_2", 52: "FST089_3", 53: "FST099_3", 54: "FST099_4", 55: "FST100_1", 56: "FST100_2", 57: "FST100_3", 58: "FST100_4", 59: "FST119_1", 60: "FST119_2", 61: "FST126_1", 62: "FST126_2", 63: "FST128_1", 64: "FST128_2", 65: "FST128_3", 66: "FST128_4", 67: "FST144_3", 68: "FST144_4", 69: "FST152_3", 70: "FST152_4", 71: "FST166_3", 72: "FST166_4", 73: "FST186_3", 74: "FST186_4", 75: "FST187_3", 76: "FST187_4", 77: "FST193", 78: "FST163_2", 79: "FST163_1", 80: "FST020_1", 81: "FST020_2", 82: "FST020_3", 83: "FST020_4", 84: "FST200_4", 85: "FST200_3", 86: "FST217_3", 87: "FST217_4", 88: "FST250_4", 89: "FST250_3", 90: "FST225_3", 91: "FST225_6", 92: "FST225_4", 93: "FST225_8", 94: "FRP197_1", 95: "FST225_7", 96: "FST225_1", 97: "FST225_2", 98: "FST225_5", 99: "RF09_1", 100: "RF59_2", 101: "RF59_1", 102: "RF11_1", 103: "RF11_2", 104: "RF11_3", 105: "RF11_4", 106: "RF51_2", 107: "RF51_1", 108: "RF53_1", 109: "RF53_2", 110: "RF53_3", 111: "RF53_4", 112: "RF54_2", 113: "RF54_1", 114: "RF56_1", 115: "RF56_2", 116: "RF56_3", 117: "RF56_4", 118: "RF55_2", 119: "RF55_1", 120: "RF57_2", 121: "RF57_1", 122: "RF57_4", 123: "RF57_3", 124: "RF58_1", 125: "RF58_2", 126: "RF60_1", 127: "RF60_2", 128: "FRP83_2A", 129: "FRP83_2B", 130: "FST004_1", 131: "FST000", 132: "FST179_1", 133: "FST179_2", 134: "RF61_1", 135: "RF61_2", 136: "RF62_1", 137: "RF62_2", 138: "RF67", 139: "RF63_1", 140: "RF63_2", 141: "RF65_1", 142: "RF65_2", 143: "RF64_1", 144: "RF64_2", 145: "RF66_1", 146: "RF66_2", 147: "RF52_1", 148: "RF52_2", 149: "NORDTOR", 150: "SUEDTOR", 151: "GEB60_V", 152: "GEB60_U", 153: "FST149", 154: "GEB56", 155: "SUMPF12", 156: "SUMPF10", 157: "HOLDUP", 158: "PATROL", 159: "FST048_B", 160: "MARKTHALLE", 161: "GEB52UNV", 162: "GEB52VER", 163: "GEB59UNV", 164: "GEB59VOR", 165: "ALTAR", 166: "FALLE22_3", 167: "CITYLOTH", 168: "TRAP1", 169: "HEXE_FIGHT", 170: "TROLL_FIGHT", 1171: "Endkampf gegen Arkandor", 1173: "Rätselkampf im Turm des Zauberers"}
 GZAUBER = ["-", "Verwandlung beenden", "Bannbaladin", "Böser Blick", "Horriphobus", "Axxeleratus", "Balsam", "Blitz",
            "Eisenrost", "Fulminictus", "Ignifaxius", "Plumbumbarum", "Saft, Kraft, Monstermacht", "Armatrutz", "Paralü"]
 KRANKHEIT = ["keine", "Wundfieber", "Dumpfschädel", "Blaue Keuche", "Paralyse", "Schlachtfeldfieber", "Frostschäden", "Tollwut"]
@@ -25,13 +25,16 @@ GUNST_ANLASS = {2: "Spende im Tempel", 3: "Wunder erbeten (−10 je Bitte)",
     16: "Zwergenbinge: Feuer am Ingerimm-Altar entzündet", 17: "Dungeon 16: Schatztruhe, Opfer",
     18: "Dungeon 16: Schatztruhe, Frevel", 19: "Dungeon 16: Wasserbecken", 20: "Phex-Finale: alle Götter",
     21: "Phex-Finale: Phex", 22: "Tsa-Opferschale: Spende", 23: "Tsa-Opferschale: nichts gegeben",
-    24: "Tsa-Opferschale: nichts gegeben", 25: "Zwergengrab: Kriegsbeil genommen",
-    26: "Zwergengrab: Kriegsbeil genommen", 27: "Zwergengrab: Frevel", 28: "Dungeon 13: Lavaschacht",
+    24: "Tsa-Opferschale: nichts gegeben", 25: "Zwergengrab: Kriegsbeil genommen (Frevel)",
+    26: "Zwergengrab: Kriegsbeil genommen (Frevel)", 27: "Zwergengrab: Frevel", 28: "Dungeon 13: Lavaschacht",
     29: "Leiche begraben", 30: "Leiche liegen gelassen (Boron)", 31: "Leiche liegen gelassen (Rondra)",
     32: "Reiseereignis 94", 33: "Spende an einem Schrein", 34: "Spende verweigert (alle Götter −3)",
     35: "Spende gegeben (alle Götter +1)", 36: "Orkfestung, Ebene 1", 37: "Statue des Brazoragh zerstört",
     38: "Brazoragh geopfert", 39: "Statue des Brazoragh nicht beachtet", 40: "Orkfestung, Ebene 3",
     41: "Orkfestung, Ebene 3 (Frevel)"}
+DUNGEON = ['', 'Gewölbe unter Tjolmar', 'Keller des Namenlosen-Dieners', 'Gewölbe des Namenlosen-Kults', 'Altsvellt-Sumpf', 'Phex-Tempel', 'Orkfestung, Ebene 1', 'Orkgefängnis', 'Orkfestung, Ebene 3', 'Zwergensiedlung am Finsterkopp', 'Zwergenbinge', 'Binge', 'Binge-Stollen', 'Binge mit Feuerschlund', 'Binge mit Wasserbecken', 'Binge, unter dem Wasserbecken', 'Ingerimms Schmiede']
+LAGERGEGNER = [0, 2, 27, 72, 91, 33, 116, 45, 16, 115, 79, 9, 10, 39, 11, 81, 114, 66, 68, 69, 31, 23, 54, 108, 58, 39, 27, 91, 94, 116]
+LAGERGRENZEN = {1: '50/90', 4: '20/50/70', 5: '30/50/70', 6: '20/40/60/80', 7: '20/40/60/80', 8: '20/40/60/80', 10: '40/60', 11: '40/60', 12: '40', 13: '40/60'}
 LAGER = ["Wildnis", "Stadt", "Dungeon"]
 
 
@@ -94,6 +97,14 @@ def kampfname(i):
     return KAMPF.get(i, f'Nr. {i}')
 
 
+def dungeon(i):
+    return f'{DUNGEON[i]} (Dungeon {i})' if 0 < i < len(DUNGEON) else f'Dungeon {i}'
+
+
+def feld(pos):
+    return f'({pos >> 8},{pos & 255})'
+
+
 def waffe(i):
     return WAFFE.get(i, f'Gegenstand {i}')
 
@@ -143,75 +154,46 @@ def ereignis(name, w):
     if typ == 33 and len(w) >= 7 and w[1] == 4:
         return f'Stadtereignis – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Zufallsereignis'
     if typ == 33 and len(w) >= 7 and w[1] == 5 and w[5] == 1:
-        return f'Dungeon 3, Geheimtürverdacht – W{w[3]} = {w[2]}, höchstens {w[4]} → Verdacht'
+        return f'{dungeon(3)}, Geheimtürverdacht – W{w[3]} = {w[2]}, höchstens {w[4]} → Verdacht'
     if typ == 33 and len(w) >= 7 and w[1] == 5:
-        return f'Dungeon 3, Geheimtürverdacht – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Verdacht'
+        return f'{dungeon(3)}, Geheimtürverdacht – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Verdacht'
     if typ == 33 and len(w) >= 7 and w[1] == 6 and w[5] == 1:
-        return f'Dungeon 6, Überfall – W{w[3]} = {w[2]}, höchstens {w[4]} → KAMPF'
+        return f'{dungeon(6)}, Überfall – W{w[3]} = {w[2]}, höchstens {w[4]} → KAMPF'
     if typ == 33 and len(w) >= 7 and w[1] == 6:
-        return f'Dungeon 6, Überfall – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Kampf'
+        return f'{dungeon(6)}, Überfall – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Kampf'
     if typ == 33 and len(w) >= 7 and w[1] == 7 and w[5] == 1:
         return f'Reise, Weg {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → KAMPF'
     if typ == 33 and len(w) >= 7 and w[1] == 7:
         return f'Reise, Weg {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Kampf'
     if typ == 33 and len(w) >= 7 and w[1] == 8 and w[5] == 1:
-        return f'Dungeon 7, Höhle – W{w[3]} = {w[2]}, höchstens {w[4]} → KAMPF'
+        return f'{dungeon(7)}, Höhle – W{w[3]} = {w[2]}, höchstens {w[4]} → KAMPF'
     if typ == 33 and len(w) >= 7 and w[1] == 8:
-        return f'Dungeon 7, Höhle – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Kampf'
+        return f'{dungeon(7)}, Höhle – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Kampf'
     if typ == 33 and len(w) >= 7 and w[1] == 9 and w[5] == 1:
-        return f'Dungeon 7, Feld {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → Gegner zugelost'
+        return f'{dungeon(7)}, Feld {feld(w[6])} – W{w[3]} = {w[2]}, höchstens {w[4]} → Gegner zugelost'
     if typ == 33 and len(w) >= 7 and w[1] == 9:
-        return f'Dungeon 7, Feld {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → keine Zuteilung'
+        return f'{dungeon(7)}, Feld {feld(w[6])} – W{w[3]} = {w[2]}, höchstens {w[4]} → keine Zuteilung'
     if typ == 33 and len(w) >= 7 and w[1] == 10 and w[5] == 1:
-        return f'Dungeon 8, Alarm – W{w[3]} = {w[2]}, höchstens {w[4]} → KAMPF'
+        return f'{dungeon(8)}, Alarm – W{w[3]} = {w[2]}, höchstens {w[4]} → KAMPF'
     if typ == 33 and len(w) >= 7 and w[1] == 10:
-        return f'Dungeon 8, Alarm – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Kampf'
+        return f'{dungeon(8)}, Alarm – W{w[3]} = {w[2]}, höchstens {w[4]} → kein Kampf'
     if typ == 33 and len(w) >= 7 and w[1] == 11 and w[5] == 1:
-        return f'Dungeon 8, Feld {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → Gegner zugelost'
+        return f'{dungeon(8)}, Feld {feld(w[6])} – W{w[3]} = {w[2]}, höchstens {w[4]} → Gegner zugelost'
     if typ == 33 and len(w) >= 7 and w[1] == 11:
-        return f'Dungeon 8, Feld {w[6]} – W{w[3]} = {w[2]}, höchstens {w[4]} → keine Zuteilung'
+        return f'{dungeon(8)}, Feld {feld(w[6])} – W{w[3]} = {w[2]}, höchstens {w[4]} → keine Zuteilung'
     if typ == 38 and len(w) >= 5:
         return f'Kampf {w[1]} beendet – {w[2]} AP insgesamt, je {w[4]} AP · Empfänger {w[3]}'
-    if typ == 37 and len(w) >= 6 and w[3] == 0 and w[4] == 0 and w[5] == 0:
-        return f'Dungeon {w[1]}, Feld {w[2]} → kein Kampf'
     if typ == 37 and len(w) >= 6:
-        return f'Dungeon {w[1]}, Feld {w[2]} → KAMPF (Gegner {w[3]}/{w[4]}/{w[5]})'
-    if typ == 34 and len(w) >= 5 and w[1] == 1 and w[4] > 0:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 50/90 → Ersatztabelle W4 = {w[4]}, KAMPF (Gruppe {w[3]})'
-    if typ == 34 and len(w) >= 5 and w[1] == 1:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 50/90 → KAMPF (Gruppe {w[3]})'
-    if typ == 34 and len(w) >= 5 and w[1] == 4:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 20/50/70 → KAMPF (Gruppe {w[3]})'
-    if typ == 34 and len(w) >= 5 and w[1] == 5 and w[4] > 0:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 30/50/70 → Ersatztabelle W4 = {w[4]}, KAMPF (Gruppe {w[3]})'
-    if typ == 34 and len(w) >= 5 and w[1] == 5:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 30/50/70 → KAMPF (Gruppe {w[3]})'
-    if typ == 34 and len(w) >= 5 and w[1] == 6 and w[4] > 0:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 20/40/60/80 → Ersatztabelle W4 = {w[4]}, KAMPF (Gruppe {w[3]})'
-    if typ == 34 and len(w) >= 5 and w[1] == 6:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 20/40/60/80 → KAMPF (Gruppe {w[3]})'
-    if typ == 34 and len(w) >= 5 and w[1] == 7 and w[4] > 0:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 20/40/60/80 → Ersatztabelle W4 = {w[4]}, KAMPF (Gruppe {w[3]})'
-    if typ == 34 and len(w) >= 5 and w[1] == 7:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 20/40/60/80 → KAMPF (Gruppe {w[3]})'
-    if typ == 34 and len(w) >= 5 and w[1] == 8 and w[4] > 0:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 20/40/60/80 → Ersatztabelle W4 = {w[4]}, KAMPF (Gruppe {w[3]})'
-    if typ == 34 and len(w) >= 5 and w[1] == 8:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 20/40/60/80 → KAMPF (Gruppe {w[3]})'
-    if typ == 34 and len(w) >= 5 and w[1] == 10:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 40/60 → KAMPF (Gruppe {w[3]})'
-    if typ == 34 and len(w) >= 5 and w[1] == 11:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 40/60 → KAMPF (Gruppe {w[3]})'
-    if typ == 34 and len(w) >= 5 and w[1] == 12 and w[3] == 0:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 40 → kein Kampf'
-    if typ == 34 and len(w) >= 5 and w[1] == 12:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 40 → KAMPF (Gruppe {w[3]})'
-    if typ == 34 and len(w) >= 5 and w[1] == 13:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]}, Grenzen 40/60 → KAMPF (Gruppe {w[3]})'
-    if typ == 34 and len(w) >= 5 and w[3] == 0:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]} ohne Einfluss → kein Kampf'
+        g = f'KAMPF (Gegner {w[3]}/{w[4]}/{w[5]})' if w[3] or w[4] or w[5] else 'kein Kampf'
+        return f'{dungeon(w[1])}, Feld {feld(w[2])} → {g}'
     if typ == 34 and len(w) >= 5:
-        return f'Dungeonlager {w[1]}, W100 = {w[2]} ohne Einfluss → W4 = {w[4]}, KAMPF (Gruppe {w[3]})'
+        t = f'Lager, {dungeon(w[1])}: W100 = {w[2]}'
+        t += f', Grenzen {LAGERGRENZEN[w[1]]}' if w[1] in LAGERGRENZEN else ' ohne Einfluss'
+        t += f' → Ausweichwurf W4 = {w[4]}' if w[4] > 0 else ''
+        return t + (f' → KAMPF, erste Gruppe: {gegner(LAGERGEGNER[w[3]])}' if 0 < w[3] < len(LAGERGEGNER) else ' → kein Kampf')
+    if typ == 39 and len(w) >= 13:
+        g = [f'{w[i + 1]}× {gegner(w[i])}' + (f' (ab Runde {w[i + 2]})' if w[i + 2] > 1 else '') for i in (4, 7, 10) if w[i + 1] > 0]
+        return f'Kampf, {dungeon(w[1])}, Feld ({w[2]},{w[3]}): ' + ', '.join(g)
     if typ == 35 and len(w) >= 6 and w[4] >= 0 and w[1] == 6:
         return f'Gegnerzauber {nm(GZAUBER, w[1])} → LE-Änderung {w[5]}, {w[3]} AE übrig, Gardianum {w[4]}'
     if typ == 35 and len(w) >= 6 and w[1] == 6:
@@ -365,7 +347,7 @@ def ereignis(name, w):
     if typ == 28 and len(w) >= 2:
         return f'Reiseroute Nr. {w[1]}'
     if typ == 29 and len(w) >= 2:
-        return f'Dungeon/Ebene Nr. {w[1]}'
+        return dungeon(w[1])
     if typ == 30 and len(w) >= 3:
         return f'{wer}Treffer mit {w[1]} SP, Klang Nr. {w[2]} angefordert'
     if typ == 27 and len(w) >= 5:

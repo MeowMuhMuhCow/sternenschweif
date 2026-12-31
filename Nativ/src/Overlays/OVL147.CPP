@@ -294,8 +294,9 @@ signed short place_obj_on_cb(FIGHT_PTR f, register signed short x, signed short 
 	register signed short i;
 
 #if FIX_0038
-	/* Fix #38: belegtes Feld bzw. ungueltiges Objekt: nicht setzen (wie DSA 1) */
-	if (*(g_fight_walkmap + y * 25 + x) > 0 || obj == 0xfe)
+	/* Fix #38: belegtes Feld bzw. ungueltiges Objekt: Figur nicht setzen (wie DSA 1). Ein Fluchtfeld
+	 * (0xfe, in DSA 1 vorzeichenbehaftet -2) ist nicht belegt; Hindernisse duerfen sich ueberlappen. */
+	if ((obj < 50 && *(g_fight_walkmap + y * 25 + x) > 0 && *(g_fight_walkmap + y * 25 + x) != 0xfe) || obj == 0xfe)
 		return 0;
 #else
 	if (*(g_fight_walkmap + y * 25 + x) > 0 || obj == 0xfe)

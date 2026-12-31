@@ -427,6 +427,13 @@ def stufe2(B, dos, T):
             if rc2: say(txt2[-2000:]); abbruch(f'dscheck {m} fehlgeschlagen')
         else:
             rc, txt = T.run('cobjfix_d', cobj, aobj, mapf, fix, check=False)
+            if rc and zeile(m):
+                # Die Registerwahl von BCC kann vom Speicher abhaengen, den die Module davor im selben DOSBox-Lauf
+                # hinterlassen haben (1.10: OVL079, OVL186) - einmal in einem eigenen frischen Lauf wiederholen.
+                say(f'  frischer Lauf fuer {m}')
+                open(os.path.join(C, f'N_{m}.BAT'), 'w', newline='').write(crlf([zeile(m), 'exit']))
+                dos.run('cbau', f'N_{m}.BAT', 300, f'N_{m}')
+                rc, txt = T.run('cobjfix_d', cobj, aobj, mapf, fix, check=False)
             if rc: say(txt[-2000:]); abbruch(f'cobjfix {m} fehlgeschlagen')
     _, txt = T.run('cvsasm', *[n for n, _, _ in mods], env={'CDIR': C}, check=False)
     verg = ['  ' + l for l in txt.split('\n') if l]
@@ -510,6 +517,12 @@ def stufe_fix(B, dos, T, flags, fn, ausgabe, exename=None, cfg=False):
             if rc2: say(txt2[-2000:]); abbruch(f'Fix-Modus: dscheck {m} - Datensegment geaendert')
         else:
             rc, txt = T.run('cobjfix_d', fobj, aobj, mapf, fix, '--ref', ref, check=False, env=env)
+            if rc:
+                say(f'  frischer Lauf fuer {m}')
+                z = next(x for x in cbat if re.search(r' ' + re.escape(m) + r'\.C', x, re.I))
+                open(os.path.join(F, f'N_{m}.BAT'), 'w', newline='').write(crlf([z, 'exit']))
+                dos.run('cfix', f'N_{m}.BAT', 300, f'N_{m}')
+                rc, txt = T.run('cobjfix_d', fobj, aobj, mapf, fix, '--ref', ref, check=False, env=env)
             if rc: say(txt[-2000:]); abbruch(f'Fix-Modus: cobjfix --ref {m} fehlgeschlagen')
         for l in txt.split('\n'):
             if 'WARNUNG' in l: say('  ' + m + ': ' + l.strip())

@@ -237,7 +237,11 @@ signed short inn_conv_callback(signed short a, signed short b)
 			conv_unlock_topic(g_dialog2, TOPIC_ARTHERION);
 			if (!g_artherion_hut_known)
 				g_artherion_heard = g_topic_artherion = 1;
+#if FIX_0403
+			/* Fix #403: Antwort stehen lassen (-1 baut das Bild neu auf und loescht sie; O258 gibt hier 0 zurueck) */
+#else
 			r = -1;
+#endif
 		} else if (b == 0x63)
 			conv_finish(g_dialog2);
 	}

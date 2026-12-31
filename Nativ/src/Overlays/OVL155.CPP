@@ -146,6 +146,17 @@ signed short fig_menu_spell(Fight far *f, struct hero far *h, signed short x, si
 					ok = 0;
 				}
 				if (ok) {
+#if FIX_0395
+					/* Fix #395: Skelettarius darf auch einen toten Verbuendeten treffen */
+					if (h->spell_id == SP_SKELETTARIUS && t >= TARGET_ID_ENEMY && t < 50 &&
+						(unsigned char)g_enemies[t - (t < TARGET_ID_SPECIAL ? TARGET_ID_ENEMY : TARGET_ID_SPECIAL)].dead) {
+						h->action_id = FIG_ACTION_SPELL;
+						h->set_enemy_id(t);
+						h->set_target_x(tx);
+						h->set_target_y(ty);
+						done = 1;
+					} else
+#endif
 					if ((h->spell_id != SP_EIGENSCHAFTEN && t >= TARGET_ID_ENEMY && t < TARGET_ID_SPECIAL &&
 					     (unsigned char)g_enemies[t - TARGET_ID_ENEMY].renegade) ||
 #if FIX_0188

@@ -94,9 +94,18 @@ void binge_wall_hole(struct area_events far *ev, register signed short hole)
 					 * kleine Schatulle aus dem Loch zu ziehen. In ihr befinden sich ein paar Muenzen und ein kleiner Edelstein." */
 					sprintf(g_text_output_buf, g_binge_txt[10], h->name, grammar_pronoun(h->sex, 3, 0));
 					dlg_message(g_dialog, g_text_output_buf);
+#if FIX_0390
+					/* Fix #390: Edelstein bei vollem Rucksack ueber die Gruppe geben (fragt nach Ablegen); Geld und Merker nur
+					 * bei Erfolg, das Loch bleibt sonst voll (wie #361) */
+					if (give_hero_new_item(h, ITEM_GEMS, 1, 1) > 0 || group_give_item(g_group, ITEM_GEMS, 1) > 0) {
+						group_add_money(g_group, 0x23dL);
+						g_binge_hole1_looted = 1;
+					}
+#else
 					give_hero_new_item(h, ITEM_GEMS, 1, 1);
 					group_add_money(g_group, 0x23dL);
 					g_binge_hole1_looted = 1;
+#endif
 				} else {
 					/* BINGE.LTX[11]: "%s ertastet mit den Fingerspitzen einen Gegenstand, aber es gelingt %s nicht, das Ding zu
 					 * greifen. Ploetzlich zieht %s die Hand ruckartig aus dem Loch. Irgendetwas hat %s gebissen." */

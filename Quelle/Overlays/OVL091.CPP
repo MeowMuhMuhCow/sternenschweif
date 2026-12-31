@@ -266,7 +266,13 @@ signed short test_spell(struct hero far *h, signed short spell, signed char mod)
 	else {
 		p = &g_spell_descriptions[spell];
 		if (p->fight != 0) {
+#if FIX_0388
+			/* Fix #388: auch das hintere Feld eines Zweifeldgegners (TARGET_SPECIAL) ist ein Gegner; im Original wird
+			 * die MR sonst hinter der Heldenliste gelesen */
+			if (target_type(h) == TARGET_ENEMY || target_type(h) == TARGET_SPECIAL) {
+#else
 			if (target_type(h) == 1) {
+#endif
 				mod += enemy_mr_target(h)->mr_eff();
 				if (enemy_mr_target(h)->is_mushroom())
 					retval = 0;

@@ -1,6 +1,6 @@
 # Sternenschweif: Fehler im Original
 
-**Das Schwarze Auge 2: Sternenschweif** (Attic, 1994), deutsche CD-Fassung C1.02. Alle Fehler, die bei der vollständigen Rekonstruktion des Quelltexts gefunden wurden. Jeder Eintrag ist am Quelltext geprüft. Stand 19.10.2026, MooMoo mit Claude.
+**Das Schwarze Auge 2: Sternenschweif** (Attic, 1994), deutsche CD-Fassung C1.02. Alle Fehler, die bei der vollständigen Rekonstruktion des Quelltexts gefunden wurden. Jeder Eintrag ist am Quelltext geprüft. Stand 31.12.2026, MooMoo mit Claude.
 
 **Spoiler-Warnung:** Die Liste nennt Orte, Ereignisse und Lösungen aus dem ganzen Spiel.
 
@@ -841,6 +841,212 @@ Nichts; die CD-Fassung fragt nie nach dem Handbuch.
 Nichts Sichtbares.  
 *Warum unsicher:* timer_isr: `(loctype = g_group->loctype) != 0 && loctype != 0` prueft denselben Wert zweimal. Ob beim zweiten Test ein anderer Wert gemeint war, ist nicht belegbar; so ist er nur ueberfluessig.  
 *Im Netz bekannt:* nein  
+
+## Nachtrag: Hinweise aus dem Crystals-Forum (ab Nr. 377)
+
+Später gemeldete Fehler, fast alle von Andrean. Sie sind in der Übersicht oben nicht mitgezählt.
+
+### Nr. 377: Visibili wirkt nur auf den Zaubernden
+
+*Magie · mittel · behoben ab WICHTIG*
+
+Visibili macht nur den Zaubernden unsichtbar, und in einer Gruppe gibt es trotzdem jeden Kampf.
+
+**So prüft man es:** Gruppe aus mehreren Helden: Visibili sprechen („WIE LANGE (SPIELRUNDEN) SOLL … UNSICHTBAR WERDEN?“, 5 AE je Spielrunde), dann in einen Kampf laufen (Zufallsbegegnung oder fester Kampf). Original findet der Kampf statt, nur der Zaubernde ist unsichtbar, mit Fix sind alle lebenden Helden (auch der NSC) unsichtbar und der Kampf fällt aus. Eine Einzelheldin umgeht Kämpfe in beiden Fassungen. Probenlog: Zauberprobe Visibili.
+
+### Nr. 378: Gardianum fängt direkten Zauberschaden ab
+
+*Magie · mittel · behoben ab WICHTIG*
+
+**So prüft man es:** Im Kampf Gardianum sprechen. Der persönliche Schild hat eingesetzte AE plus Stufe. Danach den geschützten Helden von einem zweiten Helden mit Fulminictus oder Ignifaxius treffen lassen. Auch die Gegner auf Weg 7 bzw. 225 eignen sich. Ab WICHTIG wird nach Feuerbann der Schild bis zur Erschöpfung verbraucht. Die AE des Angreifers werden dadurch nicht gespart. Im Probenlog die einzelnen Abzüge vergleichen. Der Schild endet nach dem Kampf.
+
+### Nr. 379: DSA-1-Import setzt den Spielmodus auf „Anfänger“ zurück
+
+*Technik & Speicher · mittel · behoben ab WICHTIG*
+
+(neu in 1.5) – Wer „Fortgeschritten“ wählt (beim ersten Start oder in den Optionen) und dann eine Gruppe aus der Schicksalsklinge lädt, spielt danach im Anfängermodus: Der Import lädt den Grundzustand des Spiels mit, und der steht auf „Anfänger“. Gemeldet von Andrean.
+
+**So prüft man es:** Spielordner-Kopie ohne `GAMES\LASTGAME` starten, „Fortgeschritten“ wählen, im Lademenü einen Schicksalsklinge-Spielstand laden (Import). Original: In den Optionen steht danach „Anfänger“. Mit Fix bleibt „Fortgeschritten“. Ebenso später: Optionen auf „Fortgeschritten“, dann einen DSA-1-Stand importieren.
+
+### Nr. 380: Umschalttaste schluckt Buchstaben bei Namenseingaben
+
+*Oberfläche · egal · behoben nur in ALLES*
+
+(neu in 1.5, Komfort) – Beim Speichern (Name des Spielstands) und beim Umbenennen eines Helden startet die Umschalttaste das Verschieben des Fensters, der mit Shift getippte Buchstabe fehlt. Namen sind wie in der Schicksalsklinge immer in Großbuchstaben, weil sie zugleich der DOS-Dateiname sind. Wunsch von Andrean.
+
+**So prüft man es:** Speichern, „Neuer Spielstand“, den Namen mit Shift + Buchstabe beginnen. Original: Der Fensterrahmen blinkt, der erste Buchstabe fehlt. Mit Fix erscheint er (groß wie alle). Gegenprobe im Original mit der Option „Fenster fest“: dort fehlt der Buchstabe auch ohne Fix nicht. Groß und klein gemischt geht nur im Beschreibungsfeld unter dem Namen, und das schon im Original.
+
+### Nr. 381: Zwergenbinge: Pelz abfackeln nimmt den falschen Gegenstand
+
+*Dungeons · mittel · behoben ab WICHTIG*
+
+(neu in 1.5) – Bei „DAS ZEUG ABFACKELN?“ gibt das Spiel die Heldennummer statt des Inventarplatzes der Fackel weiter: meist kommt „FACKEL … VERBRAUCHT“ und der Pelz bleibt, schlimmstenfalls wird ein Körpergegenstand zur brennenden Fackel.
+
+**So prüft man es:** Zwergenbinge, Pelzwand: einen Helden die Wand berühren lassen und später „das Zeug abfackeln?“ wählen, ohne brennende Fackel, aber mit einer unangezündeten Fackel bei einem Helden. Original: „LEIDER KANN DIE FACKEL NICHT MEHR VERWENDET WERDEN …“, der Pelz bleibt. Mit Fix brennt die Fackel und der Pelz wird abgefackelt.
+
+### Nr. 382: Erneute Shurinvergiftung während der Erholung
+
+*Helden & Werte · egal · behoben nur in ALLES*
+
+**So prüft man es:** Im privaten Stand SHURIN2 mit Yazinda während der Erholung nochmals Shurinknollengift trinken. Original lässt die Genesung weiterlaufen. ALLES beginnt eine neue Vergiftung und behält die noch ausstehenden KK- und GE-Gutschriften.
+
+### Nr. 383: Unzulässiges Selbstziel im Kampf
+
+*Magie · egal · behoben nur in ALLES*
+
+**So prüft man es:** Mit verbleibenden BP einen Fulminictus wählen und auf das eigene Feld zielen. Das Original sucht mögliche Standorte. ALLES meldet das unzulässige Selbstziel und kehrt zur Auswahl zurück. Erlaubte Selbstzauber bleiben verfügbar.
+
+### Nr. 384: Dumpfschädel geht zu selten in Blaue Keuche über
+
+*Helden & Werte · egal · behoben nur in ALLES*
+
+**So prüft man es:** Mit DUMPF über Mitternacht rasten. Probenlog zum Krankheitsverlauf ansehen. Original und WICHTIG treffen bei W100 von 1 bis 4, ALLES von 1 bis 5. Nur die 5 ändert den Verlauf.
+
+### Nr. 385: Blitz dich find ohne Zauberprobe
+
+*Magie · egal · behoben nur in ALLES*
+
+**So prüft man es:** Im Kampf einen Helden mit niedrigem Zauberwert auf einen Gegner zielen lassen. Original und WICHTIG überspringen die Probe. ALLES prüft KL/IN/GE. Bei Misserfolg bleibt die Blendung aus und es werden regulär 2 statt 5 AE berechnet. Selbstziele bleiben unzulässig. Im Probenlog nach Blitz suchen.
+
+### Nr. 386: Spurlos trittlos fährtenlos ohne Zauberprobe
+
+*Magie · egal · behoben nur in ALLES*
+
+**So prüft man es:** Außerhalb des Kampfes Spurlos mit niedrigem Zauberwert sprechen. Erst ALLES zeigt die Probe auf IN/GE/GE im Probenlog. Bei Misserfolg werden regulär 3 statt 7 AE berechnet. Ein gelungener Zauber meldet wie bisher den Erfolg. Eine Auswertung von Spuren gibt es nicht.
+
+### Nr. 387: Speerwurf prüft das falsche Talent
+
+*Magie · egal · behoben nur in ALLES*
+
+**So prüft man es:** Im Kampf einen normalen oder magischen Speer aus der Entfernung werfen. Im Probenlog steht im Original und in WICHTIG Schusswaffen, in ALLES und TEST Wurfwaffen. Im Inventar bleibt die Waffenart Speere.
+
+### Nr. 388: Zauber auf das hintere Feld eines großen Gegners
+
+*Magie · mittel · behoben ab WICHTIG*
+
+Klickt man bei einem Gegner, der zwei Felder belegt (Tiger, Wolf, Hund), das hintere Feld an, nimmt das Spiel statt seiner Magieresistenz einen Zufallswert aus dem Speicher. Der Zauber ist dann viel zu leicht oder unmöglich.
+
+**So prüft man es:** Im Kampf gegen Säbelzahntiger (FST100_1, Weg 100) mit einem Magier Paralü sprechen, einmal auf das vordere und einmal auf das hintere Feld desselben Tigers. Im Probenlog muss mit Fix beide Male derselbe Zuschlag stehen (erleichtert um 2). Im Original stimmt er nur vorn, hinten steht zum Beispiel „erleichtert um 96“. Testspielstand: TIGER.
+
+### Nr. 389: Kobold: Geschenk lässt sich nicht abbrechen
+
+*Dungeons · mittel · behoben ab WICHTIG*
+
+Verspricht man dem Kobold in der Binge ein Geschenk, lässt sich die Auswahl nicht abbrechen. Trägt niemand etwas, hängt das Spiel.
+
+**So prüft man es:** Binge (Dungeon 11), Truhe auf (14,1) öffnen, dann „ein Geschenk herausrücken“ wählen und bei der Frage nach dem Helden oder dem Gegenstand mit Esc abbrechen. Im Original kommt die Frage immer wieder. Mit Fix ist der Kobold beleidigt, wie wenn man nichts gibt, und es geht weiter. Testspielstand: KOBOLD (Helden ohne Gegenstände, das Original hängt dort).
+
+### Nr. 390: Rattenloch: Edelstein weg bei vollem Rucksack
+
+*Dungeons · mittel · behoben ab WICHTIG*
+
+Greift ein Held mit vollem Rucksack in das Loch in der Wand, ist der Edelstein ohne Meldung verloren.
+
+**So prüft man es:** Binge (Dungeon 11), Loch in der Wand auf (0,3), der erste Held hat keinen Platz mehr. „hineingreifen“ wählen, die FF-Probe +3 gelingt. Im Original kommt der Text, aber kein Edelstein, und das Loch ist danach leer. Mit Fix bekommt ihn ein anderer Held oder es kommt die Frage zum Ablegen. Bei Nein bleibt das Loch voll. Testspielstand: RATTEN.
+
+### Nr. 391: Lager: Wache vom letzten Mal senkt die Überfallgefahr
+
+*Reise & Ereignisse · egal · behoben nur in ALLES*
+
+Hat man einmal Wachen eingeteilt, bleibt die Gefahr eines Überfalls auch in späteren Lagern ohne Wache bei 15 statt 25 %.
+
+**So prüft man es:** Einmal mit Wache lagern. Beim nächsten Lager keine Wache einteilen und schlafen. Im Probenlog steht beim Überfallwurf im Original höchstens 15, mit Fix höchstens 25. Mit eingeteilter Wache stehen in beiden Fassungen 15.
+
+### Nr. 392: Lager: alter Jäger bleibt eingeteilt
+
+*Reise & Ereignisse · egal · behoben nur in ALLES*
+
+Teilt man im neuen Lager einen anderen Helden zur Jagd ein, bleibt der Jäger vom letzten Lager zusätzlich stehen.
+
+**So prüft man es:** Lager 1: zwei Helden zur Jagd schicken. Lager 2: nur einen Helden schicken. In der Einteilung steht im Original weiter der zweite Jäger von gestern, mit Fix nur der neue. „Alte Einstellungen“ übernimmt wie gewollt die ganze letzte Einteilung.
+
+### Nr. 393: Tollwut: Beruhigen und Sanftmut
+
+*Helden & Werte · mittel · behoben ab WICHTIG*
+
+Beim Tollwutanfall muss der Kranke selbst mitwürfeln, ein misslungener Sanftmut zählt trotzdem als Erfolg, und wer nicht zaubern kann, vertut den Versuch.
+
+**So prüft man es:** Testspielstand TOLLWUT, rasten bis zum Anfall. „Beruhigen“: Im Probenlog stehen mit Fix nur die CH-Proben der anderen Helden, im Original auch die des Kranken. „Zauber“: Einen Nichtmagier wählen, mit Fix kommt eine Meldung und danach wieder das Menü. Danach einen Magier wählen: Misslingt die Probe im Probenlog, gibt es mit Fix keine Beruhigung.
+
+### Nr. 394: Drachenklaue: Sanftmut vom falschen Helden
+
+*Dungeons · mittel · behoben ab WICHTIG*
+
+Wer sich an der Drachenklaue festklammert, soll mit Sanftmut beruhigt werden. Das Spiel fragt nach dem Zauberer, prüft aber die Werte des Finders.
+
+**So prüft man es:** Gewölbe des Namenlosen-Kults (Dungeon 3), Drachenklaue auf (1,30). Hat ein Held die Klaue genommen und lässt nicht los, „Zauber“ und einen Magier wählen. Im Probenlog steht im Original die Probe des Finders, mit Fix die des gewählten Magiers.
+
+### Nr. 395: Skelettarius auf tote Verbündete
+
+*Magie · mittel · behoben ab WICHTIG*
+
+Ein Gegner, der auf der Seite der Helden gekämpft hat und dabei gefallen ist, lässt sich nicht mit Skelettarius wieder aufrichten.
+
+**So prüft man es:** Im Kampf einen Gegner mit Böser Blick auf die eigene Seite ziehen. Fällt er, Skelettarius auf ihn sprechen. Im Original ist er nicht wählbar, mit Fix steht er auf und kämpft weiter auf der Seite der Helden.
+
+### Nr. 396: Blitz dich find auf fliehende Helden
+
+*Kampf · egal · behoben nur in ALLES*
+
+Ein geblendeter Gegner verliert seine Züge auch auf der Flucht. Ein fliehender Held läuft trotz Blendung weiter.
+
+**So prüft man es:** Flieht ein Held, weil ein Gegner Horriphobus auf ihn gesprochen hat, mit einem anderen Helden Blitz dich find auf ihn sprechen. Im Original flieht er sofort weiter, mit Fix verliert er erst die geblendeten Züge.
+
+### Nr. 397: Eigenschaften fallen unter 0
+
+*Helden & Werte · mittel · behoben ab WICHTIG*
+
+Befristete Abzüge senken Eigenschaften unter 0. Nach vielen Abzügen springt der Wert sogar auf über 100.
+
+**So prüft man es:** Zwergenbinge (Dungeon 10), Kohlebecken (17,1): mit demselben Helden mehrmals nach dem Ring greifen, das kostet jedes Mal 10 FF für einen Tag. Im Original steht im Heldenbogen bald eine negative FF. Mit Fix hört sie bei 0 auf. Nach einem Tag ist in beiden Fassungen der alte Wert wieder da.
+
+### Nr. 398: Schneidzahn trifft immer
+
+*Kampf · mittel · Exploit · behoben ab WICHTIG*
+
+Der geworfene Schneidzahn trifft ohne Probe. Ihm fehlt die Tabelle für die Entfernung.
+
+**So prüft man es:** Im Kampf einen Schneidzahn auf einen entfernten Gegner werfen. Im Original steht im Probenlog keine Talentprobe, der Wurf trifft immer. Mit Fix steht dort eine Probe auf Wurfwaffen und der Wurf kann danebengehen.
+
+### Nr. 399: Umkehren kurz vor dem Ziel überspringt den Rückweg
+
+*Reise & Ereignisse · mittel · behoben ab WICHTIG*
+
+Kehrt man auf den letzten Metern eines Weges um, steht die Gruppe sofort wieder am Ausgangsort. Die Tage für den Rückweg fehlen.
+
+**So prüft man es:** Von Kvirasim aus Weg 0 nehmen und den Wanderer kurz vor dem Ziel treffen. Direkt danach anhalten und umkehren. Im Original ist die Gruppe sofort wieder in Kvirasim, das Datum bleibt stehen. Mit Fix dauert der Rückweg so lange wie der Hinweg.
+
+### Nr. 400: Routenplanung springt an den Anfang
+
+*Reise & Ereignisse · mittel · behoben ab WICHTIG*
+
+Endet eine Planung in einer Sackgasse oder will man ab der letzten Auswahl neu planen, springt das Spiel bei Orten mit mehreren Toren ganz an den Anfang der Reise.
+
+**So prüft man es:** In Kvirasim eine Route über Gashok weiter nach Süden planen, dann „noch mal ab der letzten Selektion planen“ wählen. Im Original beginnt die Planung wieder in Kvirasim, mit Fix an der letzten Kreuzung vor der verworfenen Auswahl. Dass die Karte dabei nicht mitrollt und ein schon benutzter Weg die Planung neu startet, ist im Original so gewollt.
+
+### Nr. 401: Gegner stehen halb außerhalb des Kampffelds
+
+*Kampf · egal · behoben nur in ALLES*
+
+In acht Kämpfen stehen einzelne Gegner beim Start auf den Fluchtfeldern am rechten Rand.
+
+**So prüft man es:** Ein Kampf mit sehr vielen Goblins, zum Beispiel RF11_2 (Zufallskampf) oder RFIGHT61 (Lager in der Steppe). In der TEST-Fassung kommen die vollen Gegnerzahlen. Im Original stehen ein bis zwei Goblins rechts halb außerhalb, mit Fix auf dem nächsten freien Feld daneben.
+
+### Nr. 402: Nahkampftreffer über das ganze Feld
+
+*Kampf · mittel · behoben ab WICHTIG*
+
+Ein Gegner am oberen Rand des Kampffelds kann einen weit entfernten Helden im Nahkampf treffen.
+
+**So prüft man es:** Nicht gezielt auslösbar, es hängt vom zufälligen Inhalt des Speichers ab. Möglich ist es in Kämpfen mit Gegnern in der obersten Reihe, zum Beispiel RF11_2. Im Original trifft dann ein Goblin über mehr als zehn Felder. Mit Fix schlagen Gegner nur auf Nachbarfelder.
+
+### Nr. 403: Antwort zur Mühle in Gashok verschwindet sofort
+
+*Dialoge · mittel · behoben ab WICHTIG*
+
+Fragt man in den Herbergen von Gashok nach der Mühle, ist die Antwort nach einem Augenblick wieder weg.
+
+**So prüft man es:** In Gashok zuerst die Mühlenruine besuchen, dann in einer der beiden Herbergen den Wirt nach „Mühle“ fragen (Text auf Langsam). Im Original blitzt die Antwort nur auf, mit Fix bleibt sie stehen.
 
 ## Anhang: Durchgesehene Quellen im Netz
 

@@ -1,10 +1,14 @@
 # Sternenschweif – rekonstruierter Quelltext
 
-## 237 Fehler behoben – 32 Jahre nach Release
+## 254 Fehler behoben – 32 Jahre nach Release
 
 **Inoffizielle Bugfix-Fassung · spielbar ohne Compiler · das Original bleibt unangetastet · [gleich loslegen](#schnellstart-bugfix-fassung-spielen-ohne-compiler)**
 
 **Im Browser spielen:** https://meowmuhmuhcow.github.io/sternenschweif/, der Quelltext dieser Fassung liegt in [`Browser/`](Browser/LIESMICH.md).
+
+**Neu in Windows 1.2, Linux 1.0.4 und im Browser** · Diese Fassungen haben bisher falsch gewürfelt, in allen Stufen. Ein W20 zeigte zum Beispiel nie 3, 7, 11, 15 oder 19. Jetzt fällt jede Zahl wie unter DOS. **Die DOS-Fassung war nie betroffen**, vorhandene Spielstände laden weiter.
+
+**Neu in Version 1.10** sind 16 Korrekturen, fast alle nach Hinweisen von Andrean. Darunter: Zauber auf das hintere Feld großer Gegner, Kobold und Rattenloch in der Binge, der Tollwutanfall, Umkehren kurz vor dem Ziel und die Routenplanung über Orte mit mehreren Toren. Die Liste [Dungeonkaempfe.md](Analyse/Dungeonkaempfe.md) nennt alle Kämpfe je Dungeon, der Probenlog zeigt dort Feld und Gegner.
 
 **Neu in Version 1.9** wählt man beim Stufenanstieg ab WICHTIG selbst, ob ein Nahkampftalent die Attacke oder die Parade erhöht. Das automatische Steigern gleicht den niedrigeren Wert an. Der Probenlog zeigt das Schlachtfeldfieber von der Ansteckung bis zur Genesung.
 
@@ -57,7 +61,7 @@ savegame compatible) behind compile-time switches. Documentation is in German.*
 
 Für alle, die nur spielen wollen. Nötig sind Windows und Sternenschweif von GOG, sonst nichts: kein Python, kein Compiler. (Linux: siehe unten.)
 
-1. Rechts unter **Releases** das Paket `…_Bugfix_1.9.zip` herunterladen (oder oben **Code → Download ZIP**) und irgendwohin entpacken.
+1. Rechts unter **Releases** das Paket `…_Bugfix_1.10.zip` herunterladen (oder oben **Code → Download ZIP**) und irgendwohin entpacken.
 2. **`PATCHEN.bat`** doppelklicken. Es findet den GOG-Spielordner (oder fragt danach), prüft per Prüfsumme, ob die
    eigene EXE genau die passende ist, und erzeugt daraus `Build\SCHWEIF_FIX_WICHTIG.EXE` und `Build\SCHWEIF_FIX_ALLES.EXE`.
    **Die Original-EXE wird nicht verändert**, das Spiel bleibt wie es ist.
@@ -105,7 +109,7 @@ lassen sich per Schalter beheben, von Abstürzen über verlorene Ausrüstung bis
 | Spielstände | **kompatibel**, das Speicherformat ist unverändert. Alte Spielstände lassen sich weiterspielen |
 | Bauen | `Bauen\BAUEN.bat wichtig` oder `Bauen\BAUEN.bat alles` → `Build\SCHWEIF_FIX_WICHTIG.EXE` bzw. `SCHWEIF_FIX_ALLES.EXE` |
 | Spielen | `SCHWEIF_FIX_WICHTIG_STARTEN.bat` bzw. `SCHWEIF_FIX_ALLES_STARTEN.bat` (eigene Spielstand-Ordner) |
-| Stand | statisch vollständig geprüft; Teststand in [BUGFIXES.md](BUGFIXES.md#teststand): 48 von 237 Korrekturen von Andrean im Spiel getestet, 88 offen, 101 nicht gezielt prüfbar. **Tester willkommen** – Anleitung je Nummer unter „So prüfst du es“ |
+| Stand | statisch vollständig geprüft; Teststand in [BUGFIXES.md](BUGFIXES.md#teststand): 60 von 254 Korrekturen von Andrean im Spiel getestet, 89 offen, 105 nicht gezielt prüfbar. **Tester willkommen** – Anleitung je Nummer unter „So prüfst du es“ |
 
 Welcher Fehler wie behoben ist und was bewusst nicht geändert wurde (Spielstandformat, Absicht unklar): [Bauen/FIXES.md](Bauen/FIXES.md).
 Alle Fehler verständlich beschrieben, mit Cheat-Liste: [Fehlerliste](Analyse/Fehlerliste_Sternenschweif.pdf).

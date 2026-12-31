@@ -69,7 +69,18 @@ void fight_setup(Fight far *p)
 		fight_setup_env(p);
 #if FIX_PROBENLOG
 	/* Feste Begegnungen haben keine ausgewuerfelte Obergrenze. */
-	if (g_fight_max_enemies <= 0) {
+	if (g_fight_max_enemies <= 0 && p->id > FIGHT_ID_MAX_DEF && p->id != FIGHT_ID_SPECIAL && p->id != FIGHT_ID_SPECIAL2) {
+		/* Zusammengestellter Kampf (Dungeon): Typ 39, Dungeon, Feld x, y, je Gruppe Gegner, Anzahl, Runde */
+		signed short w[13];
+
+		w[0] = 39; w[1] = g_group->dungeon; w[2] = g_group->x; w[3] = g_group->y;
+		for (i = 0; i < 3; i++) {
+			w[4 + i * 3] = g_fight_defs_ab[p->id - 0xab].groups[i].mon_id;
+			w[5 + i * 3] = g_fight_defs_ab[p->id - 0xab].groups[i].count;
+			w[6 + i * 3] = g_fight_defs_ab[p->id - 0xab].groups[i].round_appear;
+		}
+		probenlog(9, (char far *)0, 13, w);
+	} else if (g_fight_max_enemies <= 0) {
 		signed short w[3];
 		w[0] = 31; w[1] = p->id; w[2] = 0;
 		for (i = 0; i < 20; i++)
@@ -238,6 +249,11 @@ void fig_init_enemies(Fight far *p)
 		e = &g_enemies[i];
 		a = p->monsters[i].x;
 		b = p->monsters[i].y;
+#if FIX_0401
+		/* Fix #401: Startplatz auf einem Fluchtfeld: naechstes freies Feld (wie bei Nachzueglern) */
+		if (p->id <= FIGHT_ID_MAX_DEF && !p->monsters[i].round_appear && fight_cell_blocked(a, b))
+			fig_find_free_cell(p, a, b, &a, &b, p->monsters[i].viewdir, enemy_is_twofielded(e));
+#endif
 		fig_add_enemy(p, e, a, b);
 		if (p->id == FIGHT_ID_SPECIAL)
 			load_pic_list(g_cd_cache, g_sfight_pics, g_sfight_pic_states, 1, 0);

@@ -447,6 +447,11 @@ void Camp::find_food()
 				dlg_message(g_dialog, txt[12]);
 			else {
 				h->rest_food = 1;
+#if FIX_0392
+				/* Fix #392: die erste Einteilung in diesem Lager ersetzt die Jaeger des letzten (sonst bleibt der alte stehen) */
+				if (food_tries == 0)
+					g_camp_job_names[1][0] = g_camp_job_names[2][0] = 0;
+#endif
 				if (g_camp_job_names[1][0]) {
 					if (g_camp_job_names[2][0]) {
 						strcpy(g_camp_job_names[1], h->file_name);

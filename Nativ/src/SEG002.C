@@ -383,7 +383,19 @@ void add_effect(struct hero far *h, signed short slot, signed long time, signed 
 	e->index = index;
 
 	switch (type) {
-	case EFFECT_ATTRIB: change_attrib(h, e->index, e->value); break;
+	case EFFECT_ATTRIB:
+#if FIX_0397
+		/* Fix #397: hoechstens bis 0 senken; genau dieser Betrag kommt spaeter zurueck */
+		{
+			register signed short rest = h->attrib[index].cur;
+
+			if (rest < 0)
+				rest = 0;
+			if (value < -rest)
+				e->value = -rest;
+		}
+#endif
+		change_attrib(h, e->index, e->value); break;
 	case EFFECT_SKILL: add_skill_value(h, index, value); break;
 	case EFFECT_AT: h->at[index] += value; break;
 	case EFFECT_PA: h->pa[index] += value; break;

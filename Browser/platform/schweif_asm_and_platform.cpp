@@ -1338,6 +1338,24 @@ extern "C" const char *dsa_web_get_seq_log(void) {
     return g_seq_log_buf;
 }
 
+extern "C" short __real_random_schweif(short range);
+extern "C" short __wrap_random_schweif(short range) {
+    /* In engen Schleifen steht die nachgebildete Uhr still. Dann nach 16 Wuerfen selbst weiterzaehlen (wie nativ). */
+    static signed short s_last_seed2 = -1;
+    static int s_same_seed2_calls = 0;
+    if (g_random_seed2 == s_last_seed2) {
+        if (++s_same_seed2_calls > 16) {
+            g_random_seed2++;
+            if (g_random_seed2 < 0) g_random_seed2 = 0;
+            s_last_seed2 = g_random_seed2;
+        }
+    } else {
+        s_last_seed2 = g_random_seed2;
+        s_same_seed2_calls = 1;
+    }
+    return __real_random_schweif(range);
+}
+
 extern "C" short __real_font_print_wrapped(void *font, char *s);
 extern "C" short __wrap_font_print_wrapped(void *font, char *s) {
     if (font != g_font) {

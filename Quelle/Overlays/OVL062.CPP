@@ -309,6 +309,19 @@ signed short dng11_kobold_gift(struct area_events far *ev)
 
 	ret = 0;
 	sel = -1;
+#if FIX_0389
+	/* Fix #389: Abbruch der Helden- oder Gegenstandswahl heisst kein Geschenk (wie abgelehnt); ohne Gegenstaende kam man
+	 * sonst nicht mehr heraus */
+	h = get_any_hero(g_group, ev->txt[40]);
+	if (h != 0) {
+		sprintf(g_text_output_buf, ev->txt[41], h->name);
+		sel = select_item(h, g_text_output_buf, 1);
+	}
+	if (sel < 0) {
+		dlg_message(g_dialog, ev->txt[39]);
+		return 0;
+	}
+#else
 	do {
 		/* BINGE3.LTX[40]: "Wer soll dem Kobold etwas geben?" */
 		h = get_any_hero(g_group, ev->txt[40]);
@@ -326,6 +339,7 @@ signed short dng11_kobold_gift(struct area_events far *ev)
 		if (sel == -1)
 			h = 0;
 	} while (sel < 0 && h == 0);
+#endif
 #endif
 	id = h->inv[sel].item_id;
 	if ((signed long)g_items[id].price * (signed long)(signed short)g_items[id].price_unit > 500)

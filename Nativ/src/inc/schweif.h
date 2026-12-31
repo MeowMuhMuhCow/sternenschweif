@@ -50,6 +50,13 @@
 #ifndef __rotl__
 #define __rotl__(v, c) ((unsigned short)((((unsigned short)(v)) << (c)) | (((unsigned short)(v)) >> (16 - (c)))))
 #endif
+/* Borlands _rotl dreht 16 Bit, die gleichnamige Funktion von GCC/Windows 32 Bit. Mit 32 Bit wuerfelte der Port falsch
+   (W20 nie 3, 7, 11, 15, 19; W8 nur 1, 2, 8; W4 nie 3). transform_source ersetzt darum jedes _rotl durch dsa_rotl16. */
+static __inline__ unsigned short dsa_rotl16(unsigned int v, int s) {
+    v &= 0xffffu;
+    s &= 15;
+    return (unsigned short)((v << s) | (v >> (16 - s)));
+}
 #ifndef _OvrInitExt
 #define _OvrInitExt(a, b) 0
 #endif

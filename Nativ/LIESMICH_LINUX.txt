@@ -1,7 +1,17 @@
 ===========================================================================
 Das Schwarze Auge: Sternenschweif — Nativer Linux-Port (x86 / 32-Bit ELF)
-Version 1.0.3 (28.12.2026)
+Version 1.0.4 (31.12.2026)
 ===========================================================================
+
+NEU IN 1.0.4
+------------
+- WICHTIG: Die nativen Fassungen haben bisher falsch gewuerfelt, in allen
+  Stufen. Ein W20 zeigte zum Beispiel nie 3, 7, 11, 15 oder 19, ein W4 nie 3.
+  Jetzt faellt jede Zahl wie unter DOS. Die DOS-Fassung war nie betroffen,
+  vorhandene Spielstaende laden weiter.
+- Manche Kaempfe im Dungeon blieben beim Start stehen. Das ist mit behoben.
+- Stand der Bugfix-Fassung 1.10 mit 254 Korrekturen.
+- Der Probenlog nennt bei Dungeonkaempfen Dungeon, Feld und Gegner.
 
 NEU IN 1.0.3
 ------------

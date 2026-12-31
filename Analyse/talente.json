@@ -273,7 +273,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
     "bereich": "Dungeon 7: Orkgefängnis",
-    "ort": "Schacht in der Decke (24,30), hinaufklettern",
+    "ort": "Schacht in der Decke (30,24), hinaufklettern",
     "wirkung": "Alle gelingen: Ausbruch nach Dungeon 8 (Gruppe für einige Zeit geschwächt)",
     "probe": true,
     "gelingt_ab": "> 0"
@@ -455,7 +455,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Lärmfeld (4,27), (4,28), (5,27), (5,28)",
+    "ort": "Lärmfeld (27,4), (28,4), (27,5), (28,5)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×1; einmalig Kampf gegen Orks, wenn einer misslingt)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -465,7 +465,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Lärmfeld (5,21)",
+    "ort": "Lärmfeld (21,5)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×1)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -485,7 +485,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Lärmfeld (5,11)",
+    "ort": "Lärmfeld (11,5)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -495,7 +495,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Lärmfeld (5,15)",
+    "ort": "Lärmfeld (15,5)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -505,7 +505,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Lärmfeld (9,18)",
+    "ort": "Lärmfeld (18,9)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×3)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -515,7 +515,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Lärmfeld (23,19)",
+    "ort": "Lärmfeld (19,23)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×3)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -525,7 +525,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Lärmfeld (25,22)",
+    "ort": "Lärmfeld (22,25)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×1)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -535,7 +535,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Lärmfeld (27,20)",
+    "ort": "Lärmfeld (20,27)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -545,7 +545,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Lärmfeld (26,24), (27,24), (25,25), (26,25)",
+    "ort": "Lärmfeld (24,26), (24,27), (25,25), (25,26)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×1)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -555,7 +555,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Lärmfeld (20,11)",
+    "ort": "Lärmfeld (11,20)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×5)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -565,7 +565,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Lärmfeld (17,14)",
+    "ort": "Lärmfeld (14,17)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (+3; einmalig Kampf gegen Orks, wenn einer misslingt)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -575,7 +575,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL262.CPP:blut_rockfall",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Steinschlag (7,3), (9,7), (12,3) (nur bei mehr als 3 Helden)",
+    "ort": "Steinschlag (3,7), (7,9), (3,12) (nur bei mehr als 3 Helden)",
     "wirkung": "misslingt einem: Steinschlag, 1–3 LE für alle (nach misslungener GE-Probe 5–10), einmalig",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -585,7 +585,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL262.CPP:blut_rockfall",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Steinschlag (10,3), (12,6) (nur bei mehr als 1 Held)",
+    "ort": "Steinschlag (3,10), (6,12) (nur bei mehr als 1 Held)",
     "wirkung": "misslingt einem: Steinschlag, 2–5 LE für alle (nach misslungener GE-Probe 8–12), einmalig",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -595,7 +595,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
     "bereich": "Dungeon 7: Orkgefängnis",
-    "ort": "Lärmfeld (13,16), (13,18), (13,20), (7,3), (23,3)",
+    "ort": "Lärmfeld (16,13), (18,13), (20,13), (3,7), (3,23)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×1)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -605,7 +605,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
     "bereich": "Dungeon 7: Orkgefängnis",
-    "ort": "Lärmfeld (27,7)",
+    "ort": "Lärmfeld (7,27)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -615,7 +615,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
     "bereich": "Dungeon 7: Orkgefängnis",
-    "ort": "Lärmfeld (15,11), (15,9)",
+    "ort": "Lärmfeld (11,15), (9,15)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×3)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -625,8 +625,8 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
     "bereich": "Dungeon 7: Orkgefängnis",
-    "ort": "Lärmfeld (15,10)",
-    "wirkung": "Misserfolge erhöhen den Lärmzähler (×10; das Feld (15,9) steht auch hier, wird aber schon im Zweig davor behandelt)",
+    "ort": "Lärmfeld (10,15)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×10; das Feld (9,15) steht auch hier, wird aber schon im Zweig davor behandelt)",
     "probe": true,
     "gelingt_ab": ">= 0"
    },
@@ -645,7 +645,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL262.CPP:blut_rockfall",
     "bereich": "Dungeon 7: Orkgefängnis",
-    "ort": "Steinschlag (26,26), (29,28) (nur bei mehr als 3 Helden)",
+    "ort": "Steinschlag (26,26), (28,29) (nur bei mehr als 3 Helden)",
     "wirkung": "misslingt einem: Steinschlag, 2–4 LE für alle (nach misslungener GE-Probe 6–12), einmalig",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -655,7 +655,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL262.CPP:blut_rockfall",
     "bereich": "Dungeon 7: Orkgefängnis",
-    "ort": "Steinschlag (34,14) (nur bei mehr als 3 Helden)",
+    "ort": "Steinschlag (14,34) (nur bei mehr als 3 Helden)",
     "wirkung": "misslingt einem: Steinschlag, 1–4 LE für alle (nach misslungener GE-Probe 5–8), einmalig",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -665,7 +665,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL262.CPP:blut_rockfall",
     "bereich": "Dungeon 7: Orkgefängnis",
-    "ort": "Steinschlag (39,10), (39,11) (nur bei mehr als 3 Helden)",
+    "ort": "Steinschlag (10,39), (11,39) (nur bei mehr als 3 Helden)",
     "wirkung": "misslingt einem: Steinschlag, 8 LE für alle (nach misslungener GE-Probe 8–15), einmalig",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -675,7 +675,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Lärmfeld (17,28), (24,21), (27,16)",
+    "ort": "Lärmfeld (28,17), (21,24), (16,27)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -685,7 +685,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Lärmfeld (10,7), (10,9), (24,7)",
+    "ort": "Lärmfeld (7,10), (9,10), (7,24)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -695,7 +695,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Lärmfeld (8,19), (17,2)",
+    "ort": "Lärmfeld (19,8), (2,17)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×4)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -705,8 +705,8 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Lärmfeld (8,19)",
-    "wirkung": "Misserfolge erhöhen den Lärmzähler (×3; unerreichbar, (8,19) wird schon im Zweig davor behandelt)",
+    "ort": "Lärmfeld (19,8)",
+    "wirkung": "Misserfolge erhöhen den Lärmzähler (×3; unerreichbar, (19,8) wird schon im Zweig davor behandelt)",
     "probe": true,
     "gelingt_ab": ">= 0"
    },
@@ -715,7 +715,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Lärmfeld (3,24)",
+    "ort": "Lärmfeld (24,3)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -725,7 +725,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Lärmfeld (15,2)",
+    "ort": "Lärmfeld (2,15)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×6)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -735,7 +735,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Lärmfeld (14,15)",
+    "ort": "Lärmfeld (15,14)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×1)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -745,7 +745,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Lärmfeld (15,15), (16,15), (19,15)",
+    "ort": "Lärmfeld (15,15), (15,16), (15,19)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×1)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -755,7 +755,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Lärmfeld (5,25)",
+    "ort": "Lärmfeld (25,5)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×3)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -765,7 +765,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Lärmfeld (25,16)",
+    "ort": "Lärmfeld (16,25)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -775,7 +775,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Lärmfeld (21,10), (21,6), (13,10), (13,6)",
+    "ort": "Lärmfeld (10,21), (6,21), (10,13), (6,13)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×4)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -785,7 +785,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Lärmfeld (22,6), (22,7), (22,9), (22,10), (12,6), (12,7), (12,9), (12,10)",
+    "ort": "Lärmfeld (6,22), (7,22), (9,22), (10,22), (6,12), (7,12), (9,12), (10,12)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×5)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -795,7 +795,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Lärmfeld (22,8), (12,8)",
+    "ort": "Lärmfeld (8,22), (8,12)",
     "wirkung": "Misserfolge erhöhen den Lärmzähler (×2)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -805,7 +805,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Blick in die große Halle (21,12)",
+    "ort": "Blick in die große Halle (12,21)",
     "wirkung": "misslingt einem: Lärm ×10, die Orks werden aufmerksam (100 Minuten, zu 5 % Alarm mit Kampf)",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -815,8 +815,8 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_handler",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Blick in die große Halle (21,4)",
-    "wirkung": "wie (21,12)",
+    "ort": "Blick in die große Halle (4,21)",
+    "wirkung": "wie (12,21)",
     "probe": true,
     "gelingt_ab": ">= 0"
    }
@@ -1376,7 +1376,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL195.CPP:dng04_handler",
     "bereich": "Dungeon 4: Altsvellt-Sumpf",
-    "ort": "Belmart (9,20)",
+    "ort": "Belmart (20,9)",
     "wirkung": "Gelingen (ab 0): 1 Belmart, einmalig",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -1386,7 +1386,7 @@
     "wer": "bester Held der Gruppe (Summe)",
     "codestelle": "Quelle/Overlays/OVL195.CPP:dng04_handler",
     "bereich": "Dungeon 4: Altsvellt-Sumpf",
-    "ort": "Einbeeren (29,45)",
+    "ort": "Einbeeren (45,29)",
     "wirkung": "keine Probe: 5 Einbeeren, einmalig",
     "probe": false,
     "gelingt_ab": ""
@@ -1438,7 +1438,7 @@
     "wer": "jeder Held einzeln",
     "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
     "bereich": "Dungeon 7: Orkgefängnis",
-    "ort": "Spinnengeruch (24,17)",
+    "ort": "Spinnengeruch (17,24)",
     "wirkung": "Original: Warnung vor Höhlenspinnen, sobald einer misslingt; mit Fix 366 A, sobald einer es schafft",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2036,7 +2036,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL130.CPP:dng02_handler",
     "bereich": "Dungeon 2: Keller des Namenlosen-Dieners",
-    "ort": "Geheimer Schalter (2,5)",
+    "ort": "Geheimer Schalter (5,2)",
     "wirkung": "Gelingen (ab 0): Geheimtür offen",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2046,7 +2046,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL130.CPP:dng02_handler",
     "bereich": "Dungeon 2: Keller des Namenlosen-Dieners",
-    "ort": "Schlüsselloch (17,18)",
+    "ort": "Schlüsselloch (18,17)",
     "wirkung": "Gelingen (ab 0) und Bronzeschlüssel: Wand öffnet sich",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2056,7 +2056,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL131.CPP:dng03_handler",
     "bereich": "Dungeon 3: Gewölbe des Namenlosen-Kults",
-    "ort": "Schreibtisch (5,1), Geheimfach",
+    "ort": "Schreibtisch (1,5), Geheimfach",
     "wirkung": "Misslingen: Giftnadel",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2066,7 +2066,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL131.CPP:dng03_handler",
     "bereich": "Dungeon 3: Gewölbe des Namenlosen-Kults",
-    "ort": "Geheimtür (14,17)",
+    "ort": "Geheimtür (17,14)",
     "wirkung": "Gelingen (ab 0): Tür geöffnet",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2076,7 +2076,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL131.CPP:dng03_handler",
     "bereich": "Dungeon 3: Gewölbe des Namenlosen-Kults",
-    "ort": "Geheimtür (11,12)",
+    "ort": "Geheimtür (12,11)",
     "wirkung": "Gelingen (ab 0): Tür geöffnet",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2086,7 +2086,7 @@
     "wer": "vom Spieler gewählter Held (Vorauswahl: bester)",
     "codestelle": "Quelle/Overlays/OVL267.CPP:dng08_bolt_trap",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Bolzenfalle entschärfen (0,21) bzw. (19,2)",
+    "ort": "Bolzenfalle entschärfen (21,0) bzw. (2,19)",
     "wirkung": "Gelingen (ab 0): entschärft; Misslingen: 8–15 LE, Lärm",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2267,7 +2267,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL130.CPP:dng02_handler",
     "bereich": "Dungeon 2: Keller des Namenlosen-Dieners",
-    "ort": "Krüge (7,9) (zweiter Besuch)",
+    "ort": "Krüge (9,7) (zweiter Besuch)",
     "wirkung": "Gelingen (ab 0): Trockenwirselkraut",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2277,7 +2277,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL130.CPP:dng02_handler",
     "bereich": "Dungeon 2: Keller des Namenlosen-Dieners",
-    "ort": "Papiere (27,5)",
+    "ort": "Papiere (5,27)",
     "wirkung": "Gelingen (ab 0): Rezept für Schlaftrunk",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2287,7 +2287,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL131.CPP:dng03_handler",
     "bereich": "Dungeon 3: Gewölbe des Namenlosen-Kults",
-    "ort": "Schreibtisch (5,1)",
+    "ort": "Schreibtisch (1,5)",
     "wirkung": "Gelingen (ab 0): Geheimfach, dann Schlösser +15",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2337,7 +2337,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL195.CPP:dng04_handler",
     "bereich": "Dungeon 4: Altsvellt-Sumpf",
-    "ort": "Gestrüpp (22,1)",
+    "ort": "Gestrüpp (1,22)",
     "wirkung": "Gelingen (ab 0): Durchgang erkannt",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2357,7 +2357,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
     "bereich": "Dungeon 5: Phex-Tempel",
-    "ort": "Fallgrube (20,2) (einmalig)",
+    "ort": "Fallgrube (2,20) (einmalig)",
     "wirkung": "Gelingen (ab 0): Grube erkannt",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2367,7 +2367,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
     "bereich": "Dungeon 5: Phex-Tempel",
-    "ort": "Geheimtür (26,6)",
+    "ort": "Geheimtür (6,26)",
     "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2377,7 +2377,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
     "bereich": "Dungeon 5: Phex-Tempel",
-    "ort": "Geheimtür (2,4)",
+    "ort": "Geheimtür (4,2)",
     "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2387,7 +2387,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
     "bereich": "Dungeon 5: Phex-Tempel",
-    "ort": "Geheimtür (24,4)",
+    "ort": "Geheimtür (4,24)",
     "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2397,7 +2397,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
     "bereich": "Dungeon 5: Phex-Tempel",
-    "ort": "Geheimtür (13,7)",
+    "ort": "Geheimtür (7,13)",
     "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2407,7 +2407,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
     "bereich": "Dungeon 5: Phex-Tempel",
-    "ort": "Geheimtür (2,21)",
+    "ort": "Geheimtür (21,2)",
     "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2417,7 +2417,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
     "bereich": "Dungeon 5: Phex-Tempel",
-    "ort": "Geheimtür (8,26)",
+    "ort": "Geheimtür (26,8)",
     "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2427,7 +2427,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
     "bereich": "Dungeon 5: Phex-Tempel",
-    "ort": "Geheimtür (6,17)",
+    "ort": "Geheimtür (17,6)",
     "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2437,7 +2437,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL204.CPP:dng05_handler",
     "bereich": "Dungeon 5: Phex-Tempel",
-    "ort": "Geheimtür (23,12)",
+    "ort": "Geheimtür (12,23)",
     "wirkung": "Gelingen (ab 0): Geheimtür entdeckt",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2447,7 +2447,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Stolperdraht (25,24)",
+    "ort": "Stolperdraht (24,25)",
     "wirkung": "Gelingen (ab 0): entdeckt; Misslingen: Draht ausgelöst",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2457,7 +2457,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Wand mit Schlüsselloch (20,10)",
+    "ort": "Wand mit Schlüsselloch (10,20)",
     "wirkung": "Gelingen (ab 0): Tür erkannt, mit passendem Schlüssel offen",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2467,7 +2467,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL261.CPP:dng06_handler",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Wand mit Schlüsselloch (14,11)",
+    "ort": "Wand mit Schlüsselloch (11,14)",
     "wirkung": "wie oben",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2477,7 +2477,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL262.CPP:dng06_pit",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Klappgruben (5,19), (25,21), nicht scharf",
+    "ort": "Klappgruben (19,5), (21,25), nicht scharf",
     "wirkung": "Gelingen (ab 0): Hinweis",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2497,7 +2497,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL262.CPP:dng06_beetle_pit",
     "bereich": "Dungeon 6: Orkfestung, Ebene 1",
-    "ort": "Schrötergrube (20,8)",
+    "ort": "Schrötergrube (8,20)",
     "wirkung": "Gelingen (ab 0): erkannt; Misslingen: 8–15 LE für alle",
     "probe": true,
     "gelingt_ab": ">= 0"
@@ -2507,7 +2507,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
     "bereich": "Dungeon 7: Orkgefängnis",
-    "ort": "Fallgrube (24,13) (ohne Alarm)",
+    "ort": "Fallgrube (13,24) (ohne Alarm)",
     "wirkung": "Gelingen: Grube erkannt",
     "probe": true,
     "gelingt_ab": "> 0"
@@ -2517,7 +2517,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
     "bereich": "Dungeon 7: Orkgefängnis",
-    "ort": "Fallgrube (18,3) (ohne Alarm)",
+    "ort": "Fallgrube (3,18) (ohne Alarm)",
     "wirkung": "Gelingen: Grube erkannt",
     "probe": true,
     "gelingt_ab": "> 0"
@@ -2527,7 +2527,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL264.CPP:dng07_handler",
     "bereich": "Dungeon 7: Orkgefängnis",
-    "ort": "Fallgrube (12,3) (ohne Alarm)",
+    "ort": "Fallgrube (3,12) (ohne Alarm)",
     "wirkung": "Gelingen: Grube erkannt",
     "probe": true,
     "gelingt_ab": "> 0"
@@ -2557,7 +2557,7 @@
     "wer": "erster handlungsfähiger Held",
     "codestelle": "Quelle/Overlays/OVL268.CPP:dng08_pit",
     "bereich": "Dungeon 8: Orkfestung, Ebene 3",
-    "ort": "Klappgrube (21,14), nicht scharf",
+    "ort": "Klappgrube (14,21), nicht scharf",
     "wirkung": "Gelingen (ab 0): Hinweis",
     "probe": true,
     "gelingt_ab": ">= 0"

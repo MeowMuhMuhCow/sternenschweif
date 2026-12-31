@@ -27,7 +27,7 @@
  *   Bitfelder im Original "unsigned char b:1" (hier (unsigned char)-Casts), inline-Setter set_shots/set_throws
  *   (Parameterkopien [bp-4]/[bp-6] in range_damage), lokales Spell-Objekt im inneren Block von cast_spell
  *   ([bp-2eh], Destruktor Spell_dtor(&s, 2) am Blockende).
- * - -Oi: memset(g_cast_spell_id, 0, 16), strcpy und _rotl(d & 0xf000, 4) / _rotl(d & 0x0f00, 8) (rol ax statt shr).
+ * - -Oi: memset(g_cast_spell_id, 0, 16), strcpy und dsa_rotl16(d & 0xf000, 4) / dsa_rotl16(d & 0x0f00, 8) (rol ax statt shr).
  * - damage_range: w ohne register -> CX (keine Aufrufe), n/s ohne register -> SI/DI, t/i im inneren Block -> DX;
  *   [bp-6] = -Og-Zwischenwert (signed char)m.
  * - target_hero/target_enemy: "&g_heroes[enemy_id - 1]" (imul, Basis addieren, dann -0x5ef); enemy_id unsigned.
@@ -167,9 +167,9 @@ void Enemy::damage_range(signed short w, signed short far *lo, signed short far 
 	signed short sides;
 
 	code = w == 0 ? dam1 : (w == 1 ? dam2 : (w == 2 ? shot_dam : throw_dam));
-	n = _rotl(code & 0xf000, 4);
+	n = dsa_rotl16(code & 0xf000, 4);
 	{
-		register signed short t = _rotl(code & 0x0f00, 8);
+		register signed short t = dsa_rotl16(code & 0x0f00, 8);
 		sides = t == 1 ? 6 : (t == 2 ? 20 : (t == 3 ? 3 : 4));
 	}
 	add = code;

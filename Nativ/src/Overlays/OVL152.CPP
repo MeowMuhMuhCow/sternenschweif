@@ -50,6 +50,11 @@ signed short test_foe_melee_attack(Fight far *f, signed short x, signed short y,
 	register signed short ret = 0;
 
 	if (g_quick_fight) game_idle();
+#if FIX_0402
+	/* Fix #402: Nachbarfeld ausserhalb der Karte: kein Ziel (sonst Zufallswert aus fremdem Speicher) */
+	if (y + dy < 0 || y + dy > 23 || x + dx < 0 || x + dx > 23)
+		return 0;
+#endif
 	v = *(g_fight_walkmap + (y + dy) * FIG_MAP_PITCH + x + dx);
 	if (mode == 1) {
 		if (g_fight_end == 5) {

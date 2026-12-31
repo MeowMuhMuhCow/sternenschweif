@@ -85,7 +85,12 @@ void fight_hero_turn(Fight far *f)
 		}
 	}
 	if (fight_find_cell(get_hero_index(h) + FIG_ID_HERO, &x, &y) && h->bp_left > 0) {
+#if FIX_0396
+		/* Fix #396: auch ein fliehender Held verliert geblendet seinen Zug (wie beim Gegner) */
+		if (check_hero3(h) && (!(signed char)h->scared || h->blind != 0) && !(signed char)h->asleep) {
+#else
 		if (check_hero3(h) && !(signed char)h->scared && !(signed char)h->asleep) {
+#endif
 			if (h->blind != 0)
 				h->set_blind(h->blind - 1);
 			else {

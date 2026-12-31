@@ -1,6 +1,6 @@
 # Fehlerbehebungen per Schalter (FIXES)
 
-Stand: 28.12.2026 (1.9, Ergänzungen ab 379 von Hand, Tabelle zuerst 19.10.2026). Quelle der Tabelle: `abschluss/fix_schalter.tsv` (erzeugt von `tools/mkfix.py` aus
+Stand: 31.12.2026 (1.10, Ergänzungen ab 379 von Hand, Tabelle zuerst 19.10.2026). Quelle der Tabelle: `abschluss/fix_schalter.tsv` (erzeugt von `tools/mkfix.py` aus
 `abschluss/fehler_raster.tsv`, `abschluss/fehler_liste.tsv` und `abschluss/fix_titel.tsv`).
 
 **Stufen:** `FIX_BUGS=1` („wichtig“) schaltet alle Behebungen der Kategorien *kritisch* und *mittel* ein,
@@ -15,8 +15,8 @@ Kommentare an den `#if FIX_nnnn`-Stellen im Code, „Grund“ erklärt Teilumset
 
 | Stufe | ja | teilweise | nein | kein Fehler |
 |---|---|---|---|---|
-| wichtig | 97 | 17 | 8 | – |
-| alles | 110 | 13 | 24 | – |
+| wichtig | 110 | 17 | 8 | – |
+| alles | 114 | 13 | 24 | – |
 | – (kein Fehler/gewollt) | – | – | – | 10 |
 
 Nr. 6 und Nr. 212 sind dieselbe Stelle (`FIX_0006` folgt `FIX_0212`). Nr. 20 und Nr. 84 (Ware bezahlt, aber nicht erhalten) sind *kritisch* und damit in Stufe „wichtig“ (`FIX_BUGS=1`) enthalten.
@@ -24,6 +24,8 @@ Nr. 6 und Nr. 212 sind dieselbe Stelle (`FIX_0006` folgt `FIX_0212`). Nr. 20 und
 **Nr. 352–376** (am Code bestätigte Spielermeldungen, `abschluss/fehler_netz_geprueft.tsv`) kamen während dieser Runde dazu. Sie waren beim Abschluss
 schon eingebaut und sind in beiden Fix-EXEs enthalten (Standardbau weiter bytegleich, fixcheck und Startprobe in Ordnung), aber nur in der Cloud ohne Spieldaten
 geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab (`-DFIX_0352=0` usw.). Was davon nicht umgesetzt ist (nächste Runde bzw. mit Grund), steht in der Spalte „umgesetzt“.
+
+**Version 1.10** ergänzt 388–403 und trennt den Wachenteil von 191 als Nr. 404 ab (OVL072, mode = −5 bei unbekannter Wachenzahl bleibt, Vorgabe ohne sichtbaren Fehler). Nachgebessert sind 38 (Fluchtfeld gilt nicht als belegt, OVL147) und 174 (Kennung in `unlock_topic`, OVL257). Alle Logfassungen melden zusammengestellte Kämpfe mit Dungeon, Feld und Gruppen (OVL022, Art 9 Typ 39).
 
 **Version 1.9** setzt Nr. 371 um (OVL087). Der Stufenanstieg fragt nach Attacke oder Parade, `add_skill_value` und die übrigen Aufrufer sind unverändert. Alle Logfassungen melden die Ansteckung mit Schlachtfeldfieber nach dem Kampf (OVL080) sowie Beginn und Ende der Wirkung (OVL081).
 
@@ -231,7 +233,7 @@ geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab 
 | 188 | Zauberziel gegen Sondergegner falsch geprüft | mittel | nein | wichtig | ja | Eigenschaften auf beiden Feldern aktiver Verbuendeter auch bei der Zustandspruefung und beim Wiederholen; Obergrenze 50 fuer Sondergegner | OVL155.CPP |
 | 189 | Sonderkampf-Animation läuft falsch | egal | nein | alles | teilweise | zweites Feld (9, 8) wie der Schluessel 0x908 — <i>nur das zweite Feld (9, 8) korrigiert; die Vorbelegung fuer unbekannte Schluessel (alle Positionen sind in der Sonderkampfkarte belegt) und das doppelte &w bleiben</i> | OVL142.CPP |
 | 190 | Abspann: eine Zeile fehlt mit Sprachausgabe | egal | nein | alles | teilweise | nach dem letzten Eintrag nicht hinter das Feld lesen — <i>nur das Lesen hinter dem Feld in voice() behoben; die angeblich fehlende 9. Abspannzeile ist ein Leertext " " (alle 8 echten Zeilen werden gezeigt)</i> | OVL041.CPP |
-| 191 | Lager: Wachen und Diebstahl fehlerhaft | mittel | nein | wichtig | teilweise | Anzahl einmal wuerfeln (Vergleich und Wert aus demselben Wurf); Abstand nur vergleichen, wenn d fuer diesen Weg gesetzt wurde; found je Wache zuruecksetzen; fehlende Gegenstaende nicht ueberspringen (k laeuft normal weiter); last vorbelegen; Meldung nur mit einem gefundenen Helden — <i>mode = -5 bei unbekannter Wachenzahl bleibt (Vorgabe ohne sichtbaren Fehler); Wurf, d, found, Diebstahlschleife und last behoben</i> | OVL072.CPP |
+| 191 | Lager: Wachen und Diebstahl fehlerhaft | mittel | nein | wichtig | ja | Wurf, Abstand fremder Gruppen und Diebstahlschleife behoben; der Wachenteil steht unter 404 | OVL072.CPP |
 | 192 | Bolzenfalle im Phex-Tempel tötet hintere Helden | kritisch | nein | wichtig | ja | je Held 2 x (W6 + 6) LE; x summiert nur fuer die Ohnmachtsgrenze | OVL204.CPP |
 | 193 | Lager: Entscheidung zufällig | mittel | nein | wichtig | ja | ohne gueltigen Helden nicht suchen (h vorbelegt); ans vorbelegen (Fehlerfaelle st == -1/-2) | OVL071.CPP |
 | 194 | Orkfestung Ebene 3: Schaden bei jedem Betreten | mittel | nein | wichtig | teilweise | Rueckgabe der Positionszweige nicht ueberschreiben, wenn kein Kampf stattfand — <i>nur die ueberschriebene Rueckgabe behoben; der doppelte Zweig 0x1308 ist toter Code (Entfernen aendert nichts), der Schaden an 0x213 bei jedem Betreten kann gewollt sein</i> | OVL267.CPP |
@@ -320,3 +322,20 @@ geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab 
 | 385 | Blitz dich find ohne Probe | egal | nein | alles | ja | Allgemeine Heldenzauberprobe und Fehlschlagskosten | OVL233.CPP |
 | 386 | Spurlos ohne Probe | egal | nein | alles | ja | Allgemeine Heldenzauberprobe und Fehlschlagskosten | OVL233.CPP |
 | 387 | Speerwurf prüft Schusswaffen | egal | nein | alles | ja | Normale und magische Speere auf Wurfwaffen prüfen | OVL079.CPP |
+| 388 | Zauber auf das hintere Feld eines großen Gegners | mittel | nein | wichtig | ja | hinteres Feld eines Zweifeldgegners wie das vordere behandeln | OVL091.CPP |
+| 389 | Kobold: Geschenk lässt sich nicht abbrechen | mittel | nein | wichtig | ja | Abbruch gilt als kein Geschenk | OVL062.CPP |
+| 390 | Rattenloch: Edelstein weg bei vollem Rucksack | mittel | nein | wichtig | ja | Edelstein über die Gruppe geben, Geld und Merker nur bei Erfolg | OVL059.CPP |
+| 391 | Lager: Wache vom letzten Mal senkt die Überfallgefahr | egal | nein | alles | ja | 15 % nur, wenn die Wache in diesem Lager wirklich steht | OVL072.CPP |
+| 392 | Lager: alter Jäger bleibt eingeteilt | egal | nein | alles | ja | erste Einteilung im neuen Lager ersetzt die alten Jäger | OVL071.CPP |
+| 393 | Tollwut: Beruhigen und Sanftmut | mittel | nein | wichtig | ja | Kranker würfelt nicht mit, nur eine gelungene Probe beruhigt, Meldung statt verlorenem Versuch | OVL082.CPP |
+| 394 | Drachenklaue: Sanftmut vom falschen Helden | mittel | nein | wichtig | ja | der gewählte Zauberer zaubert und zahlt | OVL129.CPP |
+| 395 | Skelettarius auf tote Verbündete | mittel | nein | wichtig | ja | auch tote Verbündete sind als Ziel wählbar | OVL155.CPP |
+| 396 | Blitz dich find auf fliehende Helden | egal | nein | alles | ja | Blendung gilt auch für fliehende Helden | OVL128.CPP |
+| 397 | Eigenschaften fallen unter 0 | mittel | nein | wichtig | ja | Abzug höchstens bis 0, genau dieser Betrag kommt später zurück | SEG002.C |
+| 398 | Schneidzahn trifft immer | mittel | ja | wichtig | ja | Entfernungstabelle von Wurfbeil und Wurfaxt verwenden | OVL079.CPP |
+| 399 | Umkehren kurz vor dem Ziel überspringt den Rückweg | mittel | nein | wichtig | ja | Position auf die Wegstrecke begrenzen | OVL217.CPP |
+| 400 | Routenplanung springt an den Anfang | mittel | nein | wichtig | ja | den Ort suchen, nicht das Tor | OVL218.CPP |
+| 401 | Gegner stehen halb außerhalb des Kampffelds | egal | nein | alles | ja | Startplatz auf einem Fluchtfeld: nächstes freies Feld | OVL022.CPP |
+| 402 | Nahkampftreffer über das ganze Feld | mittel | nein | wichtig | ja | Nachbarfeld außerhalb der Karte ist kein Ziel | OVL152.CPP |
+| 403 | Antwort zur Mühle in Gashok verschwindet sofort | mittel | nein | wichtig | ja | Antwort stehen lassen wie an den übrigen Stellen | OVL179.CPP |
+| 404 | Lagerwachen: Meldung und zweiter Dienst | mittel | nein | wichtig | teilweise | Merker je Wache zurücksetzen, Meldung nur mit gefundenem Helden | OVL072.CPP |

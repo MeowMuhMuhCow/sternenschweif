@@ -17,9 +17,10 @@
 unsigned short g_random_seed = 0;
 
 /* Zufallszahl lo..hi */
+signed short __wrap_random_schweif(signed short range);
 signed short random_interval(signed short lo, signed short hi)
 {
-	return lo + random_schweif(hi - lo + 1) - 1;
+	return lo + __wrap_random_schweif(hi - lo + 1) - 1;
 }
 
 /* Zufallszahl 1..range (ein Wuerfel mit range Seiten), 0 bei range == 0 */
@@ -29,7 +30,7 @@ signed short random_schweif(signed short range)
 	signed short copy1, copy2;
 
 	if (range) {
-		g_random_seed = abs((r = _rotl(r = ((r = _rotl(r = g_random_seed ^ g_random_seed2, 2)) + g_random_seed2) ^ g_random_seed, 3), copy1 = r, r)) + 1;
+		g_random_seed = abs((r = dsa_rotl16(r = ((r = dsa_rotl16(r = g_random_seed ^ g_random_seed2, 2)) + g_random_seed2) ^ g_random_seed, 3), copy1 = r, r)) + 1;
 		copy2 = r;
 		r = abs(r) % range + 1;
 	} else {
@@ -47,7 +48,7 @@ signed short dice_roll(signed short dice, signed short sides, signed short bonus
 
 	i = 0;
 	while (i < dice) {
-		sum += random_schweif(sides);
+		sum += __wrap_random_schweif(sides);
 		i++;
 	}
 

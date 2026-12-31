@@ -324,3 +324,122 @@ else
 FIX_0387 = 0
 endif
 endif
+ifndef FIX_0388
+if FIX_BUGS ge 1
+FIX_0388 = 1
+else
+FIX_0388 = 0
+endif
+endif
+ifndef FIX_0389
+if FIX_BUGS ge 1
+FIX_0389 = 1
+else
+FIX_0389 = 0
+endif
+endif
+ifndef FIX_0390
+if FIX_BUGS ge 1
+FIX_0390 = 1
+else
+FIX_0390 = 0
+endif
+endif
+ifndef FIX_0391
+if FIX_BUGS ge 2
+FIX_0391 = 1
+else
+FIX_0391 = 0
+endif
+endif
+ifndef FIX_0392
+if FIX_BUGS ge 2
+FIX_0392 = 1
+else
+FIX_0392 = 0
+endif
+endif
+ifndef FIX_0393
+if FIX_BUGS ge 1
+FIX_0393 = 1
+else
+FIX_0393 = 0
+endif
+endif
+ifndef FIX_0394
+if FIX_BUGS ge 1
+FIX_0394 = 1
+else
+FIX_0394 = 0
+endif
+endif
+ifndef FIX_0395
+if FIX_BUGS ge 1
+FIX_0395 = 1
+else
+FIX_0395 = 0
+endif
+endif
+ifndef FIX_0396
+if FIX_BUGS ge 2
+FIX_0396 = 1
+else
+FIX_0396 = 0
+endif
+endif
+ifndef FIX_0397
+if FIX_BUGS ge 1
+FIX_0397 = 1
+else
+FIX_0397 = 0
+endif
+endif
+ifndef FIX_0398
+if FIX_BUGS ge 1
+FIX_0398 = 1
+else
+FIX_0398 = 0
+endif
+endif
+ifndef FIX_0399
+if FIX_BUGS ge 1
+FIX_0399 = 1
+else
+FIX_0399 = 0
+endif
+endif
+ifndef FIX_0400
+if FIX_BUGS ge 1
+FIX_0400 = 1
+else
+FIX_0400 = 0
+endif
+endif
+ifndef FIX_0401
+if FIX_BUGS ge 2
+FIX_0401 = 1
+else
+FIX_0401 = 0
+endif
+endif
+ifndef FIX_0402
+if FIX_BUGS ge 1
+FIX_0402 = 1
+else
+FIX_0402 = 0
+endif
+endif
+ifndef FIX_0403
+if FIX_BUGS ge 1
+FIX_0403 = 1
+else
+FIX_0403 = 0
+endif
+endif
+ifndef FIX_0404
+if FIX_BUGS ge 1
+FIX_0404 = 1
+else
+FIX_0404 = 0
+endif
+endif

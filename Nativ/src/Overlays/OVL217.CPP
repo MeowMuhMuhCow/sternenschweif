@@ -427,6 +427,12 @@ unsigned short travel_reverse(Travel far *o, unsigned char far *pfrom, unsigned 
 	way = route_find(o, *pfrom, *pto);
 	len = g_routes[way].len * 1000;
 	o->route_pos = g_group->route_pos;
+#if FIX_0399
+	/* Fix #399: der letzte Reiseschritt kann ueber das Ende des Weges hinausgehen; sonst wird die Reststrecke unten
+	 * negativ und die Gruppe steht nach dem Umkehren sofort wieder am Start */
+	if (o->route_pos > len)
+		o->route_pos = len;
+#endif
 	o->from = g_group->route_from;
 	o->to = g_group->route_to;
 	o->route_len = g_group->get_route_len() / 1000;
