@@ -52,7 +52,10 @@ struct CdOggCacheSlot {
     uint8_t *data;
     size_t   size;
 };
-static CdOggCacheSlot g_cd_track_ogg_cache[32];
+extern void *g_cd;
+static int current_disc() { return g_cd && ((const signed char *)g_cd)[4] == 2 ? 2 : 1; }
+static int playing_disc;
+static CdOggCacheSlot g_cd_track_ogg_cache[2][32];
 
 /* VOC-Effekte & Sprache (inkrementelles Streaming ohne O(N^2)-Neudekodierung) */
 static int16_t  *g_voc = NULL;
@@ -309,27 +312,26 @@ static int dsa_load_track_ogg_bytes(int track_no, uint8_t **out_data, size_t *ou
     *out_owned = 0;
     if (track_no <= 0 || track_no >= 32) return 0;
 
-    if (g_cd_track_ogg_cache[track_no].data && g_cd_track_ogg_cache[track_no].size > 0) {
-        *out_data = g_cd_track_ogg_cache[track_no].data;
-        *out_size = g_cd_track_ogg_cache[track_no].size;
+    if (g_cd_track_ogg_cache[current_disc() - 1][track_no].data && g_cd_track_ogg_cache[current_disc() - 1][track_no].size > 0) {
+        *out_data = g_cd_track_ogg_cache[current_disc() - 1][track_no].data;
+        *out_size = g_cd_track_ogg_cache[current_disc() - 1][track_no].size;
         *out_owned = 0;
         return 1;
     }
 
     const char *dir = dsa_platform_get_gamedir();
     const char *base = (dir && dir[0]) ? dir : "/spiel";
-    char cands[6][1024];
-    snprintf(cands[0], sizeof(cands[0]), "%s/MUSIC/TRACK%02d.OGG", base, track_no);
-    snprintf(cands[1], sizeof(cands[1]), "%s/MUSIC/Track%02d.ogg", base, track_no);
-    snprintf(cands[2], sizeof(cands[2]), "%s/MUSIC/track%02d.ogg", base, track_no);
-    snprintf(cands[3], sizeof(cands[3]), "%s/MUSIC/CD2/TRACK%02d.OGG", base, track_no);
-    snprintf(cands[4], sizeof(cands[4]), "%s/MUSIC/CD2/Track%02d.ogg", base, track_no);
-    snprintf(cands[5], sizeof(cands[5]), "/spiel/MUSIC/TRACK%02d.OGG", track_no);
-
+    const bool shared = (track_no >= 5 && track_no <= 12) || (track_no >= 18 && track_no <= 21);
     FILE *fp = NULL;
-    for (int i = 0; i < 6; ++i) {
-        fp = fopen(cands[i], "rb");
-        if (fp) break;
+    const char *names[] = { "TRACK%02d.OGG", "Track%02d.ogg", "track%02d.ogg" };
+    int cd = current_disc();
+    for (int i = 0; i <= (int)shared && !fp; ++i, cd = 3 - cd) {
+        for (int j = 0; j < 3 && !fp; ++j) {
+            char name[32], path[1024];
+            snprintf(name, sizeof(name), names[j], track_no);
+            snprintf(path, sizeof(path), "%s/MUSIC/%s%s", base, cd == 2 ? "CD2/" : "", name);
+            fp = fopen(path, "rb");
+        }
     }
     if (!fp) return 0;
 
@@ -351,8 +353,8 @@ static int dsa_load_track_ogg_bytes(int track_no, uint8_t **out_data, size_t *ou
         free(buf);
         return 0;
     }
-    g_cd_track_ogg_cache[track_no].data = buf;
-    g_cd_track_ogg_cache[track_no].size = (size_t)fsz;
+    g_cd_track_ogg_cache[current_disc() - 1][track_no].data = buf;
+    g_cd_track_ogg_cache[current_disc() - 1][track_no].size = (size_t)fsz;
     *out_data = buf;
     *out_size = (size_t)fsz;
     *out_owned = 0;
@@ -361,7 +363,7 @@ static int dsa_load_track_ogg_bytes(int track_no, uint8_t **out_data, size_t *ou
 
 extern "C" int dsa_platform_play_cd_track(int track_no) {
     dsa_audio_ensure_init();
-    if (track_no == g_track && g_playing && g_vorb) {
+    if (playing_disc == current_disc() && track_no == g_track && g_playing && g_vorb) {
         return 1;
     }
 
@@ -390,6 +392,7 @@ extern "C" int dsa_platform_play_cd_track(int track_no) {
     g_vorb_mem_owned = ogg_owned;
     g_vorb_rate = v_rate;
     g_vorb_channels = v_ch;
+    playing_disc = current_disc();
     g_track = track_no;
     g_playing = 1;
     g_decoded_samples = 0;

@@ -1,7 +1,10 @@
 ===========================================================================
 Das Schwarze Auge: Sternenschweif — Nativer Linux-Port (x86 / 32-Bit ELF)
-Version 1.0.4 (31.12.2026)
+Version 1.0.5 (31.12.2026)
 ===========================================================================
+
+NEU IN 1.0.5
+- Dragan, Kampfhunde und verärgerte Gesprächspartner. Die Ports wechseln auch bei gleicher Titelnummer auf die andere CD.
 
 NEU IN 1.0.4
 ------------

@@ -411,7 +411,7 @@ def transform_source(rel_path, txt):
         txt = replace_func_body(txt, r"^void CD::read_disc\([^)]*\)\s*\{", "    err = 0; if (disc == 0) disc = 1; if (di) { di->first = 1; di->last = 25; }")
         txt = txt.replace(
             "\tif (mu[n].track != track || mu[n].disc != 0 && mu[n].disc != disc) {",
-            "\tif (mu[n].disc != 0) disc = mu[n].disc;\n\tif (mu[n].track != track || mu[n].disc != 0 && mu[n].disc != disc) {"
+            "\tif (mu[n].track != track || (mu[n].disc != 0 && mu[n].disc != disc)) {\n\t\tif (mu[n].disc != 0) disc = mu[n].disc;"
         )
 
     # 11. OVL010.CPP: g_shade_segs + ems_*

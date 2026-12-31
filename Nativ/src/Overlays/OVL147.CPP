@@ -203,7 +203,12 @@ void fight_latecomers(FIGHT_PTR f)
 						fig_list_remove(&f->list, e->fighter_id, 1);
 						FIG_LIST_ADD_C(&f->list, e->fighter_id);
 					}
+#if FIX_0406
+					/* Wie bei der Startaufstellung die Art statt der Bildnummer. */
+					place_obj_on_cb(f, x, y, i + 10, f->monsters[i].mon_id, f->monsters[i].viewdir);
+#else
 					place_obj_on_cb(f, x, y, i + 10, e->gfx_id, f->monsters[i].viewdir);
+#endif
 					fig_list_show(&f->list, e->fighter_id);
 					f->enemy_le_sum += e->le;
 					f->enemy_ae_sum += e->ae;

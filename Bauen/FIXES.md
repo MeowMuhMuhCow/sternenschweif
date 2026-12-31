@@ -1,6 +1,6 @@
 # Fehlerbehebungen per Schalter (FIXES)
 
-Stand: 31.12.2026 (1.10, Ergänzungen ab 379 von Hand, Tabelle zuerst 19.10.2026). Quelle der Tabelle: `abschluss/fix_schalter.tsv` (erzeugt von `tools/mkfix.py` aus
+Stand: 31.12.2026 (1.11, Ergänzungen ab 379 von Hand, Tabelle zuerst 19.10.2026). Quelle der Tabelle: `abschluss/fix_schalter.tsv` (erzeugt von `tools/mkfix.py` aus
 `abschluss/fehler_raster.tsv`, `abschluss/fehler_liste.tsv` und `abschluss/fix_titel.tsv`).
 
 **Stufen:** `FIX_BUGS=1` („wichtig“) schaltet alle Behebungen der Kategorien *kritisch* und *mittel* ein,
@@ -15,8 +15,8 @@ Kommentare an den `#if FIX_nnnn`-Stellen im Code, „Grund“ erklärt Teilumset
 
 | Stufe | ja | teilweise | nein | kein Fehler |
 |---|---|---|---|---|
-| wichtig | 110 | 17 | 8 | – |
-| alles | 114 | 13 | 24 | – |
+| wichtig | 111 | 17 | 8 | – |
+| alles | 116 | 13 | 24 | – |
 | – (kein Fehler/gewollt) | – | – | – | 10 |
 
 Nr. 6 und Nr. 212 sind dieselbe Stelle (`FIX_0006` folgt `FIX_0212`). Nr. 20 und Nr. 84 (Ware bezahlt, aber nicht erhalten) sind *kritisch* und damit in Stufe „wichtig“ (`FIX_BUGS=1`) enthalten.
@@ -339,3 +339,6 @@ geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab 
 | 402 | Nahkampftreffer über das ganze Feld | mittel | nein | wichtig | ja | Nachbarfeld außerhalb der Karte ist kein Ziel | OVL152.CPP |
 | 403 | Antwort zur Mühle in Gashok verschwindet sofort | mittel | nein | wichtig | ja | Antwort stehen lassen wie an den übrigen Stellen | OVL179.CPP |
 | 404 | Lagerwachen: Meldung und zweiter Dienst | mittel | nein | wichtig | teilweise | Merker je Wache zurücksetzen, Meldung nur mit gefundenem Helden | OVL072.CPP |
+| 405 | Dragan behält die vierte Auskunft für sich | mittel | nein | wichtig | ja | Nach dem dritten Auftrag zwei neue Themen erfragen. Auch nach Verlassen, Speichern und Laden ist die zweite Antwort noch möglich. Erst danach ist die Gruppe quitt. | OVL258.CPP |
+| 406 | Nachrückende Kampfhunde belegen nur ein Feld | egal | nein | alles | ja | In FST152_3 oder FST152_4 auf nachrückende Kampfhunde warten. Hinter ihnen muss das zweite Feld belegt sein wie bei einem schon anfangs anwesenden Hund. | OVL147.CPP |
+| 407 | Der nächste Gesprächspartner bleibt länger verärgert | egal | nein | alles | ja | Zwei Gesprächspartner kurz nacheinander verärgern. Nach Ablauf der Wartezeit beide erneut ansprechen. Der zweite verliert beim Ausscheiden des ersten keinen Zeitschritt. | OVL005.CPP |

@@ -1,5 +1,7 @@
 # Das Schwarze Auge: Sternenschweif – Nativer 32-Bit-Windows-Port
 
+Native 1.3 · Fan patch 1.11. Dragan now gives both remaining answers. Also fixes reinforcement placement, conversation timers and CD changes.
+
 Nativer 32-Bit-Windows-Port der deutschen CD-Version C1.02 von **Das Schwarze Auge: Sternenschweif** (*Realms of Arkania Vol. 2: Star Trail*), basierend auf dem vollständig rekonstruierten und byte-verifizierten C/C++-Quellcode (301 Module: Resident-Segmente `SEG002`–`SEG048` und Overlays `OVL001`–`OVL271`).
 
 > **Wichtig:** Dieses Repository/Paket enthält **keine Original-Spieldaten** (`STAR.DAT`, `SPEECH.ACD`, `MUSIC\*.ogg`, `gamea.gog`/`gameb.gog`). Zum Spielen wird eine eigene Installation von *DSA 2: Sternenschweif* (z. B. von GOG.com) benötigt.

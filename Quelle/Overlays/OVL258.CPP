@@ -784,7 +784,11 @@ signed short conv_cb_low62_dragan(signed short a, signed short b)
 			break;
 		}
 	} else if (a == 0) {
-		if (g_dragan_task == 3) {
+		if (g_dragan_task == 3
+#if FIX_0405
+		    && !g_low_dragan_news /* Erst die dritte Auskunft abholen. */
+#endif
+		) {
 			g_dragan_task = 4;
 			g_low_dragan_news = 1;
 		}

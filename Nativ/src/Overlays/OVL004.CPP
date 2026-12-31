@@ -200,8 +200,8 @@ void CD::music(register signed short n)
 	char msg[70];
 
 	err = 0;
-	if (mu[n].disc != 0) disc = mu[n].disc;
-	if (mu[n].track != track || mu[n].disc != 0 && mu[n].disc != disc) {
+	if (mu[n].track != track || (mu[n].disc != 0 && mu[n].disc != disc)) {
+		if (mu[n].disc != 0) disc = mu[n].disc;
 		stop();
 		if (mu[n].disc != 0 && mu[n].disc != disc) {
 			old = dlg_set16(g_dialog, 5);

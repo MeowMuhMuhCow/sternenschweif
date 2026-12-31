@@ -100,7 +100,12 @@ void timers_4hourly(signed short far *p)
 	register signed short i;
 
 	for (n = 0; n < g_timer_4hours; n++)
+#if FIX_0407
+		/* Beim Entfernen ruecken nur bereits bearbeitete Partner nach. */
+		for (i = 9; i >= 0; i--)
+#else
 		for (i = 0; i < 10; i++)
+#endif
 			conv_dec_counter(g_dialog2, i);
 }
 

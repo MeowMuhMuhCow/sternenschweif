@@ -1,6 +1,6 @@
 # Sternenschweif – Bugfix-Fassung: Änderungsliste
 
-**Version 1.10 vom 31.12.2026** · deutsche GOG-Fassung C1.02 · **60 von 254 Korrekturen von Andrean im Spiel getestet, 105 nicht gezielt prüfbar, 89 offen** ([Teststand](#teststand))
+**Version 1.11 vom 31.12.2026** · deutsche GOG-Fassung C1.02 · **60 von 257 Korrekturen von Andrean im Spiel getestet, 105 nicht gezielt prüfbar, 92 offen** ([Teststand](#teststand))
 
 ## So geht's
 
@@ -22,6 +22,10 @@ Die Spielstände der Bugfix-Fassung liegen in eigenen Ordnern unter `Build\`. Al
 | **ALLES** | zusätzlich viele kleine Fehler ohne große Spielwirkung |
 | **ORIGINAL MIT PROBENLOG** | nichts: das unveränderte Original, nur mit Probenlog. Würfelt genau wie das Original (zum Vergleichen). Start: `SCHWEIF_ORIGINAL_MIT_PROBENLOG_STARTEN.bat`, Linux `bash Linux/starten.sh original` |
 | **TEST** (nur zum Prüfen, nicht zum Spielen) | wie ALLES, gewürfelte Gegnerzahlen bei Zufallskämpfen auf dem jeweiligen Höchstwert, zusätzlich Balsam in FST007_4 (111) und erhöhte Nahkampftreffer für die Klangprüfung (181), aber seltene Ereignisse gezielt erreichbar: Zufallsbegegnung auf Reisen 1:10 je Wegpunkt statt 1:200 (Nr. 8), Geheimtür-Vermutung im Dungeon 3 zu 50 % statt 2 % (Nr. 102), Fund beim Tauchen fast immer (Nr. 361), nächtlicher Dieb in der Herberge zu 90 % statt 20 % (Nr. 4, 51), Stadtereignis zu 50 % statt 2 % je Schritt (Nr. 206 u. a.), Tollwut nach Tierbiss sicher (Nr. 215). Sonst unverändert. Start: `SCHWEIF_TEST_CHANCEN_STARTEN.bat`, Linux `bash Linux/starten.sh test` |
+
+## Neu in Version 1.11
+
+Dragan, Kampfhunde und verärgerte Gesprächspartner. Die Ports wechseln auch bei gleicher Titelnummer auf die andere CD.
 
 ## Neu in Version 1.10
 
@@ -144,9 +148,9 @@ Abgleich mit der Zauberliste im Lösungsbuch zur Schicksalsklinge. Zauber, die d
 
 | | ganz behoben | teilweise | Summe |
 |---|---:|---:|---:|
-| WICHTIG (steckt auch in ALLES) | 110 | 17 | 127 |
-| nur in ALLES | 114 | 13 | 127 |
-| **ALLES gesamt** | **224** | **30** | **254** |
+| WICHTIG (steckt auch in ALLES) | 111 | 17 | 128 |
+| nur in ALLES | 116 | 13 | 129 |
+| **ALLES gesamt** | **227** | **30** | **257** |
 
 Davon 21 **Exploits** (Fehler, die dem Spieler nützen, z. B. Geld oder Werte aus dem Nichts). Sie sind standardmäßig mit behoben. Wer sie behalten will, baut selbst mit `FIX_EXPLOITS 0` (siehe README).
 
@@ -160,6 +164,7 @@ Davon 21 **Exploits** (Fehler, die dem Spieler nützen, z. B. Geld oder Werte au
 | 1.9 mit den Beiträgen bis 235 und Nr. 404 | 60 | 103 | 75 | 238 |
 | dazu Nr. 93 als nicht prüfbar | 60 | 104 | 74 | 238 |
 | 1.10 mit den 16 neuen Nummern 388 bis 403 | 60 | 105 | 89 | 254 |
+| 1.11 mit 405 bis 407 | 60 | 105 | 92 | 257 |
 | Zum Vergleich: Andrean zu 1.9 | 60 | 101 | 76 | 237 |
 
 Der Unterschied zu Andreans Zählung sind Nr. 5 und Nr. 404 (früher in 191 enthalten).
@@ -172,11 +177,21 @@ Jede Nummer steht in der folgenden Liste genau einmal. Technische Prüfungen zä
 | Nicht gezielt prüfbar | 105 | W: 5 39 78 79 93 98 121 124 129 144 153 180 183 402 404<br>A: 7 9 11 16 21 22 26 27 29 31 33 34 36 38 42 44 46 47 48 49 52 53 54 56 57 58 60 61 62 67 68 73 74 75 80 81 82 83 85 86 87 88 89 90 91 92 95 97 99 104 107 108 112 115 125 132 133 139 141 142 147 148 150 158 162 163 164 167 168 169 171 172 176 178 184 190 195 201 202 211 222 224 227 230 232 300 301 304 307 351 |
 | Offen aus 1.9 | 74 | W: 1 2 4 6 12 13 14 18 20 25 37 45 51 59 63 71 77 102 106 118 119 120 122 123 126 127 128 134 135 140 143 146 149 157 161 170 174 179 182 188 192 194 199 203 204 206 207 208 212 216 352 353 354 356 357 363 364 368 374 375<br>A: 15 17 41 50 55 76 105 116 189 198 209 218 219 366 |
 | Neu und offen in 1.10 | 15 | W: 388 389 390 393 394 395 397 398 399 400 403<br>A: 391 392 396 401 |
-| **Zusammen** | **254** | W gilt schon in WICHTIG, A nur in ALLES. |
+| Neu und offen in 1.11 | 3 | W: 405<br>A: 406 407 |
+| **Zusammen** | **257** | W gilt schon in WICHTIG, A nur in ALLES. |
 
 Die privaten Spielstände gibt es auf Nachfrage. TEST dient ausschließlich der Prüfung.
 
 ## Alle Änderungen nach Spielbereich
+
+### Nachtrag 1.11 (3)
+
+| Nr. | Fehler und Prüfung | Stufe |
+|---|---|---|
+| 405 | **Dragan behält die vierte Auskunft für sich** – Nach dem dritten Auftrag beendet Dragan das Gespräch schon nach einer neuen Antwort.<br>*So prüfst du es:* Nach dem dritten Auftrag zwei neue Themen erfragen. Auch nach Verlassen, Speichern und Laden ist die zweite Antwort noch möglich. Erst danach ist die Gruppe quitt.<br>*offen* | W |
+| 406 | **Nachrückende Kampfhunde belegen nur ein Feld** – Beim Nachrücken entscheidet die Grafik statt der Gegnerart über die Größe.<br>*So prüfst du es:* In FST152_3 oder FST152_4 auf nachrückende Kampfhunde warten. Hinter ihnen muss das zweite Feld belegt sein wie bei einem schon anfangs anwesenden Hund.<br>*offen* | A |
+| 407 | **Der nächste Gesprächspartner bleibt länger verärgert** – Läuft der erste Eintrag ab, überspringt das Spiel den nachrückenden Partner.<br>*So prüfst du es:* Zwei Gesprächspartner kurz nacheinander verärgern. Nach Ablauf der Wartezeit beide erneut ansprechen. Der zweite verliert beim Ausscheiden des ersten keinen Zeitschritt.<br>*offen* | A |
+
 
 *Stufe W = schon in WICHTIG, A = nur in ALLES. 💰 = Exploit. „So prüfst du es“ sagt, wo man die Behebung im Spiel sieht.*
 

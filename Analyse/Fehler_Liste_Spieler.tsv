@@ -242,3 +242,6 @@ nr	titel	bereich	exploit	anleitung	spieler
 307	Kopierroutine verliert ungerades Byte	Technik & Speicher	nein		Nichts – der Fehler tritt im Spiel nicht auf.
 350	Ohne EMS vereinzelt falsche Bodenpixel	Klang & Grafik	nein		Ohne EMS-Speicher können in der 3D-Ansicht vereinzelt Bodenpixel falsch sein.
 351	Tiefensortierung bei 129 Flächen	Klang & Grafik	nein		Nichts – der Fehler tritt im Spiel nicht auf.
+405	Dragan behält die vierte Auskunft für sich	Nachtrag	sicher	mittel	nein	Nach dem dritten Auftrag beendet Dragan das Gespräch schon nach einer neuen Antwort.	offen
+406	Nachrückende Kampfhunde belegen nur ein Feld	Nachtrag	sicher	egal	nein	Beim Nachrücken entscheidet die Grafik statt der Gegnerart über die Größe.	offen
+407	Der nächste Gesprächspartner bleibt länger verärgert	Nachtrag	sicher	egal	nein	Läuft der erste Eintrag ab, überspringt das Spiel den nachrückenden Partner.	offen

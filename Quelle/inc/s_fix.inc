@@ -443,3 +443,24 @@ else
 FIX_0404 = 0
 endif
 endif
+ifndef FIX_0405
+if FIX_BUGS ge 1
+FIX_0405 = 1
+else
+FIX_0405 = 0
+endif
+endif
+ifndef FIX_0406
+if FIX_BUGS ge 2
+FIX_0406 = 1
+else
+FIX_0406 = 0
+endif
+endif
+ifndef FIX_0407
+if FIX_BUGS ge 2
+FIX_0407 = 1
+else
+FIX_0407 = 0
+endif
+endif

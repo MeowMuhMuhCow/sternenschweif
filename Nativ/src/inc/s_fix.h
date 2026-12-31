@@ -306,6 +306,9 @@
  * FIX_0402   wichtig  mittel    -       ja         Gegner am Feldrand trifft Helden im Nahkampf ueber das ganze Kampffeld (1.10)
  * FIX_0403   wichtig  mittel    -       ja         Antwort zur Muehle in Gashok verschwindet sofort wieder (1.10)
  * FIX_0404   wichtig  mittel    -       ja         Lagerwachen: zweiter Dienst und Meldung (bisher Teil von 191) (OVL072.CPP)
+ * FIX_0405   wichtig  mittel    -       ja         Dragan gibt die vierte Auskunft (O258)
+ * FIX_0406   alles    gering    -       ja         Hinterfeld nachrueckender Kampfhunde (O147)
+ * FIX_0407   alles    gering    -       ja         Unmut aller Partner gleichzeitig abbauen (O005)
  */
 #ifndef S_FIX_H
 #define S_FIX_H
@@ -1210,6 +1213,15 @@
 #endif
 #ifndef FIX_0404
 #define FIX_0404 FIX_STUFE_W
+#endif
+#ifndef FIX_0405
+#define FIX_0405 FIX_STUFE_W
+#endif
+#ifndef FIX_0406
+#define FIX_0406 FIX_STUFE_A
+#endif
+#ifndef FIX_0407
+#define FIX_0407 FIX_STUFE_A
 #endif
 
 #endif

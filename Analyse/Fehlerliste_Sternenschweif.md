@@ -1048,6 +1048,32 @@ Fragt man in den Herbergen von Gashok nach der Mühle, ist die Antwort nach eine
 
 **So prüft man es:** In Gashok zuerst die Mühlenruine besuchen, dann in einer der beiden Herbergen den Wirt nach „Mühle“ fragen (Text auf Langsam). Im Original blitzt die Antwort nur auf, mit Fix bleibt sie stehen.
 
+## Nachtrag vom 31.12.2026 · Version 1.11
+
+### Nr. 405: Dragan behält die vierte Auskunft für sich
+
+*ab WICHTIG*
+
+Nach dem dritten Auftrag beendet Dragan das Gespräch schon nach einer neuen Antwort.
+
+**So prüft man es:** Nach dem dritten Auftrag zwei neue Themen erfragen. Auch nach Verlassen, Speichern und Laden ist die zweite Antwort noch möglich. Erst danach ist die Gruppe quitt.
+
+### Nr. 406: Nachrückende Kampfhunde belegen nur ein Feld
+
+*nur in ALLES*
+
+Beim Nachrücken entscheidet die Grafik statt der Gegnerart über die Größe.
+
+**So prüft man es:** In FST152_3 oder FST152_4 auf nachrückende Kampfhunde warten. Hinter ihnen muss das zweite Feld belegt sein wie bei einem schon anfangs anwesenden Hund.
+
+### Nr. 407: Der nächste Gesprächspartner bleibt länger verärgert
+
+*nur in ALLES*
+
+Läuft der erste Eintrag ab, überspringt das Spiel den nachrückenden Partner.
+
+**So prüft man es:** Zwei Gesprächspartner kurz nacheinander verärgern. Nach Ablauf der Wartezeit beide erneut ansprechen. Der zweite verliert beim Ausscheiden des ersten keinen Zeitschritt.
+
 ## Anhang: Durchgesehene Quellen im Netz
 
 | Nr | Sammlung | URL | Stand |
