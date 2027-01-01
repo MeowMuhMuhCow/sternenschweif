@@ -108,7 +108,11 @@ Automap::~Automap()
 {
 	if (is_open == 1)
 		close();
+#ifndef __BORLANDC__
+	delete[] seen;
+#else
 	delete seen;
+#endif
 }
 
 void Automap::open(signed short mapid, signed short nid, signed short gfx)
@@ -193,8 +197,14 @@ void Automap::open(signed short mapid, signed short nid, signed short gfx)
 	cx = g_group->x;
 	cy = g_group->y;
 	center();
+#ifndef __BORLANDC__
+	n = 16 / zoom;
+	bg_cursor = new Bmp(n, n);
+	b173 = new Bmp(n, n);
+#else
 	bg_cursor = new Bmp(n, n = 16 / zoom);
 	b173 = new Bmp(n, n = 16 / zoom);
+#endif
 	g_mouse_handler_areas = g_amap_handler_areas;
 	g_mouse_handler = cursor_for_cell;
 	g_mouse_handler_on = 1;
@@ -224,7 +234,11 @@ void Automap::close()
 	for (i = 0; i < 6; i++)
 		delete bg_other[i];
 	delete edit;
+#ifndef __BORLANDC__
+	delete[] buf;
+#else
 	delete buf;
+#endif
 	save_notes();
 #if FIX_0208
 	/* Fix #208: freigegebene Zeiger zuruecksetzen (mem_free liefert 0) */
@@ -310,9 +324,16 @@ void Automap::make_bmps()
 	signed short n;
 	signed short i;
 
+#ifndef __BORLANDC__
+	n = 16 / zoom;
+	bg_own = new Bmp(n, n);
+	for (i = 0; i < 6; i++)
+		bg_other[i] = new Bmp(n, n);
+#else
 	bg_own = new Bmp(n, n = 16 / zoom);
 	for (i = 0; i < 6; i++)
 		bg_other[i] = new Bmp(n, n = 16 / zoom);
+#endif
 	for (i = 0; i < 6; i++) {
 		mark_own[i] = new Bmp(16, 16);
 		NVF_HEADS->load(0x1a3, mark_own[i]->data(), 0, 0, i + 12, 0, &dummy, &dummy, 0x140);
@@ -703,6 +724,19 @@ void Automap::run()
 		else {
 			g_refresh = 1;
 			center();
+#ifndef __BORLANDC__
+			n = 16 / zoom;
+			delete bg_cursor;
+			bg_cursor = new Bmp(n, n);
+			delete b173;
+			b173 = new Bmp(n, n);
+			delete bg_own;
+			bg_own = new Bmp(n, n);
+			for (i = 0; i < 6; i++) {
+				delete bg_other[i];
+				bg_other[i] = new Bmp(n, n);
+			}
+#else
 			delete bg_cursor;
 			bg_cursor = new Bmp(n, n = 16 / zoom);
 			delete b173;
@@ -713,6 +747,7 @@ void Automap::run()
 				delete bg_other[i];
 				bg_other[i] = new Bmp(n, n = 16 / zoom);
 			}
+#endif
 			f17b = -1;
 			load_tile_imgs(g_amap_gfx);
 		}
@@ -724,6 +759,19 @@ void Automap::run()
 		else {
 			g_refresh = 1;
 			center();
+#ifndef __BORLANDC__
+			n = 16 / zoom;
+			delete bg_cursor;
+			bg_cursor = new Bmp(n, n);
+			delete b173;
+			b173 = new Bmp(n, n);
+			delete bg_own;
+			bg_own = new Bmp(n, n);
+			for (i = 0; i < 6; i++) {
+				delete bg_other[i];
+				bg_other[i] = new Bmp(n, n);
+			}
+#else
 			delete bg_cursor;
 			bg_cursor = new Bmp(n, n = 16 / zoom);
 			delete b173;
@@ -734,6 +782,7 @@ void Automap::run()
 				delete bg_other[i];
 				bg_other[i] = new Bmp(n, n = 16 / zoom);
 			}
+#endif
 			f17b = -1;
 			load_tile_imgs(g_amap_gfx);
 		}

@@ -49,7 +49,11 @@ signed short group::has_hero_named(char far *name)
 	signed short i;
 	struct hero far *h;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && !strcmp(h->name, name))
 			return 1;
 	}
@@ -61,7 +65,11 @@ signed short group::has_hero(struct hero far *x)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && h == x)
 			return 1;
 	}
@@ -74,7 +82,11 @@ signed short group::count_check2b()
 	signed short n;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, n = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, n = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && check_hero2(h))
 			n++;
 	}
@@ -88,7 +100,11 @@ signed short group::count_alive()
 	signed short i;
 
 	n = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && !(signed char)h->dead)
 			n++;
 	}
@@ -100,7 +116,11 @@ signed short group::hero_pos(struct hero far *x)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h == x)
 			return i;
 	}
@@ -118,7 +138,11 @@ signed short group::hero_with_item(signed short id, signed short pos)
 	} else {
 #if FIX_0051
 		/* Fix #51: Suche nach -2 (Hand/Koerper 0..15) bzw. -3 (Rucksack 16..30) fuer jeden Helden in der Schleife */
+#ifndef __BORLANDC__
+		for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 		for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 			if (h == 0)
 				continue;
 			if (pos >= 0 && h->inv[pos].item_id == id)
@@ -138,7 +162,11 @@ signed short group::hero_with_item(signed short id, signed short pos)
 		}
 		return -1;
 #else
+#ifndef __BORLANDC__
+		for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 		for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 			if (h != 0 && pos >= 0 && h->inv[pos].item_id == id)
 				return i;
 		}
@@ -166,7 +194,11 @@ signed short group::all_have_item(register signed short id, signed short pos)
 	struct hero far *h;
 	signed short j;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && check_hero3(h)) {
 			if (pos == -1 && get_item_pos(h, id) < 0)
 				return -1;
@@ -222,7 +254,11 @@ signed short group::find_food(struct hero far *first, signed short far *hero_no,
 		found = 1;
 		*hero_no = (unsigned char)get_hero_index(first);
 	} else {
+#ifndef __BORLANDC__
+		for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 		for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 			if (h != 0) {
 				n = (unsigned char)get_hero_index(h);
 				if (g_hero_excluded != n && h != first && hero_find_food(h, pslot, pid)) {
@@ -253,7 +289,11 @@ signed short group::find_drink(struct hero far *first, signed short far *hero_no
 		found = 1;
 		*hero_no = (unsigned char)get_hero_index(first);
 	} else {
+#ifndef __BORLANDC__
+		for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 		for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 			if (h != 0) {
 				n = (unsigned char)get_hero_index(h);
 				if (g_hero_excluded != n && h != first && hero_find_drink(h, pslot, pid)) {
@@ -273,7 +313,11 @@ void group::add_effect(signed long time, signed char type, signed char index, si
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && !(signed char)h->dead)
 			::add_effect(h, get_free_effect(h), time, type, index, value);
 	}
@@ -375,7 +419,11 @@ signed short group::draw_hero_bar(signed short slot, signed short active)
 	pix = (unsigned char far *)name_bmp.data();
 	memset(pix, 0, 0x150);
 	wait_for_vsync();
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0) {
 			mouse_hide(0);
 			pos = !h->npc_id ? slot++ : 6;
@@ -407,7 +455,11 @@ void group::compact()
 
 	for (i = 0; i <= 6; i++) {
 		if (!heroes[i]) {
+#ifndef __BORLANDC__
+			for (h = heroes[j = i + 1]; j <= 6; (++j, h = (j <= 6 ? heroes[j] : 0))) {
+#else
 			for (h = heroes[j = i + 1]; j <= 6; h = heroes[++j]) {
+#endif
 				if (h != 0)
 					fill_saved_values(h, -1);
 			}
@@ -425,7 +477,11 @@ signed short group::mark_can_use(signed short id)
 
 	for (i = 0; i < 7; i++)
 		g_portrait_marks[i] = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i < 7; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i < 7; h = heroes[++i]) {
+#endif
 		if (h != 0) {
 			if (h->npc_id != 0) {
 				if (can_use_item(h, id))
@@ -458,7 +514,11 @@ void group::draw_portraits()
 	bar.fill(0);
 	mouse_hide(0);
 	bar.put(g_vga_buf, 240 - w, 0xa2);
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0) {
 			Bmp portrait(0x20, 0x20, load_portrait(h));
 

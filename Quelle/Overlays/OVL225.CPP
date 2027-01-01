@@ -70,8 +70,13 @@ Sel::Sel()
 Sel::~Sel()
 {
 	delete bmp;
+#ifndef __BORLANDC__
+	delete[] items;
+	delete[] input;
+#else
 	delete items;
 	delete input;
+#endif
 	mem_free(buf);
 	mem_free(recs);
 }

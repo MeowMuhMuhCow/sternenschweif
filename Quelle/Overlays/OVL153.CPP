@@ -601,7 +601,11 @@ struct hero far *fig_get_hero(struct group far *g, signed char fighter_id)
 
 	if (g_quick_fight)
 		game_idle();
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h != 0 && h->fighter_id == fighter_id)
 			return h;
 	return 0;

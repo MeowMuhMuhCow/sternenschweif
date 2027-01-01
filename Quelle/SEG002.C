@@ -484,7 +484,11 @@ signed short group_find_item(struct group far *grp, signed short item_id)
 	signed short i;
 	struct hero far *h;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = grp->heroes[0]; i <= 6; (++i, h = (i <= 6 ? grp->heroes[i] : 0))) {
+#else
 	for (i = 0, h = grp->heroes[0]; i <= 6; h = grp->heroes[++i]) {
+#endif
 		if (h && get_item_pos(h, item_id) >= 0) {
 			return i;
 		}

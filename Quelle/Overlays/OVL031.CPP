@@ -578,7 +578,20 @@ void Ev::peddler_redhead()
 			Peddler s;
 
 			s.run();
+#ifndef __BORLANDC__
+			g_peddler = 0;
+			g_peddler_stock = 0;
+			g_peddler_markup = 0;
+			g_peddler_markup_food = 0;
+			g_peddler_type = 0;
+			g_peddler_lvl = 0;
+			g_peddler_extra[0] = 0;
+			g_peddler_extra[1] = 0;
+			g_peddler_extra[2] = 0;
+			g_peddler_female = 0;
+#else
 			memset(&g_peddler, 0, 0x11);
+#endif
 		}
 		return;
 	}
@@ -594,7 +607,20 @@ void Ev::falkert()
 			Peddler s;
 
 			s.run();
+#ifndef __BORLANDC__
+			g_peddler = 0;
+			g_peddler_stock = 0;
+			g_peddler_markup = 0;
+			g_peddler_markup_food = 0;
+			g_peddler_type = 0;
+			g_peddler_lvl = 0;
+			g_peddler_extra[0] = 0;
+			g_peddler_extra[1] = 0;
+			g_peddler_extra[2] = 0;
+			g_peddler_female = 0;
+#else
 			memset(&g_peddler, 0, 0x11);
+#endif
 		}
 		return;
 	}

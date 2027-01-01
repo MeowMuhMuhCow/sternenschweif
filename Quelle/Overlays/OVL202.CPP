@@ -63,7 +63,11 @@ signed short group::refill_water()
 	signed short found;
 
 	found = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0) {
 			signed short j;
 
@@ -87,7 +91,11 @@ void group::add_ap(register signed short ap)
 
 	if (ap >= 0) {
 		ap /= count_alive();
+#ifndef __BORLANDC__
+		for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 		for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 			if (h != 0)
 				add_hero_ap(h, ap);
 		}
@@ -100,7 +108,11 @@ void group::add_ap_each(register signed short ap)
 	register signed short i;
 
 	if (ap >= 0) {
+#ifndef __BORLANDC__
+		for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 		for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 			if (h != 0)
 				add_hero_ap(h, ap);
 		}
@@ -113,7 +125,11 @@ void group::sub_ap_each(register signed short ap)
 	register signed short i;
 
 	if (ap >= 0) {
+#ifndef __BORLANDC__
+		for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 		for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 			if (h != 0)
 				sub_hero_ap(h, ap);
 		}
@@ -125,7 +141,11 @@ signed short group::free_slot()
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h == 0)
 			return i;
 	}
@@ -254,7 +274,11 @@ void group::inc_skill(register signed short skill)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			hero_inc_skill(h, skill);
 	}
@@ -265,7 +289,11 @@ void group::dec_weapons_bf()
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			hero_dec_weapons_bf(h);
 	}
@@ -277,7 +305,11 @@ void group::mark_weapon(char far *fmt, signed short mode)
 	register signed short i;
 	register signed short done;
 
+#ifndef __BORLANDC__
+	for (i = done = 0, h = heroes[0]; i <= 6 && !done; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = done = 0, h = heroes[0]; i <= 6 && !done; h = heroes[++i]) {
+#endif
 		if (h != 0 && !(signed char)h->dead)
 			done = hero_mark_weapon(h, fmt, mode);
 	}
@@ -310,7 +342,11 @@ void group::reset_rest()
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0) {
 			h->watches = 0;
 			h->rest_magic = 0;
@@ -325,7 +361,11 @@ void group::sleep(register signed short mod)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && h->watches < 2 && !(signed char)h->rest_magic)
 			hero_sleep(h, mod);
 	}
@@ -373,7 +413,11 @@ signed short group::give_item(signed short id, register signed short n)
 					stop = 1;
 			} while (!stop);
 		}
+#ifndef __BORLANDC__
+		for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 		for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 			if (h != 0) {
 				while (n > 0 && (got = give_hero_new_item(h, id, 0, n)) > 0) {
 					n -= got;
@@ -409,7 +453,11 @@ signed short group::give_item_each(signed short id, register signed short n)
 	register signed short got;
 
 	total = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0) {
 			signed short stop;
 
@@ -447,7 +495,11 @@ signed short group::mage_test_spell(register signed short spell, signed char mod
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && h->is_mage() && check_hero(h) && test_spell(h, spell, mod) > 0)
 			return 1;
 	}
@@ -478,7 +530,11 @@ void group::drop_most_items()
 	register signed short j;
 	register signed short id;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0) {
 			for (j = 0; j <= 30; j++) {
 				id = h->inv[j].item_id;
@@ -550,7 +606,11 @@ signed short group::count_free_knapsack()
 	signed short i;
 
 	n = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0) {
 			signed short j;
 
@@ -571,7 +631,11 @@ signed short group::save()
 	struct hero far *saved[7];
 
 	memcpy(saved, heroes, sizeof(heroes));
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i < 7; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i < 7; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			heroes[i] = (struct hero far *)(h - g_heroes + 4);	/* Index + 4 statt Zeiger */
 	}
@@ -593,7 +657,11 @@ signed short group::load()
 	if (magic == 0x54524150L) {		/* "PART" */
 		_read(g_save_fd, &n, 2);
 		_read(g_save_fd, this, n);
+#ifndef __BORLANDC__
+		for (n = 0, h = heroes[0]; n < 7; (++n, h = (n <= 6 ? heroes[n] : 0))) {
+#else
 		for (n = 0, h = heroes[0]; n < 7; h = heroes[++n]) {
+#endif
 			if (h != 0)
 				heroes[n] = g_heroes + (signed short)h - 4;
 		}
@@ -609,7 +677,11 @@ signed short group::any_in_jail()
 	signed short i;
 
 	ret = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && h->jail) {
 			ret = 1;
 			break;
@@ -623,7 +695,11 @@ signed short group::has_dwarf()
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && h->type == HERO_TYPE_DWARF && check_hero3(h))
 			return 1;
 	}
@@ -635,7 +711,11 @@ signed short group::has_elf()
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && h->type >= HERO_TYPE_GREEN_ELF && h->type <= HERO_TYPE_SYLVAN_ELF)
 			return 1;
 	}

@@ -37,7 +37,11 @@ signed short group_free_capacity(struct group far *g)
 	register signed short i;
 
 	sum = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h) {
 			load = h->load;
 			max_load = (signed char)(h->attrib[ATTRIB_KK].cur + h->attrib[ATTRIB_KK].mod) * 100;
@@ -103,7 +107,11 @@ signed short count_failed_skill(struct group far *g, signed short skill, signed 
 	register signed short n;
 
 	n = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && test_skill(h, skill, mod) < 0)
 			n++;
 	return n;
@@ -115,7 +123,11 @@ signed short group_count_bd2(struct group far *g)
 	register signed short n;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, n = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, n = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && h->bd2 == 1)
 			n++;
 	return n;
@@ -126,7 +138,11 @@ void group_kill_but_bd2(struct group far *g)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && h->bd2 != 1)
 			sub_hero_le(h, h->le);
 }
@@ -136,7 +152,11 @@ void group_kill_all(struct group far *g)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h)
 			sub_hero_le(h, h->le);
 }
@@ -164,7 +184,11 @@ signed char group_test_attrib_disease(struct group far *g, register signed short
 	signed char failed;
 
 	failed = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0))) {
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i]) {
+#endif
 		if (h && check_hero3(h)) {
 			res = test_attrib(h, attrib, mod);
 			if (res <= 0) {
@@ -199,7 +223,11 @@ signed char group_test_attrib_msg(struct group far *g, register signed short att
 	signed char failed;
 
 	failed = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0))) {
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i]) {
+#endif
 		if (h && check_hero3(h)) {
 			res = test_attrib(h, attrib, mod);
 			if (res <= 0) {
@@ -225,7 +253,11 @@ signed char group_test_attrib_dmg(struct group far *g, register signed short att
 	signed char failed;
 
 	failed = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0))) {
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i]) {
+#endif
 		if (h && check_hero3(h)) {
 			res = test_attrib(h, attrib, mod);
 			if (res <= 0) {
@@ -244,7 +276,11 @@ signed short group_count_item(struct group far *g, signed short id)
 	register signed short i;
 
 	sum = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h) {
 			if (id == 0x79 && h->staffspell_lvl >= 3)
 				sum++;
@@ -261,7 +297,11 @@ signed short group_mr_bonus(struct group far *g)
 	register signed short i;
 
 	sum = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h) {
 			bonus = hero_mr_bonus(h);
 			if (bonus == -5) {

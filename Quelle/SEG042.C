@@ -45,7 +45,11 @@ void far *gb_new(void far *bmp, signed short w, signed short h, void far *buf)
 		BMP->owns = BMP->f5 = 0;
 		BMP->lines = mem_alloc_w(h * 4);
 		for (i = 0; i < h; i++)
+#ifndef __BORLANDC__
+			BMP->lines[i] = buf ? ((unsigned char far *)buf + (unsigned long)w * i) : 0;
+#else
 			BMP->lines[i] = (unsigned char far *)buf + w * i;
+#endif
 	}
 	return bmp;
 }
@@ -147,7 +151,11 @@ void gb_init(void far *bmp, signed short w, signed short h, unsigned char far *b
 	BMP->owns = BMP->f5 = 0;
 	BMP->lines = mem_alloc_w(h * 4);
 	for (i = 0; i < h; i++)
+#ifndef __BORLANDC__
+		BMP->lines[i] = buf ? (buf + (unsigned long)w * i) : 0;
+#else
 		BMP->lines[i] = buf + w * i;
+#endif
 }
 
 void gb_free_lines(void far *bmp)

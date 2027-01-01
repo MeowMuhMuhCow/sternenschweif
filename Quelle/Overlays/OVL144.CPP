@@ -546,7 +546,11 @@ signed short all_heroes_down(struct group far *g)
 	register signed short i = 0;
 	struct hero far *h = g->heroes[0];
 
+#ifndef __BORLANDC__
+	for (; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0))) {
+#else
 	for (; i <= 6; h = g->heroes[++i]) {
+#endif
 		if (h != 0 && !h->npc_id && !h->fb5 && check_hero(h)) {
 			res = 0;
 			break;

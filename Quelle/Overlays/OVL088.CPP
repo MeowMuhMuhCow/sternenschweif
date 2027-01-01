@@ -109,7 +109,11 @@ struct hero far *get_first_active_hero(struct group far *g)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && !(signed char)h->dead && check_hero(h))
 			return h;
 	return g_heroes;
@@ -120,7 +124,11 @@ struct hero far *get_first_hero(struct group far *g)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h)
 			return h;
 	return 0;
@@ -132,7 +140,11 @@ struct hero far *get_second_active_hero(struct group far *g)
 	register signed short i;
 	register signed short n;
 
+#ifndef __BORLANDC__
+	for (h = g->heroes[0], i = n = 0; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (h = g->heroes[0], i = n = 0; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && !(signed char)h->dead && check_hero(h) && n++)
 			return h;
 	return 0;
@@ -146,7 +158,11 @@ struct hero far *get_most_wounded_hero(struct group far *g)
 	register signed short i;
 	register signed short d;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && !(signed char)h->dead && (d = h->le_max - h->le) > best) {
 			best = d;
 			r = h;
@@ -163,7 +179,11 @@ struct hero far *get_active_hero(struct group far *g, char far *title)
 
 	old = dlg_set16(g_dialog, 3);
 	n = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && check_hero(h) && g_hero_excluded != i) {
 			g_menu_texts[n] = h->name;
 			g_radio_heroes[n] = h;
@@ -181,7 +201,11 @@ struct hero far *get_active_mage(struct group far *g, char far *title)
 
 	old = dlg_set16(g_dialog, 3);
 	n = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && check_hero(h) && g_hero_excluded != i && h->is_mage()) {
 			g_menu_texts[n] = h->name;
 			g_radio_heroes[n] = h;
@@ -199,7 +223,11 @@ struct hero far *get_any_hero(struct group far *g, char far *title)
 
 	old = dlg_set16(g_dialog, 3);
 	n = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && g_hero_excluded != i) {
 			g_menu_texts[n] = h->name;
 			g_radio_heroes[n] = h;
@@ -217,7 +245,11 @@ struct hero far *get_active_hero_forced(struct group far *g, char far *title)
 
 	old = dlg_set16(g_dialog, 3);
 	n = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && check_hero(h) && g_hero_excluded != i) {
 			g_menu_texts[n] = h->name;
 			g_radio_heroes[n] = h;
@@ -254,7 +286,11 @@ struct hero far *group_get_npc(struct group far *g)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && h->npc_id != 0)
 			return h;
 	return 0;
@@ -265,7 +301,11 @@ struct hero far *get_dead_hero(struct group far *g)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && (signed char)h->dead)
 			return h;
 	return 0;
@@ -276,7 +316,11 @@ struct hero far *get_renegade_hero(struct group far *g)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && (signed char)h->renegade)
 			return h;
 	return 0;
@@ -287,7 +331,11 @@ struct hero far *get_diseased_hero(struct group far *g)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && hero_is_diseased(h))
 			return h;
 	return 0;
@@ -298,7 +346,11 @@ struct hero far *get_mage_hero(struct group far *g)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && h->is_mage())
 			return h;
 	return 0;
@@ -309,7 +361,11 @@ struct hero far *get_hero_brewing_in_inn(struct group far *g, register signed sh
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && hero_brewing_in_inn(h, inn))
 			return h;
 	return 0;
@@ -320,7 +376,11 @@ struct hero far *get_next_mage(struct group far *g, struct hero far *cur)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h == cur)
 			break;
 	h = 0;
@@ -338,7 +398,11 @@ struct hero far *get_prev_mage(struct group far *g, struct hero far *cur)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h == cur)
 			break;
 	h = 0;
@@ -356,7 +420,11 @@ struct hero far *get_next_hero(struct group far *g, struct hero far *cur)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h == cur)
 			break;
 	h = 0;
@@ -374,7 +442,11 @@ struct hero far *get_next_hero_buggy(struct group far *g, struct hero far *cur)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h == cur)
 			break;
 	h = 0;
@@ -398,7 +470,11 @@ struct hero far *get_prev_hero(struct group far *g, struct hero far *cur)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h == cur)
 			break;
 	h = 0;
@@ -420,7 +496,11 @@ struct hero far *get_random_hero_weapon_type(struct group far *g, signed short v
 	register signed short t;
 
 	match = any = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (check_hero3(h)) {
 #if FIX_0171
 			/* Fix #171: Nulltest vor hero_weapon_type2 */
@@ -470,7 +550,11 @@ struct hero far *get_random_hero_with_item(struct group far *g, register signed 
 
 	found = 0;
 	found2 = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h) {
 			if (get_item_pos(h, id) >= 0 && check_hero3(h))
 				found = 1;
@@ -517,7 +601,11 @@ struct hero far *get_best_hero_skill(struct group far *g, register signed short 
 	struct hero far *r;
 
 	r = get_first_active_hero(g);
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && check_hero3(h)) {
 			sum = ATTRIB_EFF(h, g_skill_attribs[skill].a1) + ATTRIB_EFF(h, g_skill_attribs[skill].a2) + ATTRIB_EFF(h, g_skill_attribs[skill].a3) + get_skill_value(h, skill);
 			if (sum > best) {
@@ -537,7 +625,11 @@ struct hero far *get_worst_hero_skill(struct group far *g, register signed short
 	struct hero far *r;
 
 	r = get_first_active_hero(g);
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && check_hero3(h)) {
 			sum = ATTRIB_EFF(h, g_skill_attribs[skill].a1) + ATTRIB_EFF(h, g_skill_attribs[skill].a2) + ATTRIB_EFF(h, g_skill_attribs[skill].a3) + get_skill_value(h, skill);
 			if (sum < best) {
@@ -557,7 +649,11 @@ struct hero far *get_hero_attrib_max(struct group far *g, signed short a)
 	register signed short v;
 
 	r = get_first_active_hero(g);
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && check_hero3(h)) {
 			v = h->attrib[a].cur;
 			if (v > best) {
@@ -577,7 +673,11 @@ struct hero far *get_hero_attrib_min(struct group far *g, signed short a)
 	register signed short v;
 
 	r = get_first_active_hero(g);
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && check_hero3(h)) {
 			v = h->attrib[a].cur;
 			if (v < best) {
@@ -597,7 +697,11 @@ struct hero far *get_hero_rs_bonus_min(struct group far *g)
 	register signed short v;
 
 	r = get_first_active_hero(g);
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && check_hero3(h)) {
 			v = h->rs_bonus;
 			if (v < best) {
@@ -617,7 +721,11 @@ struct hero far *get_hero_rs_be_max(struct group far *g)
 	register signed short v;
 
 	r = get_first_active_hero(g);
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && check_hero3(h)) {
 			v = h->rs_be;
 			if (v > best) {
@@ -661,7 +769,11 @@ struct hero far *get_hero_staffspell(struct group far *g, signed char v)
 	struct hero far *r = 0;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && check_hero(h) && h->staffspell_lvl >= v)
 			r = h;
 	return r;
@@ -689,7 +801,11 @@ struct hero far *select_hero_ae(struct group far *g, char far *title)
 
 	old = dlg_set16(g_dialog, 3);
 	n = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && check_hero(h) && g_hero_excluded != i && h->is_mage()) {
 			sprintf(g_text_output_buf + i * 100, "%s~%d", h->name, h->ae);
 			g_menu_texts[n] = g_text_output_buf + i * 100;
@@ -708,7 +824,11 @@ struct hero far *select_hero_le(struct group far *g, char far *title)
 
 	old = dlg_set16(g_dialog, 3);
 	n = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && check_hero(h) && g_hero_excluded != i) {
 			sprintf(g_text_output_buf + i * 100, "%s~%d", h->name, h->le);
 			g_menu_texts[n] = g_text_output_buf + i * 100;
@@ -723,7 +843,11 @@ struct hero far *get_hero_by_file_name(struct group far *g, char far *name)
 	signed short i;
 	struct hero far *h;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && !strcmp(h->file_name, name))
 			return h;
 	return 0;
@@ -738,7 +862,11 @@ struct hero far *get_hero_max_le(struct group far *g)
 	register signed short v;
 
 	r = get_first_active_hero(g);
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && !h->npc_id) {
 			v = h->le;
 			if (v > best) {

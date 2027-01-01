@@ -56,7 +56,11 @@ TMap::TMap()
 TMap::~TMap()
 {
 	if (own_pal)
+#ifndef __BORLANDC__
+		delete[] pal;
+#else
 		delete pal;
+#endif
 }
 
 void TMap::new_pal()
@@ -78,7 +82,11 @@ signed short TMap::screen_y(signed short v)
 void TMap::free_pal()
 {
 	if (own_pal) {
+#ifndef __BORLANDC__
+		delete[] pal;
+#else
 		delete pal;
+#endif
 		pal = 0;
 		own_pal = 0;
 	}

@@ -93,7 +93,11 @@ unsigned long group::add_money(signed long n)
 		h->set_money(share + h->money);
 	}
 	money += n;
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && !h->npc_id)
 			h->set_money(money);
 	}
@@ -113,7 +117,11 @@ unsigned long group::sub_money(signed long n)
 	if ((unsigned long)(money -= n) <= 0)	/* Originalfehler: unsigned, Unterlauf statt 0 */
 		money = 0;
 #endif
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && !h->npc_id)
 			h->set_money(money);
 	}
@@ -143,7 +151,11 @@ signed long group::sum_ap()
 	signed short i;
 
 	sum = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			sum += h->ap;
 	}
@@ -157,7 +169,11 @@ signed short group::count_check1()
 	signed short i;
 
 	n = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && check_hero(h))
 			n++;
 	}
@@ -171,7 +187,11 @@ signed short group::count_check2()
 	signed short i;
 
 	n = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && check_hero2(h))
 			n++;
 	}
@@ -185,7 +205,11 @@ signed short group::count_check3()
 	signed short i;
 
 	n = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && check_hero3(h))
 			n++;
 	}
@@ -197,7 +221,11 @@ void group::get_ill(signed short ill, signed short chance)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 #if FIX_PROBENLOG
 		if (h != 0)
 			plog_krank(h, ill, chance);
@@ -213,7 +241,11 @@ void group::infect(signed short ill, signed short chance, struct hero far *excep
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 #if FIX_PROBENLOG
 		if (h != 0 && h != except)
 			plog_krank(h, ill, chance);
@@ -229,7 +261,11 @@ void group::add_le(signed short le)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			add_hero_le(h, le);
 	}
@@ -240,7 +276,11 @@ void group::heal_full()
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			add_hero_le(h, h->le_max - h->le);
 	}
@@ -251,7 +291,11 @@ void group::add_le_range(signed short lo, signed short hi)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			add_hero_le(h, lo + random_schweif(hi - lo + 1) - 1);
 	}
@@ -262,7 +306,11 @@ void group::sub_le(signed short le)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			sub_hero_le(h, le);
 	}
@@ -273,7 +321,11 @@ void group::sub_le_range(signed short lo, signed short hi)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 #if FIX_PROBENLOG
 		if (h != 0) {
 			signed short r = random_schweif(hi - lo + 1);
@@ -293,7 +345,11 @@ void group::sub_le_dice(signed char dice, signed char add, signed short ignore_r
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0) {
 #if FIX_PROBENLOG
 			signed short r = random_schweif(dice);
@@ -317,7 +373,11 @@ void group::sub_le_keep(signed short le, signed short min_le)
 	signed short cur;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0 && (cur = h->le) > min_le) {
 			if (h->le >= le + min_le)
 				sub_hero_le(h, le);
@@ -332,7 +392,11 @@ void group::add_le_max(signed short v)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			::add_le_max(h, v);
 	}
@@ -343,7 +407,11 @@ void group::sub_le_max(signed short v)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			::sub_le_max(h, v);
 	}
@@ -354,7 +422,11 @@ void group::add_ae(signed short v)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			add_hero_ae(h, v);
 	}
@@ -365,7 +437,11 @@ void group::sub_ae(signed short v)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			sub_ae_splash(h, v);
 	}
@@ -376,7 +452,11 @@ void group::add_ae_max(signed short v)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			add_hero_ae2(h, v);
 	}
@@ -387,7 +467,11 @@ void group::sub_ae_max(signed short v)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			::sub_ae_max(h, v);
 	}
@@ -398,7 +482,11 @@ void group::clr_hunger_thirst()
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0) {
 			h->hunger = 0;
 			h->thirst = 0;
@@ -411,7 +499,11 @@ void group::sub_hunger_thirst(signed short hunger, signed short thirst)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0) {
 			sub_hunger(h, hunger);
 			sub_thirst(h, thirst);
@@ -428,7 +520,11 @@ void group::sub_hunger_thirst_max(signed short hunger, signed short thirst)
 		hunger = 100;
 	if (thirst > 100)
 		thirst = 100;
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0) {
 			sub_hunger(h, hunger);
 			sub_thirst(h, thirst);
@@ -441,7 +537,11 @@ void group::clr_hunger()
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			h->hunger = 0;
 	}
@@ -452,7 +552,11 @@ void group::clr_thirst()
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = heroes[0]; i <= 6; (++i, h = (i <= 6 ? heroes[i] : 0))) {
+#else
 	for (i = 0, h = heroes[0]; i <= 6; h = heroes[++i]) {
+#endif
 		if (h != 0)
 			h->thirst = 0;
 	}

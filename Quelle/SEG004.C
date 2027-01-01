@@ -143,7 +143,9 @@ signed short snd_busy(void far *p, signed short i)
 {
 	if (SND->enabled == 1) {
 		return snd_state(p, i);
+#ifdef __BORLANDC__
 		return;		/* toter Ruecksprung, im Original vorhanden */
+#endif
 	}
 	return 0;
 }
@@ -175,7 +177,9 @@ signed short snd_speech_busy(void far *p)
 {
 	if (g_speech_on && SND->drv == 1 && (((struct sound far *)g_snd_fx)->id & SND_ID_SPEECH)) {
 		return snd_state(g_snd_fx, 0);
+#ifdef __BORLANDC__
 		return;		/* toter Ruecksprung, im Original vorhanden */
+#endif
 	}
 	return 0;
 }
