@@ -40,7 +40,11 @@ signed short count_heroes_except(struct group far *g, struct hero far *ex)
 	register signed short n;
 
 	n = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && h != ex && check_hero(h))
 			n++;
 	return n;
@@ -55,7 +59,11 @@ signed short count_heroes_in_fight(struct group far *g)
 	register signed short n;
 
 	n = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && !(signed char)h->dead && !(signed char)h->petrified && !(signed char)h->renegade &&
 		    !(signed char)h->unconscious && fight_find_cell(get_hero_index(h) + 1, &x, &y))
 			n++;
@@ -69,7 +77,11 @@ signed short scared_hero_fled(struct group far *g)
 	struct hero far *h;
 	register signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && !(signed char)h->dead && (unsigned char)h->scared && !fight_find_cell(get_hero_index(h) + 1, &x, &y))
 			return 1;
 	return 0;
@@ -85,7 +97,11 @@ signed short fight_round_heroes(struct group far *g)
 	register signed short i;
 
 	n = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0))) {
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i]) {
+#endif
 		if (h) {
 			if (!(signed char)h->scared || fight_find_cell(get_hero_index(h) + 1, &x, &y)) {
 				h->actions = 1;
@@ -121,7 +137,11 @@ void fight_end_heroes(struct group far *g)
 
 	min_le = 10000;
 	worst = 0;
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0))) {
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i]) {
+#endif
 		if (h) {
 			h->tied = 0;
 			set_asleep(h, 0);
@@ -180,7 +200,11 @@ void group_set_fb5(struct group far *g, signed char v)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && !h->npc_id)
 			h->set_fb5(v);
 	g_key_last = 0;
@@ -191,7 +215,11 @@ void group_set_fb6_b0(struct group far *g, signed char v)
 	struct hero far *h;
 	signed short i;
 
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0)))
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
+#endif
 		if (h && !h->npc_id)
 			h->set_fb6_b0(v);
 }

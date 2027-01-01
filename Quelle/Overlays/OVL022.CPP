@@ -384,7 +384,11 @@ void fight_make_walkmap(Fight far *p)
 	memset(g_fight_walkmap, 0, 600);
 	for (y = 0; y < 24; y++) {
 		for (x = 0; x < 24; x++) {
+#ifndef __BORLANDC__
+			c = p->field->cells[y][x];
+#else
 			c = *(p->field->cells[0] + y * FIG_MAP_PITCH + x);
+#endif
 			if (c >= 0xfd) {
 				fight_set_cell(p, x, y, c);
 			} else if (fig_is_cell_89_8c(c)) {
@@ -421,7 +425,11 @@ void fig_add_field_objs(Fight far *p)
 
 	for (x = 0; x < 24; x++) {
 		for (y = 0; y < 24; y++) {
+#ifndef __BORLANDC__
+			c = p->field->cells[y][x];
+#else
 			c = *(p->field->cells[0] + y * FIG_MAP_PITCH + x);
+#endif
 			if ((c >= 0x32 && c < 0x89) || (c >= 0x8f && c < 0xae && c != 0x9c && c != 0x9d)) {
 				c -= 0x32;
 				if (c == 0x5d) {
@@ -500,7 +508,11 @@ void fight_draw_bg(Fight far *p)
 		xms_move_any(&g_xms_move);
 	for (y = 0; y < 24; y++) {
 		for (x = 0; x < 24; x++) {
+#ifndef __BORLANDC__
+			c = p->field->cells[y][x];
+#else
 			c = *(p->field->cells[0] + y * FIG_MAP_PITCH + x);
+#endif
 			if (fig_is_cell_89_8c(c) || c == 0x9c || c == 0x9d) {
 				c -= 0x32;
 				if (g_fig_obj_bmps[c]) {

@@ -70,7 +70,11 @@ struct hero far *fig_get_first_active_hero(struct group far *g)
 
 	if (g_quick_fight)
 		game_idle();
+#ifndef __BORLANDC__
+	for (i = 0, h = g->heroes[0]; i <= 6; (++i, h = (i <= 6 ? g->heroes[i] : 0))) {
+#else
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i]) {
+#endif
 		if (h && !(signed char)h->dead && !(signed char)h->petrified && !(signed char)h->renegade &&
 		    !(signed char)h->unconscious && fight_find_cell(get_hero_index(h) + 1, &x, &y))
 			return h;

@@ -133,8 +133,13 @@ Fight::Fight(register signed short id, signed short initiative)
 		loot[i] = 0;
 	for (i = 0; i < 30; i++)
 		dropped[i] = 0;
+#ifndef __BORLANDC__
+	for (i = 0; i < 7; i++)
+		keys[i] = 0;
+#else
 	for (i = 0; i <= 7; i++)		/* Originalfehler: 8 Bytes, das achte ist draw_tab[0].id */
 		keys[i] = 0;
+#endif
 	first = cur = get_first_hero(g_group);
 	do {
 		cur->fighter_id = -1;
