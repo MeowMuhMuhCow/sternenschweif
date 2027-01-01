@@ -63,7 +63,11 @@ Pic::Pic()
 Pic::~Pic()
 {
 	if (own_pal)
+#ifndef __BORLANDC__
+		delete[] pal;
+#else
 		delete pal;
+#endif
 	if (own_data)
 		farfree(data);
 }
@@ -140,7 +144,11 @@ signed short Pic::do_load(signed short n, void far *dst, struct rgb far *p, sign
 	if (own_pal == 0) {
 		pal = p;
 	} else if (p != 0) {
+#ifndef __BORLANDC__
+		delete[] pal;
+#else
 		delete pal;
+#endif
 		own_pal = 0;
 		pal = p;
 	}

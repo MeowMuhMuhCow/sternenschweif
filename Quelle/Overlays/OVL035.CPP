@@ -53,9 +53,15 @@ Finale::~Finale()
 {
 	set_palette(pal_saved, 0, 0x100);
 	delete pic;
+#ifndef __BORLANDC__
+	delete[] pal_pic;
+	delete[] pal_from;
+	delete[] pal_saved;
+#else
 	delete pal_pic;
 	delete pal_from;
 	delete pal_saved;
+#endif
 	mem_free(txt_buf);
 	mem_free(txt);
 }

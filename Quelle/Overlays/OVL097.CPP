@@ -63,7 +63,13 @@ inline signed short readw(signed short far *p)
 {
 	unsigned char far *q = (unsigned char far *)p;
 
+#ifndef __BORLANDC__
+	unsigned short lo = readb(q);
+	unsigned short hi = readb(q + 1);
+	return (signed short)(lo + (hi << 8));
+#else
 	return readb(q++) + (readb(q) << 8);
+#endif
 }
 
 void view_load_objects(void)
@@ -358,9 +364,16 @@ signed short obj_read(signed short id, struct obj3d far *o)
 				UV(o->faces[i], j).v = readw(cur++);
 			}
 		} else {
+#ifndef __BORLANDC__
+			signed long c0 = readw(cur++);
+			signed long c1 = readw(cur++);
+			signed long c2 = readw(cur++);
+			o->faces[i]->tex = (struct texture far *)(size_t)(c0 + (c1 << 8) + (c2 << 16));
+#else
 			o->faces[i]->tex = (struct texture far *)((signed long)readw(cur++)
 				+ ((signed long)readw(cur++) << 8)
 				+ ((signed long)readw(cur++) << 16));
+#endif
 			for (j = 0; o->faces[i]->nverts > j; j++)
 				o->faces[i]->idx[j] = readw(cur++);
 		}

@@ -82,7 +82,11 @@ void fig_enemy_turn(FIGHT_PTR f, struct enemy far *e, signed char far *dirp, sig
 FIGANIM_PTR fig_stand_seq(FIGHT_PTR f, struct enemy far *e, struct ani_seq far *seq)
 {
 	struct fig_node far *node;
+#ifndef __BORLANDC__
+	FIGANIM_PTR anim = 0;
+#else
 	FIGANIM_PTR anim;
+#endif
 
 	if (enemy_type_check(e))
 		anim = sfight_enemy_reset(f, &f->seq);
@@ -116,7 +120,11 @@ FIGANIM_PTR fig_enemy_attack_seq(FIGHT_PTR f, struct enemy far *e, struct ani_se
 	signed char d;
 	signed char to;
 	struct fig_node far *node;
+#ifndef __BORLANDC__
+	FIGANIM_PTR anim = 0;
+#else
 	FIGANIM_PTR anim;
+#endif
 
 	idx = 0;
 	if (enemy_is_active(e) || (signed char)e->dead) {
