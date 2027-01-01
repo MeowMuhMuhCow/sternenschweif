@@ -211,6 +211,10 @@ void tevent_037(Travel far *o)
 			travel_enter(o);
 			if (sw)
 				hero_swap(g_group, h, h0);
+#if FIX_0409
+			if (g_travel_state == 1)
+				return;
+#endif
 			/* ALL_SECT.LTX[119]: "Wir sind unterwegs dem Baron von Meresfeld begegnet. Offensichtlich hat %s seinen Zorn
 			 * erregt, denn der Baron forderte %s zum Zweikampf." */
 			sprintf(g_text_output_buf, g_tev_txt[119], h->name, grammar_pronoun(h->sex, 2, 0));
@@ -438,6 +442,10 @@ void tevent_048(Travel far *o)
 				fr = fight_result(o, fr);
 			}
 			travel_enter(o);
+#if FIX_0409
+			if (g_travel_state == 1)
+				return;
+#endif
 			if (fr == 2)
 				/* SECTION0.LTX[69]: "Was sollte das denn jetzt?" */
 				dlg_message(g_dialog, g_tev_loc_txt[69]);

@@ -374,6 +374,13 @@ signed short item_anim_cb(register unsigned short frame, unsigned short frames)
 {
 	register signed short ret = 0;
 
+#if FIX_TESTCHANCEN
+	if (bioskey(1) == KEY_ESC) {
+		bioskey(0);
+		g_item_anim_snd = 0;
+		return 1;
+	}
+#endif
 	if (bioskey(1) && bioskey(0) == 0x1011) {
 		ret = 1;
 		g_item_anim_snd = 0;

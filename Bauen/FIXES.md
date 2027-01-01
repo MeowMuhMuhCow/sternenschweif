@@ -1,6 +1,6 @@
 # Fehlerbehebungen per Schalter (FIXES)
 
-Stand: 31.12.2026 (1.11, Ergänzungen ab 379 von Hand, Tabelle zuerst 19.10.2026). Quelle der Tabelle: `abschluss/fix_schalter.tsv` (erzeugt von `tools/mkfix.py` aus
+Stand: 01.01.2027 (1.12, Ergänzungen ab 379 von Hand, Tabelle zuerst 19.10.2026). Quelle der Tabelle: `abschluss/fix_schalter.tsv` (erzeugt von `tools/mkfix.py` aus
 `abschluss/fehler_raster.tsv`, `abschluss/fehler_liste.tsv` und `abschluss/fix_titel.tsv`).
 
 **Stufen:** `FIX_BUGS=1` („wichtig“) schaltet alle Behebungen der Kategorien *kritisch* und *mittel* ein,
@@ -15,7 +15,7 @@ Kommentare an den `#if FIX_nnnn`-Stellen im Code, „Grund“ erklärt Teilumset
 
 | Stufe | ja | teilweise | nein | kein Fehler |
 |---|---|---|---|---|
-| wichtig | 111 | 17 | 8 | – |
+| wichtig | 113 | 17 | 8 | – |
 | alles | 116 | 13 | 24 | – |
 | – (kein Fehler/gewollt) | – | – | – | 10 |
 
@@ -24,6 +24,8 @@ Nr. 6 und Nr. 212 sind dieselbe Stelle (`FIX_0006` folgt `FIX_0212`). Nr. 20 und
 **Nr. 352–376** (am Code bestätigte Spielermeldungen, `abschluss/fehler_netz_geprueft.tsv`) kamen während dieser Runde dazu. Sie waren beim Abschluss
 schon eingebaut und sind in beiden Fix-EXEs enthalten (Standardbau weiter bytegleich, fixcheck und Startprobe in Ordnung), aber nur in der Cloud ohne Spieldaten
 geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab (`-DFIX_0352=0` usw.). Was davon nicht umgesetzt ist (nächste Runde bzw. mit Grund), steht in der Spalte „umgesetzt“.
+
+**Version 1.12** ergänzt 408 und 409 und berichtigt 140, 143 und 403. Nur in der DOS-Testfassung liegt die Schwelle für den Überfallwurf mit und ohne Wache bei 100. Esc beendet auch die zusätzlichen Filmszenen.
 
 **Version 1.10** ergänzt 388–403 und trennt den Wachenteil von 191 als Nr. 404 ab (OVL072, mode = −5 bei unbekannter Wachenzahl bleibt, Vorgabe ohne sichtbaren Fehler). Nachgebessert sind 38 (Fluchtfeld gilt nicht als belegt, OVL147) und 174 (Kennung in `unlock_topic`, OVL257). Alle Logfassungen melden zusammengestellte Kämpfe mit Dungeon, Feld und Gruppen (OVL022, Art 9 Typ 39).
 
@@ -182,10 +184,10 @@ geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab 
 | 137 | Eolan-Ereignis (kein Fehler) | egal | nein | - | kein Fehler | kein Fehler: Zustand wird im Dialog gesetzt |  |
 | 138 | Shurinknollen-Gift: Erholung extrem langsam | mittel | nein | wichtig | ja | Praezedenz: !(days % 12) | OVL089.CPP |
 | 139 | Kellertür: Wandbild bei nicht quadratischer Karte | egal | nein | alles | ja | Spalte mit g_map_y0 (wie O063/O065) | OVL130.CPP |
-| 140 | Pelzwand: Abzug beim falschen Gegenstand | mittel | nein | wichtig | ja | Wasser beim Traeger h2 an seiner eigenen Stelle k abziehen | OVL065.CPP |
+| 140 | Pelzwände verbrauchen kein Wasser | mittel | nein | wichtig | ja | Füllbits wie beim Trinken ändern, leere Schläuche überspringen, Stückzahl unverändert lassen | OVL005.CPP, OVL065.CPP, s_struct.h |
 | 141 | Animation: hängender Zeiger bei fehlender Datei | egal | nein | alles | ja | Zeiger nach dem Freigeben nullen (kein zweites Loeschen) | OVL050.CPP |
 | 142 | Lagerplatz: Suche liest hinter der Tabelle | egal | nein | alles | ja | Grenze in die Suchschleife | OVL067.CPP |
-| 143 | Zwergenbinge: Portal versetzt andere Teilgruppe | mittel | nein | wichtig | ja | Dungeonwechsel nur einmal (alten Dungeon behalten); nur Gruppen auf x 12..13 versetzen (&& statt \|\|), old_y behaelt die alte Zeile | OVL060.CPP |
+| 143 | Portal der Zwergenbinge versetzt die andere Gruppe | mittel | nein | wichtig | ja | Beim Nein von innen niemanden versetzen, von außen nur direkt vor dem offenen Portal (x 12 oder 13) | OVL060.CPP |
 | 144 | Tagebuch: Seitenzählung falsch, Überlauf möglich | mittel | nein | wichtig | teilweise | Seitenzaehlung mit denselben Steuerzeichen wie die Anzeige (0xa4..0xa8) — <i>nur die Steuerzeichen der Zeilenzaehlung an Anzeige/Druck angeglichen; die fehlende Laengenpruefung der 1000-Byte-Puffer bleibt - die Seitenentscheidung (20 Zeilen) faellt vor dem Zusammensetzen, ein sauberer Seitenumbruch an dieser Stelle braeuchte einen Umbau von append</i> | OVL104.CPP |
 | 145 | Erschaffung: Eigenschaften verschieben falsch geprüft | mittel | nein | wichtig | ja | Spielraum zum Senken v - 8; Spielraum zum Senken v - 2 | OVL026.CPP |
 | 146 | Spendenschrein: falscher Text, Zufallswert | mittel | nein | wichtig | ja | Text 135 bei Zahlung des ganzen Geldes (wie im ersten Zustand); n ausserhalb 1..4: kein Kampf, kein fight_result mit Muellwert; k ausserhalb 1..4: kein Kampf, kein fight_result mit Muellwert | OVL164.CPP |
@@ -337,8 +339,10 @@ geprüft. Wer sie in dieser Runde draußen lassen will, schaltet sie einzeln ab 
 | 400 | Routenplanung springt an den Anfang | mittel | nein | wichtig | ja | den Ort suchen, nicht das Tor | OVL218.CPP |
 | 401 | Gegner stehen halb außerhalb des Kampffelds | egal | nein | alles | ja | Startplatz auf einem Fluchtfeld: nächstes freies Feld | OVL022.CPP |
 | 402 | Nahkampftreffer über das ganze Feld | mittel | nein | wichtig | ja | Nachbarfeld außerhalb der Karte ist kein Ziel | OVL152.CPP |
-| 403 | Antwort zur Mühle in Gashok verschwindet sofort | mittel | nein | wichtig | ja | Antwort stehen lassen wie an den übrigen Stellen | OVL179.CPP |
+| 403 | Antwort zur Mühle in Gashok verschwindet sofort | mittel | nein | wichtig | ja | Nach Freischalten eines Themas die Antwort stehen lassen | OVL179.CPP, OVL241.C |
 | 404 | Lagerwachen: Meldung und zweiter Dienst | mittel | nein | wichtig | teilweise | Merker je Wache zurücksetzen, Meldung nur mit gefundenem Helden | OVL072.CPP |
 | 405 | Dragan behält die vierte Auskunft für sich | mittel | nein | wichtig | ja | Nach dem dritten Auftrag zwei neue Themen erfragen. Auch nach Verlassen, Speichern und Laden ist die zweite Antwort noch möglich. Erst danach ist die Gruppe quitt. | OVL258.CPP |
 | 406 | Nachrückende Kampfhunde belegen nur ein Feld | egal | nein | alles | ja | In FST152_3 oder FST152_4 auf nachrückende Kampfhunde warten. Hinter ihnen muss das zweite Feld belegt sein wie bei einem schon anfangs anwesenden Hund. | OVL147.CPP |
 | 407 | Der nächste Gesprächspartner bleibt länger verärgert | egal | nein | alles | ja | Zwei Gesprächspartner kurz nacheinander verärgern. Nach Ablauf der Wartezeit beide erneut ansprechen. Der zweite verliert beim Ausscheiden des ersten keinen Zeitschritt. | OVL005.CPP |
+| 408 | Blickrichtung nach dem Laden im Dungeon | mittel | nein | wichtig | ja | Nach erfolgreichem Laden die Kamera aus der Gruppenrichtung setzen | OVL107.CPP |
+| 409 | Alte Reise läuft nach dem Ladebefehl weiter | mittel | nein | wichtig | ja | Reiseschleifen nach Kampf, Ereignis oder Lagerwechsel verlassen und beim Laden die Rastdaten erhalten | OVL071.CPP, OVL072.CPP, OVL115.CPP, OVL215.CPP, OVL216.CPP, OVL223.CPP |

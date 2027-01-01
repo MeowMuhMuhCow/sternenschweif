@@ -319,19 +319,16 @@ void dng10_portal_leave(struct area_events far *ev)
 			group_give_item(g_group, ITEM_GOLD_KEY, 1);
 			g_dng10_gold_key_in_lock = 0;
 		}
+#if !FIX_0143
+		/* Fix #143: Bei Nein von innen wird gar nicht aufgeschlossen. */
 	} else {
 		register signed short i;
 
 		for (i = 0, g = g_groups; i < 6; g = &g_groups[++i]) {
-#if FIX_0143
-			/* Fix #143: nur Gruppen auf x 12..13 versetzen (&& statt ||), old_y behaelt die alte Zeile */
-			if (g->dungeon == g_loaded_dungeon && g->y == 3 && (g->x >= 12 && g->x <= 13))
-				g->set_y_screen(5);
-#else
 			if (g->dungeon == g_loaded_dungeon && g->y == 3 && (g->x >= 12 || g->x <= 13))
 				g->set_y_v(g->set_y_screen(5));
-#endif
 		}
+#endif
 	}
 	dlg_set16(g_dialog, old);
 }

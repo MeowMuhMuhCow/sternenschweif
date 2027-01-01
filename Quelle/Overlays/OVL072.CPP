@@ -471,6 +471,11 @@ signed short camp_other_group_near(Camp far *p)
 #else
 #define WACHE_FEHLT (g_camp_watch_names[0][0] == 0)
 #endif
+#if FIX_TESTCHANCEN
+#define CAMP_CHANCE 100
+#else
+#define CAMP_CHANCE (WACHE_FEHLT ? 0x19 : 0x0f)
+#endif
 signed short camp_rest(Camp far *p)
 {
 	signed char k;
@@ -535,7 +540,7 @@ signed short camp_rest(Camp far *p)
 				if (g_ingame_timers[INGAME_TIMER_TRAVIA_SAFE_REST] == 0) {
 					pw[3] = 0;
 					if (g_camp_ambush_watch == 0) {
-						pw[2] = (WACHE_FEHLT ? 0x19 : 0x0f);
+						pw[2] = CAMP_CHANCE;
 						pw[1] = random_schweif(100);
 						if (pw[1] <= pw[2])
 							sel = random_schweif(3) - 1;
@@ -552,7 +557,7 @@ signed short camp_rest(Camp far *p)
 #else
 			if (g_ingame_timers[INGAME_TIMER_TRAVIA_SAFE_REST] == 0) {
 				if (g_camp_ambush_watch == 0) {
-					if (random_schweif(100) <= (WACHE_FEHLT ? 0x19 : 0x0f))
+					if (random_schweif(100) <= CAMP_CHANCE)
 						sel = random_schweif(3) - 1;
 				} else
 					sel = g_camp_ambush_watch - 1;
@@ -680,8 +685,16 @@ signed short camp_rest(Camp far *p)
 						g_camp_fight_pending = 1;
 						return -1;
 					}
+#if FIX_0409
+					/* Kein weiterer Schlaf und keine Strafen nach dem Kampfende durch Laden/Tod. */
+					if (g_game_state == 1 || g_game_state == 2 || (p->mode == 0 && res == 2)) {
+						g_travel_state = 1;
+						return 1;
+					}
+#else
 					if (res == 2)
 						g_travel_state = 1;
+#endif
 					if (g_travel_state != 1 && g_game_state == 0) {
 						screen_redraw(g_screen);
 						anim_load(g_screen_pic, p->pic, 0);

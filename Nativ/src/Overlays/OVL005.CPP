@@ -52,6 +52,7 @@
  */
 #include <mem.h>
 #include <stdio.h>
+#define S_WASHING_WATER
 #include "schweif.h"
 
 /* Phase B: eigene Daten des Moduls (ds:00f0..0108, dsana) - initialisierte Daten in Adressreihenfolge */
@@ -504,17 +505,26 @@ void hero_fur_tick(struct hero far *h)
 				sub_hero_le(h, 1);
 				screen_redraw(g_screen);
 			} else if (answer == 2) {
+#if FIX_0140
+				struct inv_slot far *water = washing_water(g_group);
+				if (water) {
+#else
 				signed short k;
 				signed short slot;
 
 				k = group_find_item(g_group, 0x1e);
 				if (k >= 0) {
+#endif
 					dlg_message(g_dialog, txt[31]);
 					sub_hero_le(h, 1);
 					screen_redraw(g_screen);
+#if FIX_0140
+					water->wash_hands();
+#else
 					h = g_group->heroes[k];
 					slot = get_item_pos(h, 0x1e);
 					h->inv[slot].quantity--;
+#endif
 				} else
 					dlg_message(g_dialog, txt[21]);
 			} else if (answer == 3) {

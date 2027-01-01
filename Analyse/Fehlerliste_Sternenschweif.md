@@ -1,6 +1,6 @@
 # Sternenschweif: Fehler im Original
 
-**Das Schwarze Auge 2: Sternenschweif** (Attic, 1994), deutsche CD-Fassung C1.02. Alle Fehler, die bei der vollständigen Rekonstruktion des Quelltexts gefunden wurden. Jeder Eintrag ist am Quelltext geprüft. Stand 31.12.2026, MooMoo mit Claude.
+**Das Schwarze Auge 2: Sternenschweif** (Attic, 1994), deutsche CD-Fassung C1.02. Alle Fehler, die bei der vollständigen Rekonstruktion des Quelltexts gefunden wurden. Jeder Eintrag ist am Quelltext geprüft. Stand 01.01.2027, MooMoo mit Claude.
 
 **Spoiler-Warnung:** Die Liste nennt Orte, Ereignisse und Lösungen aus dem ganzen Spiel.
 
@@ -449,8 +449,8 @@ Hat der Held keinen Platz, sind Asthenilring bzw. magischer Wasserschlauch ohne 
 | 102 | Gewölbe des Namenlosen: Ereignisse zufällig | Im Gewölbe des Namenlosen-Kults unter Tjolmar werden Zufallsbegegnungen und Kartenereignisse manchmal zufällig ausgelöst oder unterdrückt. | nein |
 | 114 | Lorenfahrt: Abspringen gefahrlos, aber ohne AP | Beim Abspringen von der Lore in der Binge gibt es nie Schaden, aber auch nie Abenteuerpunkte. | nein |
 | 122 | Ingerimms Schmiede: Meldung fehlt, „und“ falsch | In Ingerimms Schmiede fehlt eine Meldung, und Aufzählungen von Heldennamen setzen das „und“ manchmal falsch. | nein |
-| 140 | Pelzwand: Abzug beim falschen Gegenstand | An der kalten Pelzwand in der Binge wird beim falschen Gegenstand abgezogen, im schlimmsten Fall an einem Zauberwert des Helden. | nein |
-| 143 | Zwergenbinge: Portal versetzt andere Teilgruppe | Bei geteilter Gruppe kann das Portal in der Zwergenbinge eine andere Teilgruppe in eine falsche Zeile oder Wand versetzen. | teilweise |
+| 140 | Pelzwände verbrauchen kein Wasser | Das Spiel verwechselt die Stückzahl mit dem Füllstand. Kalt fehlt meist schon die Waschfrage. Heiß bleibt der Schlauch voll. | nein |
+| 143 | Portal der Zwergenbinge versetzt die andere Gruppe | Das Portal versetzt auch weit entfernte Gruppen. Beim Abbruch von innen bleibt es sogar verschlossen und holt trotzdem die draußen Wartenden herein. | teilweise |
 | 151 | Zwergengrab: Frevel ohne Kriegsaxt | Nimmt man im Zwergengrab der Binge die Kriegsaxt bei vollem Gepäck, zürnt Ingerimm, obwohl man die Axt gar nicht bekommt. | nein |
 | 157 | Orkfestung Ebene 3: ausgewürfelte Gegner fehlen | Auf zwei Feldern der dritten Ebene der Orkfestung erscheinen ausgewürfelte Zusatzgegner nie, und nach manchen Kämpfen lösen Ereignisse zufällig aus. | nein |
 | 160 | Zwergenbinge: Gruppe falsch, fremder Gegenstand weg | Nach der Altarvision in der Zwergenbinge passen aktive Gruppe und Gruppennummer nicht zusammen, und an der morschen Truhe kann ein fremder Gegenstand verloren gehen. | nein |
@@ -1042,11 +1042,11 @@ Ein Gegner am oberen Rand des Kampffelds kann einen weit entfernten Helden im Na
 
 ### Nr. 403: Antwort zur Mühle in Gashok verschwindet sofort
 
-*Dialoge · mittel · behoben ab WICHTIG*
+*ab WICHTIG*
 
-Fragt man in den Herbergen von Gashok nach der Mühle, ist die Antwort nach einem Augenblick wieder weg.
+In den Schenken löscht die neue Themenliste die Antwort. Die Herbergen nutzen einen eigenen Gesprächsablauf.
 
-**So prüft man es:** In Gashok zuerst die Mühlenruine besuchen, dann in einer der beiden Herbergen den Wirt nach „Mühle“ fragen (Text auf Langsam). Im Original blitzt die Antwort nur auf, mit Fix bleibt sie stehen.
+**So prüft man es:** Erst die Mühlenruine besuchen. In Gashok in einer Herberge oder abends in einer Schenke an der Theke zweimal nach der Mühle fragen. Nach der ersten Antwort die neue Themenliste abwarten. Der Text links bleibt lesbar. Die zweite Antwort bleibt bis zum Weiterklicken stehen. Das gilt bei schnellem und langsamem Text, mit der Maus und mit den Pfeiltasten und Eingabe.
 
 ## Nachtrag vom 31.12.2026 · Version 1.11
 
@@ -1073,6 +1073,40 @@ Beim Nachrücken entscheidet die Grafik statt der Gegnerart über die Größe.
 Läuft der erste Eintrag ab, überspringt das Spiel den nachrückenden Partner.
 
 **So prüft man es:** Zwei Gesprächspartner kurz nacheinander verärgern. Nach Ablauf der Wartezeit beide erneut ansprechen. Der zweite verliert beim Ausscheiden des ersten keinen Zeitschritt.
+
+## Nachtrag vom 01.01.2027 · Version 1.12
+
+### Nr. 408: Blickrichtung nach dem Laden im Dungeon
+
+*ab WICHTIG*
+
+Die alte Kamera überschreibt die gespeicherte Richtung.
+
+**So prüft man es:** Im Dungeon mit Blick nach Norden speichern. Nach Süden drehen und mit F7 den gespeicherten Stand laden. Der Kompass muss wieder N zeigen. Einmal mit Eingabe und einmal per Doppelklick laden.
+
+### Nr. 409: Alte Reise läuft nach dem Ladebefehl weiter
+
+*ab WICHTIG*
+
+Nach einem Reisekampf kann sich vor der Spielstandsauswahl noch ein Ereignis melden. Beim direkten Laden im Lager geht der gespeicherte Rastabzug verloren.
+
+**So prüft man es:** In einem Kampf auf Reisen „Spielstand laden“ wählen und bestätigen. Vor der Auswahl darf weder ein Reiseereignis noch ein weiterer Kampf erscheinen. Einen gut erkennbaren Dungeonstand laden. Die Gruppe steht sofort dort. Für den Vergleich eignet sich ein Kampf kurz vor der Wasserstelle auf Weg 15.
+
+### Nr. 140: Pelzwände verbrauchen kein Wasser
+
+*ab WICHTIG*
+
+Das Spiel verwechselt die Stückzahl mit dem Füllstand. Kalt fehlt meist schon die Waschfrage. Heiß bleibt der Schlauch voll.
+
+**So prüft man es:** In der Finsterkoppbinge (Dungeon 13) auf (6,5) nach Süden sehen und die kalte Wand anklicken. Die GE-Probe +2 muss misslingen. Mit Wasser in der Gruppe die Frage nach dem Reinigen bejahen. Ein voller Schlauch ist danach halb voll, ein halb voller leer. Ein leerer erster Schlauch stört nicht. Ohne Wasser gibt es keine Waschfrage. Kalt bleibt FF gleich. Auf (9,5) nach Süden die heiße Wand anklicken, nach dem Ausrutschen etwa fünf Spielminuten warten und Waschen wählen. Hier sinkt FF, und Waschen kostet ebenfalls eine Ration. Ein Zauberabzug gehört zu keiner der beiden Proben.
+
+### Nr. 143: Portal der Zwergenbinge versetzt die andere Gruppe
+
+*ab WICHTIG*
+
+Das Portal versetzt auch weit entfernte Gruppen. Beim Abbruch von innen bleibt es sogar verschlossen und holt trotzdem die draußen Wartenden herein.
+
+**So prüft man es:** In der Finsterkoppbinge (Dungeon 10) zählt (0,0) oben links, x nach rechts, y nach unten. A steht innen auf (13,5) mit Blick nach Norden, B draußen auf (13,3). Das Schloss anklicken, Verlassen ablehnen und zu B wechseln. B muss draußen bleiben. Auch bei (10,3) bleibt B stehen. Gegenprobe von außen mit Goldschlüssel auf (12,3) nach Süden und B innen auf (12,5). Hier öffnet sich die Tür schon vor der Frage. Bei Nein gelangt B hinaus, auf (10,5) dagegen nicht.
 
 ## Anhang: Durchgesehene Quellen im Netz
 

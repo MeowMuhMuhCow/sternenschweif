@@ -1,7 +1,12 @@
 ===========================================================================
 Das Schwarze Auge: Sternenschweif — Nativer Linux-Port (x86 / 32-Bit ELF)
-Version 1.0.5 (31.12.2026)
+Version 1.0.6 (01.01.2027)
 ===========================================================================
+
+NEU IN 1.0.6
+------------
+- Fanpatch 1.12 mit 259 Korrekturen.
+- Beim Laden bleiben die Blickrichtung im Dungeon und die Rastdaten erhalten. Nach dem Ladebefehl im Reisekampf endet die alte Reise sofort. Auch die Antworten zur Mühle, die Pelzwände und das Portal der Zwergenbinge sind korrigiert.
 
 NEU IN 1.0.5
 - Dragan, Kampfhunde und verärgerte Gesprächspartner. Die Ports wechseln auch bei gleicher Titelnummer auf die andere CD.

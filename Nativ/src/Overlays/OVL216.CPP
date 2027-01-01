@@ -139,6 +139,12 @@ void travel_follow_route(Travel far *p)
 				half = 1;
 				if (g_routes[way].event > 0) {
 					tevent_run(p, way);
+#if FIX_0409
+			if (g_travel_state == 1) {
+				g_on_boat = 0;
+				return;
+			}
+#endif
 					if (spd != p->speed)
 						spd = p->speed;
 				}
@@ -179,6 +185,12 @@ void travel_follow_route(Travel far *p)
 		idx++;
 		if (prev >= 0xbe && (prev != 0xc4 || g_place197_done == 0))
 			place_event(p);
+#if FIX_0409
+			if (g_travel_state == 1) {
+				g_on_boat = 0;
+				return;
+			}
+#endif
 		if (prev == 0xc5 && !g_place197_done) {
 			next = 0xff;
 			g_place197_done = 1;

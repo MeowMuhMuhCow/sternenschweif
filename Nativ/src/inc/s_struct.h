@@ -63,6 +63,15 @@ struct inv_slot {			/* 0x1b Bytes, hero +0x1a8 + 0x1b*i (BE: struct inventory, d
 	signed char f10;		/* +0x10 (O084) */
 	signed char _r11[0x1b - 0x11];
 #ifdef __cplusplus
+#if FIX_0140
+	void wash_hands() { /* Wie Trinken in O253, quantity ist keine Wassermenge. */
+		if (half_empty) {
+			empty = 1;
+			half_empty = 0;
+		} else
+			half_empty = 1;
+	}
+#endif
 	signed short is_breakable() { return (unsigned char)bf == 0x9d ? 0 : 1; }	/* O236 (bf unsigned verglichen) */
 	signed short get_quantity() { return quantity; }	/* O263 (Argument fuer unsigned-char-Parameter: mov ax / push ax) */
 #endif
@@ -2199,5 +2208,20 @@ struct house_hint {			/* 3 Bytes, g_house_hints (ds:6ce4; Ende town == -1): Haus
 	signed char x;			/* +1 Feld */
 	signed char y;			/* +2 */
 };
+
+#if FIX_0140 && defined(S_WASHING_WATER)
+/* Der DOS-Compiler kann Schleifen nicht inline einsetzen. Nur O005 und O065. */
+static struct inv_slot far *washing_water(struct group far *g)
+{
+	for (signed short i = 0; i < NR_GROUP_HEROES; i++)
+		if (g->heroes[i])
+			for (signed short j = 0; j < NR_INV_SLOTS; j++) {
+				struct inv_slot far *slot = &g->heroes[i]->inv[j];
+				if (slot->item_id == ITEM_WATERSKIN && !slot->empty)
+					return slot;
+			}
+	return 0;
+}
+#endif
 
 #endif

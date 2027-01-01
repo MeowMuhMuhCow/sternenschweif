@@ -45,6 +45,7 @@
  */
 #include <stdio.h>
 
+#define S_WASHING_WATER
 #include "schweif.h"
 #include "s_plog.h"	/* Probenlog (FIX_PROBENLOG) */
 #if FIX_PROBENLOG
@@ -400,10 +401,14 @@ void dng13_fur_wall_cold(struct area_events far *ev)
 	signed short old;
 	signed short ok;
 	struct hero far *h;
+#if FIX_0140
+	struct inv_slot far *water;
+#else
 	struct hero far *h2;
 	signed short k;
 	signed short k2;
 	register signed short pos;
+#endif
 
 	old = dlg_set16(g_dialog, 5);
 	ok = dng13_fur_cure(ev, 0);
@@ -413,7 +418,11 @@ void dng13_fur_wall_cold(struct area_events far *ev)
 			h = dng13_fur_victim(ev, 0);
 		if (h != 0) {
 			if (test_attrib(h, ATTRIB_GE, 2) <= 0) {
+#if FIX_0140
+				water = washing_water(g_group);
+#else
 				pos = group_find_item(g_group, ITEM_WATERSKIN);
+#endif
 				/* BINGE5.LTX[19]: "Es scheint so, als sei die Wand mit einem duennen Pelz ueberzogen, wohl der Ursprung des
 				 * eigentuemlichen Farbenspiels." */
 				dlg_message(g_dialog, ev->txt[19]);
@@ -422,10 +431,14 @@ void dng13_fur_wall_cold(struct area_events far *ev)
 				sprintf(g_text_output_buf, ev->txt[20], h->name, grammar_pronoun(h->sex, 0, 0));
 				dlg_message(g_dialog, g_text_output_buf);
 				h->fur_hands = 6;
+#if FIX_0140
+				if (water) {
+#else
 				if (pos >= 0) {
 					h2 = g_group->heroes[pos];
 					k = get_item_pos(h2, ITEM_WATERSKIN);
 					if (h2->inv[k].quantity != 0) {
+#endif
 						/* BINGE5.LTX[21]: "Ein Teil des Pelzes bleibt an %s Fingern haengen, die jetzt in den gleichen Farben wie
 						 * die Wand schimmern und rasch kuehl werden." */
 						sprintf(g_text_buf2, ev->txt[21], hero_name_gen(h, 1));
@@ -436,19 +449,20 @@ void dng13_fur_wall_cold(struct area_events far *ev)
 							 * %s den Zustand seiner Haende zwar als unangenehm, aber es schmerzt nicht." */
 							sprintf(g_text_output_buf, ev->txt[23], h->name);
 							dlg_message(g_dialog, g_text_output_buf);
-							k2 = get_item_pos(h, ITEM_WATERSKIN);
 #if FIX_0140
-							/* Fix #140: Wasser beim Traeger h2 an seiner eigenen Stelle k abziehen */
-							h2->inv[k].quantity--;
+							water->wash_hands();
+						}
+				} else {
 #else
+							k2 = get_item_pos(h, ITEM_WATERSKIN);
 							h2->inv[k2].quantity--;
-#endif
 						}
 					} else {
 						pos = -1;
 					}
 				}
 				if (pos == -1) {
+#endif
 					sprintf(g_text_output_buf, ev->txt[21], hero_name_gen(h, 1));
 					dlg_message(g_dialog, g_text_output_buf);
 				}

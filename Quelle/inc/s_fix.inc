@@ -464,3 +464,17 @@ else
 FIX_0407 = 0
 endif
 endif
+ifndef FIX_0408
+if FIX_BUGS ge 1
+FIX_0408 = 1
+else
+FIX_0408 = 0
+endif
+endif
+ifndef FIX_0409
+if FIX_BUGS ge 1
+FIX_0409 = 1
+else
+FIX_0409 = 0
+endif
+endif

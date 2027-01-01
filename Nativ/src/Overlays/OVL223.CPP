@@ -68,7 +68,11 @@ void travel_walk_planned(Travel far *p, unsigned char v)
 	p->turns = g_group->get_turns();
 	if (g_travel_state == 4) {
 		if (place_unloads_ui(p)) {
-			while (place_event(p) == 1) {
+			while (
+#if FIX_0409
+				g_travel_state != 1 &&
+#endif
+				place_event(p) == 1) {
 				travel_follow_route(p);
 				state = 0xff;
 			}
@@ -140,9 +144,17 @@ void travel_walk_planned(Travel far *p, unsigned char v)
 						;
 					else if (place_unloads_ui(p)) {
 						g_travel_state = 0;
-						while (place_event(p) == 1)
+						while (
+#if FIX_0409
+				g_travel_state != 1 &&
+#endif
+				place_event(p) == 1)
 							travel_follow_route(p);
 					}
+#if FIX_0409
+					if (g_travel_state == 1)
+						return;
+#endif
 					if (g_travel_state > 1 && g_travel_state != 4)
 						g_travel_state = 0;
 					p->from = g_group->route_from;
@@ -276,7 +288,11 @@ void travel_walk_simple(Travel far *p, unsigned char v)
 	state = 1;
 	if (g_travel_state == 4) {
 		if (place_unloads_ui(p)) {
-			while (place_event(p) == 1) {
+			while (
+#if FIX_0409
+				g_travel_state != 1 &&
+#endif
+				place_event(p) == 1) {
 				travel_follow_route(p);
 				state = 0xff;
 			}
@@ -403,7 +419,11 @@ next:
 		g_group->route_pos = 0;
 		p->route_pos = 0;
 		if (place_unloads_ui(p) && p->rest != 1 && p->from != 7 && p->from != 9 && !place_has_event(p, p->from)) {
-			while (place_event(p) == 1)
+			while (
+#if FIX_0409
+				g_travel_state != 1 &&
+#endif
+				place_event(p) == 1)
 				travel_follow_route(p);
 		}
 	}

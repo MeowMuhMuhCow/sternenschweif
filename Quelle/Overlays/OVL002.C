@@ -85,6 +85,13 @@ signed short dng16_seq_golem_cb(unsigned short v, unsigned short lim)
 {
 	signed short ret = 0;
 
+#if FIX_TESTCHANCEN
+	if (bioskey(1) == KEY_ESC) {
+		bioskey(0);
+		g_dng16_seq_golem_state = 0;
+		return 1;
+	}
+#endif
 	if (bioskey(1) && bioskey(0) == 0x1011) {
 		ret = 1;
 		g_dng16_seq_golem_state = 0;
@@ -120,6 +127,13 @@ signed short dng16_seq_forge_cb(unsigned short v, unsigned short lim)
 {
 	signed short ret = 0;
 
+#if FIX_TESTCHANCEN
+	if (bioskey(1) == KEY_ESC) {
+		bioskey(0);
+		g_dng16_seq_forge_state = 0;
+		return 1;
+	}
+#endif
 	if (bioskey(1) && bioskey(0) == 0x1011) {
 		ret = 1;
 		g_dng16_seq_forge_state = 0;

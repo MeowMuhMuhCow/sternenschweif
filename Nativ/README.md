@@ -1,6 +1,6 @@
 # Das Schwarze Auge: Sternenschweif – Nativer 32-Bit-Windows-Port
 
-Native 1.3 · Fan patch 1.11. Dragan now gives both remaining answers. Also fixes reinforcement placement, conversation timers and CD changes.
+Native 1.4 · Fan patch 1.12. Restores the saved dungeon facing and camp penalties, stops travel after a load request and fixes the mill dialogue, fur walls and dwarf mine gate.
 
 Nativer 32-Bit-Windows-Port der deutschen CD-Version C1.02 von **Das Schwarze Auge: Sternenschweif** (*Realms of Arkania Vol. 2: Star Trail*), basierend auf dem vollständig rekonstruierten und byte-verifizierten C/C++-Quellcode (301 Module: Resident-Segmente `SEG002`–`SEG048` und Overlays `OVL001`–`OVL271`).
 

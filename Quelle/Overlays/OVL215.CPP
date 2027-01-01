@@ -96,6 +96,14 @@ static signed short plog_wegwurf(Travel far *p, signed short way, signed short e
 }
 #endif
 
+/* Fix #409: fight_result setzt 1 bei Tod oder Laden. Eine Rast (3)
+ * wechselt zurueck in die Hauptschleife. Umkehr und Wetter bleiben lokal. */
+#if FIX_0409
+#define ROUTE_STOP() do { if (g_travel_state == 1 || g_travel_state == 3 || g_game_state == 1 || g_game_state == 2) goto route_end; } while (0)
+#else
+#define ROUTE_STOP()
+#endif
+
 signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far *b)
 {
 	signed char turned;
@@ -249,6 +257,7 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 			g_travel_state = 5;
 		}
 		timewarp_minutes(g_date, 10);
+		ROUTE_STOP();
 		t = g_daytime;
 		p->speed = speed;
 		p->route_pos += speed;
@@ -281,6 +290,7 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 					case 5: travel_encounter(p, 5, enc_lvl); break;
 					case 2: travel_encounter(p, 2, enc_lvl); break;
 					}
+					ROUTE_STOP();
 					travel_anim_on(p, 1);
 					redraw = 1;
 				}
@@ -310,6 +320,7 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 										found = DLG->yes_no_box( g_ttxt[80]);
 									if (found == 1)
 										travel_stop(p, 1);
+									ROUTE_STOP();
 									meet_wait = 2;
 								}
 							} else
@@ -329,6 +340,7 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 								other_pos = DLG->yes_no_box( g_ttxt[80]);
 							if (other_pos == 1)
 								travel_stop(p, 1);
+							ROUTE_STOP();
 							meet_wait = 2;
 						}
 					} else
@@ -344,6 +356,7 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 			if (p->terrain == 1) {
 				travel_anim_off(p, 1);
 				armed_hero_fight(p, enc_lvl);
+				ROUTE_STOP();
 				redraw = 1;
 				travel_anim_on(p, 1);
 			}
@@ -370,6 +383,7 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 				if (p->danger >= 20) {
 					DLG->message( g_ttxt3[14]);
 					ambush_fight(p, enc_lvl);
+					ROUTE_STOP();
 					p->danger -= 18;
 					p->danger /= 2;
 				}
@@ -388,6 +402,7 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 				if (g_routes[way].event > 0 && g_routes[way].event < 50) {
 					travel_anim_off(p, 1);
 					tevent_run(p, way);
+					ROUTE_STOP();
 					redraw = 1;
 					if (speed != p->speed)
 						speed = p->speed;
@@ -400,6 +415,7 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 				if (g_routes[way].event >= 50) {
 					travel_anim_off(p, 1);
 					tevent_run(p, way);
+					ROUTE_STOP();
 					redraw = 1;
 					if (speed != p->speed)
 						speed = p->speed;
@@ -412,6 +428,7 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 				if (g_routes[way].event >= 50) {
 					travel_anim_off(p, 1);
 					tevent_run(p, way);
+					ROUTE_STOP();
 					redraw = 1;
 					if (speed != p->speed)
 						speed = p->speed;
@@ -426,6 +443,7 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 			travel_menu(p);
 		else
 			redraw = travel_menu(p);
+		ROUTE_STOP();
 		if (g_travel_state != 1) {
 			if (t >= 0x17bb0L && t < 0x1a5e0L && night == 0)
 				night = DLG->choose( g_ttxt[3], 2, g_ttxt[4], g_ttxt[5]);
@@ -434,6 +452,7 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 					p->route_pos += speed;
 				g_group->set_route_pos(p->route_pos);
 				travel_stop(p, 1);
+				ROUTE_STOP();
 				night = 3;
 			}
 			if ((t >= 0x1a5e0L || t <= 0x7e90L) && p->mode != 2) {
@@ -442,6 +461,7 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 					p->route_pos += speed;
 				g_group->set_route_pos(p->route_pos);
 				travel_stop(p, 2);
+				ROUTE_STOP();
 				night = 3;
 			}
 		}
@@ -479,7 +499,9 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 			else if (n_heroes - n_sick < sick_pts || (sick_pts * 3 > n_heroes && le_sum * 4 < le_max_sum)) {
 				DLG->message( g_ttxt[22]);
 				travel_stop(p, 1);
+				ROUTE_STOP();
 			}
+			ROUTE_STOP();
 			f_road = travel_road_factor(p, p->road);
 			f_weather = travel_weather_factor(p, p->weather);
 			f_health = travel_health_factor(p, 0);
@@ -549,6 +571,7 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 	if (!g_travel_state && !p->ev_end && g_routes[way].event >= 50) {
 		travel_anim_off(p, 1);
 		tevent_run(p, way);
+		ROUTE_STOP();
 		travel_anim_on(p, 1);
 	}
 	if (!g_travel_state) {
@@ -568,6 +591,9 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 			pos += 2;
 		}
 	}
+#if FIX_0409
+route_end: /* Geschwindigkeitsabzuege auch beim Wechsel ins Lager aufheben. */
+#endif
 	if (g_routes[way].from == (unsigned char)g_group->route_from)
 		p->dir_def = g_routes[way].dir_from;
 	else if (g_routes[way].to == (unsigned char)g_group->route_from)

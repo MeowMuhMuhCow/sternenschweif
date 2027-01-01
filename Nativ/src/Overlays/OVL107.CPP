@@ -323,6 +323,11 @@ signed short savegame_menu(SaveMenu far *b, signed short mode)
 			}
 		}
 	} while (ret == 0);
+#if FIX_0408
+	/* Beide Ladewege: O014 schreibt noch in dieser Runde die Kamerarichtung zurueck. */
+	if (res)
+		g_cam_angle = (g_group->dir << 8) + 0x100;
+#endif
 	delete b->edit;
 	g_mouse_areas = areas;
 	g_mouse_areas2 = areas2;

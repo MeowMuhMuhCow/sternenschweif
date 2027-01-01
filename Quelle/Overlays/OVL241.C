@@ -468,7 +468,10 @@ signed short tavern_talk_event(signed short state, register signed short answer)
 			conv_unlock_topic(g_dialog2, TOPIC_ARTHERION);
 			if (!g_artherion_hut_known)
 				g_artherion_heard = g_topic_artherion = 1;
+#if !FIX_0403
+			/* Fix #403: -1 loescht die Antwort. Die Themen sind bereits aktualisiert. */
 			r = -1;
+#endif
 		} else if (answer == 0x63)
 			conv_finish(g_dialog2);
 	}

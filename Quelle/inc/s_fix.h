@@ -309,6 +309,8 @@
  * FIX_0405   wichtig  mittel    -       ja         Dragan gibt die vierte Auskunft (O258)
  * FIX_0406   alles    gering    -       ja         Hinterfeld nachrueckender Kampfhunde (O147)
  * FIX_0407   alles    gering    -       ja         Unmut aller Partner gleichzeitig abbauen (O005)
+ * FIX_0408   wichtig  mittel    -       ja         Gespeicherte Blickrichtung im Dungeon laden (O107)
+ * FIX_0409   wichtig  mittel    -       ja         Alte Reise nach Ladebefehl oder Tod beenden (O071 u.a.)
  */
 #ifndef S_FIX_H
 #define S_FIX_H
@@ -1222,6 +1224,12 @@
 #endif
 #ifndef FIX_0407
 #define FIX_0407 FIX_STUFE_A
+#endif
+#ifndef FIX_0408
+#define FIX_0408 FIX_STUFE_W
+#endif
+#ifndef FIX_0409
+#define FIX_0409 FIX_STUFE_W
 #endif
 
 #endif

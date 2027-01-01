@@ -1,6 +1,6 @@
 # Das Schwarze Auge: Sternenschweif – Nativer Windows-Port
 
-Nativ 1.3 · Fanpatch 1.11. Dragan, Kampfhunde und verärgerte Gesprächspartner. Die Ports wechseln auch bei gleicher Titelnummer auf die andere CD.
+Nativ 1.4 · Fanpatch 1.12. Beim Laden bleiben die Blickrichtung im Dungeon und die Rastdaten erhalten. Nach dem Ladebefehl im Reisekampf endet die alte Reise sofort. Auch die Antworten zur Mühle, die Pelzwände und das Portal der Zwergenbinge sind korrigiert.
 
 Nativer 32-Bit-Windows-Port der deutschen CD-Version C1.02 von **DSA 2: Sternenschweif** – läuft direkt unter Windows 10/11 (und unter Linux mit Wine) ohne DOSBox. Die Original-Spieldaten bleiben in deiner vorhandenen Installation (z. B. GOG *Realms of Arkania 2*).
 

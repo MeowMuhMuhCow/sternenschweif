@@ -575,6 +575,13 @@ signed short cutscene_key(register signed short key, unsigned short limit)
 
 	if (bioskey(1)) {
 		g_cutscene_key = bioskey(0);
+#if FIX_TESTCHANCEN
+		if (g_cutscene_key == KEY_ESC) {
+			g_cutscene_key = 0; /* Folgeszene wie beim regulaeren Ende starten. */
+			g_cutscene_sub1 = g_cutscene_sub2 = 0;
+			return 1;
+		}
+#endif
 		if (g_cutscene_key == KEY_CTRL_Q)
 			return 1;
 	}

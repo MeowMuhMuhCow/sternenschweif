@@ -138,10 +138,10 @@ nr	schalter	titel	kategorie	exploit	stufe	umgesetzt	grund	dateien
 137	-	Eolan-Ereignis (kein Fehler)	egal	nein	-	kein Fehler	kein Fehler: Zustand wird im Dialog gesetzt	
 138	FIX_0138	Shurinknollen-Gift: Erholung extrem langsam	mittel	nein	wichtig	ja		OVL089.CPP
 139	FIX_0139	Kellertür: Wandbild bei nicht quadratischer Karte	egal	nein	alles	ja		OVL130.CPP
-140	FIX_0140	Pelzwand: Abzug beim falschen Gegenstand	mittel	nein	wichtig	ja		OVL065.CPP
+140	FIX_0140	Pelzwände verbrauchen kein Wasser	mittel	nein	wichtig	ja	Füllbits wie beim Trinken ändern, leere Schläuche überspringen, Stückzahl unverändert lassen	OVL005.CPP, OVL065.CPP, s_struct.h
 141	FIX_0141	Animation: hängender Zeiger bei fehlender Datei	egal	nein	alles	ja		OVL050.CPP
 142	FIX_0142	Lagerplatz: Suche liest hinter der Tabelle	egal	nein	alles	ja		OVL067.CPP
-143	FIX_0143	Zwergenbinge: Portal versetzt andere Teilgruppe	mittel	nein	wichtig	ja		OVL060.CPP
+143	FIX_0143	Portal der Zwergenbinge versetzt die andere Gruppe	mittel	nein	wichtig	ja	Beim Nein von innen niemanden versetzen, von außen nur direkt vor dem offenen Portal (x 12 oder 13)	OVL060.CPP
 144	FIX_0144	Tagebuch: Seitenzählung falsch, Überlauf möglich	mittel	nein	wichtig	teilweise	nur die Steuerzeichen der Zeilenzaehlung an Anzeige/Druck angeglichen; die fehlende Laengenpruefung der 1000-Byte-Puffer bleibt - die Seitenentscheidung (20 Zeilen) faellt vor dem Zusammensetzen, ein sauberer Seitenumbruch an dieser Stelle braeuchte einen Umbau von append	OVL104.CPP
 145	FIX_0145	Erschaffung: Eigenschaften verschieben falsch geprüft	mittel	nein	wichtig	ja		OVL026.CPP
 146	FIX_0146	Spendenschrein: falscher Text, Zufallswert	mittel	nein	wichtig	ja		OVL164.CPP
@@ -293,8 +293,10 @@ nr	schalter	titel	kategorie	exploit	stufe	umgesetzt	grund	dateien
 400	FIX_0400	Routenplanung springt an den Anfang	mittel	nein	wichtig	ja	den Ort suchen, nicht das Tor	OVL218.CPP
 401	FIX_0401	Gegner stehen halb außerhalb des Kampffelds	egal	nein	alles	ja	Startplatz auf einem Fluchtfeld: nächstes freies Feld	OVL022.CPP
 402	FIX_0402	Nahkampftreffer über das ganze Feld	mittel	nein	wichtig	ja	Nachbarfeld außerhalb der Karte ist kein Ziel	OVL152.CPP
-403	FIX_0403	Antwort zur Mühle in Gashok verschwindet sofort	mittel	nein	wichtig	ja	Antwort stehen lassen wie an den übrigen Stellen	OVL179.CPP
+403	FIX_0403	Antwort zur Mühle in Gashok verschwindet sofort	mittel	nein	wichtig	ja	Nach Freischalten eines Themas die Antwort stehen lassen	OVL179.CPP, OVL241.C
 404	FIX_0404	Lagerwachen: Meldung und zweiter Dienst	mittel	nein	wichtig	teilweise	Merker je Wache zurücksetzen, Meldung nur mit gefundenem Helden	OVL072.CPP
 405	FIX_0405	Dragan behält die vierte Auskunft für sich	mittel	nein	wichtig	ja	Nach dem dritten Auftrag zwei neue Themen erfragen. Auch nach Verlassen, Speichern und Laden ist die zweite Antwort noch möglich. Erst danach ist die Gruppe quitt.	OVL258.CPP
 406	FIX_0406	Nachrückende Kampfhunde belegen nur ein Feld	egal	nein	alles	ja	In FST152_3 oder FST152_4 auf nachrückende Kampfhunde warten. Hinter ihnen muss das zweite Feld belegt sein wie bei einem schon anfangs anwesenden Hund.	OVL147.CPP
 407	FIX_0407	Der nächste Gesprächspartner bleibt länger verärgert	egal	nein	alles	ja	Zwei Gesprächspartner kurz nacheinander verärgern. Nach Ablauf der Wartezeit beide erneut ansprechen. Der zweite verliert beim Ausscheiden des ersten keinen Zeitschritt.	OVL005.CPP
+408	FIX_0408	Blickrichtung nach dem Laden im Dungeon	mittel	nein	wichtig	ja	Nach erfolgreichem Laden die Kamera aus der Gruppenrichtung setzen	OVL107.CPP
+409	FIX_0409	Alte Reise läuft nach dem Ladebefehl weiter	mittel	nein	wichtig	ja	Reiseschleifen nach Kampf, Ereignis oder Lagerwechsel verlassen und beim Laden die Rastdaten erhalten	OVL071.CPP, OVL072.CPP, OVL115.CPP, OVL215.CPP, OVL216.CPP, OVL223.CPP

@@ -124,7 +124,10 @@ signed short Camp::run(signed char m)
 			g_group->set_loctype(g_group->set_loctype(0));
 	}
 	snd_obj_stop(g_snd_fx);
-	g_rest_mod = 0;
+#if FIX_0409
+	if (done != 2) /* Eilmarsch bzw. Nachtlager des geladenen Stands behalten */
+#endif
+		g_rest_mod = 0;
 	mem_free(txt_buf);
 	mem_free(txt);
 	return 1;
@@ -190,10 +193,19 @@ void Camp::menu_wild()
 			SaveMenu far *s = new SaveMenu;
 			if (savegame_menu(s, 0)) {
 				g_group->set_loctype(LOC_CAMP_WILD);
+#if FIX_0409
+				/* O030 stellt die geladene Ortsart wieder her. Ende der alten Rast. */
+				route_clear((Travel far *)g_travel);
+				done = 2;
+				delete s;
+				g_refresh = 1;
+				return;
+#else
 				g_travel_state = 1;
 				route_clear((Travel far *)g_travel);
 				done = 1;
 				state = 1;
+#endif
 			}
 			delete s;
 			g_refresh = 1;
@@ -224,6 +236,10 @@ void Camp::menu_wild()
 			if (DATE->ticks < 0x17bb0L && DATE->ticks > 0xa8c0L)
 				state = 1;
 		}
+#if FIX_0409
+		if (g_travel_state == 1 || g_game_state == 1 || g_game_state == 2)
+			return;
+#endif
 		if (!group_count_check1(g_group))
 			state = 2;
 		if (state == 1 && g_travel_state != 1) {
