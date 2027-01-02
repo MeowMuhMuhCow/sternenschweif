@@ -94,7 +94,7 @@ void tevent_193(Travel far *o)
 		preselect_best_skill(g_group, TA_SCHLEICHEN);
 		/* ALL_SECT.LTX[84]: "Wer will es versuchen?" */
 		h = get_active_hero(g_group, g_tev_txt[84]);
-		res = test_skill(h, TA_SCHLEICHEN, h->rs_bonus * 2 + 5);
+		res = h != 0 ? test_skill(h, TA_SCHLEICHEN, h->rs_bonus * 2 + 5) : -1;
 		if (res < 0)
 			state = 1;
 		else {

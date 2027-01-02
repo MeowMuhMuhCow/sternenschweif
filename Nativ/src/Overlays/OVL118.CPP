@@ -356,7 +356,7 @@ void tevent_097(Travel far *o)
 			for (n = 15; n <= 30; n++) {
 #else
 		delete b;
-		for (i = 0; i < 7; i++) {
+		for (i = 0; i < 7 && heroes[i] != 0; i++) {
 			for (n = 15; n <= 30; n++) {
 #endif
 				if (heroes[i]->inv[n].item_id <= 0) {

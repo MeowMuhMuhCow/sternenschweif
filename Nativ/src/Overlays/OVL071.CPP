@@ -619,7 +619,8 @@ void Camp::use_skill()
 	struct hero far *h;
 
 	h = get_active_hero(g_group, txt[9]);
-	::use_skill(h, 0, -1);
+	if (h != 0)
+		::use_skill(h, 0, -1);
 }
 
 void Camp::reset_watch(signed char n, signed char keep)
