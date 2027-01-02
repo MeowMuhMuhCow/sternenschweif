@@ -1068,6 +1068,62 @@ def transform_source(rel_path, txt):
     }"""
         txt = replace_func_body(txt, r"^void Pic::rle_fast\([^)]*\)\s*\{", rle_fast_c)
 
+    # 17b. Abstuerze und Haenger bei Reise, Stadt und Lager, die es im DOS-Original nicht gibt (Quelle/ bleibt
+    #      unveraendert, gilt fuer alle Stufen). DOS liest ueber den Nullzeiger harmlose Werte und laeuft weiter.
+    def nativ_ersetzen(alt, neu, anzahl=1):
+        nonlocal txt
+        if txt.count(alt) != anzahl:
+            raise RuntimeError(f"{base}: Stelle nicht genau {anzahl}-mal gefunden: {alt!r}")
+        txt = txt.replace(alt, neu)
+
+    # OVL088.CPP: Suche nach einem Helden mit bestimmter Waffe bzw. Gegenstand, leere Plaetze (kein Begleiter) auslassen
+    if base == "OVL088.CPP":
+        nativ_ersetzen("\t\tif (check_hero3(h)) {\n#if FIX_0171", "\t\tif (h != 0 && check_hero3(h)) {\n#if FIX_0171")
+        nativ_ersetzen("#else\n\t\t\t\tt = hero_weapon_type2(h);\n#endif",
+                       "#else\n\t\t\t\tt = h != 0 ? hero_weapon_type2(h) : -1;\n#endif")
+        nativ_ersetzen("\t\t\t\th = g->heroes[i];\n\t\t\t\tt = hero_weapon_type2(h);\n",
+                       "\t\t\t\th = g->heroes[i];\n\t\t\t\tt = h != 0 ? hero_weapon_type2(h) : -1;\n")
+        nativ_ersetzen("#else\n\t\t\t\tr = get_item_pos(h, id);\n#endif",
+                       "#else\n\t\t\t\tr = h != 0 ? get_item_pos(h, id) : -1;\n#endif")
+
+    # OVL071.CPP: "Talent anwenden" im Lager, Heldenauswahl abgebrochen
+    if base == "OVL071.CPP":
+        nativ_ersetzen("\t::use_skill(h, 0, -1);", "\tif (h != 0)\n\t\t::use_skill(h, 0, -1);")
+
+    # OVL163.CPP: Rehjagd, Heldenauswahl abgebrochen. Wie in DOS ein Held ohne Namen und ohne Waffe.
+    if base == "OVL163.CPP":
+        nativ_ersetzen("\t\th = get_active_hero(g_group, g_tev_txt[0x54]);\n\t\tammo = get_item_pos(h, ITEM_BOLT);",
+                       "\t\th = get_active_hero(g_group, g_tev_txt[0x54]);\n\t\tif (h == 0) {\n"
+                       "\t\t\tstatic struct hero nobody;\n\n\t\t\th = &nobody;\n\t\t}\n"
+                       "\t\tammo = get_item_pos(h, ITEM_BOLT);")
+
+    # OVL123.CPP: Weg 193 ("lautes Gelaechter"), Heldenauswahl abgebrochen: wie in DOS gilt das Anschleichen als misslungen
+    if base == "OVL123.CPP":
+        nativ_ersetzen("\t\tres = test_skill(h, TA_SCHLEICHEN, h->rs_bonus * 2 + 5);",
+                       "\t\tres = h != 0 ? test_skill(h, TA_SCHLEICHEN, h->rs_bonus * 2 + 5) : -1;")
+
+    # OVL252.CPP: Rezeptauswahl mit allen 14 Rezepten, der 14. Name fehlte
+    if base == "OVL252.CPP":
+        nativ_ersetzen("names[11], names[12]) - 1;", "names[11], names[12], names[13]) - 1;", 2)
+
+    # OVL038.CPP: travel_step, Rueckgabe auch in ORIG vorbelegen (Nr. 153). Nativ steht dort oft genau 1, und die Reise
+    # bleibt an der Kreuzung stehen.
+    if base == "OVL038.CPP":
+        nativ_ersetzen("#else\n\tpos = p->from;\n\tif (p->action != 4", "#else\n\tret = 0;\n\tpos = p->from;\n\tif (p->action != 4")
+
+    # OVL046.CPP: Strassenueberfall, auch in ORIG und WICHTIG nicht hinter der Liste lesen (Nr. 184)
+    if base == "OVL046.CPP":
+        nativ_ersetzen("\tif (list[i]->sex != 0)", "\tif (i == n || list[i]->sex != 0)", 2)
+        nativ_ersetzen("\tif (list[i]->sex != 1)", "\tif (i == n || list[i]->sex != 1)", 2)
+
+    # OVL034.CPP: Gruppe teilweise versprengt, in ORIG ist der letzte Platz leer (Nr. 207)
+    if base == "OVL034.CPP":
+        nativ_ersetzen("\t\t\tif (check_hero3(arr.h[i])) {", "\t\t\tif (arr.h[i] != 0 && check_hero3(arr.h[i])) {")
+
+    # OVL118.CPP: Bauer mit dem gebrochenen Rad, auch in ORIG nur belegte Plaetze (Nr. 93)
+    if base == "OVL118.CPP":
+        nativ_ersetzen("\t\tfor (i = 0; i < 7; i++) {\n\t\t\tfor (n = 15;", "\t\tfor (i = 0; i < 7 && heroes[i] != 0; i++) {\n\t\t\tfor (n = 15;")
+
     # 18. Clang / WebAssembly C++-Typkompatibilitaet
     if base == "OVL027.CPP":
         txt = txt.replace('load_pic_list(g_cd_cache, g_cl_opening, "\\xaa\\xaa\\xaa", 0, 1)', 'load_pic_list(g_cd_cache, g_cl_opening, (void *)"\\xaa\\xaa\\xaa", 0, 1)')

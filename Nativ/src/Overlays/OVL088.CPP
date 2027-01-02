@@ -421,7 +421,7 @@ struct hero far *get_random_hero_weapon_type(struct group far *g, signed short v
 
 	match = any = 0;
 	for (i = 0, h = g->heroes[0]; i <= 6; h = g->heroes[++i])
-		if (check_hero3(h)) {
+		if (h != 0 && check_hero3(h)) {
 #if FIX_0171
 			/* Fix #171: Nulltest vor hero_weapon_type2 */
 			t = h != 0 ? hero_weapon_type2(h) : -1;
@@ -442,7 +442,7 @@ struct hero far *get_random_hero_weapon_type(struct group far *g, signed short v
 				/* Fix #171: Nulltest vor hero_weapon_type2 */
 				t = h != 0 ? hero_weapon_type2(h) : -1;
 #else
-				t = hero_weapon_type2(h);
+				t = h != 0 ? hero_weapon_type2(h) : -1;
 #endif
 			} while (h == 0 || !check_hero3(h) || t == -1);
 			return h;
@@ -451,7 +451,7 @@ struct hero far *get_random_hero_weapon_type(struct group far *g, signed short v
 			do {
 				i = random_schweif(7) - 1;
 				h = g->heroes[i];
-				t = hero_weapon_type2(h);
+				t = h != 0 ? hero_weapon_type2(h) : -1;
 			} while (h == 0 || !check_hero3(h) || t != v);
 			return h;
 		}
@@ -498,7 +498,7 @@ struct hero far *get_random_hero_with_item(struct group far *g, register signed 
 				/* Fix #171: Nulltest vor get_item_pos */
 				r = h != 0 ? get_item_pos(h, id) : -1;
 #else
-				r = get_item_pos(h, id);
+				r = h != 0 ? get_item_pos(h, id) : -1;
 #endif
 			} while (h == 0 || !check_hero3(h) || r != v);
 			return h;

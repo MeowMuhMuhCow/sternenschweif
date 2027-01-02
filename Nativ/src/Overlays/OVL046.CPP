@@ -641,10 +641,10 @@ void town_mugging(void)
 		case 0:
 			for (i = 0; i < n && list[i]->sex != 0; i++)
 				;
-			if (list[i]->sex != 0) {
+			if (i == n || list[i]->sex != 0) {
 				for (i = 0; i < n && list[i]->sex != 1; i++)
 					;
-				if (list[i]->sex != 1)
+				if (i == n || list[i]->sex != 1)
 					;
 				else {
 					mode = 2;
@@ -660,7 +660,7 @@ void town_mugging(void)
 		case 1:
 			for (i = 0; i < n && list[i]->sex != 1; i++)
 				;
-			if (list[i]->sex != 1)
+			if (i == n || list[i]->sex != 1)
 				mode = 3;
 			else {
 				mode = 2;
@@ -671,7 +671,7 @@ void town_mugging(void)
 		case 2:
 			for (i = 0; i < n && list[i]->sex != 0; i++)
 				;
-			if (list[i]->sex != 0)
+			if (i == n || list[i]->sex != 0)
 				mode = 3;
 			else {
 				mode = 1;

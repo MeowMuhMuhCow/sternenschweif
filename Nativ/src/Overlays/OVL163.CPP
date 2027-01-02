@@ -323,6 +323,11 @@ void deer_hunt(Travel far *p)
 		preselect_hunter(g_group);
 		/* ALL_SECT.LTX[84]: "Wer will es versuchen?" */
 		h = get_active_hero(g_group, g_tev_txt[0x54]);
+		if (h == 0) {
+			static struct hero nobody;
+
+			h = &nobody;
+		}
 		ammo = get_item_pos(h, ITEM_BOLT);
 		if ((get_item_pos(h, ITEM_CROSSBOW) != -1 || get_item_pos(h,
 			ITEM_HEAVY_CROSSBOW) != -1) && ammo != -1) {

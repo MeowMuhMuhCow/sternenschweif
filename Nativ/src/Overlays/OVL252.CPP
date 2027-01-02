@@ -304,7 +304,7 @@ void ItemUse::write_recipe()
 						if (n > 1)
 							sel = dlg_choose(g_dialog, txt[56], n, names[0], names[1], names[2],
 								names[3], names[4], names[5], names[6], names[7], names[8],
-								names[9], names[10], names[11], names[12]) - 1;
+								names[9], names[10], names[11], names[12], names[13]) - 1;
 						else
 							sel = 0;
 					} else if (found != 0) {
@@ -355,7 +355,7 @@ void ItemUse::read_recipe_book()
 				if (n > 1)
 					sel = dlg_choose(g_dialog, txt[57], n, names[0], names[1], names[2],
 						names[3], names[4], names[5], names[6], names[7], names[8],
-						names[9], names[10], names[11], names[12]) - 1;
+						names[9], names[10], names[11], names[12], names[13]) - 1;
 				else
 					sel = 0;
 				if (sel != -2) {

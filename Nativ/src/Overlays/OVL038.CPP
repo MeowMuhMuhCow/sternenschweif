@@ -324,6 +324,7 @@ signed char travel_step(Travel far *p)
 	pos = p->from;
 	if (p->action != 4 && g_group->route_pos == 0 && g_travel_state != 4) {
 #else
+	ret = 0;
 	pos = p->from;
 	if (p->action != 4 && g_group->route_pos == 0 && g_travel_state != 4) {
 #endif

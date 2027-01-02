@@ -464,7 +464,7 @@ signed short group_scatter(signed short a, signed short b)
 			arr.h[i] = get_next_hero(g_group, arr.h[i - 1]);
 		for (i = k; i > 0; i--)
 #endif
-			if (check_hero3(arr.h[i])) {
+			if (arr.h[i] != 0 && check_hero3(arr.h[i])) {
 				make_group(1, arr.h[i]);
 				cnt++;
 			}
