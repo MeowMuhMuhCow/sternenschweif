@@ -347,8 +347,22 @@ void Lvl::auto_skills()
 				done = 1;
 		}
 	}
+#if FIX_0002
+	/* Fix #2: mit der Grenze je Talent kann jedes Talent ausgeschoepft sein, der Rest bleibt dann aufgespart */
+	while (hero->skill_incs != 0) {
+		for (i = 1; i <= 0x33; i++) {
+			if (g_inc_skills[i].tries != 3 && get_skill_value(hero, i) != 18 &&
+				g_inc_skills[i].incs < g_skill_max_incs[i].max_incs)
+				break;
+		}
+		if (i > 0x33)
+			break;
+		inc_skill_auto(random_schweif(0x33));
+	}
+#else
 	while (hero->skill_incs != 0)
 		inc_skill_auto(random_schweif(0x33));
+#endif
 }
 
 void Lvl::auto_spells()

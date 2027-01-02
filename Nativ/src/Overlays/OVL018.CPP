@@ -366,6 +366,12 @@ signed short start_fight(register signed short id, signed short initiative)
 	f = new Fight(id, initiative);
 	ret = f->run();
 	delete f;
+#if FIX_0377
+	/* Fix #377: faellt der Kampf aus, laeuft fight_finish nicht. Merker und Aufstellung dieses Kampfes loeschen, sonst
+	 * gelten sie im naechsten. */
+	g_fight_end = g_fight_flee_all = g_fight_flag = g_fight_max_enemies = 0;
+	memset(&g_fight_defs_ab[0], 0, sizeof(struct fight_def));
+#endif
 	MOUSE_AREA = mouse_area;
 	g_mouse_handler_on = handler_on;
 	g_mouse_handler = handler;
