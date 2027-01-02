@@ -554,10 +554,10 @@ void hero_fur_tick(struct hero far *h)
 				if (group_find_item(g_group, 0x16) >= 0) {
 					struct hero far *helper;
 
-					if ((signed short)g_group->nr_heroes > 1) {
-						helper = get_first_hero(g_group);
-						if (helper == h)
-							helper = get_second_active_hero(g_group);
+					helper = get_first_hero(g_group);
+					if (helper == h)
+						helper = get_second_active_hero(g_group);
+					if ((signed short)g_group->nr_heroes > 1 && helper != 0) {
 						sprintf(g_text_output_buf, txt[32], helper->name, h->name);
 					} else
 						sprintf(g_text_output_buf, txt[32], h->name, grammar_pronoun(h->sex, 0, 0));

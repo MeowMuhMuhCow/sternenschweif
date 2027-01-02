@@ -328,17 +328,18 @@ void dng16_stone_plate(struct area_events far *ev)
 					/* BINGE7.LTX[8]: "%s haengt sich in die Grube, wobei %s %s an den Beinen festhaelt. Auf diese Weise gelingt
 					 * es den beiden, die Schatulle zu bergen. In der Schatulle liegt ein zierliches Messer aus dunkelrot
 					 * schimmerndem Metall, ausserdem fuenf gepraegte Muenzen aus dem gleichen Material." */
-					sprintf(g_text_output_buf, ev->txt[8], h1->name, h2->name, grammar_pronoun(h1->sex, 2, 0));
+					sprintf(g_text_output_buf, ev->txt[8], h1->name, h2 ? h2->name : "", grammar_pronoun(h1->sex, 2, 0));
 					dlg_message(g_dialog, g_text_output_buf);
 					add_hero_ap(h1, 10);
-					add_hero_ap(h2, 10);
+					if (h2 != 0)
+						add_hero_ap(h2, 10);
 					g_dng16_casket_taken = 1;
 				} else {
 					/* BINGE7.LTX[9]: "%s haengt sich in die Grube, wobei %s %s an den Beinen festhaelt. Als %s an die Grubenwand
 					 * stoesst, schnellen ploetzlich zwei Steinbloecke aus den Seitenwaenden und klemmen %s Arme ein. Unter
 					 * starken Schmerzen gelingt es %s, die Arme wieder zu befreien. Aber selbst mit groesster Kraftanstrengung
 					 * lassen sich die Bloecke nicht mehr zurueckbewegen. Die Schatulle muss wohl bleiben, wo sie ist." */
-					sprintf(g_text_output_buf, ev->txt[9], h1->name, h2->name, grammar_pronoun(h1->sex, 2, 0),
+					sprintf(g_text_output_buf, ev->txt[9], h1->name, h2 ? h2->name : "", grammar_pronoun(h1->sex, 2, 0),
 						grammar_pronoun(h1->sex, 0, 0), grammar_pronoun(h1->sex, 1, 1), grammar_pronoun(h1->sex, 3, 0));
 					dlg_message(g_dialog, g_text_output_buf);
 					sub_hero_le(h1, random_schweif(4) + 4);
@@ -476,7 +477,7 @@ signed short dng16_double_key(struct area_events far *ev, signed short flag)
 	h = 0;
 	if (idx != -1)
 		h = g_group->heroes[idx];
-	if (!check_hero3(h) || h == 0)
+	if (h == 0 || !check_hero3(h))
 		h = get_first_active_hero(g_group);
 	if (group_find_key(g_group, ITEM_DOUBLE_KEY) != -1) {
 		if (!g_dng16_double_key_state) {

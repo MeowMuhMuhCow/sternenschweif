@@ -69,6 +69,7 @@ void Finale::run()
 	dsa_log_abspann("Beginn Finale::run");
 	SaveMenu far *sm;
 
+	((Font far *)g_font)->load_list(FINALE_TXT, 0xf, &txt_buf, &txt);
 	if (g_nr_groups > 1)
 		dlg_message(g_dialog, txt[9]);
 	ani_halt(g_screen_pic);
@@ -77,7 +78,6 @@ void Finale::run()
 	pal_fade_out();
 	mouse_hide(0);
 	title();
-	((Font far *)g_font)->load_list(FINALE_TXT, 0xf, &txt_buf, &txt);
 	snd_play(g_snd_music, MUSIC_FINALE);
 	font_set_line_h(g_font, 10);
 	if (g_speech_ext_avail)

@@ -94,7 +94,11 @@ void far view_frame(void)
 	}
 	if (g_dng07_prison_event == 1)
 		dng07_prison_day(g_area_events);
+#if FIX_STUFE_W
+	if (g_dng03_thief_pending == 1 && g_group->dungeon == 3)
+#else
 	if (g_dng03_thief_pending == 1)
+#endif
 		dng03_stone_thief(g_area_events);
 	if (g_tjolmar_vault == 1)
 		dng01_entry_fight(g_area_events);

@@ -604,6 +604,8 @@ void dng12_forge(struct area_events far *ev)
 		if ((signed short)g_group->nr_heroes > 1) {
 			if (h2 == h)
 				h = get_second_active_hero(g_group);
+		}
+		if ((signed short)g_group->nr_heroes > 1 && h != 0) {
 			/* BINGE4.LTX[30]: "Schliesslich wird es %s zu viel: wuetend reisst %s %s die Zange aus der Hand und schleudert
 			 * sie in die Ecke." */
 			sprintf(g_text_output_buf, ev->txt[30], h->name, grammar_pronoun(h->sex, 0, 0), h2->name);

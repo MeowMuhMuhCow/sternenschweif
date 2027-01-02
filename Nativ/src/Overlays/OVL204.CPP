@@ -677,8 +677,10 @@ void dng05_poltergeist(void far *ev)
 				g_dng05_poltergeist = 0;
 				g_group->poltergeist_bound = 0;
 				event_set_cell(ev, 0x11, 0x1a, 7, 0, -1);
-				a = g_group->get_hero(group_find_item(g_group, ITEM_PHEX_HELMET));
-				b = g_group->get_hero(group_find_item(g_group, ITEM_PHEX_SHIELD));
+				a = group_find_item(g_group, ITEM_PHEX_HELMET) < 0 ? 0 :
+					g_group->get_hero(group_find_item(g_group, ITEM_PHEX_HELMET));
+				b = group_find_item(g_group, ITEM_PHEX_SHIELD) < 0 ? 0 :
+					g_group->get_hero(group_find_item(g_group, ITEM_PHEX_SHIELD));
 				if (a && b) {
 					if (a != b)
 						/* PHEXTEMP.LTX[62]: "<Ihr koennt Euch nicht einfach an Phexens Hab und Gut bereichern! Nicht solange ich
