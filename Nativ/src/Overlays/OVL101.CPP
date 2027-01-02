@@ -196,7 +196,8 @@ void talk_format(struct talk_desc far *d)
 			sprintf(d->buf, d->src, g_text_buf2);
 	} else if (d->id == 0x2bc) {
 		if (d->partner == 0 && d->state == 3)
-			sprintf(d->buf, d->src, get_first_active_hero(g_group)->get_name(), get_second_active_hero(g_group)->get_name());
+			sprintf(d->buf, d->src, get_first_active_hero(g_group)->get_name(),
+				get_second_active_hero(g_group) ? get_second_active_hero(g_group)->get_name() : (char far *)"");
 	} else if (d->id == 0x2bd) {
 		if (d->partner == 0 && (d->state == 0x0c || d->state == 0x0e || d->state == 0x0f || d->state == 0x11))
 			sprintf(d->buf, d->src, (signed long)(signed short)g_price_level * 100);

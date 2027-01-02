@@ -53,7 +53,7 @@ void timers_events(signed short far *lock)
 		g_dng16_forge_timer--;
 	if (g_dng16_wall_timer) {
 		if (g_dng16_wall_timer == 1) {
-			if (g_group->dungeon == 0x10) {
+			if (g_group->dungeon == 0x10 && g_cells != 0 && g_area_events != 0) {
 				event_set_cell(g_area_events, 10, 11, 14, 0, -1);
 				automap_cell_write(g_map, 0x312, 11, 10, 0x23);
 				automap_cell_write(g_map, 0x312, 12, 10, 2);

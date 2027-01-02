@@ -404,8 +404,9 @@ void phex_finale(void)
 	if (!g_mem_saving) {
 		struct obj3d far *o;
 
-		o = g_cell_objs[27];
-		o->nfaces -= 2;
+		o = g_cell_objs ? g_cell_objs[27] : 0;
+		if (o != 0)
+			o->nfaces -= 2;
 	}
 	g_dialog_depth--;
 	mem_free_v(raw);

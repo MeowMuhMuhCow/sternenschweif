@@ -441,7 +441,7 @@ void dng03_stone_thief(void far *ev)
 		 * lilafarbene Aura gehuellt, steht er schallend lachend da und haelt den Salamanderstein in die Hoehe!@<Nein!>
 		 * entfaehrt es %s als %s %s Gepaeck vergeblich nach dem Stein durchsucht.@<Der Schweinepriester hat sich
 		 * unsichtbar gemacht und uns den Stein gestohlen!>" */
-		sprintf(g_text_output_buf, ((struct area_events far *)ev)->txt[126], h2->name, h->name,
+		sprintf(g_text_output_buf, g_group->dungeon == 3 ? ((struct area_events far *)ev)->txt[126] : " ", h2->name, h->name,
 			grammar_pronoun(h->sex, 0, 0),
 			grammar_pronoun(h->sex, 1, 0));
 		dlg_box_anim(g_dialog, w, "", g_text_output_buf, 0);
@@ -452,7 +452,7 @@ void dng03_stone_thief(void far *ev)
 		 * abnoetigt, dass Ihr es ueberhaupt bis hierher geschafft habt, denke ich, wird Eure Reise hier enden. Seht, es
 		 * passt nicht in unsere Plaene, dass Elfen und Zwerge eine Allianz bilden; und mein Meister will den
 		 * Stein...>@Mit diesen Worten verschwindet er einfach durch eine Wand!" */
-		dlg_box_anim(g_dialog, w, "", ((struct area_events far *)ev)->txt[127], 0);
+		dlg_box_anim(g_dialog, w, "", g_group->dungeon == 3 ? ((struct area_events far *)ev)->txt[127] : (char far *)" ", 0);
 		Anim_dtor(w, 3);
 		group_remove_item(g_group, ITEM_SALAMANDER_STONE);
 		g_salamander_stolen = 1;

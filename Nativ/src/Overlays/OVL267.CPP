@@ -401,7 +401,7 @@ signed short dng08_handler(struct area_events far *ev, struct map_event far *mev
 		group_set_on_route(g_group, 1);
 		g_group->route_from = 0xaa;
 		g_group->route_to = 0xaa;
-		if (group_get_npc(g_group)->get_npc_id() == 1)
+		if (group_get_npc(g_group) != 0 && group_get_npc(g_group)->get_npc_id() == 1)
 			g_npc_months = 0x63;
 		groups_check_npc();
 		screen_portraits(g_screen);

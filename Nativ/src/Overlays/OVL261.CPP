@@ -368,7 +368,7 @@ signed short dng06_handler(struct area_events far *ev, struct map_event far *mev
 		group_set_on_route(g_group, 1);
 		g_group->set_route_from(0xab);
 		g_group->set_route_to(0xab);
-		if (group_get_npc(g_group)->get_npc_id() == 1)
+		if (group_get_npc(g_group) != 0 && group_get_npc(g_group)->get_npc_id() == 1)
 			g_npc_months = 0x63;
 		groups_check_npc();
 		screen_portraits(g_screen);

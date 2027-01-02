@@ -108,7 +108,7 @@ void Ev::talk_90()
 	struct hero far *h;
 
 	h = group_get_npc(g_group);
-	if (h->npc_id == 5) {
+	if (h != 0 && h->npc_id == 5) {
 		if ((unsigned char)h->dead)
 			talk(&g_talk, 0x90, 3, 0);
 		else

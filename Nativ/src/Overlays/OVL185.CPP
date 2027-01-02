@@ -410,6 +410,15 @@ void Ev::gavron_chase()
 			n--;
 		j = 1;
 		do {
+			if (n - j < 0) {
+				for (j = 5; j > 0; j--) {
+					m = g_group->heroes[j];
+					if (m != 0 && m != npc && check_hero3(m))
+						break;
+				}
+				m = g_group->heroes[j];
+				break;
+			}
 			m = g_group->heroes[n - j];
 			j++;
 		} while (!check_hero3(m));

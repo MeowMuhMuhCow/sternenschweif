@@ -418,7 +418,7 @@ signed short dng_action(void)
 			swap_out_screen();
 			r = 1;
 		}
-		if (t)
+		if (t && typ == t)
 			dng_update_icons();
 		break;
 	case 0x84:

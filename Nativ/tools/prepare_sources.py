@@ -1044,6 +1044,105 @@ def transform_source(rel_path, txt):
             "\t\t\tswim_check();"
         )
 
+    # 16q. Abstuerze in Handlung und Dungeons, die es im DOS-Original nicht gibt: DOS liest oder schreibt an Adresse 0
+    #      bzw. in schon freigegebenen Speicher und laeuft weiter. Quelle/ bleibt unveraendert, gilt fuer alle Stufen.
+    def tausche(alt, neu):
+        nonlocal txt
+        if txt.count(alt) != 1:
+            raise RuntimeError(f"{base}: Stelle nicht genau einmal gefunden: {alt!r}")
+        txt = txt.replace(alt, neu)
+
+    # Gruppe wechseln: steht die andere Gruppe woanders, ist die Karte hier schon ausgelagert. Die Symbole setzt das
+    # Laden der neuen Karte.
+    if base == "OVL014.CPP":
+        tausche("\t\tif (t)\n\t\t\tdng_update_icons();", "\t\tif (t && typ == t)\n\t\t\tdng_update_icons();")
+    if base == "OVL046.CPP":
+        tausche("\t\tif (t)\n\t\t\ttown_update_icons();", "\t\tif (t && typ == t)\n\t\t\ttown_update_icons();")
+
+    # Schlussszene im Phex-Tempel: Waehrend der Szene ist die 3D-Ansicht ausgelagert, und Objekt 27 (Tempelgebaeude) gibt
+    # es nur in der Stadtansicht.
+    if base == "OVL007.C":
+        tausche("\t\to = g_cell_objs[27];\n\t\to->nfaces -= 2;", "\t\to = g_cell_objs ? g_cell_objs[27] : 0;\n\t\tif (o != 0)\n\t\t\to->nfaces -= 2;")
+
+    # Spielende mit geteilter Gruppe: der Hinweis txt[9] kommt vor dem Laden der Texte.
+    if base == "OVL035.CPP":
+        laden = "\t((Font far *)g_font)->load_list(FINALE_TXT, 0xf, &txt_buf, &txt);\n"
+        tausche(laden, "")
+        tausche("\tif (g_nr_groups > 1)\n\t\tdlg_message(g_dialog, txt[9]);\n",
+                laden + "\tif (g_nr_groups > 1)\n\t\tdlg_message(g_dialog, txt[9]);\n")
+
+    # Ingerimms Schmiede: Tuer ohne Doppelbartschluessel, Schatulle mit nur einem handlungsfaehigen Helden
+    if base == "OVL001.C":
+        tausche("if (!check_hero3(h) || h == 0)", "if (h == 0 || !check_hero3(h))")
+        tausche("sprintf(g_text_output_buf, ev->txt[8], h1->name, h2->name, ",
+                "sprintf(g_text_output_buf, ev->txt[8], h1->name, h2 ? h2->name : \"\", ")
+        tausche("sprintf(g_text_output_buf, ev->txt[9], h1->name, h2->name, ",
+                "sprintf(g_text_output_buf, ev->txt[9], h1->name, h2 ? h2->name : \"\", ")
+        tausche("\t\t\t\t\tadd_hero_ap(h2, 10);", "\t\t\t\t\tif (h2 != 0)\n\t\t\t\t\t\tadd_hero_ap(h2, 10);")
+
+    # Ingerimms Schmiede: laeuft die Wartezeit im Lager ab, ist die Karte ausgelagert. Dann bleibt der Zaehler auf 1,
+    # und das Wandstueck schliesst sich, sobald die Gruppe wieder im Dungeon steht.
+    if base == "SEG010.CPP":
+        tausche("\t\t\tif (g_group->dungeon == 0x10) {\n\t\t\t\tevent_set_cell(",
+                "\t\t\tif (g_group->dungeon == 0x10 && g_cells != 0 && g_area_events != 0) {\n\t\t\t\tevent_set_cell(")
+
+    # Blutzinnen verlassen ohne Begleiter
+    if base == "OVL261.CPP" or base == "OVL267.CPP":
+        tausche("if (group_get_npc(g_group)->get_npc_id() == 1)",
+                "if (group_get_npc(g_group) != 0 && group_get_npc(g_group)->get_npc_id() == 1)")
+
+    # Rueckkehr zu Meister Eolan ohne Begleiter
+    if base == "OVL184.CPP":
+        tausche("\tif (h->npc_id == 5) {\n\t\tif ((unsigned char)h->dead)",
+                "\tif (h != 0 && h->npc_id == 5) {\n\t\tif ((unsigned char)h->dead)")
+
+    # Dieb des Salamandersteins: wartet auf Dungeon 3. In ORIG kommt er wie in DOS auch woanders, dort fehlen seine Texte
+    # (DOS zeigt Zeichensalat, hier bleibt das Fenster mit seinem Bild leer).
+    if base == "SEG012.CPP":
+        tausche("\tif (g_dng03_thief_pending == 1)\n",
+                "#if FIX_STUFE_W\n\tif (g_dng03_thief_pending == 1 && g_group->dungeon == 3)\n#else\n"
+                "\tif (g_dng03_thief_pending == 1)\n#endif\n")
+    if base == "OVL131.CPP":
+        tausche("sprintf(g_text_output_buf, ((struct area_events far *)ev)->txt[126], h2->name,",
+                "sprintf(g_text_output_buf, g_group->dungeon == 3 ? ((struct area_events far *)ev)->txt[126] : \" \", h2->name,")
+        tausche("dlg_box_anim(g_dialog, w, \"\", ((struct area_events far *)ev)->txt[127], 0);",
+                "dlg_box_anim(g_dialog, w, \"\", g_group->dungeon == 3 ? ((struct area_events far *)ev)->txt[127] : (char far *)\" \", 0);")
+
+    # Poltergeist holt Helm und Schild zurueck: traegt niemand das Teil, liefert group_find_item -1.
+    if base == "OVL204.CPP":
+        for v, teil in (("a", "HELMET"), ("b", "SHIELD")):
+            tausche(f"\t\t\t\t{v} = g_group->get_hero(group_find_item(g_group, ITEM_PHEX_{teil}));",
+                    f"\t\t\t\t{v} = group_find_item(g_group, ITEM_PHEX_{teil}) < 0 ? 0 :\n"
+                    f"\t\t\t\t\tg_group->get_hero(group_find_item(g_group, ITEM_PHEX_{teil}));")
+
+    # Gavron verfolgen: n zaehlt nur handlungsfaehige Helden. Stehen vorn Tote, laeuft die Suche vor den ersten Platz;
+    # dann von hinten weitersuchen.
+    if base == "OVL185.CPP":
+        tausche("\t\tdo {\n\t\t\tm = g_group->heroes[n - j];\n\t\t\tj++;\n\t\t} while (!check_hero3(m));",
+                "\t\tdo {\n\t\t\tif (n - j < 0) {\n"
+                "\t\t\t\tfor (j = 5; j > 0; j--) {\n\t\t\t\t\tm = g_group->heroes[j];\n"
+                "\t\t\t\t\tif (m != 0 && m != npc && check_hero3(m))\n\t\t\t\t\t\tbreak;\n\t\t\t\t}\n"
+                "\t\t\t\tm = g_group->heroes[j];\n\t\t\t\tbreak;\n\t\t\t}\n"
+                "\t\t\tm = g_group->heroes[n - j];\n\t\t\tj++;\n\t\t} while (!check_hero3(m));")
+
+    # Nur ein Held handlungsfaehig: get_second_active_hero liefert 0. Wo das Spiel schon einen Weg fuer Einzelhelden hat
+    # (Pelz, Esse), wird der genommen, sonst bleibt der Name leer.
+    if base == "OVL101.CPP":
+        tausche("get_first_active_hero(g_group)->get_name(), get_second_active_hero(g_group)->get_name());",
+                "get_first_active_hero(g_group)->get_name(),\n\t\t\t\tget_second_active_hero(g_group) ? "
+                "get_second_active_hero(g_group)->get_name() : (char far *)\"\");")
+    if base == "OVL005.CPP":
+        tausche("\t\t\t\t\tstruct hero far *helper;\n\n\t\t\t\t\tif ((signed short)g_group->nr_heroes > 1) {\n"
+                "\t\t\t\t\t\thelper = get_first_hero(g_group);\n\t\t\t\t\t\tif (helper == h)\n"
+                "\t\t\t\t\t\t\thelper = get_second_active_hero(g_group);\n",
+                "\t\t\t\t\tstruct hero far *helper;\n\n\t\t\t\t\thelper = get_first_hero(g_group);\n"
+                "\t\t\t\t\tif (helper == h)\n\t\t\t\t\t\thelper = get_second_active_hero(g_group);\n"
+                "\t\t\t\t\tif ((signed short)g_group->nr_heroes > 1 && helper != 0) {\n")
+    if base == "OVL063.CPP":
+        tausche("\t\t\tif (h2 == h)\n\t\t\t\th = get_second_active_hero(g_group);\n",
+                "\t\t\tif (h2 == h)\n\t\t\t\th = get_second_active_hero(g_group);\n\t\t}\n"
+                "\t\tif ((signed short)g_group->nr_heroes > 1 && h != 0) {\n")
+
     # 17. OVL269.CPP: Pic::rle_fast
     if base == "OVL269.CPP":
         rle_fast_c = """    signed short y, x;
