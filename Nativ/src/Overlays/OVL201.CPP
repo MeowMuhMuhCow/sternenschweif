@@ -411,7 +411,7 @@ void group::compact()
 				if (h != 0)
 					fill_saved_values(h, -1);
 			}
-			memcpy(&heroes[i], &heroes[i + 1], (6 - i) * 4);
+			memmove(&heroes[i], &heroes[i + 1], (6 - i) * 4);
 			*(signed long far *)&heroes[6] = 0;
 		}
 	}

@@ -1101,6 +1101,43 @@ def transform_source(rel_path, txt):
             1,
         )
 
+    # 17. Abstuerze und Haenger, die es im DOS-Original nicht gibt (Quelle/ bleibt unveraendert, gilt fuer alle Stufen)
+    def ersetze(alt, neu):
+        nonlocal txt
+        if txt.count(alt) != 1:
+            raise RuntimeError(f"{base}: Stelle nicht genau einmal gefunden: {alt!r}")
+        txt = txt.replace(alt, neu)
+
+    # 17a. OVL201.CPP: group::compact rueckt ueberlappend auf. BCC kopiert von vorn, GCC beginnt mit dem letzten
+    #      Zeiger: der sechste Held ging verloren.
+    if base == "OVL201.CPP":
+        ersetze("memcpy(&heroes[i], &heroes[i + 1], (6 - i) * 4);", "memmove(&heroes[i], &heroes[i + 1], (6 - i) * 4);")
+
+    # 17b. OVL012.CPP: Store::is_open laeuft vor Store::load, depot ist noch nicht gesetzt. Uhrzeit und Gebuehr prueft
+    #      danach can_enter.
+    if base == "OVL012.CPP":
+        ersetze("\tg_refresh = 1;\n}\n\nStore::~Store()", "\tg_refresh = 1;\n\tdepot = 0;\n}\n\nStore::~Store()")
+        ersetze("\tsigned short ok = 1;\n\n\tif (depot->state == 0) {\n\t\tif (g_daytime",
+                "\tsigned short ok = 1;\n\n\tif (depot != 0 && depot->state == 0) {\n\t\tif (g_daytime")
+
+    # 17c. SEG020.CPP: font_glyph_bits fuer Zeichen, die der Zeichensatz nicht hat (Ortsverweise im Tagebuch, Umlaute in
+    #      Dateinamen): leeres Zeichen statt Nullzeiger.
+    if base == "SEG020.CPP":
+        ersetze(
+            "\tunsigned char far *p = (unsigned char far *)&F->file->e[F->bits_start];\n\tsigned short off = F->glyphs[c]->off;\n",
+            "\tstatic unsigned char leer[0x800];\n"
+            "\tunsigned char far *p = (unsigned char far *)&F->file->e[F->bits_start];\n\tsigned short off;\n\n"
+            "\tif (F->glyphs[c] == 0)\n\t\treturn leer;\n\toff = F->glyphs[c]->off;\n",
+        )
+
+    # 17d. OVL206.CPP/OVL207.CPP: Held ausdrucken. print_get_item liefert fuer leere Plaetze 0 und setzt die Werte nicht.
+    if base == "OVL206.CPP":
+        ersetze("\t} else\n\t\treturn 0;\n}", "\t} else {\n\t\t*cnt = *w = 0;\n\t\t*pa = *pb = *pc = -1;\n\t\treturn \"\";\n\t}\n}")
+
+    # 17e. OVL220.CPP: rose_move fragt beim Ziehen der Kompassrose die Maus ab (in DOS der Maus-Interrupt)
+    if base == "OVL220.CPP":
+        ersetze("\t\t\twhile (g_mouse_rdown) {\n", "\t\t\twhile (g_mouse_rdown) {\n\t\t\t\twait_for_vsync();\n")
+
     txt = strip_dgroup_tables_for_port(base, txt)
     return txt
 

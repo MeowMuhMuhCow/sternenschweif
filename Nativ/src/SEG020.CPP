@@ -86,8 +86,13 @@ void font_dummy1(void)
 
 unsigned char far *font_glyph_bits(void far *font, unsigned char c)
 {
+	static unsigned char leer[0x800];
 	unsigned char far *p = (unsigned char far *)&F->file->e[F->bits_start];
-	signed short off = F->glyphs[c]->off;
+	signed short off;
+
+	if (F->glyphs[c] == 0)
+		return leer;
+	off = F->glyphs[c]->off;
 
 	p += off * F->max_h;
 	return p;

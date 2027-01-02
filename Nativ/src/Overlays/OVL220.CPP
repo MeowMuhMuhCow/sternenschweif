@@ -345,6 +345,7 @@ void rose_move(Travel far *p, signed short keys)
 		} else {
 			mouse_move(p->rose_x, p->rose_y);
 			while (g_mouse_rdown) {
+				wait_for_vsync();
 				p->rose_x = g_mouse_posx;
 				if (p->rose_x > 0xbd)
 					p->rose_x = 0xbd;
