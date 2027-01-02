@@ -258,6 +258,9 @@ char far *print_get_item(struct hero far *h, signed short n, signed short far *i
 		}
 		t = *cnt == 1 ? 0x4000 : 0x4004;
 		return grammar_article(t, *id, 0);
-	} else
-		return 0;
+	} else {
+		*cnt = *w = 0;
+		*pa = *pb = *pc = -1;
+		return "";
+	}
 }

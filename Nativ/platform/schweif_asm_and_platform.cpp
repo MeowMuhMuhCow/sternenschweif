@@ -985,6 +985,15 @@ void dsa_getdfree(unsigned char drive, struct dfree *dtable) {
     }
 }
 
+/* Das Spiel kennt nur DOS-Namen (8.3). Laengere Namen wuerden sonst abgeschnitten und liefen in den Feldern des
+ * Spielstandmenues ueber. */
+static int is_dos_name(const char *name) {
+    const char *dot = strchr(name, '.');
+    size_t len = dot ? (size_t)(dot - name) : strlen(name);
+    if (len < 1 || len > 8) return 0;
+    return !dot || (strlen(dot + 1) <= 3 && !strchr(dot + 1, '.'));
+}
+
 #ifdef _WIN32
 static void fill_ffblk_from_finddata(struct ffblk *ff, const struct _finddata_t *fd) {
     ff->ff_attrib = (char)fd->attrib;
@@ -999,6 +1008,8 @@ static int ffblk_match_entry(const struct _finddata_t *fd, int attrib) {
     if (strcmp(fd->name, ".") == 0 || strcmp(fd->name, "..") == 0)
         return 0;
     if ((fd->attrib & 0x10) && !(attrib & FA_DIREC))
+        return 0;
+    if (!is_dos_name(fd->name))
         return 0;
     return 1;
 }
@@ -1095,7 +1106,7 @@ int dsa_findfirst(const char *pathname, struct ffblk *ff, int attrib) {
     struct dirent64 *de;
     while ((de = readdir64(d)) != NULL && g_posix_find.count < 256) {
         if (strcmp(de->d_name, ".") == 0 || strcmp(de->d_name, "..") == 0) continue;
-        if (!match_dos_wildcard_ci(de->d_name, pat)) continue;
+        if (!match_dos_wildcard_ci(de->d_name, pat) || !is_dos_name(de->d_name)) continue;
         char fpath[1024];
         snprintf(fpath, sizeof(fpath), "%s/%s", dir_path, de->d_name);
         struct stat64 st;

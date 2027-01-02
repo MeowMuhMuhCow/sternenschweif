@@ -62,6 +62,7 @@ Store::Store()
 	grid_y[3] = 0x5f;
 	grid_y[4] = 0x73;
 	g_refresh = 1;
+	depot = 0;
 }
 
 Store::~Store()
@@ -81,7 +82,7 @@ signed short Store::is_open()
 {
 	signed short ok = 1;
 
-	if (depot->state == 0) {
+	if (depot != 0 && depot->state == 0) {
 		if (g_daytime < 0xa8c0L || g_daytime > 0x17bb0L) {	/* vor 8 bzw. nach 18 Uhr */
 			screen_textbar(g_screen, txt[g_loc_name], 0xff);
 			dlg_message(g_dialog, txt[0]);
