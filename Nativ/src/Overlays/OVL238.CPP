@@ -148,6 +148,22 @@ signed short Stash::update()
 	signed short i;
 
 	top = count = 0;
+#if FIX_0212
+	/* Fix #212: Ablagen der Gefangennahme (O263) lueckenlos halten. In Spielstaenden frueherer Fassungen koennen nach
+	 * einer zweiten Gefangennahme hinter der Endmarke -1 noch Gegenstaende stehen. */
+	if (nr >= 0x33 && nr <= 0x36) {
+		for (i = 0; i < cap; i++) {
+			if (items[i].id > 0) {
+				if (i != count) {
+					items[count] = items[i];
+					memset(&items[i], 0, 4);
+				}
+				count++;
+			}
+		}
+		return count ? 1 : 0;
+	}
+#endif
 	for (i = 0; i < cap; i++) {
 		if (items[i].id > 0)
 			count++;
@@ -219,6 +235,10 @@ signed short Stash::menu()
 			} else if (sel != -1) {
 				k = top + sel - 1;
 				n = items[k].n;
+#if FIX_0212
+				if (n == 0)	/* frueher mit Anzahl 0 abgelegt, sonst zaehlt n -= take auf 255 */
+					n = 1;
+#endif
 				id = items[k].id;
 				take = 1;
 				if (n > 1) {

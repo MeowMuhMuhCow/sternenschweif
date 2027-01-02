@@ -71,6 +71,9 @@ void group_confiscate_herbs(void far *ctx)
 
 	lst = Stash_ctor(0, 0x34, 1);
 	i = n = 0;
+#if FIX_0212
+	n = stash_count_items(lst);	/* zweite Gefangennahme: hinter die noch liegenden Gegenstaende */
+#endif
 	for (h = g_group->heroes[0]; i <= 6; h = g_group->get_hero(++i)) {
 		if (h) {
 			for (k = 0; k < 31; k++) {
@@ -79,7 +82,8 @@ void group_confiscate_herbs(void far *ctx)
 #if FIX_0212
 					/* Fix #212: naechsten Platz der Ablage benutzen (n erhoehen) - die Gegenstaende bleiben erhalten */
 					if (n < 0xd9) {
-						stash_set(lst, n++, id, h->inv[k].get_quantity());
+						/* nicht stapelbar: quantity ist 0 oder die Zahl der Ladungen, abgelegt wird ein Stueck */
+						stash_set(lst, n++, id, g_items[id].stackable ? h->inv[k].get_quantity() : 1);
 						hero_remove_item(h, k);
 					}
 #else
@@ -108,6 +112,9 @@ void group_confiscate_armor(void far *ctx)
 
 	lst = Stash_ctor(0, 0x35, 1);
 	i = n = 0;
+#if FIX_0212
+	n = stash_count_items(lst);	/* zweite Gefangennahme: hinter die noch liegenden Gegenstaende */
+#endif
 	for (h = g_group->heroes[0]; i <= 6; h = g_group->get_hero(++i)) {
 		if (h) {
 			for (k = 0; k < 31; k++) {
@@ -116,7 +123,8 @@ void group_confiscate_armor(void far *ctx)
 #if FIX_0212
 					/* Fix #212: naechsten Platz der Ablage benutzen (n erhoehen) - die Gegenstaende bleiben erhalten */
 					if (n < 0xd9) {
-						stash_set(lst, n++, id, h->inv[k].get_quantity());
+						/* nicht stapelbar: quantity ist 0 oder die Zahl der Ladungen, abgelegt wird ein Stueck */
+						stash_set(lst, n++, id, g_items[id].stackable ? h->inv[k].get_quantity() : 1);
 						hero_remove_item(h, k);
 					}
 #else
@@ -144,6 +152,9 @@ void group_confiscate_weapons(void far *ctx)
 
 	lst = Stash_ctor(0, 0x36, 1);
 	i = n = 0;
+#if FIX_0212
+	n = stash_count_items(lst);	/* zweite Gefangennahme: hinter die noch liegenden Gegenstaende */
+#endif
 	for (h = g_group->heroes[0]; i <= 6; h = g_group->get_hero(++i)) {
 		if (h) {
 			for (k = 0; k < 31; k++) {
@@ -152,7 +163,8 @@ void group_confiscate_weapons(void far *ctx)
 #if FIX_0212
 					/* Fix #212: naechsten Platz der Ablage benutzen (n erhoehen) - die Gegenstaende bleiben erhalten */
 					if (n < 0xd9) {
-						stash_set(lst, n++, id, h->inv[k].get_quantity());
+						/* nicht stapelbar: quantity ist 0 oder die Zahl der Ladungen, abgelegt wird ein Stueck */
+						stash_set(lst, n++, id, g_items[id].stackable ? h->inv[k].get_quantity() : 1);
 						hero_remove_item(h, k);
 					}
 #else
@@ -180,6 +192,9 @@ void group_confiscate_rest(void far *ctx)
 
 	lst = Stash_ctor(0, 0x33, 1);
 	i = n = 0;
+#if FIX_0212
+	n = stash_count_items(lst);	/* zweite Gefangennahme: hinter die noch liegenden Gegenstaende */
+#endif
 	for (h = g_group->heroes[0]; i <= 6; h = g_group->get_hero(++i)) {
 		if (h) {
 			for (k = 0; k < 31; k++) {
@@ -188,7 +203,8 @@ void group_confiscate_rest(void far *ctx)
 #if FIX_0212
 					/* Fix #212: naechsten Platz der Ablage benutzen (n erhoehen) - die Gegenstaende bleiben erhalten */
 					if (n < 0xd9) {
-						stash_set(lst, n++, id, h->inv[k].get_quantity());
+						/* nicht stapelbar: quantity ist 0 oder die Zahl der Ladungen, abgelegt wird ein Stueck */
+						stash_set(lst, n++, id, g_items[id].stackable ? h->inv[k].get_quantity() : 1);
 						hero_remove_item(h, k);
 					}
 #else

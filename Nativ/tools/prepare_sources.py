@@ -1018,6 +1018,52 @@ def transform_source(rel_path, txt):
             "\tif (g_mouse_event != 0) {"
         )
 
+    # 16o2. OVL002.C: Golem-Szene mit eigenem Ereignisobjekt. swap_out_screen hat ev beim Aufruf schon freigegeben,
+    # die Szene schreibt aber ihre Texte hinein. DOS stoert das nicht, Windows verliert dabei die Liste freier Bloecke.
+    if base == "OVL002.C":
+        def golem(alt, neu):
+            nonlocal txt
+            if txt.count(alt) != 1:
+                raise RuntimeError("OVL002.C, dng16_golem: Stelle nicht eindeutig gefunden: " + alt)
+            txt = txt.replace(alt, neu)
+        golem(
+            "\tsigned short ans;\n"
+            "\n"
+            "\told = dlg_set16(g_dialog, 5);\n"
+            "\tmusic = g_music_id_req & 0x3fff;\n",
+            "\tsigned short ans;\n"
+            "\tstruct area_events own;\n"
+            "\tvoid far *raw0 = 0;\n"
+            "\tchar far * far *txt0 = 0;\n"
+            "\n"
+            "\t/* ev ist nach swap_out_screen schon freigegeben: eigenes Ereignisobjekt benutzen */\n"
+            "\tmemset(&own, 0, sizeof(own));\n"
+            "\tif (g_speech_ext_avail == 0)\n"
+            "\t\ttxt_load_list(g_font, 0x45a, 0x5a, &raw0, &txt0);\n"
+            "\tev = &own;\n"
+            "\tev->txt_buf = raw0;\n"
+            "\tev->txt = txt0;\n"
+            "\told = dlg_set16(g_dialog, 5);\n"
+            "\tmusic = g_music_id_req & 0x3fff;\n"
+        )
+        golem(
+            "\t\t\t\tif (dng16_forge_heat(ev)) {\n",
+            "\t\t\t\tans = dng16_forge_heat(ev);\n"
+            "\t\t\t\tev->txt_buf = raw0;\n"
+            "\t\t\t\tev->txt = txt0;\n"
+            "\t\t\t\tif (ans) {\n"
+        )
+        golem(
+            "\tmem_free_v(g_dng16_pal_save);\n"
+            "\tsnd_play(g_snd_music, music);\n",
+            "\tif (raw0 != 0)\n"
+            "\t\tmem_free(raw0);\n"
+            "\tif (txt0 != 0)\n"
+            "\t\tmem_free(txt0);\n"
+            "\tmem_free_v(g_dng16_pal_save);\n"
+            "\tsnd_play(g_snd_music, music);\n"
+        )
+
     # 16p. OVL183: Schiffsankunft liest die Zelle, bevor die Karte ausgelagert wird
     if base == "OVL183.CPP":
         txt = txt.replace(

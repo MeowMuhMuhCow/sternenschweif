@@ -453,7 +453,7 @@ void talk_special(struct talk_desc far *d)
 					r = h->inv[r].item_id;
 			}
 #if FIX_0135
-		/* Fix #135: Abbruch der Helden-/Gegenstandswahl beendet die Abfrage (d->next = 7) */
+		/* Fix #135: Abbruch der Helden-/Gegenstandswahl beendet die Abfrage (d->next = 2, wie "Nein") */
 		} while (0);
 		if (r == ITEM_STONE_MEDAILLON) {
 #else
@@ -467,6 +467,12 @@ void talk_special(struct talk_desc far *d)
 			d->next = 4;
 			return;
 		}
+#if FIX_0135
+		/* GOLEM2.TLK hat nur die Zustaende 0..6. 2 = wie "Nein" auf die erste Frage: "Ohne Pfand kann ich Euch nichts
+		 * schmieden ... Also habt Ihr das Pfand?", dort laesst sich das Gespraech beenden */
+		d->next = 2;
+#else
 		d->next = 7;
+#endif
 	}
 }

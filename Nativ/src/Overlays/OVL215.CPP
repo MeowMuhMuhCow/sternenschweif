@@ -452,6 +452,11 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 					p->route_pos += speed;
 				g_group->set_route_pos(p->route_pos);
 				travel_stop(p, 1);
+#if FIX_0409
+				/* Das Nachtlager beendet den Eilmarsch (sonst unten bei night == 3) */
+				if (p->hurry == 1)
+					travel_speed_normal(p, speed);
+#endif
 				ROUTE_STOP();
 				night = 3;
 			}
@@ -461,6 +466,11 @@ signed char travel_route(Travel far *p, unsigned char far *a, unsigned char far 
 					p->route_pos += speed;
 				g_group->set_route_pos(p->route_pos);
 				travel_stop(p, 2);
+#if FIX_0409
+				/* Das Nachtlager beendet den Eilmarsch (sonst unten bei night == 3) */
+				if (p->hurry == 1)
+					travel_speed_normal(p, speed);
+#endif
 				ROUTE_STOP();
 				night = 3;
 			}

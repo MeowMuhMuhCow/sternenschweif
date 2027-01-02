@@ -364,7 +364,17 @@ void dng16_golem(struct area_events far *ev)
 	void far *raw;
 	char far * far *txt;
 	signed short ans;
+	struct area_events own;
+	void far *raw0 = 0;
+	char far * far *txt0 = 0;
 
+	/* ev ist nach swap_out_screen schon freigegeben: eigenes Ereignisobjekt benutzen */
+	memset(&own, 0, sizeof(own));
+	if (g_speech_ext_avail == 0)
+		txt_load_list(g_font, 0x45a, 0x5a, &raw0, &txt0);
+	ev = &own;
+	ev->txt_buf = raw0;
+	ev->txt = txt0;
 	old = dlg_set16(g_dialog, 5);
 	music = g_music_id_req & 0x3fff;
 	g_dng16_pal_save = mem_alloc_w(0x300);
@@ -429,7 +439,10 @@ void dng16_golem(struct area_events far *ev)
 					 * Licht so gleissend ist, dass Ihr wegsehen muesst. Gleichzeitig wird es unertraeglich heiss im Raum." */
 					dlg_message(g_dialog, ev->txt[64]);
 				}
-				if (dng16_forge_heat(ev)) {
+				ans = dng16_forge_heat(ev);
+				ev->txt_buf = raw0;
+				ev->txt = txt0;
+				if (ans) {
 					if (g_speech_ext_avail != 0) {
 						mouse_hide(0);
 						fli_play_file(0x11, 0);
@@ -456,6 +469,10 @@ void dng16_golem(struct area_events far *ev)
 	}
 	if (g_speech_ext_avail != 0)
 		g_refresh = 1;
+	if (raw0 != 0)
+		mem_free(raw0);
+	if (txt0 != 0)
+		mem_free(txt0);
 	mem_free_v(g_dng16_pal_save);
 	snd_play(g_snd_music, music);
 	dlg_set16(g_dialog, old);

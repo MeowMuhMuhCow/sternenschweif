@@ -489,8 +489,13 @@ void dng01_ice_warrior(struct area_events far *ev)
 		 * Schluessel.@Wollt Ihr ihn an Euch nehmen?" */
 		ans = dlg_yes_no(g_dialog, ev->txt[112]);
 		if (ans == 1) {
+#if FIX_0203
+			/* Fix #203: nur wenn ihn jemand genommen hat, sonst bleibt der Schluessel im Becken */
+			g_dng01_ice_state = group_give_item(g_group, ITEM_FLAME_KEY, 1) ? 4 : 3;
+#else
 			group_give_item(g_group, ITEM_FLAME_KEY, 1);
 			g_dng01_ice_state = 4;
+#endif
 		} else
 			g_dng01_ice_state = 3;
 		timewarp_minutes(g_date, 15L);
@@ -499,8 +504,8 @@ void dng01_ice_warrior(struct area_events far *ev)
 		if (ans == 1) {
 #if FIX_0203
 			/* Fix #203: nach dem Nehmen Zustand 4 wie in Zustand 1/2 (Schluessel nur einmal) */
-			group_give_item(g_group, ITEM_FLAME_KEY, 1);
-			g_dng01_ice_state = 4;
+			if (group_give_item(g_group, ITEM_FLAME_KEY, 1))
+				g_dng01_ice_state = 4;
 #else
 			group_give_item(g_group, ITEM_FLAME_KEY, 1);
 			g_dng01_ice_state = 3;
